@@ -1,0 +1,53 @@
+; === FLUENT 2D DYNAMIC JOURNAL TEMPLATE ===
+; Verzió: 2024 R2
+
+; 0. Háló beolvasása (A Python cseréli ki a pontos útvonalra)
+/file/read-case "C:\Faszom CFD\twod_simulation\Mesh\hardest.msh"
+
+; 1. Turbulencia modell (k-omega SST)
+/define/models/viscous/kw-sst? yes q
+
+; 2. Levegő sűrűsége (1.1841 kg/m^3)
+/define/materials/change-create air air yes constant 1.1841 no no no no no no q
+
+; 3. Inlet (12.5 m/s) - Itt jó volt a "no" a profilhoz
+/define/boundary-conditions/set/velocity-inlet inlet () vmag no 12.5 q
+
+; 4. Outlet (0 Pa) - JAVÍTVA: A gauge-pressure kapott egy "no"-t a profil kikapcsolásához!
+/define/boundary-conditions/modify-zones/zone-type outlet pressure-outlet
+/define/boundary-conditions/set/pressure-outlet outlet () gauge-pressure no 0 q
+
+; 5. Mozgó talajok (Walls 2D)
+; Sebesség 12.5, X irányú fordítás -1, Y irányú 0.
+/define/boundary-conditions/wall/ground-fs yes motion-bc-moving no no yes no no 12.5 1 0 no no 0 no 0.5 q q
+/define/boundary-conditions/wall/ground-boi1 yes motion-bc-moving no no yes no no 12.5 1 0 no no 0 no 0.5 q q
+/define/boundary-conditions/wall/ground-boi2 yes motion-bc-moving no no yes no no 12.5 1 0 no no 0 no 0.5 q q
+
+; 6. Report Definitions (2D vektorok egysorosítva a batch biztonságért)
+/solve/report-definitions/add drag drag thread-names fw rw sb-boi1 sb-boi2 sw () per-zone yes force-vector 1 0 scaled no quit
+/solve/report-definitions/add downforce lift thread-names fw rw sb-boi1 sb-boi2 sw () per-zone yes force-vector 0 -1 scaled no quit
+/solve/report-definitions/add my moment thread-names fw rw sb-boi1 sb-boi2 sw () per-zone yes mom-center 0 0 scaled no quit
+
+; 6.5 Kimentés MIGUEL PHONK PAKA (A Python cseréli a pontos CSV útvonalra!)
+/solve/report-files/add aero_variables report-defs drag downforce my () file-name "C:\Faszom CFD\twod_simulation\Results\hardest.out" print? yes
+quit
+
+; 7. Konvergencia leállítás kikapcsolása
+/solve/monitors/residual/check-convergence? no no no no no
+/solve/set/p-v-controls 0.1 0.2
+/solve/set/pseudo-relaxation-factor density 0.7 quit
+
+; 8. Hibrid inicializáció
+/solve/initialize/hyb-initialization q
+
+; 9. Iteráció futtatása
+/solve/iterate 600
+
+; =====================================================================
+; 10. EREDMÉNYEK KIMENTÉSE A CFD-POST SZÁMÁRA
+; =====================================================================
+; A Python cseréli ki a pontos Case/Data útvonalra
+/file/write-case-data "C:\Faszom CFD\twod_simulation\Case_n_data\hardest.cas.h5" yes
+
+; Kilépés a Fluentből, hogy a Python script továbbmehessen a CFD-Postra
+/exit yes

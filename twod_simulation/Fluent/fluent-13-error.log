@@ -1,0 +1,18 @@
+Node 13 Fatal signal raised sig = Segmentation fault
+ 567dc8c0 CX_Primitive_Error
+ 58e9f260 seh_filter_exe
+ 568534f0 logical_right_shift
+ 3a93f3e0 _C_specific_handler
+ 5bb24a20 _chkstk
+ 5ba05900 RtlLocateExtendedFeature
+ 5bb243d0 KiUserExceptionDispatcher
+ 54b3f7b0 free_v
+ 543e8ad0 Build_Grid
+ 53f22090 Root_Planar_Wall_P
+ 5683d490 eval
+ 54037950 PRF_Command_Start
+ 5403a1a0 PRF_Node_repl
+ 54046120 Delay_Error
+ 568534f0 logical_right_shift
+ 5a81cca0 BaseThreadInitThunk
+ 5ba6ad40 RtlUserThreadStart

@@ -1,0 +1,246 @@
+Auto-Transcript Start Time:  17:21:41, 21 Aug 2026 K�z�p-eur�pai ny�ri id�  
+Current Directory: "G:\FRT\2d\twod_simulation\Fluent"
+
+              Welcome to ANSYS Fluent 2024 R2
+
+              Copyright 1987-2024 ANSYS, Inc. All Rights Reserved.
+              Unauthorized use, distribution or duplication is prohibited.
+              This product is subject to U.S. laws governing export and re-export.
+              For full Legal Notice, see documentation.
+
+Build Time: May 13 2024 11:17:42 EST  Build Id: 10192  
+ 
+Connected License Server List:	1055@92.249.148.33
+
+     --------------------------------------------------------------
+     This is an academic version of ANSYS FLUENT. Usage of this product
+     license is limited to the terms and conditions specified in your ANSYS
+     license form, additional terms section.
+     --------------------------------------------------------------
+Host spawning Node 0 on machine "DESKTOP-LU16UN5" (win64).
+
+------------------------------------------------------------------------------------------
+ID    Hostname         Core   O.S.         PID    Vendor                                 
+------------------------------------------------------------------------------------------
+n13   DESKTOP-LU16UN5  14/32  Windows-x64  22524  AMD Ryzen 9 5900XT 16-Core Processor   
+n12   DESKTOP-LU16UN5  13/32  Windows-x64  27896  AMD Ryzen 9 5900XT 16-Core Processor   
+n11   DESKTOP-LU16UN5  12/32  Windows-x64  2412   AMD Ryzen 9 5900XT 16-Core Processor   
+n10   DESKTOP-LU16UN5  11/32  Windows-x64  4044   AMD Ryzen 9 5900XT 16-Core Processor   
+n9    DESKTOP-LU16UN5  10/32  Windows-x64  12724  AMD Ryzen 9 5900XT 16-Core Processor   
+n8    DESKTOP-LU16UN5  9/32   Windows-x64  22168  AMD Ryzen 9 5900XT 16-Core Processor   
+n7    DESKTOP-LU16UN5  8/32   Windows-x64  26320  AMD Ryzen 9 5900XT 16-Core Processor   
+n6    DESKTOP-LU16UN5  7/32   Windows-x64  15648  AMD Ryzen 9 5900XT 16-Core Processor   
+n5    DESKTOP-LU16UN5  6/32   Windows-x64  12500  AMD Ryzen 9 5900XT 16-Core Processor   
+n4    DESKTOP-LU16UN5  5/32   Windows-x64  3172   AMD Ryzen 9 5900XT 16-Core Processor   
+n3    DESKTOP-LU16UN5  4/32   Windows-x64  4756   AMD Ryzen 9 5900XT 16-Core Processor   
+n2    DESKTOP-LU16UN5  3/32   Windows-x64  29560  AMD Ryzen 9 5900XT 16-Core Processor   
+n1    DESKTOP-LU16UN5  2/32   Windows-x64  25716  AMD Ryzen 9 5900XT 16-Core Processor   
+n0*   DESKTOP-LU16UN5  1/32   Windows-x64  22908  AMD Ryzen 9 5900XT 16-Core Processor   
+host  DESKTOP-LU16UN5         Windows-x64  18120  AMD Ryzen 9 5900XT 16-Core Processor   
+
+MPI Option Selected: intel
+Selected system interconnect: default
+------------------------------------------------------------------------------------------
+
+Cleanup script file is G:\\FRT\\2d\\twod_simulation\\Fluent\\cleanup-fluent-DESKTOP-LU16UN5-18120.bat
+
+Posting ANSYS Product Improvement Program startup data
+Done.
+
+> (cx-gui-do cx-activate-item "MenuBar*ReadSubMenu*Journal...")
+
+Reading journal file G:/FRT/2d/twod_simulation/Scripts/2d.jou...
+
+> ; === FLUENT 2D DYNAMIC JOURNAL TEMPLATE ===
+; Verzió: 2024 R2
+
+; 0. Háló beolvasása (A Python cseréli ki a pontos útvonalra)
+/file/read-case "G:/FRT/2d/twod_simulation/Mesh/2026_det.msh"Multicore SMT processors detected. Processor affinity set!
+
+Reading "G:/FRT/2d/twod_simulation/Mesh/2026_det.msh"...
+
+Buffering for file scan...
+
+   97733 nodes, binary.
+    3944 nodes, binary.
+  115066 2D interior faces, zone  1, binary.
+   76398 2D interior faces, zone  2, binary.
+    5495 2D interior faces, zone  3, binary.
+     171 2D interior faces, zone  4, binary.
+     484 2D interior faces, zone  5, binary.
+      25 2D velocity-inlet faces, zone 11, binary.
+     428 2D wall faces, zone 12, binary.
+      61 2D wall faces, zone 13, binary.
+      77 2D wall faces, zone 14, binary.
+      71 2D symmetry faces, zone 15, binary.
+      25 2D pressure-outlet faces, zone 16, binary.
+     604 2D wall faces, zone 17, binary.
+    1245 2D wall faces, zone 18, binary.
+     192 2D wall faces, zone 19, binary.
+     343 2D wall faces, zone 20, binary.
+     873 2D wall faces, zone 21, binary.
+   58258 mixed cells, zone 10, binary.
+   38764 mixed cells, zone  9, binary.
+    2847 mixed cells, zone  8, binary.
+
+Building...
+     mesh
+	auto partitioning mesh by Metis (fast),
+	distributing mesh
+		parts..............,
+		faces..............,
+		nodes..............,
+		cells..............,
+        bandwidth reduction using Reverse Cuthill-McKee: 7100/208 = 34.1346
+     materials,
+     interface,
+     domains,
+     zones,
+	rw
+	sw
+	sb-boi2
+	sb-boi1
+	fw
+	outlet
+	symmetry
+	ground-fs
+	ground-boi2
+	ground-boi1
+	inlet
+	boi1
+	boi2
+	fs
+	geom-boi_2.1
+	geom-boi_2
+	interior-fs
+	interior-boi2
+	interior-boi1
+     parallel,
+Done.
+
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            views/
+file/                   print-license-usage
+mesh/                   report/
+
+> ; 1. Turbulencia modell (k-omega SST)
+/define/models/viscous/kw-sst? yes q
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            views/
+file/                   print-license-usage
+mesh/                   report/
+
+> ; 2. Levegő sűrűsége (1.1841 kg/m^3)
+/define/materials/change-create air air air is a fluid
+yes 
+Density
+constant 1.1841 
+no no no no no no q
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            views/
+file/                   print-license-usage
+mesh/                   report/
+
+> ; 3. Inlet (12.5 m/s) - Itt jó volt a "no" a profilhoz
+/define/boundary-conditions/set/velocity-inlet inlet () vmag no 12.5 q
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            views/
+file/                   print-license-usage
+mesh/                   report/
+
+> ; 4. Outlet (0 Pa) - JAVÍTVA: A gauge-pressure kapott egy "no"-t a profil kikapcsolásához!
+/define/boundary-conditions/modify-zones/zone-type outlet pressure-outlet
+
+> /define/boundary-conditions/set/pressure-outlet outlet () gauge-pressure no 0 q
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            views/
+file/                   print-license-usage
+mesh/                   report/
+
+> ; 5. Mozgó talajok (Walls 2D)
+; Sebesség 12.5, X irányú fordítás -1, Y irányú 0.
+/define/boundary-conditions/wall/g(ground-boi1 ground-boi2 ground-fs fw sb-boi1 sb-boi2 sw rw)
+round-fs yes motion-bc-moving no no yes no no 12.5 -1 0 no no 0 no 0.5
+
+> /define/boundary-conditions/wall/g(ground-boi1 ground-boi2 ground-fs fw sb-boi1 sb-boi2 sw rw)
+round-boi1 yes motion-bc-moving no no yes no no 12.5 -1 0 no no 0 no 0.5
+
+> /define/boundary-conditions/wall/g(ground-boi1 ground-boi2 ground-fs fw sb-boi1 sb-boi2 sw rw)
+round-boi2 yes motion-bc-moving no no yes no no 12.5 -1 0 no no 0 no 0.5
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            views/
+file/                   print-license-usage
+mesh/                   report/
+
+> ; 6. Report Definitions (2D vektorok egysorosítva a batch biztonságért)
+/solve/report-definitions/add drag drag thread-names fw rw sb-boi1 sb-boi2 sw () per-zone yes force-vector -1 0 scaled no quit
+
+> /solve/report-definitions/add downforce lift thread-names fw rw sb-boi1 sb-boi2 sw () per-zone yes force-vector 0 -1 scaled no quit
+
+> /solve/report-definitions/add my moment thread-names fw rw sb-boi1 sb-boi2 sw () per-zone yes mom-center 0 0 scaled no quit
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            views/
+file/                   print-license-usage
+mesh/                   report/
+
+> ; 6.5 Kimentés MIGUEL PHONK PAKA (A Python cseréli a pontos CSV útvonalra!)
+/solve/report-files/add aero_variables report-defs drag downforce my () file-name "G:/FRT/2d/twod_simulation/Results/res.out" print to-console 
+
+ERROR: Please answer y[es] or n[o].
+Error object: to-console
+
+[Hit ENTER key to proceed...]
+yes quit
+
+Error: An error or interrupt occurred in the previous operation.
+       Details have been printed to the text console transcript.
+Interrupting journal processing.
+Error Object: #f
+
+Warning: An error or interrupt occurred while reading the journal file.
+Some commands may not have been completed.
+
+(cx-gui-do cx-activate-item "Information*OK")
+/solve/report-files/add aero_variables Object by name aero_variables already exists!
+report-defs drag 
+
+non-fatal Error: invalid command [drag]
+
+
+downforce my () file-name "G:/FRT/2d/twod_simulation/Results/res.out" print to-console 
+
+/solve/report-files/add/report-defs> /exit y
+(cx-gui-do cx-activate-item "Question*OK")
+
+Posting ANSYS Product Improvement Program performance data 
+Done.
+Auto-Transcript Stop Time:  17:24:29, 21 Aug 2026 K�z�p-eur�pai ny�ri id�  
+Total Transcript Time: 2 Minute 48 Second.

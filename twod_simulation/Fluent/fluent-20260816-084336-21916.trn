@@ -1,0 +1,166 @@
+Auto-Transcript Start Time:  08:43:36, 16 Aug 2026 Közép-európai nyári idõ  
+Current Directory: "G:\FRT\2d\twod_simulation\Fluent"
+
+              Welcome to ANSYS Fluent 2024 R2
+
+              Copyright 1987-2024 ANSYS, Inc. All Rights Reserved.
+              Unauthorized use, distribution or duplication is prohibited.
+              This product is subject to U.S. laws governing export and re-export.
+              For full Legal Notice, see documentation.
+
+Build Time: May 13 2024 11:17:42 EST  Build Id: 10192  
+ 
+Connected License Server List:	1055@92.249.148.33
+
+     --------------------------------------------------------------
+     This is an academic version of ANSYS FLUENT. Usage of this product
+     license is limited to the terms and conditions specified in your ANSYS
+     license form, additional terms section.
+     --------------------------------------------------------------
+Host spawning Node 0 on machine "DESKTOP-LU16UN5" (win64).
+
+------------------------------------------------------------------------------------------
+ID    Hostname         Core   O.S.         PID    Vendor                                 
+------------------------------------------------------------------------------------------
+n13   DESKTOP-LU16UN5  14/32  Windows-x64  12124  AMD Ryzen 9 5900XT 16-Core Processor   
+n12   DESKTOP-LU16UN5  13/32  Windows-x64  29532  AMD Ryzen 9 5900XT 16-Core Processor   
+n11   DESKTOP-LU16UN5  12/32  Windows-x64  25144  AMD Ryzen 9 5900XT 16-Core Processor   
+n10   DESKTOP-LU16UN5  11/32  Windows-x64  3760   AMD Ryzen 9 5900XT 16-Core Processor   
+n9    DESKTOP-LU16UN5  10/32  Windows-x64  13036  AMD Ryzen 9 5900XT 16-Core Processor   
+n8    DESKTOP-LU16UN5  9/32   Windows-x64  5596   AMD Ryzen 9 5900XT 16-Core Processor   
+n7    DESKTOP-LU16UN5  8/32   Windows-x64  31656  AMD Ryzen 9 5900XT 16-Core Processor   
+n6    DESKTOP-LU16UN5  7/32   Windows-x64  31712  AMD Ryzen 9 5900XT 16-Core Processor   
+n5    DESKTOP-LU16UN5  6/32   Windows-x64  14820  AMD Ryzen 9 5900XT 16-Core Processor   
+n4    DESKTOP-LU16UN5  5/32   Windows-x64  11384  AMD Ryzen 9 5900XT 16-Core Processor   
+n3    DESKTOP-LU16UN5  4/32   Windows-x64  31932  AMD Ryzen 9 5900XT 16-Core Processor   
+n2    DESKTOP-LU16UN5  3/32   Windows-x64  20748  AMD Ryzen 9 5900XT 16-Core Processor   
+n1    DESKTOP-LU16UN5  2/32   Windows-x64  29460  AMD Ryzen 9 5900XT 16-Core Processor   
+n0*   DESKTOP-LU16UN5  1/32   Windows-x64  21560  AMD Ryzen 9 5900XT 16-Core Processor   
+host  DESKTOP-LU16UN5         Windows-x64  28848  AMD Ryzen 9 5900XT 16-Core Processor   
+
+MPI Option Selected: intel
+Selected system interconnect: default
+------------------------------------------------------------------------------------------
+
+Cleanup script file is G:\\FRT\\2d\\twod_simulation\\Fluent\\cleanup-fluent-DESKTOP-LU16UN5-28848.bat
+
+Posting ANSYS Product Improvement Program startup data
+Done.
+
+> ; === FLUENT 2D DYNAMIC JOURNAL TEMPLATE ===
+; Verzió: 2024 R2
+
+define/                 parallel/               report/
+display/                parametric-study/       server/
+exit                    plot/                   solve/
+file/                   preferences/            surface/
+mesh/                   print-license-usage     views/
+
+> ; 0. Háló beolvasása (A Python cseréli ki a pontos útvonalra)
+/file/read-case "G:/FRT/2d/twod_simulation/Mesh/2026.msh"Multicore SMT processors detected. Processor affinity set!
+
+Reading "G:/FRT/2d/twod_simulation/Mesh/2026.msh"...
+
+Buffering for file scan...
+
+   94820 nodes, binary.
+    3937 nodes, binary.
+  131447 2D interior faces, zone  1, binary.
+   83871 2D interior faces, zone  2, binary.
+    5586 2D interior faces, zone  3, binary.
+     175 2D interior faces, zone  4, binary.
+     484 2D interior faces, zone  5, binary.
+     600 2D wall faces, zone 11, binary.
+    1241 2D wall faces, zone 12, binary.
+     188 2D wall faces, zone 13, binary.
+     336 2D wall faces, zone 14, binary.
+       1 2D interior faces, zone 15, binary.
+     873 2D wall faces, zone 16, binary.
+     435 2D wall faces, zone 17, binary.
+      66 2D wall faces, zone 18, binary.
+      77 2D wall faces, zone 19, binary.
+      71 2D symmetry faces, zone 20, binary.
+      25 2D velocity-inlet faces, zone 21, binary.
+      25 2D pressure-outlet faces, zone 22, binary.
+   75839 mixed cells, zone 10, binary.
+   48002 mixed cells, zone  9, binary.
+    2891 mixed cells, zone  8, binary.
+
+Building...
+     mesh
+	auto partitioning mesh by Metis (fast),
+	distributing mesh
+		parts..............,
+		faces..............,
+		nodes..............,
+		cells..............,
+        bandwidth reduction using Reverse Cuthill-McKee: 8465/183 = 46.2568
+       Clearing partially read grid.
+
+Error at host: Build Grid: Aborted due to critical error.
+
+==============================================================================
+
+Node 6: Process 31712: Received signal SIGSEGV.
+
+==============================================================================
+
+==============================================================================
+
+Node 8: Process 5596: Received signal SIGSEGV.
+
+==============================================================================
+
+==============================================================================
+
+Node 9: Process 13036: Received signal SIGSEGV.
+
+==============================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 6 PID 31712 RUNNING AT DESKTOP-LU16UN5
+=   EXIT STATUS: -1 (ffffffff)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 8 PID 5596 RUNNING AT DESKTOP-LU16UN5
+=   EXIT STATUS: -1 (ffffffff)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 9 PID 13036 RUNNING AT DESKTOP-LU16UN5
+=   EXIT STATUS: -1 (ffffffff)
+===================================================================================
+ Error in the fluent (fl) process : ended abnormally
+
+
+> 
+
+> ; 1. Turbulencia modell (k-omega SST)
+/define/models/viscous/kw-sst? yes q
+
+> 
+
+> ; 2. Levegõ sûrûsége (1.1841 kg/m^3)
+/define/materials/change-create air air yes constant 1.1841 no no no no no no q
+
+> 
+
+> ; 3. Inlet (12.5 m/s) - Itt jó volt a "no" a profilhoz
+/define/boundary-conditions/set/velocity-inlet inlet ()()
+ vmag no 12.5 q
+
+> 
+
+> ; 4. Outlet (0 Pa) - JAVÍTVA: A gauge-pressure kapott egy "no"-t a profil kikapcsolásához!
+/define/boundary-conditions/modify-zones/zone-type outlet pressure-outlet
+
+> /define/boundary-conditions/set/pressure-outlet outlet ()()
+ gauge-pressure no 0 q
+
+> (cx-gui-do cx-activate-item "Question*OK")
+Auto-Transcript Stop Time:  08:46:04, 16 Aug 2026 Közép-európai nyári idõ  
+Total Transcript Time: 2 Minute 28 Second.

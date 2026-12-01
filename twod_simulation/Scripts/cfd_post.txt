@@ -1,0 +1,569 @@
+LIBRARY: 
+  CEL: 
+    EXPRESSIONS: 
+      Accumulated Time Step = 1500
+      Current Phase Position = 0
+      Current Time Step = 1500
+      Phase = Current Phase Position
+      Pressure Coefficient = (Pressure-massFlowAve(Pressure)@inlet)/(0.5*massFlowAve(Density)@inlet*massFlowAve(Velocity)@inlet^2)
+      Sequence Step = 1500
+      Time = 0 [s]
+      Total Pressure Exp = (Pressure + 0.5 * Density * Velocity^2)/(0.5 * Density *massFlowAve(Velocity^2)@inlet)
+      U = Velocity/areaAve(Velocity)@inlet
+      atstep = Accumulated Time Step
+      TKE2 = (Turbulence Kinetic Energy)/(0.5* (massFlowAve(Velocity^2)@inlet))
+      ctstep = Current Time Step
+      sstep = Sequence Step
+      t = Time
+    END
+  END
+END
+
+
+USER SCALAR VARIABLE: Cp
+  Boundary Values = Conservative
+  Calculate Global Range = Off
+  Expression = Pressure Coefficient
+  Recipe = Expression
+  Variable to Copy = Pressure
+  Variable to Gradient = Pressure
+END
+
+USER SCALAR VARIABLE: Turb Int
+  Boundary Values = Conservative
+  Calculate Global Range = Off
+  Expression = TKE2
+  Recipe = Expression
+  Variable to Copy = Pressure
+  Variable to Gradient = Pressure
+END
+
+USER SCALAR VARIABLE: Total Pressure Coefficient
+  Boundary Values = Conservative
+  Calculate Global Range = Off
+  Expression = Total Pressure Exp
+  Recipe = Expression
+  Variable to Copy = Pressure
+  Variable to Gradient = Pressure
+END
+
+USER SCALAR VARIABLE: Uvel
+  Boundary Values = Conservative
+  Calculate Global Range = Off
+  Expression = U
+  Recipe = Expression
+  Variable to Copy = Pressure
+  Variable to Gradient = Pressure
+END
+
+WIREFRAME: Wireframe
+  Apply Instancing Transform = Off
+  Colour = 0.8, 0.8, 0.8
+  Domain List = /DOMAIN GROUP:All Domains
+  Draw Contours = Off
+  Edge Angle = 30 [degree]
+  Instancing Transform = /DEFAULT INSTANCE TRANSFORM:Default Transform
+  Line Colour Mode = User Specified
+  Line Width = 1
+  Number of Contours = 11
+  Show Surface Mesh = Off
+  Visibility = On
+  OBJECT VIEW TRANSFORM: 
+    Apply Reflection = Off
+    Apply Rotation = Off
+    Apply Scale = On
+    Apply Translation = Off
+    Principal Axis = Z
+    Reflection Plane Option = XY Plane
+    Rotation Angle = 0.0 [degree]
+    Rotation Axis From = 0 [m], 0 [m], 0 [m]
+    Rotation Axis To = 0 [m], 0 [m], 0 [m]
+    Rotation Axis Type = Principal Axis
+    Scale Vector = 0 , 0 , 0
+    Translation Vector = 0 [m], 0 [m], 0 [m]
+    X = 0.0 [m]
+    Y = 0.0 [m]
+    Z = 0.0 [m]
+  END
+END
+
+
+PLANE:Plane 1
+Apply Instancing Transform = On
+  Apply Texture = Off
+  Blend Texture = On
+  Bound Radius = 0.5 [m]
+  Colour = 0.75, 0.75, 0.75
+  Colour Map = BGR Modern Highlights
+  Colour Mode = Variable
+  Colour Scale = Linear
+  Colour Variable = Cp
+  Colour Variable Boundary Values = Conservative
+  Culling Mode = No Culling
+  Direction 1 Bound = 20.0 [m]
+  Direction 1 Orientation = 0 [degree]
+  Direction 1 Points = 10
+  Direction 2 Bound = 8.0 [m]
+  Direction 2 Points = 10
+  Domain List = /DOMAIN GROUP:All Domains
+  Draw Faces = On
+  Draw Lines = Off
+  Instancing Transform = /DEFAULT INSTANCE TRANSFORM:Default Transform
+  Invert Plane Bound = Off
+  Lighting = On
+  Line Colour = 0, 0, 0
+  Line Colour Mode = Default
+  Line Width = 1
+  Max = 1.0 
+  Min = -2.5 
+  Normal = 0 , 0 , 1
+  Option = XY Plane
+  Plane Bound =  Rectangular
+  Plane Type = Slice
+  Point = 0 [m], 0 [m], 0 [m]
+  Point 1 = 0 [m], 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m], 0 [m]
+  Point 3 = 0 [m], 1 [m], 0 [m]
+  Range = User Specified
+  Render Edge Angle = 0 [degree]
+  Specular Lighting = On
+  Surface Drawing = Smooth Shading
+  Texture Angle = 0
+  Texture Direction = 0 , 1 , 0
+  Texture File =
+  Texture Material = Metal
+  Texture Position = 0 , 0
+  Texture Scale = 1
+  Texture Type = Predefined
+  Tile Texture = Off
+  Transform Texture = Off
+  Transparency = 0.0
+  X = -0.00 [m]
+  Y = 0.0 [m]
+  Z = 0.0 [m]
+OBJECT VIEW TRANSFORM:
+    Apply Reflection = Off
+    Apply Rotation = Off
+    Apply Scale = Off
+    Apply Translation = Off
+    Principal Axis = Z
+    Reflection Plane Option = XY Plane
+    Rotation Angle = 0.0 [degree]
+    Rotation Axis From = 0 [m], 0 [m], 0 [m]
+    Rotation Axis To = 0 [m], 0 [m], 0 [m]
+    Rotation Axis Type = Principal Axis
+    Scale Vector = 1 , 1 , 1
+    Translation Vector = 0 [m], 0 [m], 0 [m]
+    X = 0.0 [m]
+    Y = 0.0 [m]
+    Z = 0.0 [m]
+  END
+END
+
+# Sending visibility action from ViewUtilities
+>show /PLANE:Plane 1, view=/VIEW:View 1
+VIEW:View 1
+  Camera Mode = User Specified
+   CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 1, 1, 0
+    Scale = 0.8
+    Pan = 0, 0
+    Rotation Quaternion = 0, 0, 0, 1
+ END
+END
+
+# --- BEMELEGITO (dummy) RENDER: inicializalja a viewportot/tile-rendert, ---
+# --- mielott az elso eles kep (Cp) mentese tortenne. A fajl felulirodik ---
+# --- minden futtataskor, nyugodtan figyelmen kivul hagyhato/torolheto.  ---
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = C:\Faszom CFD\twod_simulation\Results/_warmup_dummy
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 3600
+  Image Scale = 100
+  Image Width = 6400
+  JPEG Image Quality = 80
+  
+  Use Screen Size = Off
+  White Background = Off
+END
+>print
+
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = C:\Faszom CFD\twod_simulation\Results/Pressure_coefficient
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 3600
+  Image Scale = 100
+  Image Width = 6400
+  JPEG Image Quality = 80
+  
+  Use Screen Size = Off
+  White Background = Off
+END
+>print
+
+PLANE:Plane 1
+Apply Instancing Transform = On
+  Apply Texture = Off
+  Blend Texture = On
+  Bound Radius = 0.5 [m]
+  Colour = 0.75, 0.75, 0.75
+  Colour Map = BGR Modern Highlights
+  Colour Mode = Variable
+  Colour Scale = Linear
+  Colour Variable = Total Pressure Coefficient
+  Colour Variable Boundary Values = Conservative
+  Culling Mode = No Culling
+  Direction 1 Bound = 20.0 [m]
+  Direction 1 Orientation = 0 [degree]
+  Direction 1 Points = 10
+  Direction 2 Bound = 8.0 [m]
+  Direction 2 Points = 10
+  Domain List = /DOMAIN GROUP:All Domains
+  Draw Faces = On
+  Draw Lines = Off
+  Instancing Transform = /DEFAULT INSTANCE TRANSFORM:Default Transform
+  Invert Plane Bound = Off
+  Lighting = On
+  Line Colour = 0, 0, 0
+  Line Colour Mode = Default
+  Line Width = 1
+  Max = 1.0 
+  Min = -0.5 
+  Normal = 0 , 0 , 1
+  Option = XY Plane
+  Plane Bound =  Rectangular
+  Plane Type = Slice
+  Point = 0 [m], 0 [m], 0 [m]
+  Point 1 = 0 [m], 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m], 0 [m]
+  Point 3 = 0 [m], 1 [m], 0 [m]
+  Range = User Specified
+  Render Edge Angle = 0 [degree]
+  Specular Lighting = On
+  Surface Drawing = Smooth Shading
+  Texture Angle = 0
+  Texture Direction = 0 , 1 , 0
+  Texture File =
+  Texture Material = Metal
+  Texture Position = 0 , 0
+  Texture Scale = 1
+  Texture Type = Predefined
+  Tile Texture = Off
+  Transform Texture = Off
+  Transparency = 0.0
+  X = -0.00 [m]
+  Y = 0.0 [m]
+  Z = 0.0 [m]
+OBJECT VIEW TRANSFORM:
+    Apply Reflection = Off
+    Apply Rotation = Off
+    Apply Scale = Off
+    Apply Translation = Off
+    Principal Axis = Z
+    Reflection Plane Option = XY Plane
+    Rotation Angle = 0.0 [degree]
+    Rotation Axis From = 0 [m], 0 [m], 0 [m]
+    Rotation Axis To = 0 [m], 0 [m], 0 [m]
+    Rotation Axis Type = Principal Axis
+    Scale Vector = 1 , 1 , 1
+    Translation Vector = 0 [m], 0 [m], 0 [m]
+    X = 0.0 [m]
+    Y = 0.0 [m]
+    Z = 0.0 [m]
+  END
+END
+
+# Sending visibility action from ViewUtilities
+>show /PLANE:Plane 1, view=/VIEW:View 1
+VIEW:View 1
+  Camera Mode = User Specified
+   CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 1, 1, 0
+    Scale = 0.8
+    Pan = 0, 0
+    Rotation Quaternion = 0, 0, 0, 1
+ END
+END
+
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = C:\Faszom CFD\twod_simulation\Results/Total_Pressure_coefficient
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 3600
+  Image Scale = 100
+  Image Width = 6400
+  JPEG Image Quality = 80
+  
+  Use Screen Size = Off
+  White Background = Off
+END
+>print
+
+PLANE:Plane 1
+Apply Instancing Transform = On
+  Apply Texture = Off
+  Blend Texture = On
+  Bound Radius = 0.5 [m]
+  Colour = 0.75, 0.75, 0.75
+  Colour Map = Default Colour Map
+  Colour Mode = Variable
+  Colour Scale = Linear
+  Colour Variable = Uvel
+  Colour Variable Boundary Values = Conservative
+  Culling Mode = No Culling
+  Direction 1 Bound = 20.0 [m]
+  Direction 1 Orientation = 0 [degree]
+  Direction 1 Points = 10
+  Direction 2 Bound = 8.0 [m]
+  Direction 2 Points = 10
+  Domain List = /DOMAIN GROUP:All Domains
+  Draw Faces = On
+  Draw Lines = Off
+  Instancing Transform = /DEFAULT INSTANCE TRANSFORM:Default Transform
+  Invert Plane Bound = Off
+  Lighting = On
+  Line Colour = 0, 0, 0
+  Line Colour Mode = Default
+  Line Width = 1
+  Max = 2.0 
+  Min = 0 
+  Normal = 0 , 0 , 1
+  Option = XY Plane
+  Plane Bound =  Rectangular
+  Plane Type = Slice
+  Point = 0 [m], 0 [m], 0 [m]
+  Point 1 = 0 [m], 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m], 0 [m]
+  Point 3 = 0 [m], 1 [m], 0 [m]
+  Range = User Specified
+  Render Edge Angle = 0 [degree]
+  Specular Lighting = On
+  Surface Drawing = Smooth Shading
+  Texture Angle = 0
+  Texture Direction = 0 , 1 , 0
+  Texture File =
+  Texture Material = Metal
+  Texture Position = 0 , 0
+  Texture Scale = 1
+  Texture Type = Predefined
+  Tile Texture = Off
+  Transform Texture = Off
+  Transparency = 0.0
+  X = -0.00 [m]
+  Y = 0.0 [m]
+  Z = 0.0 [m]
+OBJECT VIEW TRANSFORM:
+    Apply Reflection = Off
+    Apply Rotation = Off
+    Apply Scale = Off
+    Apply Translation = Off
+    Principal Axis = Z
+    Reflection Plane Option = XY Plane
+    Rotation Angle = 0.0 [degree]
+    Rotation Axis From = 0 [m], 0 [m], 0 [m]
+    Rotation Axis To = 0 [m], 0 [m], 0 [m]
+    Rotation Axis Type = Principal Axis
+    Scale Vector = 1 , 1 , 1
+    Translation Vector = 0 [m], 0 [m], 0 [m]
+    X = 0.0 [m]
+    Y = 0.0 [m]
+    Z = 0.0 [m]
+  END
+END
+
+# Sending visibility action from ViewUtilities
+>show /PLANE:Plane 1, view=/VIEW:View 1
+VIEW:View 1
+  Camera Mode = User Specified
+   CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 1, 1, 0
+    Scale = 0.8
+    Pan = 0, 0
+    Rotation Quaternion = 0, 0, 0, 1
+ END
+END
+
+STREAMLINE:Streamline 1
+ Absolute Tolerance = 0.0 [m]
+  Apply Instancing Transform = On
+  Colour = 0, 0, 0
+  Colour Map = Default Colour Map
+  Colour Mode = Constant
+  Colour Scale = Linear
+  Colour Variable =Uvel
+  Colour Variable Boundary Values = Conservative
+  Cross Periodics = On
+  Culling Mode = No Culling
+  Domain List = All Domains
+  Draw Faces = On
+  Draw Lines = Off
+  Draw Streams = On
+  Draw Symbols = Off
+  Grid Tolerance = 0.01
+  Instancing Transform = /DEFAULT INSTANCE TRANSFORM:Default Transform
+  Lighting = On
+  Line Width = 1
+  Location List = /PLANE:Plane 1
+  Locator Sampling Method = Equally Spaced
+  Max = 0.0 [m s^-1]
+  Maximum Number of Items = 1000
+  Min = 0.0 [m s^-1]
+  Number of Samples = 125
+  Number of Sides = 8
+  Range = Global
+  Reduction Factor = 1.0
+  Reduction or Max Number = Max Number
+  Sample Spacing = 0.1
+  Sampling Aspect Ratio = 1
+  Sampling Grid Angle = 0 [degree]
+  Seed Point Type = Equally Spaced Samples
+  Simplify Geometry = Off
+  Specular Lighting = On
+  Stream Drawing Mode = Line
+  Stream Initial Direction = 0 , 0 , 0
+  Stream Size = 1.0
+  Stream Symbol = Ball
+  Streamline Direction = Forward
+  Streamline Maximum Periods = 20
+  Streamline Maximum Segments = 10000
+  Streamline Maximum Time = 0.0 [s]
+  Streamline Periodic Time Interval = -1 [s]
+  Streamline Type = Surface Streamline
+  Streamline Width = 1
+  Surface Drawing = Smooth Shading
+  Surface Streamline Direction = Forward and Backward
+  Symbol Size = 1.0
+  Symbol Start Time = 10.0 [s]
+  Symbol Stop Time = -10.0 [s]
+  Symbol Time Interval = 1.0 [s]
+  Tolerance Mode = Grid Relative
+  Transparency = 0.0
+  Variable = Velocity
+  Variable Boundary Values = Conservative
+  Visibility = On
+END
+
+>show /STREAMLINE:Streamline 1, view=/VIEW:View 1
+
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = C:\Faszom CFD\twod_simulation\Results/Velocity_coefficient
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 3600
+  Image Scale = 100
+  Image Width = 6400
+  JPEG Image Quality = 80
+  
+  Use Screen Size = Off
+  White Background = Off
+END
+>print
+
+PLANE:Plane 1
+Apply Instancing Transform = On
+  Apply Texture = Off
+  Blend Texture = On
+  Bound Radius = 0.5 [m]
+  Colour = 0.75, 0.75, 0.75
+  Colour Map = BGR Modern Highlights
+  Colour Mode = Variable
+  Colour Scale = Linear
+  Colour Variable = Turb Int
+  Colour Variable Boundary Values = Conservative
+  Culling Mode = No Culling
+  Direction 1 Bound = 20.0 [m]
+  Direction 1 Orientation = 0 [degree]
+  Direction 1 Points = 10
+  Direction 2 Bound = 8.0 [m]
+  Direction 2 Points = 10
+  Domain List = /DOMAIN GROUP:All Domains
+  Draw Faces = On
+  Draw Lines = Off
+  Instancing Transform = /DEFAULT INSTANCE TRANSFORM:Default Transform
+  Invert Plane Bound = Off
+  Lighting = On
+  Line Colour = 0, 0, 0
+  Line Colour Mode = Default
+  Line Width = 1
+  Max = 0.15 
+  Min = 0 
+  Normal = 0 , 0 , 1
+  Option = XY Plane
+  Plane Bound =  Rectangular
+  Plane Type = Slice
+  Point = 0 [m], 0 [m], 0 [m]
+  Point 1 = 0 [m], 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m], 0 [m]
+  Point 3 = 0 [m], 1 [m], 0 [m]
+  Range = User Specified
+  Render Edge Angle = 0 [degree]
+  Specular Lighting = On
+  Surface Drawing = Smooth Shading
+  Texture Angle = 0
+  Texture Direction = 0 , 1 , 0
+  Texture File =
+  Texture Material = Metal
+  Texture Position = 0 , 0
+  Texture Scale = 1
+  Texture Type = Predefined
+  Tile Texture = Off
+  Transform Texture = Off
+  Transparency = 0.0
+  X = -0.00 [m]
+  Y = 0.0 [m]
+  Z = 0.0 [m]
+OBJECT VIEW TRANSFORM:
+    Apply Reflection = Off
+    Apply Rotation = Off
+    Apply Scale = Off
+    Apply Translation = Off
+    Principal Axis = Z
+    Reflection Plane Option = XY Plane
+    Rotation Angle = 0.0 [degree]
+    Rotation Axis From = 0 [m], 0 [m], 0 [m]
+    Rotation Axis To = 0 [m], 0 [m], 0 [m]
+    Rotation Axis Type = Principal Axis
+    Scale Vector = 1 , 1 , 1
+    Translation Vector = 0 [m], 0 [m], 0 [m]
+    X = 0.0 [m]
+    Y = 0.0 [m]
+    Z = 0.0 [m]
+  END
+END
+
+# Sending visibility action from ViewUtilities
+>show /PLANE:Plane 1, view=/VIEW:View 1
+VIEW:View 1
+  Camera Mode = User Specified
+   CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 1, 1, 0
+    Scale = 0.8
+    Pan = 0, 0
+    Rotation Quaternion = 0, 0, 0, 1
+ END
+END
+
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = C:\Faszom CFD\twod_simulation\Results/Turbulence_Intensity
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 3600
+  Image Scale = 100
+  Image Width = 6400
+  JPEG Image Quality = 80
+  
+  Use Screen Size = Off
+  White Background = Off
+END
+>print

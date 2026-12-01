@@ -1,0 +1,36 @@
+Node 8 Fatal signal raised sig = Segmentation fault
+ 567dc8c0 CX_Primitive_Error
+ 58e9f260 seh_filter_exe
+ 568534f0 logical_right_shift
+ 3a93f3e0 _C_specific_handler
+ 5bb24a20 _chkstk
+ 5ba05900 RtlLocateExtendedFeature
+ 5bb243d0 KiUserExceptionDispatcher
+ 54b3f7b0 free_v
+ 543e8ad0 Build_Grid
+ 53f22090 Root_Planar_Wall_P
+ 5683d490 eval
+ 54037950 PRF_Command_Start
+ 5403a1a0 PRF_Node_repl
+ 54046120 Delay_Error
+ 568534f0 logical_right_shift
+ 5a81cca0 BaseThreadInitThunk
+ 5ba6ad40 RtlUserThreadStart
+Node 8 Fatal signal raised sig = Segmentation fault
+ b5b7c8c0 CX_Primitive_Error
+ e2f3f260 seh_filter_exe
+ b5bf34f0 logical_right_shift
+ c16bf3e0 _C_specific_handler
+ e5504a20 _chkstk
+ e53e5900 RtlLocateExtendedFeature
+ e55043d0 KiUserExceptionDispatcher
+ b3edf7b0 free_v
+ b3788ad0 Build_Grid
+ b32c2090 Root_Planar_Wall_P
+ b5bdd490 eval
+ b33d7950 PRF_Command_Start
+ b33da1a0 PRF_Node_repl
+ b33e6120 Delay_Error
+ b5bf34f0 logical_right_shift
+ e4aecca0 BaseThreadInitThunk
+ e544ad40 RtlUserThreadStart
