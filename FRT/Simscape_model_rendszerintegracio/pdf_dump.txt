@@ -1,0 +1,5577 @@
+System integration
+BMEKOKJMSJ2001-00
+
+
+László Lindenmaier
+Lecture 1
+
+
+Course Essentials
+
+
+• Lecturer: László Lindenmaier
+
+
+• Email: lindenmaier.laszlo@kjk.bme.hu
+
+
+• Weekly contact hours: 1 lecture, 1 practice, 1 laboratory
+
+
+• Credits: 4
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+2
+
+
+Course Essentials
+
+
+• Assessment: Project-based – a satisfactory project solution, preferably performed in a 
+group of  2-3, is required to get course credit. 
+
+
+• Obtaining signature: students must complete a project assignment to an acceptable 
+level (at least sufficient)
+
+
+• The oral exam involves presenting the project
+
+
+• The final grade is based 50% on project work and 50% on oral exam
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+3
+
+
+Lecture Syllabus
+
+
+Systems 
+theory 
+basics
+
+
+UML 
+diagrams
+
+
+Process 
+models
+
+
+Modeling 
+
+basics
+
+
+Control 
+theory
+
+
+Testing, 
+safety
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+4
+
+
+Systems theory
+
+
+• Interdisciplinary field that studies general principles applicable to all kinds of  systems
+
+
+• Seeks universal answers to common problems in various sciences
+
+
+• Provides a holistic perspective for understanding complex interdependencies in 
+engineering, biology, society, etc
+
+
+• In other words, systems theory is the transdisciplinary study of  systems
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+5
+
+
+Systems
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+6
+
+
+Systems
+
+
+• Modern usage of  “system” is very general – it can refer to almost any organized entity 
+that processes inputs into outputs
+
+
+• Broadly, a system can be defined as a set of  interrelated elements working together as 
+a whole
+
+
+• Each element is connected to others, and they often interact through inputs, outputs, 
+and internal processes
+
+
+• A system has a boundary separating it from its environment and is defined by its 
+structure, function, and purpose
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+7
+
+
+Emergence and Synergy
+
+
+• „The whole is more than the sum of  its parts”
+
+
+• Emergence: systems may have new properties or behaviors that are not evident from 
+the individual parts alone
+
+
+• Synergy: the system’s overall performance or property cannot be fully understood just 
+by summing the properties of  components
+
+
+• For instance, a car can transport people – an emergent ability that its disassembled parts 
+do not have
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+8
+
+
+Key Characteristics of  System Definitions
+
+
+Elements and Structure: 
+interrelated components, 
+elements, or subsystems 
+organized in a specific structure
+
+
+System Boundary: the interface 
+through which the system 
+interacts with its environment.
+
+
+Inputs and Outputs: a system 
+receives inputs from its 
+environment and produces 
+outputs back to the environment
+
+
+States: a set of variables or 
+conditions that describe the 
+system at a given time
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+9
+
+
+Key Characteristics of  System Definitions
+
+
+Emergent Properties: through the 
+interactions of parts, new properties 
+emerge at the system level (e.g. the 
+ability of an airplane to fly emerges 
+from the interplay of wings, engines, 
+control systems, etc.)
+
+
+Interactions and Interdependence: 
+no component operates in isolation, 
+a change in one part can affect other 
+parts
+
+
+Holistic Analysis: successful integration 
+considers how components synergize to 
+achieve the system’s purpose, rather 
+than optimizing components in 
+isolation
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+10
+
+
+Example: Car as a System
+
+
+Try it: describe the car as a system
+• Draw the boundary: is the driver 
+inside or outside? 
+• What’s the environment?
+• Name 5 inputs, 3 outputs, and 3 
+states
+• Pick 3 subsystems and one 
+interface for each
+• What can the car do that no single 
+part can?
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+11
+
+
+Example: Car as a System
+
+
+System Boundary: the boundary tightly around the vehicle’s hardware up to the 
+chassis (not including the driver)
+
+Environment: includes the driver, the road, weather conditions, other vehicles, etc.
+
+
+Inputs: steering wheel angle, pedal positions, road slope, wind force, etc.
+
+
+Outputs: vehicle speed, acceleration, fuel consumption, etc.
+
+
+States: for instance, the battery’s SOC, coolant temperature, current gear (states can 
+be also outputs, or other properties, that evolve over time and affect the outputs)
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+12
+
+
+Example: Car as a System
+
+
+Subsystems: powertrain – wheels (suspension); suspension – road (environment), 
+braking system – wheels (suspension), steering system – driver (environment), etc.
+
+
+Interactions: tire-road contact, aerodynamic drag, the driver’s reaction to the 
+vehicle’s outputs (e.g. changes the pedal positions based on the vehicle’s speed)
+
+
+Emergent properties: the ability to transport passengers from point A to B safely 
+and comfortably, or the car’s performance (e.g. top speed, fuel efficiency)
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+13
+
+
+Importance of  System Integration
+
+
+• Individual components or subsystems might function well in isolation, but making them 
+work together as a cohesive whole is challenging and critical
+
+
+• Proper system integration ensures that:
+• The subsystems communicate and interact correctly
+
+
+• The overall system meets its requirements
+
+
+• The system can handle environmental variability and disturbances
+
+
+• It often reveals unanticipated issues (e.g. integrating an engine and transmission might 
+reveal vibrations or heat issues that wouldn’t show up when testing them separately)
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+14
+
+
+Classification of  Systems
+
+
+• Open vs Closed Systems: whether the system exchanges matter, energy, or information 
+with its environment (House + HVAC vs Sealed thermos)
+
+
+• Static vs Dynamic Systems: whether the system’s output depends on time and past 
+states or only on the current input (Ideal resistor vs RC circuit)
+
+
+• Continuous vs Discrete Systems: whether the system evolves continuously over time, 
+or changes at specific time steps (MSD system vs Digital Cruise Control)
+
+
+• Deterministic vs Stochastic Systems: whether the system has randomness involved in 
+the behavior or not („Ideal mechanical model” vs Sensor measurement model)
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+15
+
+
+Classification of  Systems
+
+
+• Linear vs Nonlinear Systems: whether the system satisfies the principles of  
+superposition, or the superposition does not hold (Bicycle model at small steering angles 
+vs Aerodynamic drag) 
+
+
+• Time-Invariant vs Time-Variant Systems: whether the system’s characteristics change 
+or does not change over time (DC motor vs Rocket with changing fuel mass)
+
+
+• We could list further categories, but in summary, classifying a system helps in 
+understanding and modeling it
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+16
+
+
+System Hierarchy and Decomposition
+
+
+Hierarchy Levels: At the top is the overall system, which can be broken into subsystems, each 
+of which may be broken into sub-subsystems or individual components.
+
+
+Example – System hierarchy (functional decomposition) of a car:
+Level 0: Car (treated as a single system interacting with driver & environment)
+
+Level 1: Powertrain, Suspension, Body, Electrical, HVAC, etc. (major subsystems)
+
+Level 2: (within Powertrain): Engine, Transmission, Drivetrain as sub-subsystems
+
+Level 3: (within Engine): Fuel system, Ignition system, Cooling system, etc. (components groups)
+
+Level 4: (within Fuel system): Fuel pump, injectors, fuel tank, lines (individual parts)
+
+....and so on until reaching basic parts.
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+17
+
+
+System Hierarchy and Decomposition
+
+
+• At any level, one can treat a subsystem as a black box (focus on its inputs/outputs 
+behavior, ignoring internal details) or open it up to see internals (white box view)
+
+
+• A fundamental principle of  system engineering: divide and conquer by splitting the 
+system, yet ensuring the pieces will integrate
+
+
+• In a hierarchy, whenever we break a system into parts, we define interfaces between 
+those parts, which define how subsystems communicate or interact
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+18
+
+
+System Hierarchy and Decomposition
+
+
+• In practice: Understanding the hierarchy helps allocate requirements to the right part of  
+the system
+
+
+• High-level requirements are broken down into requirements for subsystems (this process 
+is requirements decomposition)
+
+
+• Integration testing is often done stepwise: first integrate components into a subsystem, 
+test it, then integrate subsystems, etc., reflecting the hierarchy levels.
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+19
+
+
+Methods for Describing and Modeling Systems
+
+
+• There are many ways to describe or model a system, each useful at different stages of  
+development or for different aspects
+
+
+• Main modeling approaches:
+• Requirement-level models: capture what the system should do without deciding how it will do it 
+• Structural models: describe what the system is composed of  (e.g. CAD assembly drawings)
+• Behavioral models: represent how the system operates in time (e.g. flowcharts)
+• Mathematical models: express system characteristics in mathematical form (e.g. differential 
+equations)
+
+
+• In practice, we use a mix of  these approaches
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+20
+
+
+Flowcharts
+
+
+• Flowcharts are diagrams that represent a workflow or process as a sequence of  steps, 
+decisions, and actions
+
+
+• Creating flowcharts before implementing can ensure that the designer has thought 
+through the structure
+
+
+• They provide a clear visual picture of  the process, hence they are a good communication 
+tool between stakeholders
+
+
+• A large software module with many decision paths might result in a flowchart that spans 
+many pages, which is hard to follow and maintain
+
+
+2025. 09. 08.
+
+
+System integration – Lecture 1
+
+
+21
+
+
+Flowcharts
+
+
+• Program start/end:
+
+
+START
+
+
+STOP
+
+
+• Input:                                             
+
+
+a
+
+
+• Declaration, assignment:
+
+
+b=a+1
+
+
+a
+
+
+• Output:
+
+
+true
+
+
+false
+
+
+• Branching:
+
+
+a>b
+
+
+2023. szeptember 1.
+
+
+Programozás 1. Gyakorlat
+
+
+22
+
+
+System integration
+BMEKOKJMSJ2001-00
+
+
+László Lindenmaier
+
+Lecture 2
+
+
+Course Map
+
+
+Lecture 1
+
+Systems & 
+boundaries
+
+Draw the boundary of 
+
+the cruise control
+
+
+Lecture 2 · today Lecture 3 · guest
+
+Functional Process models
+
+architecture
+How the work is 
+
+Functions, modes, ICD, organized (V-model, 
+
+UML MBD)
+
+
+Lecture 4
+
+Plant modeling
+
+The vehicle model 
+behind the ICD
+
+
+Lecture 5
+
+Interfaces & 
+integration
+
+Realize the contracts, 
+
+connect the parts
+
+
+Lecture 6 · guest
+
+Testing & safety
+Prove that it works
+
+
+•One running example: boundary → contracts → process → plant model → interfaces → tests
+
+•The practices build the same layers in Python
+
+
+2
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Recap: Where We Are
+
+
+Last we e k we  drew the  bo undary. To day we  spe cify what cro s s e s  it.
+
+
+•A boundary says what is inside and what is outside, but not what the system does
+
+
+•A flowchart shows steps and decisions, but no actors, no interface contracts, no modes
+
+
+•Three questions remain, and they are today’s three blocks: which functions, which modes, and what exactly 
+crosses each interface
+
+
+3
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Functional vs Physical Decomposition
+
+
+The same car, cut two different ways. Lecture 1 built the left tree; today we build the right one.
+
+
+Physical —what it is made of
+
+Powertrain, suspension, body, electrical, HVAC. Bolted assemblies, 
+supplier boundaries, a bill of materials. Nouns .
+
+
+Functional —what it does
+
+Provide propulsion, decelerate, hold a set speed, condition the cabin. 
+Verbs , and independent of who builds what.
+
+
+One function almost never lives in one box. Holding a set speed uses the powertrain, the brakes, a speed sensor and the display at once. That mismatch 
+between the two trees is the reason interfaces exist at all.
+
+
+4
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+What a Functional Architecture Is
+
+
+A functional archite cture  de s cribe s  the  functions the  sys te m performs  and ho w the y co nne ct.
+
+
+•It is a system-level description: the transformations between inputs and outputs
+
+
+•It must be independent of the eventual implementation —no ECU names, no vendors, no file names
+
+
+•A flowchart alone is not enough: no actors, no contracts, no modes, no parallelism
+
+
+•It is what the architecture track of your project delivers, and what the implementation track has to obey
+
+
+5
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+What a Functional Architecture Contains (1/2)
+
+
+Element
+
+
+What it answers
+
+
+Artifact
+
+
+Cruise control example
+
+
+Context & boundary
+
+
+Why does the system exist, who is 
+outside, and what crosses the boundary?
+
+
+One-sentence mission, context 
+diagram, use-case diagram
+
+
+“Maintain the driver’s set speed and disengage safely 
+on brake or invalid input”; actors: driver, HMI, speed 
+sensor, brake switch, powertrain controller
+
+
+Functions
+
+
+What does it do, split into sub-
+functions with clear owners?
+
+
+Function tree
+
+
+Perception, Setpoint management, Control, 
+Actuation, Mode & Safety, HMI
+
+
+Behavior & timing
+
+
+In what order? Chronological order, 
+exact timeline
+
+
+Activity and sequence diagrams
+
+
+Set to torque command within 20 ms; sampling at 100 
+Hz
+
+
+Modes & states
+
+
+Which operating modes exist and what 
+triggers a transition?
+
+
+State machine diagram
+
+
+OFF → IDLE → CRUISE  STANDBY
+
+
+6
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+What a Functional Architecture Contains (2/2)
+
+
+Element
+
+
+What it answers
+
+
+Artifact
+
+
+Cruise control example
+
+
+Interfaces & data
+
+
+The exact contract for every signal that 
+crosses a boundary
+
+
+ICD, data dictionary
+
+
+Speed in m/s at 100 Hz, range 0 to 50, latency under 10 ms
+
+
+Non-functional
+
+
+How well? Targets as numbers: 
+performance, safety, resources
+
+
+NFR list, one number per 
+requirement
+
+
+Hold within 1 km/h, settle within 3 s, overshoot under 5 %
+
+
+Assumptions
+
+
+Operating conditions, disturbances, 
+regulations, hazards
+
+
+Assumption list
+
+
+The speed signal may time out; grades up to 10 %
+
+
+Allocation
+
+
+Which function goes to which component?
+
+
+Allocation map
+
+
+Controller on the powertrain ECU or on a separate unit — 
+decided late
+
+
+Verification
+
+
+How is each number and each function 
+proven?
+
+
+Test method per requirement, scenario Requirement → function → interface → test
+catalogue
+
+
+Minimum viable set: context, function tree, sequence, state machine, ICD, NFR list.
+
+
+7
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Allocation: Functions to Components
+
+
+Allo catio n maps  the  functio nal tre e  —what the  syste m do e s  —onto  the  physic al tre e  —
+
+what it is made  o f. It is deliberately de cide d late .
+allocation
+
+
+Functional tree Physical tree
+what it does what it is made of
+
+•One function may spread over several components: holding a set speed touches the sensor, the controller, the powertrain and the 
+
+display
+
+
+•One component may carry several functions: the same ECU can run cruise control and traction control
+
+
+•A functional interface becomes a physical one the moment two functions land on different components —a function call turns into a 
+CAN message
+
+
+Deciding allocation early freezes the design. Deciding it late keeps the architecture reusable and keeps you free to move a function when the hardware 
+changes.
+
+
+8
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Cruise Control: Context and Boundary
+
+
+ARCHITECTURE ELEMENT · CONTEXT & BOUNDARY
+
+MISSION
+
+Maintain the  driver’s  se t spe e d and dise ngage  safely o n brake  or invalid input.
+
+
+INPUTS
+
+Speed [m/s] at 100 Hz, from the speed sensor BrakePressed [bool], 
+event, from the brake switch Set, Resume, Cancel — events, from 
+the HMI buttons
+
+
+OUTPUTS
+
+TorqueCmd [Nm] at 100 Hz, to the powertrain controller 
+CruiseLamp on or off, to the HMI
+
+
+Not yet the ICD: that refines every signal on these two lists into a full row, with unit, range, rate and latency — three slides on.
+
+
+9
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Function Tree of the Cruise Control
+
+
+ARCHITECTURE ELEMENT · FUNCTIONS
+
+
+Perception
+ReadSpeed, ReadButtons, ReadBrake
+
+
+Setpoint management
+v_ref: store, restore, clear
+
+
+Control
+ComputeError, PID, Saturation
+
+
+Actuation
+Output TorqueCmd
+
+
+Mode & Safety
+State: engage, standby, disengage
+
+
+HMI
+Cruise lamp on or off
+
+
+Six top-level functions, and every one of them is a verb. Nothing on this slide names a piece of hardware —that is what makes it a functional architecture. 
+Every one of these functions consumes or produces one of the signals declared on the previous slide; the next slide says how precisely such a signal has to be 
+written down.
+
+
+10
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Anatomy of an ICD Row
+
+
+Interface Control Document: the written specification of one interface. An interface that is not written down is not an 
+interface —it is an assumption.
+
+
+Field
+
+
+What it pins down
+
+
+Name and direction
+
+
+The unique signal name, who produces it and who consumes it
+
+
+Unit and range
+
+
+m/s, 0 to 50. A unit mismatch is the single most common integration defect
+
+
+Rate
+
+
+Periodic at 100 Hz, or event-driven —and the receiver must know which
+
+
+Latency and jitter
+
+
+The deadline, and how much it is allowed to vary
+
+
+Timeout and fault behavior
+
+
+What the receiver does when the signal stops arriving
+
+
+Owner and version
+
+
+Who may change it, and which baseline this row belongs to
+
+
+11
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+The Cruise Control ICD
+
+
+ARCHITECTURE ELEMENT · INTERFACES & DATA
+
+
+Signal
+
+
+Direction
+
+
+Unit
+
+
+Rate
+
+
+Range
+
+
+Latency / jitter
+
+
+Speed
+
+
+Sensor → contrm/soller100 Hz 0 .. 50
+
+
+≤ 10 ms / ≤ 2 ms
+
+
+TorqueCmd
+
+
+Controller → powerNmtrain100 Hz −200 .. +300≤ 20 ms / ≤ 2 ms
+
+
+BrakePressed
+
+
+Brake → controller—
+
+
+event
+
+
+0 / 1
+
+
+detect ≤ 5 ms
+
+
+This table is the contract that Lecture 5 realizes in code and on a vehicle bus.
+
+
+12
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Cruise Control: Requirements and Their Tests
+
+
+ARCHITECTURE ELEMENT · NON-FUNCTIONAL, AND ITS VERIFICATION
+
+
+Requirement, with its number
+
+
+Function
+
+
+Interface
+
+
+Test
+
+
+Hold the set speed within 1 km/h at 90 
+km/h; settle under 3 s; overshoot under 5 
+%
+
+
+Control: ComputeError, 
+PID
+
+
+Speed in, TorqueCmd out, both 
+at 100 Hz
+
+
+Set at 90 km/h; measure steady-state error, 
+settling time, overshoot
+
+
+Set → TorqueCmd under 20 ms; sampling 
+100 Hz; jitter under 2 ms
+
+
+Perception, Control, 
+Actuation
+
+
+All three ICD rows
+
+
+Log timestamps at Set and at the first 
+TorqueCmd; measure the gap
+
+
+On BrakePressed, TorqueCmd to zero 
+within 30 ms; on speed timeout over 50 
+ms, go to STANDBY
+
+
+Mode & Safety: 
+Disengage
+
+
+BrakePressed, Brake during crudeteise; measure the torct ≤ 5que cut.  ms; 
+Speed timeout Drop the speed signal; check the mode
+
+
+If a requirement has no number, nobody can write its test. If it has no function, nobody builds it. If the function has no interface, nobody can call it.
+Next week-model is this ’stable drawn  Vas a picture — Lecture 3 gives it the full treatment.
+
+
+13
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+UML in One Slide
+
+
+The standard graphical notation for modelling software and systems: an OMG standard since 1997, UML 2 since 2005
+
+
+Structural diagrams show what the system is made of: class, component, deployment
+
+Behavioral diagrams show how it operates: use case, sequence, state machine, activity
+
+
+THE FIVE WE USE TODAY, AND THE ARCHITECTURE ELEMENT EACH ONE DRAWS
+
+
+Diagram
+
+
+Architecture element
+
+
+What it answers
+
+
+Use case
+
+
+Context & boundary
+
+
+Who gets which service, and where the boundary runs
+
+
+Activity
+
+
+Behavior & timing
+
+
+In what order the steps run, and who does each one
+
+
+Sequence
+
+
+Behavior & timing
+
+
+In what order the messages go, and against which deadlines
+
+
+State machine
+
+
+Modes & states
+
+
+Which modes exist, and what triggers a transition
+
+
+Class
+
+
+Interfaces & data
+
+
+Which components exist, and which contracts connect them
+
+
+SysML extends UML for systems engineering; everything you learn here transfers directly
+
+
+15
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Behavioral UML: Use Case Diagram
+
+
+•Actors are outside the boundary: people, organizations, or other systems
+
+
+•Use cases are services the system provides, always named with a verb
+
+
+•include  means a use case always calls another; exte nd means it sometimes does
+
+
+•Good for scope and for high-level requirements: who gets which service
+
+
+•Not for order or timing —it deliberately says nothing about when things happen
+
+
+16
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Use Case Diagram: Cruise Control
+
+
+Context & boundary, drawn. Five services for the driver, one for the HMI. Notice that the powertrain controller and the brake system are actors too: an 
+actor is anything outside the boundary, not only a person.
+
+
+17
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Behavioral UML: Activity Diagram
+
+
+ARCHITECTURE ELEMENT · BEHAVIOR & TIMING
+
+The flowchart of Lecture 1, grown up. Same steps, decisions 
+and arrows — plus two things a flowchart cannot say.
+
+
+Driver / HMI
+
+
+Controller
+
+
+Powertrain
+
+
+Press Set
+Swimlanes — who does each step. A column per actor or 
+
+component; a step in a lane is that lane’s responsibility.
+
+Store v_ref
+
+
+Fork and join — a thick bar splits the flow into parallel 
+branches and merges them again.
+
+
+eve ry 10 ms
+
+
+Read speed
+
+
+Action — rounded box. Decision — diamond with guards in 
+brackets. Start — filled dot. End — ringed dot.
+
+
+[ye s ]
+
+
+brake or
+cancel?
+
+Use it when the interesting question [no] is “in what order, and by 
+whom” — the practice tasks and the control loop of the cruise PID, saturate
+control are exactly that.
+
+
+Cut torque, lamp off
+
+
+Apply torque
+
+
+20
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Behavioral UML: Sequence Diagram
+
+
+•Lifelines are the participants; time runs downwards
+
+
+•Messages are arrows between lifelines, in chronological order
+
+
+•It complements the ICD: the sequence shows the order of the messages; the numbers —rate, latency, 
+deadline —stay in the ICD
+
+
+•The static structure, which components exist and how they are wired, belongs to the class or component diagram, not 
+here
+
+
+•alt opt loop fragments carry the branches and the repetition
+
+
+18
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Sequence Diagram: Set Speed
+
+
+Behavior & timing. Driver presses Set, the controller stores v_ref, and from then on the loop runs at 100 Hz. The numbers in the note at the bottom 
+come from the ICD; they are not part of the notation.
+
+
+19
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Behavioral UML: State Machine Diagram
+
+
+MODES & STATES, DRAWN
+
+State —a mode in which the system reacts in a given way; it may have entry and 
+exit actions, such as CRUISE entry turning the lamp on
+
+
+OFF
+
+
+Transition —an arrow labelled eve nt [guard] / action
+
+
+system enabled
+
+
+Initial state —the filled dot
+
+
+IDLE
+
+Set [speed valid] / store 
+v_ref
+
+
+Why the integrator needs it: modes decide which interfaces are live and which 
+function is in charge; most safety requirements are a transition with a deadline; 
+and every transition is one test case.
+
+
+BrakePressed / Cancel / 
+
+sensor fault
+
+
+CRUISE
+
+
+STANDBY
+
+
+Resume [conditions OK]
+
+
+21
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Structural UML: Class Diagram
+
+
+•Three compartments: the class name, its attributes, its operations
+
+
+•Visibility markers: + public, − private, # protected
+
+
+•Association is a plain line; aggregation a hollow diamond; composition a filled one; generalization a hollow triangle; a dashed 
+triangle means a class realizes an interface
+
+
+•Multiplicity at the line ends says how many: 1, 0..1, 1..*
+
+
+•For us it is the map of components and their contracts —change one class and it shows you who depends on it
+
+
+22
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Class Diagram: Cruise Control
+
+
+Interfaces & data, drawn. Three regions: the application classes on the left, the ports and interfaces in the middle, and the notes at the bottom that carry 
+the ICD numbers. Those interfaces are what Lecture 5 turns into Python abstract base classes.
+
+
+23
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+Next Lecture
+
+
+LECTURE 3 · GUEST LECTURE
+
+Process models: how the work is organized, the V-model and model-based design
+
+
+•Today we specified what crosses the boundary; next week we learn the process that produces it
+
+
+•This week’s practice: —a UML on the cruise control in draw.io 
+state machine or an activity diagram counts too
+
+
+•Your project: topic choice is due in week 4, and the boundary and interface table at the week 8 consultation
+
+
+24
+
+
+2026. 09. 01.
+
+
+System integration –Lecture 2
+
+
+System integration
+BMEKOKJMSJ2001-00
+
+
+Peter Kerner
+Lecture 3 – Process Models
+
+
+Definitions
+
+
+• Process: 
+
+• “a series of  actions or operations conducing to an end” ( ss)
+https://www.merriam-webster.com/dictionary/proce
+
+• “A process is a collection of  related, structured tasks that produce a specific service or product to address a certain goal for a 
+particular actor or set of  actors.1”
+
+• Process model
+
+• “A process model is a structured representation of  how a process works, showing the sequence of  activities, decisions, 
+inputs, outputs, roles, and resources involved in achieving a specific goal.” (ChatGPT)
+
+• “A process model is a visual representation that describes the operations and activities undertaken by a firm. It provides 
+insight into how the firm conducts its business, showcasing the flow of  processes and interactions within the organization.” 2
+
+• SDLC Model – Software Development Life Cycle Model - “structured process used by software development 
+teams to design, develop, test, deploy, and maintain software applications. It provides a framework that ensures 
+software is built systematically and meets both technical requirements and customer expectations.”
+
+
+•
+
+
+1. Krogstie, J. (2012). Perspectives to Process Modeling –A Historical Overview. In: Bider, I., et al. Enterprise, Business-Process and Information Systems Modeling. BPMDS EMMSAD 2012 2012. Lecture Notes in Business Information Processing, vol 113. 
+Springer, Berlin, Heidelberg. https://doi.org/10.1007/978-3-642-31072-0_22
+
+2. https://www.sciencedirect.com/topics/computer-science/process-model
+
+
+•
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+2
+
+
+Process Models and System Integration
+
+
+• Importance of  process models
+
+Manage Complexity: Automotive systems involve hundreds of  ECUs, millions of  lines of  code, and 
+numerous suppliers. A process (like AUTOSAR standards) provides a structured way to combine these parts.
+
+Ensure Quality & Safety: Processes enforce systematic testing and verification steps (e.g., Hardware-in-the-
+Loop or HiL testing) at specific points, which is non-negotiable for functional safety (ISO 26262
+compliance).
+
+Streamline Collaboration: The process model defines integration milestones and interface agreements
+between development teams and suppliers, ensuring components fit together when delivered.
+
+• Process Models (e.g., V-Model, Agile/Scrum) dictate the strategy and steps for System 
+Integration.
+
+• No defined process leads to ad-hoc, unstable integration, risking failures in complex 
+Electronic Control Units (ECUs) and vehicle features.
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+3
+
+
+History of  process models
+
+
+• Henry Gantt – Gantt charts (1899)
+
+• Flowcharts (1920s) – managing industrial 
+processes
+
+• 1950s: Functional flow block diagram 
+(FFBD)
+
+• IDEF Integration Definition for Modeling 
+Functions - developed by the U.S. 
+Department of  Defense to model system 
+requirements (1970s)
+
+• UML (1997)
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+4
+
+
+History of  process models
+
+
+• SDLC concept (From 1960)
+
+• Waterfall Model (Winston Royce - Early 1970)
+
+• V-model (Barry Boehm – 1979)
+
+• Iterative and Incremental Models
+
+• E.g. Spiral model (1986)
+
+• Agile manifesto (2001)
+• Agile, Scrum, and Kanban
+
+• Current Trends
+• Process Mining
+
+• Hybrid Models
+
+• Focus on Sustainability & Ethics
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+5
+
+
+Software Development Life Cycle (SDLC) Models
+
+
+Model
+
+
+Description
+Sequential flow; each phase completed before 
+the next.
+
+Testing planned in parallel with development 
+phases.
+
+Repeated cycles of development and refinement.
+
+Combines prototyping and risk management.
+
+Incremental, collaborative, and adaptive 
+approach.
+
+Continuous integration, deployment, and 
+monitoring.
+
+
+Best For
+
+
+Waterfall
+
+
+Projects with fixed, clear requirements.
+
+
+V-Model
+
+
+Safety-critical systems.
+
+
+Iterative
+
+Spiral
+
+
+Complex systems evolving over time.
+
+Large, high-risk projects.
+
+
+Agile
+
+
+Projects with changing requirements.
+
+
+DevOps
+
+
+Rapid delivery and scalability.
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+6
+
+
+Common activities of  SDLC models 
+
+
+• Recognition of  problem / need / opportunity
+• Feasibility study
+• Analysis of  requirements
+• Design of system
+• Implementation
+• Testing
+• Deployment
+• Maintenance
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+7
+
+
+Waterfall
+
+
+• The Waterfall Model is one of  the earliest and 
+most influential software development process 
+models
+
+• Follows a linear and sequential design approach
+
+• Non-overlapping phases — much like a waterfall.
+
+• Foundation of  many modern process models, 
+including the V-Model, Spiral, and Agile’s
+iterative adaptations.
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+8
+
+
+Waterfall
+
+
+• Advantages
+• Simplicity and Clarity
+• Structured Documentation
+• Discipline and Control 
+• Easy to Measure Progress
+
+
+• Disadvantages
+• Inflexibility to Change
+• Late Testing and Feedback
+• No Early Prototype
+• Assumes Stable Requirements
+• High Risk
+
+• Any misinterpretation in early stages cascades 
+
+through the process
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+9
+
+
+V-model
+
+
+• Extending the traditional Waterfall model
+
+• Emphasizes a strong relationship between 
+each development phase and its 
+corresponding testing phase
+
+• Every development phase must be verified 
+before moving to the next, and every phase 
+has a corresponding test phase that validates 
+its output.
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+10
+
+
+V-model
+
+
+• Advantages
+
+• Early test planning reduces defects later
+
+• Clear structure and deliverables for each 
+phase
+
+• Strong focus on quality and traceability
+
+• Well-suited for regulated industries (e.g., 
+ISO 26262, DO-178C).
+
+
+• Disadvantages
+
+• Rigid and inflexible: Difficult to adapt to 
+changes in requirements.
+
+• Late delivery of  prototypes: No working 
+software until implementation
+
+• Costly to fix errors: Issues found late in the 
+cycle can be expensive.
+
+• Not ideal for Agile environments: Works 
+best when requirements are stable and well-
+understood.
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+11
+
+
+Iterative and incremental
+
+
+• Cyclic and evolutionary approach to software development
+
+• Instead of  delivering the full system at once (like Waterfall), the project is divided into 
+small, manageable segments (increments)
+
+• Each segment goes through repeated development cycles (iterations)
+
+• The software (or system) evolves gradually — each iteration adds functionality, tests it, 
+and refines existing features based on feedback.
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+12
+
+
+Agile
+
+
+• Agile is an iterative and incremental approach which 
+prefers
+• Customer collaboration over contract negotiation
+• Responding to change over following a strict plan
+• Individuals and interactions over processes and tools
+• Working software over comprehensive documentation
+
+• Deliver small, usable parts of  the product frequently, 
+get feedback, and continuously improve.
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+13
+
+
+Agile
+
+
+• Advantages
+• Flexibility: Adapts easily to changes in 
+requirements
+• Early and Continuous Delivery: Working 
+software delivered frequently
+• Customer-Centric: Constant feedback ensures 
+user satisfaction
+• Transparency: Stakeholders can track progress 
+easily
+• Improved Quality: Frequent testing and iteration 
+reduce defects
+• Team Morale: Empowers self-organizing, 
+motivated teams
+
+
+• Disadvantages
+
+• Requires High Customer Involvement:
+
+Not ideal if  stakeholders aren’t available
+
+• Difficult to Predict Costs/Timelines:
+
+Flexible scope can challenge planning
+
+• Documentation Can Be Light: May cause 
+
+issues in regulated environments
+
+• Not Ideal for Very Large Teams: Needs 
+
+scaling frameworks (like SAFe or LeSS)
+
+• Requires Skilled Teams: Collaboration and 
+
+self-management are crucial.
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+14
+
+
+Summary of  SDLC models (ChatGPT)
+
+
+V-Model (Verification & 
+Validation)
+
+Linear on the left 
+(development) with a 
+mirrored right side (testing). 
+Testing is planned parallel to 
+each development phase.
+
+
+Iterative & Incremental 
+Model
+
+
+Aspect
+
+
+Waterfall Model
+
+
+Agile Model
+
+
+Iterative and incremental —
+work divided into short 
+sprints with continuous 
+delivery and improvement.
+
+
+Linear and sequential —each 
+phase must be completed 
+before moving to the next.
+
+
+Cyclic —system built in small 
+increments, refined through 
+multiple iterations.
+
+
+Process Flow
+
+
+Moderate —feedback 
+between corresponding 
+development and test phases.
+
+
+Frequent —feedback after 
+each iteration to refine 
+previous increments.
+
+
+Continuous —feedback 
+integrated at every sprint and 
+from daily interactions.
+
+
+Minimal —feedback occurs 
+late, usually after testing.
+
+
+Feedback Loops
+
+
+Very detailed —strong 
+traceability between 
+requirements, design, and 
+tests.
+
+
+Minimal —lightweight 
+documentation; focus is on 
+working software and 
+collaboration.
+
+Very high —users and 
+stakeholders collaborate 
+continuously throughout 
+development.
+
+Dynamic environments
+where requirements evolve 
+rapidly (e.g., startups, SaaS, 
+product-driven teams).
+
+
+Extensive — every phase 
+produces formal 
+documentation.
+
+
+Moderate —documentation 
+maintained but secondary to 
+working software.
+
+
+Documentation
+
+
+Low —users mainly involved 
+at the beginning 
+(requirements) and end 
+(acceptance).
+
+
+Low to medium —users 
+review requirements and 
+validation results.
+
+
+High —users provide 
+feedback at the end of each 
+iteration.
+
+
+User Involvement
+
+
+Safety-critical or regulated 
+systems requiring strict 
+verification (e.g., aerospace, 
+defense, medical).
+
+
+Projects with clear, fixed 
+requirements (e.g., 
+government, infrastructure).
+
+
+Large, evolving systems
+where requirements may 
+change gradually.
+
+
+Ideal For
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+15
+
+
+Further Development Models
+
+
+• Spiral model
+
+• risk-driven software development 
+methodology 
+
+• combines elements of  waterfall and 
+prototyping models through iterative 
+cycles, or "spirals"
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+16
+
+
+Further Development Models
+
+
+• RAD
+
+• Rapid prototyping (building models quickly 
+instead of  long requirement phases)
+
+• User involvement at every stage, and
+
+• Frequent iterations to refine the product
+
+• Instead of  spending months defining 
+requirements, RAD builds prototypes rapidly and 
+refines them continuously with user feedback until 
+the final system meets expectations.
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+17
+
+
+Current Trend in Automotive Industry: 
+Shifting Towards Iterative and Incremental Models
+
+
+Drivers for Process Model Change (The Why):
+
+• Time-to-market is decreasing:
+• Need to keep pace with consumer electronics cycle.
+
+• (Quickly) changing requirements:
+• Features evolve post-launch via Over-The-Air (OTA) updates. (New, very strong point)
+
+• Complex systems (hard to determine the needs at the beginning):
+• Autonomous Driving (AD) and Advanced Driver Assistance Systems (ADAS) use complex AI/ML.
+
+• More software, "less" hardware:
+• The value and differentiation are now in the code.
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+18
+
+
+V-model in details (automotive)
+
+
+• V-model is still widely used in the automotive industry
+• In many cases not strictly applied (hybrid with iterative approach, Agile)
+
+• Many standards and assessment models are based on the V-model
+• ISO26262 (Safety)
+
+• ISO/SAE 21434 (Cyber Security)
+
+• ASPICE
+
+• Extensive documentation and traceability is required 
+
+• “Gates” (Checklists) – checkpoints to start the next phase 
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+19
+
+
+V-model in details (automotive)
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+20
+
+
+V-model in details (automotive)
+
+
+• Step 1: Receiving (elicitating) customer (stakeholder) requirements
+
+• The quality and the number of  requirements are varying
+
+• In some cases as a developer or project member you will not have any influence on the inputs 
+(decided by other departments, provided explicitly by the customer etc.)
+
+• Cruise Control: “Cruise Control shall not be able to be activated under 20 km/h”
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+21
+
+
+V-model in details (automotive)
+
+
+If an activation trigger is received via the HMI
+- The system shall not be able to be activated if the 
+vehicle speed is under 20 km/h”
+- [other activation conditions from other RQs and 
+
+considerations]
+
+Vehicle speed information shall be received via CAN
+
+
+• Step 2: Specify system requirements
+
+• Identify required functions and capabilities 
+of  the system
+
+• Functional and non-functional 
+requirements
+
+• Analyze requirements (correctness, 
+technical feasibility)
+
+• Verification criteria to be defined
+
+• Traceability
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+22
+
+
+V-model in details (automotive) – Chat GPT
+
+
+SR-CC-001 —Minimum Activation Speed
+•The Cruise Control system shall inhibit activation when the vehicle 
+speed is below 20 km/h.
+•Rationale: Prevents unintended activation at low speeds where cruise 
+control is unnecessary or unsafe.
+•Verification Method: Test —Verify that attempts to activate Cruise 
+Control below 20 km/h result in no activation.
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+23
+
+
+V-model in details (automotive)
+
+
+• Step 3:  System Architecture
+• Specify the elements of  the system with respect 
+to functional and non-functional system 
+requirements
+• Allocate system requirements
+• Define interfaces of  system elements
+• Describe dynamic behavior
+• UML
+• Component Diagram, Sequence Diagram
+
+• Tool: Enterprise Architect
+
+
+2025. 10. 08.
+
+
+Programozás 2. Előadás
+
+
+24
+
+
+V-model in details (automotive)
+
+
+Source: APSICE 3.1
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+25
+
+
+V-model in details (automotive)
+
+
+• Step 4:  Software Requirements
+
+• Specify software  requirements based on system 
+requitements and system architecture
+
+• Identify required SW functions and capabilities 
+(functional and non-functional requirements)
+
+• Structure requirements (sorting, prioritizing)
+
+• Analyze requirements (correctness, technical 
+feasibility)
+
+• Verification criteria
+
+• Traceability and consistency
+
+
+The software shall prevent activation of Cruise Control function
+- when the measured vehicle speed input is less than 20 km/h.
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+26
+
+
+V-model in details (automotive)
+
+
+• Step 5:  Software Architecture
+
+• Specify the elements of  the software with respect to 
+
+functional and non-functional software requirements
+
+• Allocate SW requirements
+
+• Define interfaces of  SW elements
+
+• Describe dynamic behavior
+
+• Traceability
+
+• UML
+
+• Class, Component, Sequence Diagram
+
+• Tool: Enterprise Architect, MBD tools (e.g. MATLAB)
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+27
+
+
+V-model in details (automotive)
+
+
+• Step 6: Detail design and 
+implementation
+• Detail design to specify Software units
+• Software unit interfaces
+• Actual implementation
+• Traceability and consistency
+• Tools: Enterprise Architect, IDEs, 
+
+MATLAB and other MBD tools
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+28
+
+
+V-model in details (automotive)
+
+
+Source: APSICE 3.1
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+29
+
+
+V-model in details (automotive)
+
+
+• Step 7: Software Integration and 
+Software Testing Steps
+
+• Unit testing and static code analysis
+
+• Verify software units for correctness
+
+• Static verification to find “coding issues” and 
+improve code quality (sometimes required)
+
+• Software Integration
+
+• Multilevel integration (software units, software 
+items)
+
+• Software integration strategy
+
+• Software Integration Testing
+
+• Testing against the defined SW architecture 
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+30
+
+
+V-model in details (automotive)
+
+
+• Step 8: System Integration and Testing 
+Steps
+
+• System Integration
+
+• System integration strategy
+
+• Consistent with project plan and release plan
+
+• Integrate system items
+
+• Define system integration tests (strategy and 
+test cases)
+
+• System Integration Testing
+
+• Test against system architecture
+
+• Execute test cases
+
+• Traceability
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+31
+
+
+V-model in details (automotive)
+
+
+• Step 9: System Qualification Testing
+• Testing against system requirements
+
+• Test of  integrated system
+
+• Traceability
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+32
+
+
+Tools supporting applicatoion of  SDLC models
+
+
+• ALM (Application Lifecycle Management) tools
+• Store requirements and test cases
+• Task management
+• Traceability
+• Support line and project management activities
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+33
+
+
+Model Based Design
+
+
+• Engineering methodology that uses models as the central element for the design, 
+simulation, and implementation of  complex systems 
+
+• Models represent system dynamics, algorithms, and control logic
+
+• Workflow
+
+• System modeling
+
+• Simulation and validation
+
+• Automatic code generation
+
+• Hardware-in-the-loop (HIL) testing
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+34
+
+
+Model Based Design
+
+
+• Tools
+• MATLAB / Simulink – Primary environment for modeling and simulation
+• Stateflow – For logic and state-machine modeling
+• Simscape – For physical modeling (mechanical, electrical, thermal, etc.)
+• Embedded Coder – For generating embedded code
+• dSPACE / NI / Speedgoat – For real-time and HIL testing
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+35
+
+
+Model Based Design
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+36
+
+
+Thank you!
+
+
+2025. 10. 08.
+
+
+System integration – Lecture 3
+
+
+37
+
+
+System integration
+BMEKOKJMSJ2001-00
+
+
+László Lindenmaier
+
+Lecture 4
+
+
+Course Map
+
+
+Lecture 1
+
+Systems & 
+boundaries
+
+Draw the boundary of 
+
+the cruise control
+
+
+Lecture 2 Lecture 3 · guestLecture 4 · todLecture 5 ay
+
+Functional Process models Plant modeling Interfaces & 
+
+architecture integration
+How the work is The vehicle model 
+
+Functions, modes, ICD, organized (V-model, behind the ICD Realize the contracts, 
+
+UML MBD) connect the parts
+
+
+Lecture 6 · guest
+
+Testing & safety
+Prove that it works
+
+
+•One running example: boundary → contracts → process → plant model → interfaces → tests
+
+•The practices build the same layers in Python
+
+
+2
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+Recap: Where We Are
+
+
+Lectures 1–3 gave us a boundary, a contract and a process. Today: a model of the vehicle.
+
+
+LECTURE 1
+
+Boundary
+
+The driver and the road stay outside. Inputs, 
+outputs and states of the system.
+
+
+LECTURE 2
+
+Contract
+
+Speed [m/s] and TorqueCmd [Nm] at 100 Hz. 
+Hold 90 km/h within 1 km/h, settle under 3 s. 
+Assumption: grades up to 10 %.
+
+
+LECTURE 3
+
+Process
+
+V-model: specify on the left, verify on the right. 
+Model-based design: model, simulate, generate 
+code, test on HIL.
+
+
+The Lecture 2 requirements describe how the vehicle must behave. Before the vehicle exists, they can only be 
+checked on a model of it.
+
+
+3
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+Why Model? The Integrator’s View
+
+
+• Virtual integration — test the controller against a virtual vehicle 
+before a single part exists
+
+• Requirements analysis — can it hold 90 km/h on a 10 % grade? The 
+model answers before the test track does
+
+• Early interface errors — a unit, range or rate mismatch fails in 
+simulation, not on the vehicle
+
+• Safe and repeatable — brake failures, sensor dropouts and steep hills 
+cost nothing to re-run
+
+
+Requirements
+
+
+System test
+
+
+MIL
+
+
+Architecture & ICD
+
+
+Integration test
+
+
+Component design
+
+
+Component test
+
+
+Implementation
+
+
+Model-based design (Lecture 3) starts with exactly these two steps: system 
+modeling, then simulation.
+
+
+With a plant model, integration tests can run on the left side of the V — long 
+before the hardware for the right side exists.
+
+
+4
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+A Model Answers a Question
+
+
+There is no single model of a vehicle: what a model must contain depends on the question it has to answer.
+
+
+Question
+
+
+The model needs
+
+
+It may ignore
+
+
+Does it hold 90 km/h ± 1 km/h on a 10 % grade?
+
+
+Speed as state, forces, grade, actuator limits
+
+
+Gears, engine dynamics, tyre slip
+
+
+What is the top speed?
+
+
+Engine power limit, aerodynamic drag
+
+
+Controller, brakes, grade
+
+
+Does Set reach TorqueCmd within 20 ms?
+
+
+Sample time, latency, task scheduling
+
+
+Almost all of the physics
+
+
+Fuel use per 100 km on the motorway?
+
+
+Engine efficiency map, gear strategy
+
+
+Brake system, controller detail
+
+
+5
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+Our Vehicle Model, Classified
+
+
+LECTURE 1 VOCABULARY, APPLIED
+
+
+Pair (Lecture 1)
+
+
+Our longitudinal model
+
+
+What follows from it
+
+
+Static vs dynamic
+
+
+Dynamic: speed is a state, the model has memory
+
+
+We need a differential equation and a solver
+
+
+Continuous vs discrete
+
+
+Continuous plant, discrete controller at 100 Hz
+
+
+The simulation has to handle both
+
+
+Nonlinear: drag grows with 2
+
+
+Linear vs nonlinear
+
+
+Linear tools only after linearization
+
+
+Deterministic vs stochastic
+
+
+Deterministic, until sensor noise arrives in Lecture 5
+
+
+Same input, same output: reproducible tests
+
+
+Time-invariant vs time-variant
+
+
+Time-invariant: mass and coefficients are constant
+
+
+The same input applied later gives the same response, shifted in time
+
+
+As Lecture 1 said: the classification decides which modeling and analysis tools we may use.
+
+
+6
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+White, Gray and Black Box Models
+
+
+WHERE DOES THE KNOWLEDGE COME FROM?
+
+
+WHITE BOX · PHYSICS GRAY BOX · HYBRID BLACK BOX · DATA
+
+Laws, then numbers Physics structure, measured numbers Input–output pairs only
+
+Newton, Ohm, conservation laws. The equation is known, some coefficients are No physics inside: a lookup table, a regression, 
+
+Interpretable, and it extrapolates beyond the not. Example: ￿ ￿and ￿ rollfitted from a coast- a neural network trained on throttle–speed 
+data. Costs modeling down test. The industeffort.ry default.logs. Fast  Example, if data exists; today’trust it only inside the s 
+vehicle: data.
+
+￿ሶ=Σ￿
+
+
+7
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+The Modeling Workflow
+
+
+FROM QUESTION TO TRUSTED MODEL
+
+
+STEP 1
+
+Purpose
+
+The question, written down, 
+with a number in it
+
+
+STEP 2
+
+Formulation
+
+Physical laws, measured data, 
+or both
+
+
+STEP 3
+
+Implementation
+
+Equations into code: Python, 
+Simulink
+
+
+STEP 4
+
+Simulation
+
+Run scenarios, ask what-if 
+questions
+
+
+STEP 5
+
+V & V
+
+Check the code, then check 
+against reality
+
+
+validation fails → refine the formulation, not the code
+
+
+Verification — did we build the model right?
+
+Equations coded as written, units consistent, signs checked, result unchanged 
+when the step size is halved.
+
+
+Validation — did we build the right model?
+
+Same input as a measurement, compare the outputs — and only for the 
+question the model was built for.
+
+
+8
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+Dynamic Models in State-Space Form
+
+
+THE VOCABULARY OF LECTURE 1, AS MATHEMATICS
+
+￿ሶ=(￿, , ,￿)  =(￿, , ,￿)
+
+
+Symbol
+
+
+Lecture 1 word
+
+
+Meaning
+
+
+Our plant
+
+
+State
+
+Input, controlled
+
+Input, disturbance
+
+Output
+
+Parameters
+
+
+What the system remembers   [m/s]
+
+What we command ￿, ∈[0,1]
+
+What the environment imposes ￿  [rad], wind
+
+What leaves the boundary, what is measured  → speed sensor
+
+The constant ‘hardware’￿,￿,￿,￿,￿,￿rol￿lmax
+
+
+￿
+
+ 
+
+ 
+
+ 
+
+￿
+
+
+Our goal: derive  and  for our vehicle.
+
+
+9
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+Example: Longitudinal Vehicle Model
+
+
+THE PLANT OF THE CRUISE CONTROL
+
+Goal — simulate the vehicle speed  in response to given throttle and brake pedal profiles ￿(￿) and  (￿)
+
+
+Physical basis — Newton’s second law:
+￿ሶ=￿tracbrakeres−￿ −￿
+
+
+Decomposition — instead of writing one big equation, we break the problem into modular parts, just as an engineering team would: 
+driver, powertrain, brake system, resistances, vehicle dynamics.
+
+
+Every part has its own inputs and outputs — the same discipline as the interfaces of Lecture 2.
+
+
+10
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+Example: The Five Blocks
+
+
+DECOMPOSITION AND INTERFACES
+
+
+Block
+
+
+Task
+
+
+Input
+
+
+Output
+
+
+Model
+
+
+Driver
+
+
+Generates acceleration and 
+deceleration intent
+
+
+—
+
+
+scenario
+
+
+￿, ∈[0,1]
+
+
+Powertrain
+
+
+Tractive force from throttle
+
+
+￿  trac[N]
+
+
+￿
+
+
+￿tramcax,eng=￿￿
+
+
+Brake system
+
+
+Braking force from brake pedal
+
+
+￿brake  [N]
+
+
+ 
+
+
+￿brakemax,brake= ￿
+
+
+Resistances
+
+
+Resisting force from speed
+
+
+  [m/s]
+
+
+￿  res[N]
+
+
+￿=￿resrolaerol+￿
+
+
+1
+ሶ=￿(￿tracbrakeres−￿ −￿)
+
+
+Vehicle dynamics
+
+
+Speed from forces (integrate)
+
+
+  [m/s]
+
+
+￿,￿trabrcresake,￿
+
+
+1
+￿rolroll=￿￿,laero￿￿ =￿￿￿,2 2 ￿=[]
+
+
+11
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+From Equations to Simulation
+
+
+NUMERICAL INTEGRATION
+
+• The differential equation rarely has a closed-form solution: we step forward in time
+
+• Euler: simple, needs a small step h
+
+￿￿+1=￿+h(￿, ,￿)￿ ￿￿￿
+
+• Runge–Kutta: several slopes per step; RK45 adapts h to an error estimate — the 
+default in most simulation tools
+
+• Step size: too large is inaccurate or unstable, too small is slow
+
+• Stiff models, fast and slow together, need implicit solvers (BDF, Radau)
+
+•  must be a pure function: the solver calls it several times per step and may reject a 
+step — no hidden state in the plant
+
+• Verification starts here: halve h or tighten the tolerance — does the answer 
+change?
+
+
+12
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+Continuous Plant, Sampled Controller
+
+
+CONTINUOUS VS DISCRETE (LECTURE 1), IN ONE LOOP
+
+• The controller is software: it runs every ￿=10ms — ￿ the 100 Hz of the ICD
+
+• Between two samples the command is held constant: zero-order hold (ZOH)
+
+• Every sample ￿: read the sensor → controller step → hold the command → 
+integrate the plant from ￿ ￿to ￿+￿￿ ￿
+
+• Controller state (integral, last error) is updated once per sample: deterministic, 
+repeatable, testable
+
+• Rate and latency are ICD columns: a 10 Hz sensor feeding a 100 Hz controller is 
+an integration error, not a control problem
+
+
+13
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+Verification: Is the Model Built Right?
+
+
+CHECKS THAT NEED NO MEASUREMENT
+
+
+Check
+
+
+How
+
+
+Expected result
+
+
+Equations as written
+
+
+Compare the code line by line with the equations
+
+
+Every term and every sign matches
+
+
+Units
+
+
+Check the unit of every term
+
+
+Every force term in N, every state in its own unit
+
+
+Sign conventions
+
+
+Apply the brake only
+
+
+Speed decreases and never becomes negative
+
+
+Equilibrium
+
+
+Apply the input that exactly balances the resistances
+
+
+Speed stays constant
+
+
+Rest
+
+
+Zero input from standstill
+
+
+The vehicle stays at rest
+
+
+Step size
+
+
+The result does not change
+
+
+Halve h or tighten the solver tolerance
+
+
+Verification needs no vehicle: it compares the model with its own equations. Validation, next, compares it with reality.
+
+
+14
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+Validation: The Right Model for the Question?
+
+
+QUESTION 1 · 90 KM/H ON A 10 % GRADE
+
+Both powertrain models agree: 1932 N needed, ￿≈0.24. The 
+constant-force model is valid for this question ✓
+
+
+QUESTION 2 · TOP SPEED
+
+Constant force✗. With a 100 kW power : limit, ≈ 505 ￿km/h≤ 
+￿/: ≈max  217 km/h — plausible
+
+
+HOW INDUSTRY CLOSES THE GAP
+
+Coast-down test: release the pedal at speed, log the deceleration, fit 
+￿ and rol￿l￿. Gray box: physics structure, measured numbers
+
+
+Improve fidelity only where  validation fails for your 
+question.
+
+
+15
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+MIL → SIL → PIL → HIL
+
+
+WHERE THE PLANT MODEL GOES NEXT
+
+
+MODEL-IN-THE-LOOP
+
+MIL
+
+Controller model and plant model 
+in one tool. Tests the logic.
+
+
+SOFTWARE-IN-THE-LOOP
+
+SIL
+
+Production controller code and the 
+plant model on a PC. Tests the 
+implementation.
+
+
+PROCESSOR-IN-THE-LOOP
+
+PIL
+
+Controller code on the target 
+processor, plant on a PC. Tests 
+timing and resources.
+
+
+HARDWARE-IN-THE-LOOP
+
+HIL
+
+Real ECU, real-time plant, real I/O 
+and buses. Tests interfaces and 
+faults.
+
+
+interface: function call
+
+
+interface: software API
+
+
+interface: debug or serial link
+
+
+interface: CAN messages, connectors
+
+
+Along the ladder the plant model stays, the controller becomes more real, and the interfaces turn physical. Every rung re-runs the same scenarios — Lecture 6.
+
+FMI / FMU: a standard package that lets a — the ICD as an exesuppcutable contract.lier’s Simulink powertrain and an OEM’s Python vehicle run together 
+
+
+16
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+Closing the Loop
+
+
+STEP 2 OF OUR INTEGRATION PATH (LECTURE 1): THE CONTROLLER
+
+
+￿, wind
+
+
++
+
+
+￿, 
+ >0:￿=min( ,1)
+
+ <0: =min(− ,1)
+
+
+
+refΣ
+
+−
+
+
+ 
+
+
+Plant
+today’s model
+
+
+PID
+
+
+
+
+
+Speed sensor
+
+Lecture 5
+
+
+Open loop — fixed throttle, nothing measured. On a hill the speed simply 
+drops, and nobody notices the error.
+
+
+Closed loop — measure , compare with , refact on =−. refThe hill 
+is corrected without ever being measured.
+
+
+The controller takes over the driver’s task: in Lecture 1 the driver closed this loop through the pedals.
+
+
+17
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+PID for the Cruise Control
+
+
+TUNING TARGETS COME FROM THE LECTURE 2 REQUIREMENTS
+
+
+ 
+ =￿+￿න ￿+￿￿ ￿ ￿ ￿
+
+Watch out
+
+
+Term
+
+
+Reacts to
+
+
+Effect
+
+
+P
+
+
+the present error
+
+
+fast correction
+
+
+leaves a steady-state offset
+
+
+I
+
+
+the accumulated error
+
+
+winds up while ￿ or   is satur-windup ated → anti
+
+
+removes the offset ✓
+
+
+D
+
+
+the errordamp’s s overshootrtendamplifies sensor noise (Lecture 5) → filter it, or use PI
+
+
+• Discrete form at ￿=10ms:￿
+
+
+￿=￿+￿,￿ ￿−1 ￿￿ ￿=￿ −￿￿￿￿−1
+
+• Mode logic stays outside the PID: in STANDBY or on BrakePressed, the output is zero and the integrator is reset — the Lecture 2 state machine
+
+
+18
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+Exercise: Your Plant on One Page
+
+
+Your project model — or the cruise control plant if your topic is diagrams — 10 minutes, in pairs
+
+
+• Write the question your model must answer, with a number in it
+
+• List ￿,  ,   and   with units — which inputs are disturbances?
+
+• List the parameters with units, and where each value comes from
+
+• Classify the model with the Lecture 1 pairs
+
+• Name one verification check and one validation check
+
+
+Bring the page to next week’s laboratoryion.: it is the homework consultation, and this page is half of your interface documentat
+
+
+19
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+Next Lecture
+
+
+LECTURE 5
+
+Interfaces & integration: realize the contracts, connect the parts
+
+
+•Today the vehicle got a model; next we realize its interfaces as explicit software contracts
+
+
+•This week’s practice: modeling and solving differential equations in Python
+
+
+•Week 8 laboratory: homework consultation —bring your boundary, your interface table and today’s one-page plant
+
+
+20
+
+
+2026. 10. 22.
+
+
+System integration –Lecture 4
+
+
+System integration
+BMEKOKJMSJ2001-00
+
+
+László Lindenmaier
+Lecture 5
+
+
+Introduction to Interfaces
+
+
+• From Monoliths to Distributed Vehicle Systems: Modern vehicles are no longer built around a single, 
+centralized control unit. Instead, they are distributed systems — composed of  many specialized electronic 
+control units (ECUs), sensors, actuators, and software modules (e.g., for engine management, braking, 
+infotainment, driver assistance).
+
+
+• System Silos in the Vehicle: Each subsystem is “smart” in its own area but isolated when viewed alone:
+• The engine control unit knows about torque and fuel mix,
+
+• The brake system monitors wheel slip,
+
+• The ADAS module processes camera and radar inputs,
+
+
+• Value in Cooperation: The real vehicle intelligence — and safety — emerges when these systems cooperate
+• Adaptive cruise control adjusts engine torque and brake pressure together.
+
+• Energy management systems coordinate between the powertrain, battery, and HVAC for efficiency.
+
+• Predictive maintenance uses data from multiple ECUs to detect issues early.
+
+
+• System Integration is the solution that connects these silos, and the Interface is the essential key that defines 
+how they talk to each other.
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+2
+
+
+The "Menu" Analogy
+
+
+• You have two "systems": You (the Guest/Client) and the Kitchen (the Server).
+
+
+• The MENU is the interface.
+
+
+• What does the menu (the contract) define?
+
+• What you can request: "Goulash Soup," "Wiener Schnitzel." (These are the methods or 
+functions).
+
+
+• What you must provide: Price, perhaps a choice of  side dish. (These are the parameters).
+
+
+• What you will receive: A bowl of  soup. (This is the return value).
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+3
+
+
+The "Menu" Analogy
+
+
+• Key Concepts:
+
+• Abstraction: You don't care how the food is made (the implementation is hidden). The kitchen's 
+internal process is irrelevant to you.
+
+
+• Contract: The menu is an agreement. The guest knows what to ask for; the kitchen knows what it 
+must deliver.
+
+
+• API (Application Programming Interface): In the modern software world, this is the digital 
+equivalent of  the menu.
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+4
+
+
+The Interface in Vehicle Engineering Practice
+
+
+• Physical Interface: The connection between a brake caliper and a wheel hub. The 
+interface is the technical drawing (or blueprint): the number of  holes, their distance, 
+diameter, and tolerances. 
+
+
+• If  the specification (the interface) matches, the two components will fit, regardless of  
+whether Brembo or Bosch manufactured them.
+
+
+• Electrical Interface: A connector. The interface is the pinout diagram: Pin 1: +12V, Pin 
+2: GND, Pin 3: CAN High.
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+5
+
+
+The Interface in Software Engineering Practice
+
+
+• The Problem: A modern vehicle is a rolling data center. It runs dozens (or hundreds) of  
+ECUs (Electronic Control Units).
+
+
+• Example: The ABS controller (Bosch) must talk to the Engine Controller (ECU, 
+Continental) and the Instrument Cluster (Visteon).
+
+
+• The Solution: Standardized digital interfaces. The "technical drawing" is no longer on 
+paper; it is defined in software.
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+6
+
+
+The Interface in OOP – The Software "Blueprint"
+
+
+• The OOP interface concept (via abstract classes) serves the exact same purpose as the technical 
+drawing.
+
+• This is the "technical drawing" / the contract
+
+
+from abc import ABC, abstractmethod
+from enum import Enum, auto 
+
+
+• In Python, we use the 'abc' (Abstract Base 
+Classes) module for this.
+
+
+class ISpeedSensor(ABC):
+
+
+    @abstractmethod
+    def get_speed_kmh(self) -> float:
+        """Gets the current speed in 
+km/h."""
+        pass
+
+
+• Classes inheriting from ISpeedSensor MUST 
+implement the methods marked with 
+@abstractmethod
+
+
+    @abstractmethod
+    def get_status(self) -> SensorStatus:
+        """Gets the current operational 
+status of the sensor."""
+        pass
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+7
+
+
+The Interface in OOP – The Software "Blueprint"
+
+
+• Abstraction (Hiding the "How"):
+
+• The check_braking_distance function only knows about the ISpeedSensor contract (the "what"). It 
+can call get_speed_kmh() and get_status().
+
+• It does not know, or care, about the complex implementation inside the component.
+
+• Example: It doesn't know if  BoschRadarSensor is using complex Doppler-shift calculations or if  
+ContiWheelSensor is counting electrical pulses from the ABS.
+
+• The interface abstracts away this complexity, just as a "Get Speed" message on a CAN bus 
+abstracts away the sensor's internal logic.
+
+
+def check_braking_distance(sensor: ISpeedSensor):
+    print(f"Checking sensor: {sensor.__class__.__name__}")
+    if sensor.get_status() == SensorStatus.OK: current_speed = sensor.get_speed_kmh()
+        print(f"Current speed is {current_speed} km/h. Calculating...")
+        # ... calculations ...
+    else:
+        print("Sensor is not OK. Applying default safety measures.")
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+8
+
+
+The Interface in OOP – The Software "Blueprint"
+
+
+• Encapsulation (Protecting the "State")
+
+• The BoschRadarSensor class bundles its own internal data (e.g., raw_doppler_data, 
+internal_filter_state) and the methods that operate on them.
+
+• The "outside world" (like check_braking_distance) cannot directly access or modify this internal 
+state. It is forced to use the public get_speed_kmh() "gate."
+
+• This protects the component from being put into an invalid state and ensures it can only be used 
+as intended by its designer.
+class BoschRadarSensor(ISpeedSensor):
+    def get_speed_kmh(self) -> float:
+        # ... complex radar-processing code ...
+        speed_from_radar = 50.5
+        return speed_from_radar
+    def get_status(self) -> SensorStatus:
+        # ... radar hardware check ...
+
+        return SensorStatus.OK)
+
+
+class ContiWheelSensor(ISpeedSensor):
+    def get_speed_kmh(self) -> float:
+        # ... ABS wheel-signal processing ...
+        speed_from_wheel = 50.2
+        return speed_from_wheel
+    def get_status(self) -> SensorStatus:
+        # ... wheel sensor connection check ...
+
+        return SensorStatus.OK
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+9
+
+
+In-Vehicle Interfaces: The Classic Approach (CAN)
+
+
+• The Network as Interface: The CAN Bus (Controller Area Network)
+
+• The interface is defined by the CAN messages themselves.
+
+• The "Contract": The DBC File (Database for CAN)
+
+• It is a machine- and human-readable ICD (Interface Control Document).
+
+• It defines: "Which Message ID (e.g., 0x1F0) means what? Which bytes contain what signal? (e.g., 
+Bytes 0-1: Engine RPM, Byte 2: Throttle Position). How is it scaled (offset, factor)?„
+
+• Communication Pattern: Publish-Subscribe (Pub/Sub)
+
+• An ECU (Publisher) "broadcasts" data onto the bus.
+
+• All other ECUs (Subscribers) who care about that data "listen" for it.
+
+• Problem: The DBC is "dumb." It only describes the data, not the behavior. It doesn't say why the 
+data is needed or who should use it.
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+10
+
+
+In-Vehicle Interfaces: Formal Systems (AUTOSAR)
+
+
+• This is not a protocol, but an architectural framework for implementing OOP principles 
+at the vehicle level.
+
+
+• Key Concepts:
+
+• Software Component (SWC): The "component" (e.g., the ABS logic).
+
+• Port: A communication endpoint on a SWC (like a Python class method).
+
+• Provide: Offers a service or data that other components can use (e.g., a sensor providing temperature data).
+
+• Require: Requests a service or data from another component (e.g., a dashboard component requiring the 
+temperature data).
+
+• Interface: A description of  the communication behavior and data structures associated with a 
+port. (The "contract" connected to the Port)
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+11
+
+
+In-Vehicle Interfaces: Formal Systems (AUTOSAR)
+
+
+• The “Contract”: The ARXML File. 
+
+• This is an XML-based, formal model describing SWCs, Ports, Interfaces, data types, and how they 
+are all connected (e.g., "mapped" to a specific CAN message).
+
+
+• The SWC's software (like check_braking_distance) is completely decoupled from the 
+hardware. 
+
+
+• It doesn't know if  the data comes via CAN or Ethernet. The RTE (Runtime 
+Environment) handles this. This is perfect abstraction.
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+12
+
+
+In-Vehicle Interfaces: Formal Systems (ROS2)
+
+
+• Robot Operating System 2 (ROS2) is used heavily in R&D, prototyping, and autonomous 
+systems.
+
+
+• Key Concepts:
+• Node: The component (like an SWC).
+• Topics: Asynchronous Pub/Sub interface (like CAN).
+• Services: Synchronous Client-Server interface (like AUTOSAR C/S).
+• Actions: A more complex, long-running C/S interface (e.g., "Navigate to Point B").
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+13
+
+
+In-Vehicle Interfaces: Formal Systems (ROS2)
+
+
+• The "Contract": .msg, .srv, .action files. These are simple text files defining the data 
+structure (e.g., the structure of  a 3D point).
+
+
+• In ROS2, the interface contract explicitly includes quality requirements (QoS - Quality of  
+Service): e.g., reliability (best-effort vs. reliable), data "freshness" (history).
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+14
+
+
+Modern Interfaces – "Outside the Box" (V2N)
+
+
+• The vehicle is talking to its "Home Base" (OEM Server) over the internet.
+
+• Use Cases:
+
+• Telematics: Uploading diagnostic data, trip logs, sensor status (Asynchronous).
+
+• Remote Commands: Starting the heater, unlocking the doors via a mobile app (Synchronous-like 
+for the user).
+
+• MQTT (Asynchronous Messaging – Data Push)
+
+• What it is: The standard for IoT data. A lightweight, asynchronous Pub/Sub model.
+
+• How it works: The vehicle (Client) publishes its telemetry data (e.g., location, battery status) to a 
+specific "Topic" on a central server (Broker). The server (and mobile apps) subscribe to this topic.
+
+• Analogy: It's like the CAN Bus, but over the internet. The vehicle "broadcasts" its state, and 
+anyone with permission (the OEM) can "listen."
+
+• The "Contract": The Topic Structure.
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+15
+
+
+Modern Interfaces – "Outside the Box" (V2N)
+
+
+• REST API (Synchronous Requests – Commands)
+• What it is: A request-response model using HTTP, often for user-initiated actions.
+• How it works: The Mobile App (Client) doesn't talk to the car directly. It sends a command to the 
+OEM's Server. The server then finds the car (e.g., via MQTT or SMS) and delivers the command.
+• Path: App -> OEM Server (REST API) -> Vehicle
+• The "Contract": The OpenAPI (Swagger) specification, which defines the "menu" for the 
+server.
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+16
+
+
+Modern Interfaces – "Outside the Box" (V2X)
+
+
+• Cars talking directly to each other and to the road, without using the central "Home Base".
+
+
+• Use Cases:
+• V2V (Vehicle-to-Vehicle): Cooperative Collision Avoidance (e.g., "The car 3 cars ahead is 
+emergency braking!").
+• V2I (Vehicle-to-Infrastructure): GLOSA (Green Light Optimal Speed Advisory).
+• V2P (Vehicle-to-Pedestrian): Warning of  a pedestrian crossing a blind corner.
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+17
+
+
+Modern Interfaces – "Outside the Box" (V2X)
+
+
+• Technology: These systems use dedicated, low-latency protocols like C-V2X (Cellular-
+V2X) or DSRC (802.11p).
+
+
+• Interface (PC5): C-V2X uses a direct device-to-device interface (PC5) that does not 
+require a cell tower for safety messages.
+
+
+• The "Contract": Highly standardized message sets defined by SAE (in the US) or ETSI 
+(in Europe).
+
+• SAE J2735: Defines the BSM (Basic Safety Message). This is the "contract" that every car must 
+broadcast, defining its position, speed, heading, etc.
+
+• ETSI: Defines the CAM (Cooperative Awareness Message).
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+18
+
+
+Real-World Challenges
+
+
+• Security (vs. Safety): What if  someone sends a malicious CAN message ("Deploy 
+Airbag!")?
+
+
+• Versioning & Backward Compatibility: How do you change an interface (e.g., add a 
+signal to a CAN message) without breaking all the "old" components that don't know 
+about the change?
+
+
+• Real-Time: A brake command cannot be late. The interface contract must include 
+timing guarantees (latency, jitter) – which ROS2 QoS, for example, addresses.
+
+
+2025. 11. 05.
+
+
+System integration – Lecture 5
+
+
+19
+
+
+System integration
+BMEKOKJMSJ2001-00
+
+
+Peter Kerner
+Lecture 6 – Safety and test process
+
+
+Safety critical hardware & software development
+
+
+•Case Study: Boeing 737 MAX 8 & MCAS
+•Analyzing Failures through the lens of ISO 26262
+•Different standards->similar philosophies:
+•ISO26262-> Automotive industry
+•IEC61508-> Chemical industry
+•IEC61513-> Nuclear industry
+•ARP4754A-> Aviation industry 
+
+
+2025.12.03
+
+
+System integration – Lecture 6
+
+
+2
+
+
+The Business Context (Root Cause)
+
+
+•The Competition: Airbus A320neo (more efficient engines).
+
+
+•The Constraint: Boeing needed to compete quickly without designing 
+
+
+a new airframe.
+
+
+•The Solution: Re-engining the 737 with larger LEAP-1B engines.
+
+
+•The Goal: Avoid pilot retraining (Type Rating consistency) to save 
+
+
+costs for airlines.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+3
+
+
+The Physical Challenge
+
+
+•Engine Placement: Engines moved forward and upward 
+
+compared to the NG model.
+
+•Aerodynamic Effect: At high Angles of Attack (AoA), the 
+
+engine nacelles generate lift.
+
+•Result: A non-linear "Pitch-Up" moment (nose tends to rise 
+
+uncontrollably).
+
+•Regulatory Issue: This behavior violated certification 
+
+requirements for stick force stability.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+4
+
+
+The Software Fix: MCAS
+
+
+•MCAS: Maneuvering Characteristics 
+Augmentation System.
+•Purpose: To transparently counteract the 
+pitch-up tendency using the horizontal stabilizer.
+•Design Philosophy: "The pilot shouldn't know 
+it's there."
+•Implementation: Software running on the 
+Flight Control Computer.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+5
+
+
+The Fatal Flaw - Single Point of  Failure
+
+
+•
+
+
+Input: MCAS relied on only one Angle of Attack 
+(AoA) sensor.
+The Trigger: If the active sensor failed (e.g., bird 
+strike, balloon impact) and sent "High AoA" data:
+• MCAS assumed the plane was stalling.
+The Reaction: MCAS trimmed the nose down 
+aggressively (2.5 degrees per activation)
+
+
+•
+
+
+•
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+6
+
+
+The Fight for Control (MCAS vs. pilots)
+
+
+• System Authority: MCAS had full authority to move the stabilizer.
+• Repeated Activation: Even if the pilot corrected (pulled back), MCAS 
+reactivated after 5 seconds if the bad sensor data persisted.
+• Physical Forces: As speed increased, the aerodynamic forces on the tail 
+made manual trim wheels physically impossible to move.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+7
+
+
+The Human Cost & The "Saved" Flight
+
+
+• Two Fatal Accidents
+• Total Accidents:2 Hull Losses.
+• Total Fatalities: 346 people.
+• Locations:
+• Indonesia: Lion Air Flight 610 (Oct 2018) – Crashed into the 
+Java Sea.
+• Ethiopia: Ethiopian Airlines Flight 302 (March 2019) –
+Crashed shortly after takeoff  from Addis Ababa.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+8
+
+
+The "Saved" Scenario: The Previous Day
+
+
+Context: The very same aircraft involved in the Lion Air crash experienced the exact same failure on 
+
+its previous flight (Bali to Jakarta).
+
+The Incident:Just like the fatal flight, the Stick Shaker activated immediately after takeoff (false stall 
+
+warning).
+
+MCAS began pushing the nose down repeatedly.
+
+The Intervention (The "Third Pilot"):
+• There was a third pilot (off-duty) sitting in the cockpit jump seat.
+
+• He realized it was a "Runaway Stabilizer" situation and advised the crew to flip the STAB TRIM 
+
+CUTOUT switches which disabled the MCAS system.
+
+The Outcome: The crew disabled the electric trim motor and flew the plane manually to safety.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+9
+
+
+The Missed Opportunity
+
+
+•The pilots of the "saved" flight reported a problem with the trim, but did not explicitly report 
+
+that the "Stick Shaker" was active or that MCAS was forcing the nose down.
+
+•Maintenance swapped a component but did not fix the root cause.
+
+•The next crew (the fatal flight) was unaware of the specific nature of the previous day's 
+
+struggle.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+10
+
+
+Why ISO 26262? (Framework Application)
+
+
+•ISO 26262: Functional Safety for Road Vehicles.
+
+•Relevance: Although automotive, the principles of Functional Safety are universal.
+
+•Core Question: How would a rigorous safety standard classify and prevent these errors?
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+11
+
+
+Hazard Analysis & Risk Assessment (HARA)
+
+
+•First step: Analyze the new function’s failure modes 
+
+and the possible hazards that it can cause:
+•Hazard: Unintended nose-down trim at low altitude.
+
+•Severity (S): S3 (Life-threatening/Fatal).
+
+•Exposure (E): E3/E4 (Operational situations).
+
+•Controllability (C): C3 (Difficult or impossible to control for the 
+
+driver/pilot).
+
+•Result: ASIL D (Automotive Safety Integrity Level - Highest Risk).
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+12
+
+
+Architectural Design Failure
+
+
+•What can we do on architectural level to avoid these kind of 
+
+hazard?
+
+•Violation: Single Point of Failure (one sensor) is not acceptable for 
+
+ASIL D.
+
+•Single point failure is when one component failure can cause a 
+
+hazardous event without any safety mechanism
+
+•ISO 26262 Requirement:
+
+•Redundancy: Must use at least two sensors.
+
+•Voting Logic: Compare Sensor A vs. Sensor B.
+
+•Fail-Silent->Safe state: If sensors disagree, disable the automated 
+
+function and warn the operator.-> Bring the system into a safe state
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+13
+
+
+Software Confidence & Validation
+
+
+•Validation Gap: The software trusted the input blindly.
+
+•ISO 26262 Requirement:
+
+•Range/Plausibility Checks: Is a sudden jump from 
+
+0° to 40° AoA physically possible? (No).
+
+•Fault Injection Testing: Deliberately injecting 
+
+"High AoA" noise during testing to verify system 
+
+reaction.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+14
+
+
+Safety Analysis-FMEA
+
+
+• There are several safety analysis which can be used(HARA, FTA) but here we check 
+
+the FMEA which is the Failure Mode and Effect Analysis
+• FMEA is a bottom-up analysis of  every component.
+• The Catch: We ask: What happens if  the AoA sensor freezes at a high value?
+• Effect: System trims nose down continuously.
+• Detection: None.
+• Result: The "Severity" column in the FMEA table would read "Catastrophic," 
+
+requiring a redesign (Safety Mechanism) immediately.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+15
+
+
+Safety Analysis-DFA
+
+
+• DFA is the Dependent Failure Analysis which checks the dependencies between 
+components
+
+• The Check: Ensuring independence.
+
+• The Catch: Even with two sensors, do they share a common cause of  failure (e.g., 
+same power supply, same bird strike zone)?
+
+• Relevance: This analysis ensures that the backup system is truly independent from 
+the primary system and no common cause failure leads to the safety goal violation 
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+16
+
+
+Functional Safety & User Documentation
+
+
+•The Reality: MCAS was removed from flight manuals to avoid "training costs".
+
+•ISO 26262 Requirement (Safety Manual):
+•You must document the limits of the system.
+
+•You must define the transition to a safe state (how to turn it off).
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+17
+
+
+The Cost of  Ignoring Safety Culture
+
+
+•Short-term Goal: Saved money on simulator training.
+
+•Long-term Result:
+•346 lives lost.
+
+•Billions in fines and losses.
+
+•Severe reputational damage.
+
+•Lesson: Safety Engineering is not "red tape"—it is an essential investment.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+18
+
+
+Summary of  Technical Lessons
+
+
+•Hardware vs. Software: Don't use software to patch a fundamental 
+hardware instability without extreme caution.
+•No Single Points of Failure: Critical sensors must be redundant 
+(Sensor Fusion).
+•Human in the Loop: Automation must never overpower the human 
+operator without a clear kill-switch.
+•Test for Failure: Validation must include "What if the sensor lies?" 
+scenarios.
+•Safety concept must be checked with different analysis methods
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+19
+
+
+The Aftermath & Consequences
+
+
+• Total Direct Impact: Estimated at over $20 
+billion in fines, legal fees, and compensation.
+
+• Lost Sales: Indirect costs estimated at $60 
+billion, driven by over 1,200 cancelled orders.
+
+• Stock Market Crash: Boeing's market value 
+dropped by $62 billion in 2019 alone, with 
+share prices falling 25% in just five months.
+
+• Brand Damage: In 2019, Boeing recorded its 
+worst order performance in 30 years, losing 
+more orders (183 cancellations) than it gained.
+
+
+• Grounding Costs: The global grounding cost 
+the company approximately $4 billion per 
+quarter in burn rate.
+
+• Airlines Compensation: Boeing had to 
+provision billions (e.g., $5 billion in July 2019) 
+to compensate airlines for the disruption and 
+grounded fleets.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+20
+
+
+Technical redesign
+
+
+• The Technical Redesign (The Fix) To allow the plane to fly again, Boeing was forced to implement the safety 
+mechanisms that should have been there from the start:
+
+• Sensor Fusion: MCAS now compares inputs from both Angle of  Attack (AoA) sensors. If  they disagree by 5.5 
+degrees, MCAS is disabled.
+
+• One Activation Rule: MCAS activates only once per high-AoA event. It effectively cannot loop continuously to force 
+the nose down.
+
+• Pilot Authority: The control column (stick) now has the authority to override MCAS input completely.
+
+• The Cultural Shift
+
+• Training: Simulator training for MCAS is now mandatory for all pilots (reversing the original "no training" 
+requirement).
+
+• Accountability: The disaster forced a complete overhaul of  how the FAA delegates certification authority to 
+manufacturers.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+21
+
+
+ISO26262 V model vs standard V model
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+22
+
+
+Definitions and abbreviations
+
+
+• Verification – “checking whether the system meets specified requirements” (ISTQB)
+“The evaluation of  whether or not a product, service, or system complies with a regulation, requirement, specification, or imposed condition. It is often an 
+internal process. Contrast with validation.” (PMBOK)
+
+• Validation – “whether the system meets users’ and other stakeholders’ needs in its 
+
+operational environment” (ISTQB)
+“The assurance that a product, service, or system meets the needs of  the customer and other identified stakeholders. It often involves acceptance and 
+suitability with external customers. Contrast with verification.” (PMBOK)
+
+• SIL – Software-in-the-loop
+• PIL – Processor-in-the-loop
+• HIL – Hardware-in-the-loop
+• MIL – Model-in-the-loop
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+23
+
+
+Software unit verification/Unit testing
+
+
+• Testing the smallest functional part of  the software code
+• Testing against the “detailed design” (in case of  black box testing) 
+• Coverage information
+• Line – “percentage of  executable lines of  code that have been run at least once during a test”
+• Branch – “percentage of  executed branches in a program's code” during a test
+• MC/DC – “ensure that each condition in a decision has been tested independently”
+
+• Static code analysis
+• Test environment: SIL, PIL, HIL
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+24
+
+
+Software unit verification/Unit testing
+
+
+#define AOA_TOLERANCE_DEG 2.5f
+
+
+boolean aoa_sensors_disagree(float sensor1_val, float sensor2_val) 
+{ 
+
+
+float difference = fabsf(sensor1_val - sensor2_val); 
+// Return true if the difference is greater than the allowed macro
+return (difference > AOA_TOLERANCE_DEG); 
+
+
+}
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+25
+
+
+Software unit verification/Unit testing
+
+
+void test_SensorsAgree_WhenValuesAreIdentical(void) {
+float s1 = 10.0f;
+float s2 = 10.0f;
+
+boolean result = aoa_sensors_disagree(s1, s2);
+
+TEST_ASSERT_FALSE_MESSAGE(result, "Sensors should agree when values are 
+identical");
+}
+
+
+void test_SensorsAgree_WhenDifferenceIsWithinTolerance(void) {
+float s1 = 10.0f;
+float s2 = 12.0f;
+
+boolean result = aoa_sensors_disagree(s1, s2);
+
+TEST_ASSERT_FALSE(result);
+
+
+}
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+26
+
+
+Code coverage
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+27
+
+
+Software Integration and Verification
+
+
+• Integrate software units and software elements into fully integrated software
+
+• Verification of  integrated software against software requirements and architectural 
+design
+
+• ASPICE: 
+
+• Integration and Integration Testing
+
+• Integration
+
+• Test against architectural design
+
+• Test environment: MIL, SIL, HIL, PIL
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+28
+
+
+Software Integration and Verification
+
+
+Method
+
+
+ASIL A
+
+
+ASIL B
+
+
+ASIL C
+
+
+ASIL D
+
+
+Requirements-based test a
+
+
+++
+
+
+++
+
+
+++
+
+
+++
+
+
+Interface test
+
+Fault injection test
+
+Resource usage evaluation
+
+Back-to-back comparison test between model 
+and code
+
+Verification of the control flow and data flow
+
+Static code analysis
+
+
+++
+
++
+
+++
+
++
+
+
+++
+
++
+
+++
+
++
+
+
+++
+
+++
+
+++
+
+++
+
+
+++
+
+++
+
+++
+
+++
+
+
++
+
+++
+
+
++
+
+++
+
+
+++
+
+++
+
+
+++
+
+++
+
+
+Static analyses based on abstract 
+interpretation
+
+
++
+
+
++
+
+
++
+
+
++
+
+
+o    No recommendation
++    Recommended
+++  Highly recommended 
+
+
+a, The software requirements allocated to the architectural elements are the basis for this requirements-based test.b, A 
+fault injection test uses special means to introduce faults into the test object during runtime.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+29
+
+
+Software Integration and Verification
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+30
+
+
+Software Integration and Verification
+
+
+Software Integration Test Spec: SWIT-FCC-AOA-002Test 
+Title: AoA Sensor Data Flow & Fault Logic IntegrationTest
+Level: Software Integration (Host-Based or Emulated Target)
+Prerequisites: Unit tests for aoa_sensors_disagree() and low_pass_filter() have passed.
+
+
+1. Integration Scope
+This test verifies the interaction between the following software modules:
+1.IO_Manager: Handling raw inputs.
+2.Signal_Processing: Applying filters.
+3.Fault_Monitor: Running the comparison logic.
+4.Voting_Logic: Consolidating the final output.
+Objective: Verify that raw sensor noise is filtered before comparison, and that the fault logic correctly signals 
+the Voting module to exclude a bad sensor.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+31
+
+
+Software Integration and Verification
+
+
+Scenario A: Filtering Integration Check
+
+Goal: Ensure the Comparator sees the Filtered value, not the Raw value.
+
+
+Step
+
+
+Action (Stimulus)
+
+Inject Noise:
+Set AoA_Right_Raw = 10.0° (Steady) 
+Set AoA_Left_Raw = oscillating 10.0°
+± 0.5° (High Freq Noise)
+
+
+Verification (Response)
+
+
+Pass/Fail
+
+
+A1
+
+
+AoA_Left_Raw is noisy.
+
+
+Verify Interface:
+AoA_Left_Filtered should remain 
+stable approx 10.0°. 
+Internal_Diff_Val should be < 0.1°
+(Low).
+
+Persistence_Cntr should remain 0. 
+Reason: If comparator used Raw 
+data, diff (0.5°) might trigger noise 
+logic. Filtering prevents this.
+
+
+A2
+
+
+Step: Run 10 frames (200ms).
+
+
+A3
+
+
+Check Monitor:
+
+
+2025. 12. 03.
+
+
+Programozás 2. Előadás
+
+
+32
+
+
+Testing of  the embedded software
+
+
+• Check fulfillment of  safety requirements when executed in the target environment
+
+• ASPICE: Qualification Test
+
+• Test of  integrated software against software requirements
+
+• Test environment: HIL, Test benches, Vehicle
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+33
+
+
+Testing of  the embedded software
+
+
+Method
+
+
+ASIL A
+
+
+ASIL B
+
+
+ASIL C
+
+
+ASIL D
+
+
+Requirements-based test
+
+
+++
+
+
+++
+
+
+++
+
+
+++
+
+
+Fault injection test 
+
+
++
+
+
++
+
+
++
+
+
++
+
+
+o    No recommendation
++    Recommended
+++  Highly recommended 
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+34
+
+
+System and item integration and testing
+
+
+• Integrate system elements until system is fully integrated
+
+• “provide evidence that the integrated system elements fulfil their safety requirements 
+according to the system architectural design.”
+
+• Test types
+
+• External and internal interface test
+
+• Fault injection test
+
+• Stress test
+
+• Test environment: Vehicle, Test benches
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+35
+
+
+System and item integration and testing
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+36
+
+
+System and item integration and testing
+
+
+Method
+
+
+ASIL A
+
+
+ASIL B
+
+
+ASIL C
+
+
+ASIL D
+
+
+Requirements-based test a
+
+
+++
+
+
+++
+
+
+++
+
+
+++
+
+
+Fault injection test b
+
+
++
+
+
+++
+
+
+++
+
+
+++
+
+
+Back-to-back test c 
+
+
++
+
+
++
+
+
+++
+
+
+++
+
+
+o    No recommendation
++    Recommended
+++  Highly recommended 
+
+
+a, A requirements-based test denotes a test against functional and non-functional requirements
+b, A fault injection test uses special means to introduce faults into the test object during runtime.
+c, A back-to-back test compares the responses of the test object with the responses of a simulation model to the same 
+stimuli, to detect differences between the behaviour of the model and its implementation.
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+37
+
+
+System and item integration and testing
+
+
+Step
+
+
+Time (t)
+
+
+Expected System Behavior
+
+AoA_Consolidated = 5.0° 
+
+AoA_Fault_Flag = FALSE
+
+AoA_Consolidated = 6.0° 
+
+(Average) 
+
+AoA_Fault_Flag = FALSE
+
+During Spike:
+
+Persistence Counter 
+
+increments but does NOT 
+
+reach threshold. 
+
+AoA_Fault_Flag = FALSE. 
+
+After Spike:
+
+System nominal.
+
+t=5.00s to 5.10s: Counter 
+
+increments. 
+Sustained Failure Injection:
+t=5.12s: AoA_Fault_Flag 
+Step AoA_Right to 10.0° (Diff 
+switches to TRUE. 
+= 5.0°). 
+AoA_Consolidated should 
+Hold indefinitely.
+revert to Safe Mode/Hold 
+
+Last Good.
+
+AoA_Fault_Flag remains 
+
+TRUE (Latched). 
+
+Note: Faults typically require 
+
+manual reset.
+
+
+Action / Injection
+
+Initialize: Set both sensors 
+to 5.0°.
+
+Drift within limits: Ramp 
+AoA_Right to 7.0° (Diff = 
+2.0°).
+
+
+Pass/Fail
+
+
+1
+
+
+t=0s
+
+
+2
+
+
+t=1s
+
+
+Inject Transient Spike: Step 
+AoA_Right to 10.0° (Diff = 
+5.0°). 
+Hold for only 60ms (3 
+cycles), then return to 7.0°.
+
+
+3
+
+
+t=2s
+
+
+4
+
+
+t=5s
+
+
+Recovery Attempt: Return 
+AoA_Right to 5.0° (Sensors 
+agree again).
+
+
+5
+
+
+t=8s
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+38
+
+
+Safety validation
+
+
+• The objectives 
+• “tporovide evidence that the safety goals are achieved by the item when being integrated into the respective vehicle(s)”
+• “tporovide evidence that the functional safety concept and the technical safety concept are appropriate for achieving
+
+functional safetyfor theitem.”
+
+• Methods
+• Repeatabletestswithspecified testprocedures
+• Endurance (long term tests) test
+• Analyses
+• Operational use cases under real-life conditions, panel or blind tests, or expert panels
+• Review
+
+
+2025. 12. 03.
+
+
+System integration – Lecture 6
+
+
+39
+
+
+Thank you!

@@ -1,0 +1,11 @@
+=== SHEET ICD (7x6)
+1| Signal Name | Direction |  | Unit | Rate | Description
+2|  | From | To |  |  | 
+3| Suspension Points | Excel | GUI | mm (3D vector) | Init | The exact coordinates of the front and rear suspension points
+4| Car Parameters | GUI | Workspace | kg, kgm^2, N, Nm, m, -, m^2, Hz, N/m | Init | The base parameters of the car including the masses, tyres, aerodynamics, inertias, powertrain, brake system
+5| Spring and Damper | GUI | Workspace | N/m, mm, Nm/rad, Ns/m | Init | The parameters of the coilovers and ARBs
+6| Testrig Inputs | GUI | Workspace | Hz, mm, °, s | Init | The excitation values
+7| Dynamics Inputs | Excel | Workspace | Nm, s, ° | Sampled | The input parameters for the steering wheel angle and for the motors
+=== SHEET Use Case (0x0)
+=== SHEET Szekvencia (0x0)
+=== SHEET Class (0x0)
