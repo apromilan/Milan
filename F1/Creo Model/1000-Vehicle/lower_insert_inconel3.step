@@ -5,21 +5,19 @@ HEADER;
  */
 
 FILE_DESCRIPTION(
-/* description */ ('',
-'CAx-IF Rec.Pracs.---Representation and Presentation of Product Manufa
-cturing Information (PMI)---4.0---2014-10-13'),
+/* description */ (''),
 /* implementation_level */ '2;1');
 
 FILE_NAME(
 /* name */ 'lower_insert_inconel3.step',
-/* time_stamp */ '2026-11-18T05:42:25+01:00',
+/* time_stamp */ '2026-12-08T03:41:14+01:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
 /* originating_system */ 'Autodesk Translation Framework v15.17.0.0',
 /* authorisation */ '');
 
-FILE_SCHEMA (('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 2 1 4 }'));
+FILE_SCHEMA (('AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }'));
 ENDSEC;
 
 DATA;
@@ -27112,8 +27110,9 @@ SOLID_ANGLE_UNIT()
 #24404=PRODUCT_RELATED_PRODUCT_CATEGORY('lower_insert_inconel3',
 'lower_insert_inconel3',(#24408));
 #24405=APPLICATION_PROTOCOL_DEFINITION('international standard',
-'ap242_managed_model_based_3d_engineering',2011,#24406);
-#24406=APPLICATION_CONTEXT('Managed model based 3d engineering');
+'automotive_design',2009,#24406);
+#24406=APPLICATION_CONTEXT(
+'Core Data for Automotive Mechanical Design Process');
 #24407=PRODUCT_CONTEXT('part definition',#24406,'mechanical');
 #24408=PRODUCT('2026-11-18-04-07-31-448','lower_insert_inconel3',$,(#24407));
 #24409=PRESENTATION_STYLE_ASSIGNMENT((#24410));
