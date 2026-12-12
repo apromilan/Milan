@@ -6,14 +6,32 @@
 
    LOOP #  1
 
-   Depth of loop is 3
+   Depth of loop is 9
 
-Feature number 12 (COMPONENT, id = 409) 
-  in model FRED-006_1102-400 refers to:
+Feature number 83 (SKETCH_20, id = 21097) 
+  in model FRONT_UPRIGHT_TITANIUM_2 refers to:
 
-Feature number 10 (COMPONENT, id = 99) 
-  in model ASKUBAL_KA_5_DNRBF0_0 refers to:
+Feature number 14 (EXTRUDE_2, id = 619) 
+  in model FRED-006_1106-102 must follow after:
 
-Feature number 12 (COMPONENT, id = 409) 
-  in model FRED-006_1102-400 - circle closed.
+Feature number 12 (EXTRUDE_1, id = 474) 
+  in model FRED-006_1106-102 refers to:
+
+Feature number 10 (EXTERN COPY GEOM, id = 395) 
+  in model FRED-006_1106-102 must follow after:
+
+Feature number 9 (EXTERN COPY GEOM, id = 349) 
+  in model FRED-006_1106-102 refers to:
+
+Feature number 210 (EXTRUDE_56, id = 34229) 
+  in model FRONT_UPRIGHT_TITANIUM_2 must follow after:
+
+Feature number 110 (SKETCH_30, id = 24984) 
+  in model FRONT_UPRIGHT_TITANIUM_2 refers to:
+
+Feature number 86 (EXTRUDE_21, id = 21165) 
+  in model FRONT_UPRIGHT_TITANIUM_2 must follow after:
+
+Feature number 83 (SKETCH_20, id = 21097) 
+  in model FRONT_UPRIGHT_TITANIUM_2 - circle closed.
 
