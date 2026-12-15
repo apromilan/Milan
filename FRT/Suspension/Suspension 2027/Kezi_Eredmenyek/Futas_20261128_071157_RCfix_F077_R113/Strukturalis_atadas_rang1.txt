@@ -1,0 +1,38 @@
+STRUKTURÁLIS ÁTADÁSI ADATLAP - 1. rang (futás: 20261128_071157)
+========================================================================
+Roll center (statikus): első = 77.0 mm, hátsó = 112.8 mm  [fix]
+Főrugók: első 300 lbs/in, hátsó 350 lbs/in
+Dőlésgradiens: 0.226 deg/g | jacking: 5.59 mm | geometriai terhelésátadás: 37.6 %
+
+--- Első tengely ---
+  Stabilizátor típus: roll (ARB)
+  MR_stab(x) [kerékút / droplink-út; x: kerékút mm]: MR_stab(x) = 1.8330 -0.00560*x   [2. fokú illesztés a megadott görbére, max. eltérés 0.0000]
+  MR_stab statikus (x=0): 1.833
+  MR_stab min (teljes kerékút): 1.665
+  MR_stab max (teljes kerékút): 1.979
+  CÉL K_droplink (modell-definíció) [N/mm]: 80.78
+  Droplinkenkénti ekvivalens merevség [N/mm]: 40.39
+  Egy droplinken mérve, a másik vég rögzítve [N/mm]: 20.2
+  Stab. hozzájárulása a tengely roll-merevségéhez (x=0) [Nm/deg]: 151.1
+  Rugók roll-merevsége a tengelyen (x=0) [Nm/deg]: 660.2
+  Tengely össz. roll-merevség (x=0) [Nm/deg]: 811.3
+  Stab. heave-merevsége a kerekeknél (x=0) [N/mm]: 0
+  Rugók heave-merevsége a kerekeknél (x=0) [N/mm]: 105.1
+  Megjegyzés (mérési konvenció, a modell képletéből levezetve): A modell: K_roll_ARB = K/MR^2 * T^2/4. K a két droplink ekvivalens merevségének összege; roll (ellentétes) mozgásnál droplinkenként K/2; ideális torziós rúd + merev karok esetén egy droplinken mérve, a másik véget rögzítve K/4. MR = kerékút / droplink-út. Ellenőrzés: a roll-merevség [Nm/deg] konvenciófüggetlen.
+
+--- Hátsó tengely ---
+  Stabilizátor típus: roll (ARB)
+  MR_stab(x) [kerékút / droplink-út; x: kerékút mm]: MR_stab(x) = 1.6330 -0.00560*x   [2. fokú illesztés a megadott görbére, max. eltérés 0.0000]
+  MR_stab statikus (x=0): 1.633
+  MR_stab min (teljes kerékút): 1.465
+  MR_stab max (teljes kerékút): 1.779
+  CÉL K_droplink (modell-definíció) [N/mm]: 107.5
+  Droplinkenkénti ekvivalens merevség [N/mm]: 53.75
+  Egy droplinken mérve, a másik vég rögzítve [N/mm]: 26.87
+  Stab. hozzájárulása a tengely roll-merevségéhez (x=0) [Nm/deg]: 253.3
+  Rugók roll-merevsége a tengelyen (x=0) [Nm/deg]: 770.3
+  Tengely össz. roll-merevség (x=0) [Nm/deg]: 1024
+  Stab. heave-merevsége a kerekeknél (x=0) [N/mm]: 0
+  Rugók heave-merevsége a kerekeknél (x=0) [N/mm]: 122.6
+  Megjegyzés (mérési konvenció, a modell képletéből levezetve): A modell: K_roll_ARB = K/MR^2 * T^2/4. K a két droplink ekvivalens merevségének összege; roll (ellentétes) mozgásnál droplinkenként K/2; ideális torziós rúd + merev karok esetén egy droplinken mérve, a másik véget rögzítve K/4. MR = kerékút / droplink-út. Ellenőrzés: a roll-merevség [Nm/deg] konvenciófüggetlen.
+

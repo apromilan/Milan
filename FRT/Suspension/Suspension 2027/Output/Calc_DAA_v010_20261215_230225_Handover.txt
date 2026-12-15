@@ -1,0 +1,38 @@
+STRUKTURÁLIS ÁTADÁSI ADATLAP - 1. rang (futás: 20261215_230225)
+========================================================================
+Roll center (statikus): első = 77.0 mm, hátsó = 112.8 mm
+Főrugók: első 200 lbs/in, hátsó 225 lbs/in
+Dőlésgradiens: 0.281 deg/g | jacking: 7.51 mm | geo átadás: 35.7 %
+
+--- Első tengely ---
+  Stabilizátor típus: roll (ARB)
+  MR_stab(x): MR_stab(x) = 2.0330 -0.00560*x [max eltérés 0.0000]
+  MR_stab (x=0): 2.033
+  MR_stab min: 1.865
+  MR_stab max: 2.179
+  CÉL K_droplink [N/mm]: 130.8
+  Droplinkenkénti [N/mm]: 65.39
+  1 droplink (másik fix) [N/mm]: 32.7
+  Stab roll [Nm/deg]: 198.8
+  Rugó roll [Nm/deg]: 440.1
+  Össz roll [Nm/deg]: 639
+  Stab heave [N/mm]: 0
+  Rugó heave [N/mm]: 70.05
+  Megjegyzés: K_roll_ARB = K/MR^2 * T^2/4; roll: K/2 per droplink, 1 droplink fix: K/4.
+
+--- Hátsó tengely ---
+  Stabilizátor típus: roll (ARB)
+  MR_stab(x): MR_stab(x) = 1.4330 -0.00560*x [max eltérés 0.0000]
+  MR_stab (x=0): 1.433
+  MR_stab min: 1.265
+  MR_stab max: 1.579
+  CÉL K_droplink [N/mm]: 107.5
+  Droplinkenkénti [N/mm]: 53.75
+  1 droplink (másik fix) [N/mm]: 26.87
+  Stab roll [Nm/deg]: 328.9
+  Rugó roll [Nm/deg]: 495.2
+  Össz roll [Nm/deg]: 824.1
+  Stab heave [N/mm]: 0
+  Rugó heave [N/mm]: 78.81
+  Megjegyzés: K_roll_ARB = K/MR^2 * T^2/4; roll: K/2 per droplink, 1 droplink fix: K/4.
+

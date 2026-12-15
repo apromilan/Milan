@@ -1,0 +1,194 @@
+function u = opt_math_utils()
+%OPT_MATH_UTILS Kozos geometriai es kinematikai segedfuggvenyek.
+
+    u.rodrigues       = @rodrigues;
+    u.kabsch          = @kabsch_rot;
+    u.mirror_y        = @mirror_y;
+    u.circle_angle    = @solve_circle_angle;
+    u.anti_pitch      = @calc_anti_pitch;
+    u.rc_2d           = @calc_rc_2d;
+    u.seg_dist        = @segment_distance;
+    u.seg_cyl_dist    = @segment_cylinder_distance;
+    u.seg_rim_dist    = @segment_rim_distance;
+    u.should_stop     = @should_stop_opt;
+end
+
+function v_rot = rodrigues(v, axis, theta)
+    k = axis(:)' / max(norm(axis), 1e-12);
+    v = v(:)';
+    v_rot = v * cos(theta) + cross(k, v) * sin(theta) + k * dot(k, v) * (1 - cos(theta));
+end
+
+function R = kabsch_rot(A_pts, B_pts)
+    muA = mean(A_pts, 1);
+    muB = mean(B_pts, 1);
+    [U, ~, V] = svd((B_pts - muB)' * (A_pts - muA));
+    R = U * V';
+    if det(R) < 0
+        U(:, 3) = -U(:, 3);
+        R = U * V';
+    end
+end
+
+function p = mirror_y(p)
+    p(2) = -p(2);
+end
+
+function th = solve_circle_angle(P0, C, axis, Q, L_tgt, th0)
+    a = axis(:)' / max(norm(axis), 1e-12);
+    r = P0(:)' - C(:)';
+    r_par = dot(r, a) * a;
+    r_perp = r - r_par;
+    v = cross(a, r_perp);
+    d = Q(:)' - C(:)' - r_par;
+    A = 2 * dot(d, r_perp);
+    B = 2 * dot(d, v);
+    K = dot(d, d) + dot(r_perp, r_perp) - L_tgt^2;
+    R = hypot(A, B);
+    if R < 1e-12
+        th = th0;
+        return;
+    end
+    c = max(-1, min(1, K / R));
+    phi = atan2(B, A);
+    dc = acos(c);
+    cands = [phi + dc, phi - dc];
+    diffs = abs(atan2(sin(cands - th0), cos(cands - th0)));
+    [~, idx] = min(diffs);
+    th = atan2(sin(cands(idx)), cos(cands(idx)));
+end
+
+function [anti_pct, phi_deg] = calc_anti_pitch(side_ic, cp, heave, settings)
+    dx = side_ic(1) - cp(1);
+    dz = side_ic(3) - cp(3);
+    if abs(dx) > 1.0 && norm(side_ic) < 1e5
+        if strcmpi(settings.AntiPitchMode, 'squat')
+            tan_phi = dz / dx;
+        else
+            tan_phi = dz / (-dx);
+        end
+        phi_deg = rad2deg(atan(tan_phi));
+    else
+        tan_phi = 0;
+        phi_deg = 0;
+    end
+    h_cg = settings.CGHeight - heave;
+    if h_cg > 1.0
+        anti_pct = (settings.Wheelbase * tan_phi * (settings.AntiPitchPercent / 100) / h_cg) * 100;
+    else
+        anti_pct = 0;
+    end
+end
+
+function RC = calc_rc_2d(mL, cpL, mR, cpR)
+    denom = mL - mR;
+    if abs(denom) > 1e-9
+        y = (mL * cpL(2) - mR * cpR(2) - cpL(3) + cpR(3)) / denom;
+        z = cpL(3) + mL * (y - cpL(2));
+        RC = [0.5 * (cpL(1) + cpR(1)), y, z];
+    else
+        RC = [0.5 * (cpL(1) + cpR(1)), 0, 0];
+    end
+end
+
+function d = segment_distance(A1, A2, B1, B2)
+    u = A2 - A1; v = B2 - B1; w = A1 - B1;
+    a = dot(u, u); b = dot(u, v); c = dot(v, v);
+    d0 = dot(u, w); e = dot(v, w);
+    D = a * c - b * b;
+    sc = 0; sN = 0; sD = D;
+    tc = 0; tN = 0; tD = D;
+    if D < 1e-12
+        sN = 0; sD = 1; tN = e; tD = c;
+    else
+        sN = b * e - c * d0;
+        tN = a * e - b * d0;
+        if sN < 0
+            sN = 0; tN = e; tD = c;
+        elseif sN > sD
+            sN = sD; tN = e + b; tD = c;
+        end
+    end
+    if tN < 0
+        tN = 0;
+        if -d0 < 0, sN = 0;
+        elseif -d0 > a, sN = sD;
+        else, sN = -d0; sD = a; end
+    elseif tN > tD
+        tN = tD;
+        if (-d0 + b) < 0, sN = 0;
+        elseif (-d0 + b) > a, sN = sD;
+        else, sN = -d0 + b; sD = a; end
+    end
+    if abs(sN) >= 1e-12, sc = sN / sD; end
+    if abs(tN) >= 1e-12, tc = tN / tD; end
+    dP = w + sc * u - tc * v;
+    d = norm(dP);
+end
+
+function d = segment_cylinder_distance(P1, P2, C_mid, R_cyl, L_cyl)
+    n_s = 15;
+    t = linspace(0, 1, n_s)';
+    pts = P1(:)' + t * (P2(:)' - P1(:)');
+    y_half = L_cyl / 2;
+    d_min = inf;
+    for k = 1:n_s
+        p = pts(k, :);
+        r_xz = hypot(p(1) - C_mid(1), p(3) - C_mid(3));
+        dy = abs(p(2) - C_mid(2));
+        dr = max(0, r_xz - R_cyl);
+        dz = max(0, dy - y_half);
+        if dr > 0 && dz > 0
+            dk = hypot(dr, dz);
+        elseif dr > 0
+            dk = dr;
+        elseif dz > 0
+            dk = dz;
+        else
+            dk = -min(R_cyl - r_xz, y_half - dy);
+        end
+        if dk < d_min, d_min = dk; end
+    end
+    d = d_min;
+end
+
+function d = segment_rim_distance(P1, P2, WC, R_in, R_out, W_rim, y_off)
+    n_s = 15;
+    t = linspace(0, 1, n_s)';
+    pts = P1(:)' + t * (P2(:)' - P1(:)');
+    y_c = WC(2) + y_off;
+    y_half = W_rim / 2;
+    d_min = inf;
+    for k = 1:n_s
+        p = pts(k, :);
+        r_xz = hypot(p(1) - WC(1), p(3) - WC(3));
+        dy = abs(p(2) - y_c);
+        dr = 0;
+        if r_xz < R_in, dr = R_in - r_xz;
+        elseif r_xz > R_out, dr = r_xz - R_out; end
+        dz = max(0, dy - y_half);
+        if dr > 0 && dz > 0
+            dk = hypot(dr, dz);
+        elseif dr > 0
+            dk = dr;
+        elseif dz > 0
+            dk = dz;
+        else
+            dk = -min([r_xz - R_in, R_out - r_xz, y_half - dy]);
+        end
+        if dk < d_min, d_min = dk; end
+    end
+    d = d_min;
+end
+
+function stop = should_stop_opt(~, ~, ~)
+    stop = false;
+    if exist('stop_opt.txt', 'file') == 2
+        stop = true;
+        return;
+    end
+    fig = getappdata(0, 'OPT_STOP_FLAG');
+    if ~isempty(fig) && islogical(fig) && fig
+        stop = true;
+    end
+end

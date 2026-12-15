@@ -1,0 +1,38 @@
+STRUKTURÁLIS ÁTADÁSI ADATLAP - 1. rang (futás: 20261215_224158)
+========================================================================
+Roll center (statikus): első = 100.0 mm, hátsó = 120.0 mm
+Főrugók: első 400 lbs/in, hátsó 400 lbs/in
+Dőlésgradiens: 0.271 deg/g | jacking: 5.07 mm | geo átadás: 40.5 %
+
+--- Első tengely ---
+  Stabilizátor típus: heave (Z-bar)
+  MR_stab(x): MR_stab(x) = 1.1821 -0.01607*x
+  MR_stab (x=0): 1.182
+  MR_stab min: 0.7
+  MR_stab max: 1.6
+  CÉL K_droplink [N/mm]: 65.45
+  Droplinkenkénti [N/mm]: 32.73
+  1 droplink (másik fix) [N/mm]: n/a
+  Stab roll [Nm/deg]: 0
+  Rugó roll [Nm/deg]: 682.4
+  Össz roll [Nm/deg]: 682.4
+  Stab heave [N/mm]: 46.84
+  Rugó heave [N/mm]: 108.6
+  Megjegyzés: Heave stab: K/MR^2 tengelyszinten, droplinkenként K/2.
+
+--- Hátsó tengely ---
+  Stabilizátor típus: heave (Z-bar)
+  MR_stab(x): MR_stab(x) = 1.2714 +0.00256*x
+  MR_stab (x=0): 1.271
+  MR_stab min: 1.205
+  MR_stab max: 1.348
+  CÉL K_droplink [N/mm]: 118.3
+  Droplinkenkénti [N/mm]: 59.16
+  1 droplink (másik fix) [N/mm]: n/a
+  Stab roll [Nm/deg]: 0
+  Rugó roll [Nm/deg]: 707.2
+  Össz roll [Nm/deg]: 707.2
+  Stab heave [N/mm]: 73.19
+  Rugó heave [N/mm]: 112.5
+  Megjegyzés: Heave stab: K/MR^2 tengelyszinten, droplinkenként K/2.
+

@@ -1,0 +1,94 @@
+Futás-mappa: Kezi_Eredmenyek\Futas_20261127_151939_RCfix_F077_R113
+RC mód: fix (első 77.0 mm, hátsó 112.8 mm)
+=========================================================================
+  KANYARODÁSI KASZTNIDŐLÉS ÉS ÁTTERHELŐDÉS LEFOLYÁS (a_lat = 2.00 G)
+=========================================================================
+Beállítás: főrugó első = 200 | hátsó = 225 lbs/in | stabilizátor: roll-roll (első: roll | hátsó: roll)
+Stabilizátor merevségek: K_ARB első/hátsó = 80783 / 107498 N/m | K_HEAVE első/hátsó = 0 / 0 N/m
+Jacking hatás: COG emelkedés = 7.57 mm | Dinamikus CoG (rugózott) = 294.4 mm | F_jack első/hátsó = 338 / 489 N
+Első RC:  77.0 mm | Hátsó RC: 112.8 mm | Roll Axis dőlés: -1.33 deg
+Dinamikus RC (45 km/h, 2.0g, DYN_HEIGHT = true): első = 81.5 mm | hátsó = 117.6 mm | CoG elmozdulás = +4.4 mm (aero berugózás: 3.3 / 3.0 mm)
+Kiszámított egyensúlyi dőlésszög (Steady-State Roll Angle): első = 0.476 deg | hátsó = 0.456 deg | dőlésgradiens = 0.238 deg/g
+Váz torziós merevség: 3500 Nm/deg | váz elcsavarodás: 0.0195 deg | váz torziós nyomaték (első->hátsó): 68.2 Nm
+Dőlőnyomaték tengelyenként (váz nélkül): első = 444.3 Nm | hátsó = 368.8 Nm
+Dőlőnyomaték tengelyenként (váz torzióval): első = 376.1 Nm | hátsó = 438.0 Nm
+Statikus heave merevség (tengely): Első = 70.1 N/mm | Hátsó = 78.8 N/mm
+Kiszámított statikus Rugózási Frekvenciák: Első = 4.08 Hz | Hátsó = 4.33 Hz
+Magic Number az egyensúlyi pontban: 45.16 % | tényleges nyomatékmegoszlás (váz torzióval): 46.20 %
+Total Load Transfer Distribution (TLTD) az egyensúlyi pontban: 44.48 % | geometriai (azonnali) átadás: 37.8 %
+Roll Frekvencia az egyensúlyi pontban: 15.46 Hz
+Ellenőrzés (ábra-rács vs. zárt alak): egyensúlyi dőlés 0.4760 vs. 0.4756 deg | MN 45.16 vs. 45.16 %
+=========================================================================
+
+=========================================================================
+  ROLL DINAMIKA, REAKTIVITÁS (szlalom: 45 km/h, 8.0 m bójatáv -> 0.781 Hz)
+=========================================================================
+Roll zeta: cél-xi alapján 1.373 | a beállított click-ekkel 1.513
+Fáziskésés szlalom frekvencián: cél-xi alapján 4.91 deg | a beállított click-ekkel 5.40 deg (amplitúdó: 0.993)
+Hasmagasság 120 km/h-nál: első = 12.0 mm | hátsó = 13.6 mm (aero berugózás: 22.0 / 20.4 mm, min. megengedett: 5.0 mm)
+Damper út a teljes kerékúton: első = 55.6 mm | hátsó = 55.8 mm (löket: 50 mm) | statikus damperhossz*: 172.9 / 173.4 mm
+Click-ek [LSR LSC HSR HSC]: első = [4  4  3  3] | hátsó = [4  4  3  3]
+  xi első  = [0.72 0.87 0.53 0.61] (cél [0.70 0.70 0.45 0.45])
+  xi hátsó = [0.68 0.82 0.50 0.57] (cél [0.70 0.70 0.45 0.45])
+  A_RMS többlet az optimumhoz képest (átlag): első = 0.5 % | hátsó = 0.5 %
+  Optimalizáló-logika szerint javasolt click: első = [4  4  4  4] | hátsó = [4  4  4  4]
+MR függvények (2. fokú illesztés a megadott görbékre; x = kerékút [mm], + = berugózás):
+  MR_F(x) = 1.0000 -0.00333*x   [2. fokú illesztés a megadott görbére, max. eltérés 0.0000]
+  MR_R(x) = 1.0000 -0.00167*x   [2. fokú illesztés a megadott görbére, max. eltérés 0.0000]
+  MR_ARB_F(x) = 1.2330 -0.00560*x   [2. fokú illesztés a megadott görbére, max. eltérés 0.0000]
+  MR_ARB_R(x) = 1.2330 -0.00560*x   [2. fokú illesztés a megadott görbére, max. eltérés 0.0000]
+=========================================================================
+  KORLÁT-ELLENŐRZÉS (célfüggvény J = 9.4518; kisebb a jobb)
+=========================================================================
+  SÉRTI: egyensúlyi dőlés < min     (skálázott sértés: 0.0815)
+  SÉRTI: damper löket (első)        (skálázott sértés: 0.1125)
+  SÉRTI: damper löket (hátsó)       (skálázott sértés: 0.1163)
+  SÉRTI: geometriai átadás          (skálázott sértés: 0.0543)
+Megfelel (az összes korlát teljesül): NEM  (legnagyobb skálázott sértés: 0.1163)
+=========================================================================
+
+Eredmények (Excel): Kezi_Eredmenyek\Futas_20261127_151939_RCfix_F077_R113\Optimalis_beallitasok_20261127_151939.xlsx
+MR-fájl (baszogep formátum, nevezd át Célgörbe_MotionRatios.xlsx-re) és strukturális adatlap: Kezi_Eredmenyek\Futas_20261127_151939_RCfix_F077_R113
+
+AERO (CLA = 5.00 m^2, első arány = 50 %): 120 km/h-nál leszorítóerő = 3333 N
+Hasmagasság: statikus első = 34.0 mm | hátsó = 34.0 mm  ->  120 km/h-nál első = 12.0 mm (-22.0) | hátsó = 13.6 mm (-20.4)
+=========================================================================
+  CSILLAPÍTÁS AZ EGYENSÚLYI DŐLÉSNÉL (phi_F = 0.476 deg)
+=========================================================================
+Beállított clickek [LSR LSC HSR HSC]: Első = [4  4  3  3] | Hátsó = [4  4  3  3]
+Ride frekvencia: Első = 4.09 Hz | Hátsó = 4.33 Hz | Roll frekvencia = 15.46 Hz
+Rezsim | xi Első (cél) | xi Hátsó (cél)
+LSR    |   0.72 (0.70)  |   0.68 (0.70)
+LSC    |   0.87 (0.70)  |   0.82 (0.70)
+HSR    |   0.53 (0.45)  |   0.50 (0.45)
+HSC    |   0.61 (0.45)  |   0.57 (0.45)
+Heave csillapítás LS: Első = 4342 | Hátsó = 4339 N*s/m   ||   HS: Első = 3120 | Hátsó = 3118 N*s/m
+Roll csillapítás LS: össz = 3125 Nm*s/rad (zeta = 1.514)   ||   HS: össz = 2245 Nm*s/rad (zeta = 1.088)
+=========================================================================
+
+{Operation terminated by user during matlab.graphics.chart.decoration.ConstantLine
+
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('matlab.graphics.internal.xyzline', 'C:\Program Files\MATLAB\R2026a\toolbox\matlab\graphics\graphics\specgraph\+matlab\+graphics\+internal\xyzline.m', 103)" style="font-weight:bold">matlab.graphics.internal.xyzline</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026a\toolbox\matlab\graphics\graphics\specgraph\+matlab\+graphics\+internal\xyzline.m',103,0)">line 103</a>)
+            hcl(i) = matlab.graphics.chart.decoration.ConstantLine('Parent', parentAxes, 'InterceptAxis', axis, 'Value', val(i), tempArgs{:});
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('xline', 'C:\Program Files\MATLAB\R2026a\toolbox\matlab\graphics\graphics\specgraph\xline.m', 7)" style="font-weight:bold">xline</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026a\toolbox\matlab\graphics\graphics\specgraph\xline.m',7,0)">line 7</a>)
+    h = matlab.graphics.internal.xyzline('x', args);
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('SpringDamper_Calc', 'C:\Users\Milán\Desktop\FRT\GitHub\Mechanical-codes\Suspension 2027\SpringDamper_Calc.m', 856)" style="font-weight:bold">SpringDamper_Calc</a> (<a href="matlab: opentoline('C:\Users\Milán\Desktop\FRT\GitHub\Mechanical-codes\Suspension 2027\SpringDamper_Calc.m',856,0)">line 856</a>)
+xline(phi_eq_deg, 'k:', 'LineWidth', 1.5, 'HandleVisibility', 'off');
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+SpringDamper_Calc
+========================================================
+ KANYARODÁSI KASZTNIDŐLÉS ÉS ÁTTERHELŐDÉS MODELL (KÉZI)
+ - 4 db Motion Ratio görbe megadása GUI / Excel alapján:
+   1. Első Főrugó MR(x)
+   2. Hátsó Főrugó MR(x)
+   3. Első ARB MR(x)
+   4. Hátsó ARB MR(x)
+ - Az optimalizáló összes számítása + Excel kimenet egy kézi beállításra
+========================================================
+Célgörbék betöltése Excelből: Célgörbe_MotionRatios_LIN.xlsx
+Grafikus célgörbe szerkesztő indítása mind a 4 Motion Ratio-ra...
+A görbék nem változtak, nem készült új mentés.
