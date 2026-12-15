@@ -1,6 +1,0 @@
-ROLL CENTER ÖSSZEFOGLALÓ - futás: 20261208_231555
-RC mód: fix (kézi)
-RC (h_RC_F / h_RC_R): első 77.0 mm, hátsó 112.8 mm
-
-Rang  RC_F [mm]  RC_R [mm]  Jacking [mm]  Jack alap-RC    Geo átadás %  Késés [°] 
-1     77.0       112.8      7.57          7.57            37.8          6.49      
