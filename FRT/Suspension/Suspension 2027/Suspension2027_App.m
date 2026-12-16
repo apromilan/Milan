@@ -104,8 +104,8 @@ classdef Suspension2027_App < matlab.apps.AppBase
 
             % --- KOMPAKT FELSO VEZERLOSAV ---
             pnl_top = uipanel(gl_root); pnl_top.Layout.Row = 1;
-            gl_top = uigridlayout(pnl_top, [1, 8]);
-            gl_top.ColumnWidth = {55, 105, 75, 165, 210, 85, '1x', 130};
+            gl_top = uigridlayout(pnl_top, [1, 9]);
+            gl_top.ColumnWidth = {55, 105, 75, 155, 200, 80, '1x', 145, 125};
             gl_top.Padding = [8 6 8 6]; gl_top.ColumnSpacing = 8;
 
             uilabel(gl_top, 'Text', 'Típus:', 'FontWeight', 'bold', 'FontSize', 12, 'HorizontalAlignment', 'right');
@@ -124,6 +124,11 @@ classdef Suspension2027_App < matlab.apps.AppBase
 
             app.lbl_status = uilabel(gl_top, 'Text', '1. Bemenetek -> 2. Koncepció -> 3. Teljes Analízis -> 4. Optimalizáló', ...
                 'FontSize', 11, 'FontWeight', 'bold', 'FontColor', [0.15 0.35 0.55]);
+
+            uibutton(gl_top, 'push', 'Text', '? ARB & ANSYS Súgó', ...
+                'FontSize', 11, 'FontWeight', 'bold', 'BackgroundColor', [0.18 0.44 0.72], 'FontColor', 'w', ...
+                'Tooltip', 'ARB merevség definíciók (K_ARB, K_droplink, K_1fix) és ANSYS tervezési menet', ...
+                'ButtonPushedFcn', @(~, ~) sd_arb_help_dialog(strcmp(app.sw_dark.Value, 'Be')));
 
             gl_dk = uigridlayout(gl_top, [1, 2]); gl_dk.ColumnWidth = {48, 72}; gl_dk.Padding = [0 0 0 0];
             uilabel(gl_dk, 'Text', 'Dark:', 'FontSize', 11, 'FontWeight', 'bold', 'HorizontalAlignment', 'right');

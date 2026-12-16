@@ -100,15 +100,22 @@ function c = lower_c(v, vmin)
 end
 
 function [r, Q] = roll_state(phF, S0)
+    xaF = 0; xaR = 0;
+    if isfield(S0, 'xaF'), xaF = S0.xaF; end
+    if isfield(S0, 'xaR'), xaR = S0.xaR; end
+
     xF  = (S0.T_F / 2) * sin(phF);
-    KwF = 0.5 * S0.kF * (1 / mrv(S0.fSpF, xF)^2 + 1 / mrv(S0.fSpF, -xF)^2);
-    KrF = KwF * (S0.T_F^2 / 2) + S0.KarbF * S0.arbF / mrv(S0.fAbF, xF)^2;
+    KwF = 0.5 * S0.kF * (1 / mrv(S0.fSpF, xaF + xF)^2 + 1 / mrv(S0.fSpF, xaF - xF)^2);
+    % ARB ket oldala sorba van kotve: d_s_rel = s(xa+x) - s(xa-x), szimmetrikus bal+jobb atlag
+    invMR_arbF = 0.5 * (1 / mrv(S0.fAbF, xaF + xF) + 1 / mrv(S0.fAbF, xaF - xF));
+    KrF = KwF * (S0.T_F^2 / 2) + S0.KarbF * S0.arbF * invMR_arbF^2;
     MFr = KrF * phF;
     Tch = S0.M_roll_F_in - MFr;
     phR = phF - Tch / S0.Kch;
     xR  = (S0.T_R / 2) * sin(phR);
-    KwR = 0.5 * S0.kR * (1 / mrv(S0.fSpR, xR)^2 + 1 / mrv(S0.fSpR, -xR)^2);
-    KrR = KwR * (S0.T_R^2 / 2) + S0.KarbR * S0.arbR / mrv(S0.fAbR, xR)^2;
+    KwR = 0.5 * S0.kR * (1 / mrv(S0.fSpR, xaR + xR)^2 + 1 / mrv(S0.fSpR, xaR - xR)^2);
+    invMR_arbR = 0.5 * (1 / mrv(S0.fAbR, xaR + xR) + 1 / mrv(S0.fAbR, xaR - xR));
+    KrR = KwR * (S0.T_R^2 / 2) + S0.KarbR * S0.arbR * invMR_arbR^2;
     MRr = KrR * phR;
     r = MFr + MRr - S0.M_roll;
     if nargout > 1
@@ -167,6 +174,7 @@ function M = model_mech(S, P)
     S0.kF = S.kF * vt; S0.kR = S.kR * vt;
     S0.fSpF = S.fSpF; S0.fSpR = S.fSpR; S0.fAbF = S.fAbF; S0.fAbR = S.fAbR;
     S0.KarbF = S.KarbF; S0.KarbR = S.KarbR;
+    S0.xaF = xaF; S0.xaR = xaR;
     S0.T_F = P.T_F; S0.T_R = P.T_R; S0.Kch = P.K_chassis;
     if P.ARB_ROLL_T2_4, S0.arbF = P.T_F^2 / 4; S0.arbR = P.T_R^2 / 4; else, S0.arbF = 1; S0.arbR = 1; end
 
@@ -552,7 +560,7 @@ function [hdr, rows] = handover_table(k, S, P, O)
                 Kdl = K / 1000;
                 if P.ARB_ROLL_T2_4
                     Kper = K / 2 / 1000; Kone = K / 4 / 1000;
-                    note = 'K_roll_ARB = K/MR^2 * T^2/4; roll: K/2 per droplink, 1 droplink fix: K/4.';
+                    note = 'ANSYS (blade-veg tangencialis!): antiszim. (+F/-F): K/2, 1 oldal fix: K/4. Ha CAD MR valtozik: K_uj = K*(MR_uj/MR)^2.';
                 else
                     Kper = 'n/a'; Kone = 'n/a';
                     note = 'ARB_ROLL_T2_4 = false.';
@@ -560,8 +568,8 @@ function [hdr, rows] = handover_table(k, S, P, O)
             else
                 K = Khv;
                 heaveStab = K / MRa0^2;
-                Kdl = K / 1000; Kper = K / 2 / 1000; Kone = 'n/a';
-                note = 'Heave stab: K/MR^2 tengelyszinten, droplinkenként K/2.';
+                Kdl = K / 1000; Kper = K / 2 / 1000; Kone = K / 4 / 1000;
+                note = 'Heave (Z-bar) ANSYS (blade-veg tangencialis!): +F/+F szimmetrikus: K/2, 1 oldal fix: K/4.';
             end
         end
         rollTot = Kspring_roll + rollStab;

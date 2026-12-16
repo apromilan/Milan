@@ -92,6 +92,7 @@ function res = kt_daa_axle(cfg)
         L.arb_angle = arb_phi_L; R.arb_angle = arb_phi_R;
         L.arb_blade = reshape(arb_hist(:, :, :, 2, :) - arb_hist(:, :, :, 3, :), nW, nS, nR, 3);
         R.arb_blade = reshape(arb_hist(:, :, :, 5, :) - arb_hist(:, :, :, 6, :), nW, nS, nR, 3);
+        L.arb_axis  = arb.axis_dir; R.arb_axis = arb.axis_dir;
     end
 
     RC = zeros(nW, nS, nR, 3);

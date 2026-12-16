@@ -1,0 +1,38 @@
+STRUKTURÁLIS ÁTADÁSI ADATLAP - 1. rang (futás: 20261216_080402)
+========================================================================
+Roll center (statikus): első = 40.0 mm, hátsó = 60.0 mm
+Főrugók: első 200 lbs/in, hátsó 225 lbs/in
+Dőlésgradiens: 0.344 deg/g | jacking: 3.83 mm | geo átadás: 19.8 %
+
+--- Első tengely ---
+  Stabilizátor típus: roll (ARB)
+  MR_stab(x): MR_stab(x) = 1.6330 -0.00560*x [max eltérés 0.0000]
+  MR_stab (x=0): 1.633
+  MR_stab min: 1.482
+  MR_stab max: 1.773
+  CÉL K_droplink [N/mm]: 80.78
+  Droplinkenkénti [N/mm]: 40.39
+  1 droplink (másik fix) [N/mm]: 20.2
+  Stab roll [Nm/deg]: 190.3
+  Rugó roll [Nm/deg]: 440.1
+  Össz roll [Nm/deg]: 630.5
+  Stab heave [N/mm]: 0
+  Rugó heave [N/mm]: 70.05
+  Megjegyzés: ANSYS (blade-veg tangencialis!): antiszim. (+F/-F): K/2, 1 oldal fix: K/4. Ha CAD MR valtozik: K_uj = K*(MR_uj/MR)^2.
+
+--- Hátsó tengely ---
+  Stabilizátor típus: roll (ARB)
+  MR_stab(x): MR_stab(x) = 1.4330 -0.00560*x [max eltérés 0.0000]
+  MR_stab (x=0): 1.433
+  MR_stab min: 1.282
+  MR_stab max: 1.573
+  CÉL K_droplink [N/mm]: 107.5
+  Droplinkenkénti [N/mm]: 53.75
+  1 droplink (másik fix) [N/mm]: 26.87
+  Stab roll [Nm/deg]: 328.9
+  Rugó roll [Nm/deg]: 495.2
+  Össz roll [Nm/deg]: 824.1
+  Stab heave [N/mm]: 0
+  Rugó heave [N/mm]: 78.81
+  Megjegyzés: ANSYS (blade-veg tangencialis!): antiszim. (+F/-F): K/2, 1 oldal fix: K/4. Ha CAD MR valtozik: K_uj = K*(MR_uj/MR)^2.
+

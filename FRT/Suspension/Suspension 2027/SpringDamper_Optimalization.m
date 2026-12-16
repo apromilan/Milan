@@ -136,13 +136,15 @@ O.MR_ORDER_LIST = [1];
 % --- Változók határai --------------------------------------------------------
 % MR(x) = m0 + m1*x + m2*x^2,  x [mm] (+ = berugózás)
 O.MR_M0_SPRING = [0.80 1.50];
+% ARB: MR_M0_ARB középértéke fix referencia (K_ARB / MR_ARB^2 redundancia ellen); roll ARB-nél lapos MR.
+% ANSYS (blade-vég tangenciális): K_dl = K_ARB/2, K_1fix = K_ARB/4; részletek: sd_arb_help_dialog().
 O.MR_M0_ARB    = [1.00 3.0];
 O.MR_M1_RANGE  = [-0.112 0.112];      % [1/mm]
 O.MR_M2_RANGE  = [-4e-2  4e-2];       % [1/mm^2]
 O.MR_MIN = 0.70;                      % MR a teljes kerékúton ebben a sávban maradjon
 O.MR_MAX = 1.60;
-O.K_ARB_MAX   = 200000;                % [N/m] droplinkre vett ARB merevség felső határa
-O.K_HEAVE_MAX = 200000;                % [N/m] droplinkre vett heave stab. merevség felső határa
+O.K_ARB_MAX   = 200000;                % [N/m] ARB össz tangenciális merevség felső határa (= 2*K_dl = 4*K_1fix)
+O.K_HEAVE_MAX = 200000;                % [N/m] Heave (Z-bar) össz tangenciális merevség felső határa
 O.K_MIN_FRAC  = 0.005;                % ennél kisebb stabilizátor merevség = "nincs stabilizátor"
 
 % --- Célfüggvény súlyok ------------------------------------------------------
@@ -565,12 +567,14 @@ function [lb, ub, free, pfix] = build_bounds(cs, O, P)
     free = false(1, 18);
     free([1 2 4 5]) = true;
     if cs.order == 2, free([3 6]) = true; end
-    if cs.modeF > 0, free([7 8])   = true; if cs.order == 2, free(9)  = true; end, end
-    if cs.modeR > 0, free([10 11]) = true; if cs.order == 2, free(12) = true; end, end
+    if cs.modeF == 2, free(8)  = true; if cs.order == 2, free(9)  = true; end, end
+    if cs.modeR == 2, free(11) = true; if cs.order == 2, free(12) = true; end, end
     if cs.modeF == 1, free(13) = true; elseif cs.modeF == 2, free(15) = true; end
     if cs.modeR == 1, free(14) = true; elseif cs.modeR == 2, free(16) = true; end
     if O.OPT_RC, free([17 18]) = true; end                   % RC optimalizálás választható
     pfix = nominal_p(cs, O, P);
+    pfix([7 10]) = mean(O.MR_M0_ARB);
+    pfix([8 9 11 12]) = 0;
 end
 
 function out = run_case(cs, P, O, seed)
@@ -626,16 +630,22 @@ function out = run_case(cs, P, O, seed)
 end
 
 function [r, S] = roll_state(phF, S0)
-    % Az első tengely dőlésszögéhez tartozó nyomaték-maradék (baszogep.m ciklusa, váz torzióval)
+    % Az első tengely dőlésszögéhez tartozó nyomaték-maradék (váz torzióval)
+    xaF = 0; xaR = 0;
+    if isfield(S0, 'xaF'), xaF = S0.xaF; end
+    if isfield(S0, 'xaR'), xaR = S0.xaR; end
+
     xF  = (S0.T_F / 2) * sin(phF);
-    KwF = 0.5 * S0.kF * (1 / mrv(S0.cF, xF)^2 + 1 / mrv(S0.cF, -xF)^2);
-    KrF = KwF * (S0.T_F^2 / 2) + S0.KarbF * S0.arbF / mrv(S0.aF, xF)^2;
+    KwF = 0.5 * S0.kF * (1 / mrv(S0.cF, xaF + xF)^2 + 1 / mrv(S0.cF, xaF - xF)^2);
+    invMR_arbF = 0.5 * (1 / mrv(S0.aF, xaF + xF) + 1 / mrv(S0.aF, xaF - xF));
+    KrF = KwF * (S0.T_F^2 / 2) + S0.KarbF * S0.arbF * invMR_arbF^2;
     MFr = KrF * phF;
     Tch = S0.M_roll_F_in - MFr;
     phR = phF - Tch / S0.Kch;
     xR  = (S0.T_R / 2) * sin(phR);
-    KwR = 0.5 * S0.kR * (1 / mrv(S0.cR, xR)^2 + 1 / mrv(S0.cR, -xR)^2);
-    KrR = KwR * (S0.T_R^2 / 2) + S0.KarbR * S0.arbR / mrv(S0.aR, xR)^2;
+    KwR = 0.5 * S0.kR * (1 / mrv(S0.cR, xaR + xR)^2 + 1 / mrv(S0.cR, xaR - xR)^2);
+    invMR_arbR = 0.5 * (1 / mrv(S0.aR, xaR + xR) + 1 / mrv(S0.aR, xaR - xR));
+    KrR = KwR * (S0.T_R^2 / 2) + S0.KarbR * S0.arbR * invMR_arbR^2;
     MRr = KrR * phR;
     r = MFr + MRr - S0.M_roll;
     if nargout > 1
@@ -714,6 +724,7 @@ function M = model_mech(p, kF, kR, P)
     S0.kF = kF * vt; S0.kR = kR * vt;
     S0.cF = cF; S0.cR = cR; S0.aF = aF; S0.aR = aR;
     S0.KarbF = KarbF; S0.KarbR = KarbR;
+    S0.xaF = xaF; S0.xaR = xaR;
     S0.T_F = P.T_F; S0.T_R = P.T_R; S0.Kch = P.K_chassis;
     if P.ARB_ROLL_T2_4, S0.arbF = P.T_F^2 / 4; S0.arbR = P.T_R^2 / 4; else, S0.arbF = 1; S0.arbR = 1; end
 

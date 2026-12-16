@@ -57,8 +57,8 @@ classdef Optimalization_Pro_App < matlab.apps.AppBase
 
             % --- 1. Felso vezerlosav ---
             pnl_top = uipanel(gl_root); pnl_top.Layout.Row = 1;
-            gl_top = uigridlayout(pnl_top, [1, 9]);
-            gl_top.ColumnWidth = {110, 245, 85, 160, 180, 180, '1x', 75, 95};
+            gl_top = uigridlayout(pnl_top, [1, 10]);
+            gl_top.ColumnWidth = {110, 235, 80, 150, 175, 175, '1x', 145, 70, 90};
             gl_top.Padding = [8 6 8 6]; gl_top.ColumnSpacing = 8;
 
             uilabel(gl_top, 'Text', 'Futómű típus:', 'FontSize', 13, 'FontWeight', 'bold');
@@ -82,6 +82,11 @@ classdef Optimalization_Pro_App < matlab.apps.AppBase
                 'ButtonPushedFcn', @(~, ~) setappdata(0, 'OPT_STOP_FLAG', true));
 
             app.lbl_status = uilabel(gl_top, 'Text', 'Kész (Pro mód).', 'FontSize', 12, 'FontWeight', 'bold');
+
+            uibutton(gl_top, 'push', 'Text', '? ARB & ANSYS Súgó', ...
+                'FontSize', 11, 'FontWeight', 'bold', 'BackgroundColor', [0.18 0.44 0.72], 'FontColor', 'w', ...
+                'Tooltip', 'ARB MR definíció, 3D droplink szög és ANSYS tervezési menet', ...
+                'ButtonPushedFcn', @(~, ~) opt_arb_help_dialog(strcmp(app.sw_dark.Value, 'Be')));
 
             uilabel(gl_top, 'Text', 'Dark mode', 'FontSize', 12, 'FontWeight', 'bold', 'HorizontalAlignment', 'right');
             app.sw_dark = uiswitch(gl_top, 'slider', 'Items', {'Ki', 'Be'}, 'Value', 'Ki', ...

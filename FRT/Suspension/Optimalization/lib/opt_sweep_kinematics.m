@@ -154,8 +154,9 @@ function res = opt_sweep_kinematics(model_type, C, K, WC_init, rk_pts, arb_pts, 
             m = max(1, k - 1); p = min(nW, k + 1);
             dAng = deg2rad(res.ARB_Angle(p) - res.ARB_Angle(m));
             if isfinite(dAng) && abs(dAng) > 1e-9
-                % Droplink elmozdulas (ivhossz vagy szog)
-                r_blade = norm(arb_pts.ARBDroplinkBlade - arb_pts.ARBBladeTorsionBar);
+                % Droplink tangencialis ivhossz a torzios tengelyre meroleges erokarral
+                b_vec0 = arb_pts.ARBDroplinkBlade - arb_pts.ARBBladeTorsionBar;
+                r_blade = norm(b_vec0 - dot(b_vec0, arb_ax) * arb_ax);
                 d_dl = abs(dAng) * r_blade;
                 res.ARB_MR(k) = abs(dz_vec(p) - dz_vec(m)) / max(d_dl, 1e-9);
             end

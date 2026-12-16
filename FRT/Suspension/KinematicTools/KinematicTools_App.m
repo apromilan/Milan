@@ -108,8 +108,8 @@ classdef KinematicTools_App < matlab.apps.AppBase
             pnl_top.Layout.Row = 1;
             pnl_top.Layout.Column = 1;
 
-            gl_top = uigridlayout(pnl_top, [1, 9]);
-            gl_top.ColumnWidth = {135, 300, 90, 170, 200, '1x', 115, 75, 95};
+            gl_top = uigridlayout(pnl_top, [1, 10]);
+            gl_top.ColumnWidth = {130, 285, 85, 160, 190, '1x', 145, 110, 70, 90};
             gl_top.Padding = [8 7 8 7];
             gl_top.ColumnSpacing = 8;
 
@@ -130,6 +130,11 @@ classdef KinematicTools_App < matlab.apps.AppBase
 
             app.lbl_status = uilabel(gl_top, 'Text', 'Kész.', ...
                 'FontSize', 12, 'FontWeight', 'bold', 'FontColor', [0.15 0.25 0.45]);
+
+            uibutton(gl_top, 'push', 'Text', '? ARB & ANSYS Súgó', ...
+                'FontSize', 11, 'FontWeight', 'bold', 'BackgroundColor', [0.18 0.44 0.72], 'FontColor', 'w', ...
+                'Tooltip', 'ARB 3D kinematika, MR_ARB értelmezés és ANSYS tervezési menet', ...
+                'ButtonPushedFcn', @(~, ~) kt_arb_help_dialog(strcmp(app.sw_dark.Value, 'Be')));
 
             app.chk_live = uicheckbox(gl_top, 'Text', 'Élő frissítés', 'Value', true, ...
                 'FontSize', 12, 'FontWeight', 'bold', ...

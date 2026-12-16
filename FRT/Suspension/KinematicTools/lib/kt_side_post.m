@@ -14,7 +14,9 @@ function S = kt_side_post(S, wheel_travel_range, st, zero_idx, idx)
     S.damper_MR = kt_motion_ratio(wt, S.damper_length, true);
     S.arb_MR    = kt_motion_ratio(wt, S.arb_angle, true);
     if isfield(S, 'arb_blade') && ~isempty(S.arb_blade)
-        S.arb_MR_droplink = kt_droplink_mr(wt, S.arb_blade, zero_idx);
+        ax_arb = [0 1 0];
+        if isfield(S, 'arb_axis') && ~isempty(S.arb_axis), ax_arb = S.arb_axis; end
+        S.arb_MR_droplink = kt_droplink_mr(wt, S.arb_blade, zero_idx, ax_arb);
     else
         S.arb_MR_droplink = nan(nW, nS, nR);
     end

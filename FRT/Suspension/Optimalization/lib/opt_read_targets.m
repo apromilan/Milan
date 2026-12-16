@@ -11,7 +11,7 @@ function tgt = opt_read_targets(filepath, stage, axle_pos)
         return;
     end
 
-    raw = readcell(filepath);
+    raw = read_cell_safe(filepath);
     if isempty(raw), return; end
 
     % Keressuk meg a gorbe neveket az 1. oszlopban
@@ -141,5 +141,24 @@ function vals = parse_row_nums(raw, r, c_start, max_count)
             num = str2double(strrep(char(v), ',', '.'));
             if isfinite(num), vals(c - c_start + 1) = num; end
         end
+    end
+end
+
+function raw = read_cell_safe(filepath)
+    % Biztonsagos Excel olvasas akkor is, ha a fajl meg nyitva van Excelben (Ctrl+S utan)
+    try
+        raw = readcell(filepath, 'UseExcel', false);
+        return;
+    catch
+    end
+    tmp_f = [tempname '.xlsx'];
+    cleanup = onCleanup(@() delete_if_exists_t(tmp_f)); %#ok<NASGU>
+    copyfile(filepath, tmp_f, 'f');
+    raw = readcell(tmp_f, 'UseExcel', false);
+end
+
+function delete_if_exists_t(fp)
+    if exist(fp, 'file') == 2
+        try, delete(fp); catch, end
     end
 end

@@ -47,8 +47,12 @@ STAB_SETUP  = 'roll-roll';
 
 % K_ARB_F     = 68615.71205;            % [N/m] Első ARB össz, droplinkre vett merevsége (roll típusnál használt)
 % K_ARB_R     = 84522.71887;            % [N/m] Hátsó ARB össz, droplinkre vett merevsége
-K_ARB_F     = 130783.37609;            % [N/m] Első ARB össz, droplinkre vett merevsége (roll típusnál használt)
-K_ARB_R     = 107497.929;            % [N/m] Hátsó ARB össz, droplinkre vett merevsége
+% ARB merevség definíció (blade-végre redukált TANGENCIÁLIS merevség; 3D droplink szög az MR_ARB-ben van!):
+%   ANSYS antiszimmetrikus roll (+F/-F, 1 oldali s): K_dl = F/s [N/mm]   --> K_ARB = 2 * K_dl * 1000 [N/m]
+%   ANSYS 1 oldal fix, másikon +F (elmozdulás s):    K_1fix = F/s [N/mm] --> K_ARB = 4 * K_1fix * 1000 [N/m]
+%   (Részletes ANSYS menet: sd_arb_help_dialog() vagy a Suspension2027_App '? ARB & ANSYS Súgó' gombja.)
+K_ARB_F     = 130783.37609;            % [N/m] Első ARB össz tangenciális merevsége (= 2*K_dl = 4*K_1fix)
+K_ARB_R     = 107497.929;              % [N/m] Hátsó ARB össz tangenciális merevsége (= 2*K_dl = 4*K_1fix)
 % K_ARB_F     = 0;            % [N/m] Első ARB össz, droplinkre vett merevsége (roll típusnál használt)
 % K_ARB_R     = 0;            % [N/m] Hátsó ARB össz, droplinkre vett merevsége
 K_HEAVE_F   = 0;            % [N/m] Első heave stab. össz, droplinkre vett merevsége (heave típusnál használt)
@@ -431,8 +435,10 @@ for i = 1:N_steps
     K_roll_F_vec(i)  = Q.KrF;    K_roll_R_vec(i)  = Q.KrR;
     phi_R_vec(i)     = phi_R;
 
-    f_ride_F_vec(i) = sqrt((Q.KwF + S.KhvF / (2 * mrv(S.fAbF, x_F_outer)^2)) / m1_F) / (2 * pi);
-    f_ride_R_vec(i) = sqrt((Q.KwR + S.KhvR / (2 * mrv(S.fAbR, x_R_outer)^2)) / m1_R) / (2 * pi);
+    invMR2_hvF = 0.5 * (1 / mrv(S.fAbF, S0.xaF + x_F_outer)^2 + 1 / mrv(S.fAbF, S0.xaF - x_F_outer)^2);
+    invMR2_hvR = 0.5 * (1 / mrv(S.fAbR, S0.xaR + x_R_outer)^2 + 1 / mrv(S.fAbR, S0.xaR - x_R_outer)^2);
+    f_ride_F_vec(i) = sqrt((Q.KwF + 0.5 * S.KhvF * invMR2_hvF) / m1_F) / (2 * pi);
+    f_ride_R_vec(i) = sqrt((Q.KwR + 0.5 * S.KhvR * invMR2_hvR) / m1_R) / (2 * pi);
 
     M_F_res_vec(i) = Q.KrF * phi_F;                  % [Nm]
     M_R_res_vec(i) = Q.KrR * phi_R;                  % [Nm]
@@ -684,7 +690,14 @@ end
 %  ========================================================================
 main_fig = figure('Name', 'Formula Student Roll & Damping Analízis', ...
     'NumberTitle', 'off', 'WindowState', 'maximized');
-tab_group = uitabgroup(main_fig);
+uimenu(main_fig, 'Text', '? ARB & ANSYS Súgó', 'MenuSelectedFcn', @(~, ~) open_arb_ansys_help());
+tab_group = uitabgroup(main_fig, 'Units', 'normalized', 'Position', [0 0 1 0.96]);
+uicontrol(main_fig, 'Style', 'pushbutton', 'String', '? ARB & ANSYS Súgó', ...
+    'Units', 'normalized', 'Position', [0.855 0.963 0.14 0.033], ...
+    'BackgroundColor', [0.18 0.44 0.72], 'ForegroundColor', [1 1 1], ...
+    'FontWeight', 'bold', 'FontSize', 10, ...
+    'TooltipString', 'ARB merevség definíciók (K_ARB, K_droplink, K_1fix) és ANSYS tervezési menet', ...
+    'Callback', @(~, ~) open_arb_ansys_help());
 
 % --- TAB 1: Jacking Hatás ---
 tab_jack = uitab(tab_group, 'Title', 'Jacking Hatás');
@@ -1121,10 +1134,13 @@ function [curve_func, eval_y] = defineTargetCurveGUI(name, x_min, x_max, x_label
         'Position', [135 135 125 22], 'Callback', @update_axes_limits);
  
     uicontrol(pnl, 'Style', 'pushbutton', 'String', 'Megtart / Ugrás (Skip)', ...
-        'Position', [10 80 250 35], 'BackgroundColor', [0.85 0.9 0.85], 'Callback', @skip_callback);
+        'Position', [10 85 250 32], 'BackgroundColor', [0.85 0.9 0.85], 'Callback', @skip_callback);
     uicontrol(pnl, 'Style', 'pushbutton', 'String', 'Mentés és Folytatás', ...
-        'Position', [10 30 250 40], 'BackgroundColor', [0.2 0.7 0.2], ...
+        'Position', [10 42 250 36], 'BackgroundColor', [0.2 0.7 0.2], ...
         'ForegroundColor', [1 1 1], 'FontWeight', 'bold', 'Callback', @save_callback);
+    uicontrol(pnl, 'Style', 'pushbutton', 'String', '? ARB & ANSYS Súgó', ...
+        'Position', [10 8 250 28], 'BackgroundColor', [0.18 0.44 0.72], ...
+        'ForegroundColor', [1 1 1], 'FontWeight', 'bold', 'Callback', @(~, ~) open_arb_ansys_help());
  
     set(fig, 'WindowButtonDownFcn', @click_on_axes);
     update_plot_and_list();
@@ -1557,15 +1573,21 @@ end
 
 function [r, Q] = roll_state(phF, S0)
     % Az első tengely dőlésszögéhez tartozó nyomaték-maradék (váz torzióval)
+    xaF = 0; xaR = 0;
+    if isfield(S0, 'xaF'), xaF = S0.xaF; end
+    if isfield(S0, 'xaR'), xaR = S0.xaR; end
+
     xF  = (S0.T_F / 2) * sin(phF);
-    KwF = 0.5 * S0.kF * (1 / mrv(S0.fSpF, xF)^2 + 1 / mrv(S0.fSpF, -xF)^2);
-    KrF = KwF * (S0.T_F^2 / 2) + S0.KarbF * S0.arbF / mrv(S0.fAbF, xF)^2;
+    KwF = 0.5 * S0.kF * (1 / mrv(S0.fSpF, xaF + xF)^2 + 1 / mrv(S0.fSpF, xaF - xF)^2);
+    invMR_arbF = 0.5 * (1 / mrv(S0.fAbF, xaF + xF) + 1 / mrv(S0.fAbF, xaF - xF));
+    KrF = KwF * (S0.T_F^2 / 2) + S0.KarbF * S0.arbF * invMR_arbF^2;
     MFr = KrF * phF;
     Tch = S0.M_roll_F_in - MFr;
     phR = phF - Tch / S0.Kch;
     xR  = (S0.T_R / 2) * sin(phR);
-    KwR = 0.5 * S0.kR * (1 / mrv(S0.fSpR, xR)^2 + 1 / mrv(S0.fSpR, -xR)^2);
-    KrR = KwR * (S0.T_R^2 / 2) + S0.KarbR * S0.arbR / mrv(S0.fAbR, xR)^2;
+    KwR = 0.5 * S0.kR * (1 / mrv(S0.fSpR, xaR + xR)^2 + 1 / mrv(S0.fSpR, xaR - xR)^2);
+    invMR_arbR = 0.5 * (1 / mrv(S0.fAbR, xaR + xR) + 1 / mrv(S0.fAbR, xaR - xR));
+    KrR = KwR * (S0.T_R^2 / 2) + S0.KarbR * S0.arbR * invMR_arbR^2;
     MRr = KrR * phR;
     r = MFr + MRr - S0.M_roll;
     if nargout > 1
@@ -1623,6 +1645,7 @@ function M = model_mech(S, P)
     S0.kF = S.kF * vt; S0.kR = S.kR * vt;
     S0.fSpF = S.fSpF; S0.fSpR = S.fSpR; S0.fAbF = S.fAbF; S0.fAbR = S.fAbR;
     S0.KarbF = S.KarbF; S0.KarbR = S.KarbR;
+    S0.xaF = xaF; S0.xaR = xaR;
     S0.T_F = P.T_F; S0.T_R = P.T_R; S0.Kch = P.K_chassis;
     if P.ARB_ROLL_T2_4, S0.arbF = P.T_F^2 / 4; S0.arbR = P.T_R^2 / 4; else, S0.arbF = 1; S0.arbR = 1; end
 
@@ -1889,9 +1912,8 @@ function [hdr, rows] = handover_table(k, S, P, O)
                 Kdl = K / 1000;
                 if P.ARB_ROLL_T2_4
                     Kper = K / 2 / 1000; Kone = K / 4 / 1000;
-                    note = ['A modell: K_roll_ARB = K/MR^2 * T^2/4. K a két droplink ekvivalens merevségének összege; ' ...
-                            'roll (ellentétes) mozgásnál droplinkenként K/2; ideális torziós rúd + merev karok esetén egy droplinken ' ...
-                            'mérve, a másik véget rögzítve K/4. MR = kerékút / droplink-út. Ellenőrzés: a roll-merevség [Nm/deg] konvenciófüggetlen.'];
+                    note = ['ANSYS (blade-vég TANGENCIÁLIS terhelés, MR nélkül!): antiszimmetrikus (+F/-F): K/2, ' ...
+                            '1 oldal fix (+F másikon): K/4. A 3D droplink szög már az MR_ARB-ben van! Ha a CAD MR változik: K_új = K*(MR_új/MR)^2.'];
                 else
                     Kper = 'n/a'; Kone = 'n/a';
                     note = ['ARB_ROLL_T2_4 = false: a modellben K_roll_ARB = K/MR^2 (K itt roll-merevség jellegű), ' ...
@@ -1900,9 +1922,9 @@ function [hdr, rows] = handover_table(k, S, P, O)
             else
                 K = Khv;
                 heaveStab = K / MRa0^2;                % [N/m] a kerekeknél, tengelyszinten
-                Kdl = K / 1000; Kper = K / 2 / 1000; Kone = 'n/a';
-                note = ['A modell: a tengely heave merevsége a kerekeknél = K/MR^2; K a két droplink együttes merevsége ' ...
-                        '(azonos irányú mozgásnál), droplinkenként K/2. MR = kerékút / droplink-út. Ellenőrzés: a heave-merevség [N/mm] konvenciófüggetlen.'];
+                Kdl = K / 1000; Kper = K / 2 / 1000; Kone = K / 4 / 1000;
+                note = ['Heave (Z-bar) ANSYS (blade-vég TANGENCIÁLIS terhelés, MR nélkül!): szimmetrikus (+F/+F): K/2, ' ...
+                        '1 oldal fix: K/4. Tengelyszinten K/MR^2. Ha a CAD MR változik: K_új = K*(MR_új/MR)^2.'];
             end
         end
         rollTot = Kspring_roll + rollStab;
@@ -1937,4 +1959,10 @@ function write_handover_txt(file, k, S, E, X, P, O, stamp) %#ok<INUSL>
         fprintf(fid, '\n');
     end
     fclose(fid);
+end
+
+function open_arb_ansys_help()
+    lib_dir = fullfile(fileparts(mfilename('fullpath')), 'lib');
+    if exist(lib_dir, 'dir'), addpath(lib_dir); end
+    sd_arb_help_dialog(false);
 end

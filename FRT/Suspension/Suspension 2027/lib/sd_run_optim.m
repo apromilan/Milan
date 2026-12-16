@@ -417,7 +417,8 @@ end
 
 function [lb, ub, free, pfix] = build_bounds(cs, O, P)
     pfix = zeros(18, 1);
-    pfix([7 10]) = 1.0;
+    mr_arb_ref = mean(O.MR_M0_ARB);
+    pfix([7 10]) = mr_arb_ref;
     pfix(17) = P.h_RC_F;
     pfix(18) = P.h_RC_R;
 
@@ -441,14 +442,17 @@ function [lb, ub, free, pfix] = build_bounds(cs, O, P)
     for k = 1:2
         if modes(k) > 0
             ii = idx_ab{k};
-            act(ii(1)) = true; LB(ii(1)) = O.MR_M0_ARB(1);   UB(ii(1)) = O.MR_M0_ARB(2);
-            act(ii(2)) = true; LB(ii(2)) = O.MR_M1_RANGE(1); UB(ii(2)) = O.MR_M1_RANGE(2);
-            if cs.ord >= 2
-                act(ii(3)) = true; LB(ii(3)) = O.MR_M2_RANGE(1); UB(ii(3)) = O.MR_M2_RANGE(2);
-            end
+            % Redundancia megszuntetese: K_ARB / MR_ARB^2 csak hanyadoskent szerepel x=0-ban,
+            % ezert MR_ARB m0 fix referencia (mean(MR_M0_ARB)).
+            % Roll ARB-nal (mode==1) MR_ARB lapos konstans -> egyertelmu K_roll_ARB es tiszta celgorbe!
+            % Heave Z-bar-nal (mode==2) m1 (es m2) szabad maradhat a progressziv aero/heave miatt.
             if modes(k) == 1
                 act(idx_ka(k)) = true; LB(idx_ka(k)) = O.K_MIN_FRAC * O.K_ARB_MAX; UB(idx_ka(k)) = O.K_ARB_MAX;
             else
+                act(ii(2)) = true; LB(ii(2)) = O.MR_M1_RANGE(1); UB(ii(2)) = O.MR_M1_RANGE(2);
+                if cs.ord >= 2
+                    act(ii(3)) = true; LB(ii(3)) = O.MR_M2_RANGE(1); UB(ii(3)) = O.MR_M2_RANGE(2);
+                end
                 act(idx_kh(k)) = true; LB(idx_kh(k)) = O.K_MIN_FRAC * O.K_HEAVE_MAX; UB(idx_kh(k)) = O.K_HEAVE_MAX;
             end
         end

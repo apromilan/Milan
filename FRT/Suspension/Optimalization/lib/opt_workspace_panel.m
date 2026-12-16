@@ -96,11 +96,54 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
     gl2_body.Layout.Row = 2; gl2_body.ColumnWidth = {'0.85x', '1.35x'};
     gl2_body.Padding = [0 0 0 0]; gl2_body.ColumnSpacing = 8;
 
-    pnl_ttbl = uipanel(gl2_body, 'Title', 'Célgörbe adatok (szerkeszthető)', 'FontWeight', 'bold', 'FontSize', 12);
+    pnl_ttbl = uipanel(gl2_body, 'Title', 'Célgörbe szerkesztése (helyben, 0.1-es léptékkel & meredekséggel)', 'FontWeight', 'bold', 'FontSize', 12);
     pnl_ttbl.Layout.Row = 1; pnl_ttbl.Layout.Column = 1;
-    gt2 = uigridlayout(pnl_ttbl, [1, 1]); gt2.Padding = [6 6 6 6];
+    gt2 = uigridlayout(pnl_ttbl, [2, 1]);
+    gt2.RowHeight = {112, '1x'}; gt2.Padding = [6 6 6 6]; gt2.RowSpacing = 6;
+
+    % Gyors-szerkeszto sav: Eltolas (+-0.1), Meredekseg (+-0.1), Linearis Y(0)+m, Kijelolt sor +-0.1
+    pnl_tadj = uipanel(gt2, 'BorderType', 'line');
+    pnl_tadj.Layout.Row = 1; pnl_tadj.Layout.Column = 1;
+    ga_t = uigridlayout(pnl_tadj, [3, 1]);
+    ga_t.RowHeight = {30, 30, 30}; ga_t.Padding = [6 4 6 4]; ga_t.RowSpacing = 4;
+
+    % 1. sor: Lepes + Eltolas (- / +) + Meredekseg billentes (- / +)
+    g_r1 = uigridlayout(ga_t, [1, 7]);
+    g_r1.ColumnWidth = {48, 60, 62, 34, 34, 82, 74}; g_r1.Padding = [0 0 0 0]; g_r1.ColumnSpacing = 4;
+    uilabel(g_r1, 'Text', 'Lépés:', 'FontSize', 11, 'FontWeight', 'bold');
+    edt_tstep = uieditfield(g_r1, 'numeric', 'Value', 0.1, 'Limits', [1e-6, 1e4], 'FontSize', 11);
+    uilabel(g_r1, 'Text', 'Eltolás:', 'FontSize', 11, 'FontWeight', 'bold', 'HorizontalAlignment', 'right');
+    btn_off_m = uibutton(g_r1, 'push', 'Text', '−', 'FontSize', 13, 'FontWeight', 'bold');
+    btn_off_p = uibutton(g_r1, 'push', 'Text', '+', 'FontSize', 13, 'FontWeight', 'bold');
+    uilabel(g_r1, 'Text', 'Meredekség:', 'FontSize', 11, 'FontWeight', 'bold', 'HorizontalAlignment', 'right');
+    g_slp_b = uigridlayout(g_r1, [1, 2]); g_slp_b.Padding = [0 0 0 0]; g_slp_b.ColumnSpacing = 4;
+    btn_slp_m = uibutton(g_slp_b, 'push', 'Text', '−', 'FontSize', 13, 'FontWeight', 'bold');
+    btn_slp_p = uibutton(g_slp_b, 'push', 'Text', '+', 'FontSize', 13, 'FontWeight', 'bold');
+
+    % 2. sor: Kozvetlen linearis beallitas Y(0) + Meredekseg [dY/dX] + Alkalmaz + Elojel forditas
+    g_r2 = uigridlayout(ga_t, [1, 6]);
+    g_r2.ColumnWidth = {42, 68, 86, 76, 82, 42}; g_r2.Padding = [0 0 0 0]; g_r2.ColumnSpacing = 4;
+    uilabel(g_r2, 'Text', 'Y(0):', 'FontSize', 11, 'FontWeight', 'bold');
+    edt_ty0 = uieditfield(g_r2, 'numeric', 'Value', 0, 'FontSize', 11);
+    uilabel(g_r2, 'Text', 'Mered. [dY/dX]:', 'FontSize', 11, 'FontWeight', 'bold', 'HorizontalAlignment', 'right');
+    edt_tslp = uieditfield(g_r2, 'numeric', 'Value', 0, 'ValueDisplayFormat', '%.4f', 'FontSize', 11);
+    btn_lin_apply = uibutton(g_r2, 'push', 'Text', 'Lineáris', 'FontSize', 11, 'FontWeight', 'bold');
+    btn_flip_sgn  = uibutton(g_r2, 'push', 'Text', '±', 'FontSize', 12, 'FontWeight', 'bold', ...
+        'Tooltip', 'Előjel megfordítása (y = -y)');
+
+    % 3. sor: Kijelolt sor +- lepes + aktualis gorbe info
+    g_r3 = uigridlayout(ga_t, [1, 4]);
+    g_r3.ColumnWidth = {92, 34, 34, '1x'}; g_r3.Padding = [0 0 0 0]; g_r3.ColumnSpacing = 4;
+    uilabel(g_r3, 'Text', 'Kijelölt sor(ok):', 'FontSize', 11, 'FontWeight', 'bold');
+    btn_row_m = uibutton(g_r3, 'push', 'Text', '−', 'FontSize', 13, 'FontWeight', 'bold');
+    btn_row_p = uibutton(g_r3, 'push', 'Text', '+', 'FontSize', 13, 'FontWeight', 'bold');
+    lbl_tinfo = uilabel(g_r3, 'Text', 'Tipp: jelölj ki sort a táblázatban vagy használd a +/− gombokat.', ...
+        'FontSize', 10, 'FontColor', [0.35 0.35 0.45]);
+
     tbl_tgt = uitable(gt2, 'ColumnName', {'X', 'Cél érték'}, ...
         'ColumnWidth', {100, '1x'}, 'ColumnEditable', [false true], 'RowName', {}, 'FontSize', 12);
+    tbl_tgt.Layout.Row = 2; tbl_tgt.Layout.Column = 1;
+    sel_tgt_rows = [];
 
     pnl_tpl = uipanel(gl2_body, 'Title', 'Célgörbe előnézet (2 görbe egymás alatt)', 'FontWeight', 'bold', 'FontSize', 12);
     pnl_tpl.Layout.Row = 1; pnl_tpl.Layout.Column = 2;
@@ -168,6 +211,15 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
     dd_tgt_p1.ValueChangedFcn     = @(~, ~) update_target_plots();
     dd_tgt_p2.ValueChangedFcn     = @(~, ~) update_target_plots();
     tbl_tgt.CellEditCallback      = @(~, evt) on_target_edited(evt);
+    tbl_tgt.CellSelectionCallback = @(~, evt) set_sel_tgt_rows(evt);
+    btn_off_m.ButtonPushedFcn     = @(~, ~) shift_target_curve(-1);
+    btn_off_p.ButtonPushedFcn     = @(~, ~) shift_target_curve(+1);
+    btn_slp_m.ButtonPushedFcn     = @(~, ~) tilt_target_curve(-1);
+    btn_slp_p.ButtonPushedFcn     = @(~, ~) tilt_target_curve(+1);
+    btn_lin_apply.ButtonPushedFcn = @(~, ~) apply_linear_target();
+    btn_flip_sgn.ButtonPushedFcn  = @(~, ~) flip_target_sign();
+    btn_row_m.ButtonPushedFcn     = @(~, ~) nudge_selected_rows(-1);
+    btn_row_p.ButtonPushedFcn     = @(~, ~) nudge_selected_rows(+1);
     btn_ref_tgt.ButtonPushedFcn   = @(~, ~) on_refresh_targets_clicked();
     btn_save_tgt.ButtonPushedFcn  = @(~, ~) save_targets_excel();
 
@@ -205,13 +257,16 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
     function on_refresh_points_clicked()
         refresh_file_lists();
         reload_points_from_files();
-        status_cb('Bemeneti fájlok és pontok frissítve.', [0.15 0.55 0.25]);
+        reload_targets_from_file();
+        drawnow;
+        status_cb(sprintf('Excel fájlok frissítve (%s).', datestr(now, 'HH:MM:SS')), [0.15 0.55 0.25]); %#ok<TNOW1,DATST>
     end
 
     function on_refresh_targets_clicked()
         refresh_target_file_list();
         reload_targets_from_file();
-        status_cb('Célgörbe fájlok frissítve.', [0.15 0.55 0.25]);
+        drawnow;
+        status_cb(sprintf('Célgörbe Excel frissítve (%s).', datestr(now, 'HH:MM:SS')), [0.15 0.55 0.25]); %#ok<TNOW1,DATST>
     end
 
     function refresh_file_lists()
@@ -292,18 +347,35 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
 
     function reload_points_from_files()
         state.pts_tbl = []; state.rk_tbl = []; state.arb_tbl = [];
+        err_msg = '';
         if ~strcmp(dd_pts.Value, '-')
-            try, state.pts_tbl = opt_read_points(fullfile(p.points_dir, dd_pts.Value), 'Points', state.model_type); catch, end
+            try
+                state.pts_tbl = opt_read_points(fullfile(p.points_dir, dd_pts.Value), 'Points', state.model_type);
+            catch ME
+                err_msg = ME.message;
+            end
         end
         if ~strcmp(dd_rk.Value, '-')
-            try, state.rk_tbl = opt_read_points(fullfile(p.rocker_dir, dd_rk.Value), 'Rocker', state.model_type); catch, end
+            try
+                state.rk_tbl = opt_read_points(fullfile(p.rocker_dir, dd_rk.Value), 'Rocker', state.model_type);
+            catch ME
+                if isempty(err_msg), err_msg = ME.message; end
+            end
         end
         if ~strcmp(dd_arb.Value, '-')
-            try, state.arb_tbl = opt_read_points(fullfile(p.arb_dir, dd_arb.Value), 'ARB', state.model_type); catch, end
+            try
+                state.arb_tbl = opt_read_points(fullfile(p.arb_dir, dd_arb.Value), 'ARB', state.model_type);
+            catch ME
+                if isempty(err_msg), err_msg = ME.message; end
+            end
         end
         populate_points_table();
         update_points_preview();
-        check_dependencies();
+        if ~isempty(err_msg)
+            status_cb(['Excel betöltési hiba: ' err_msg], [0.75 0.15 0.15]);
+        else
+            check_dependencies();
+        end
     end
 
     function populate_points_table()
@@ -427,12 +499,23 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
         if ~strcmp(dd_tgt.Value, '-')
             fp = fullfile(p.targets_dir, dd_tgt.Value);
         end
-        state.tgt = opt_read_targets(fp, state.stage, state.axle_pos);
+        prev_edit = dd_tgt_edit.Value;
+        prev_p1   = dd_tgt_p1.Value;
+        prev_p2   = dd_tgt_p2.Value;
+        try
+            state.tgt = opt_read_targets(fp, state.stage, state.axle_pos);
+        catch ME
+            status_cb(['Célgörbe betöltési hiba: ' ME.message], [0.75 0.15 0.15]);
+            return;
+        end
         nms = state.tgt.curve_names;
-        dd_tgt_edit.Items = nms; dd_tgt_edit.Value = nms{1};
-        dd_tgt_p1.Items   = nms; dd_tgt_p1.Value   = nms{1};
+        dd_tgt_edit.Items = nms;
+        if any(strcmp(nms, prev_edit)), dd_tgt_edit.Value = prev_edit; else, dd_tgt_edit.Value = nms{1}; end
+        dd_tgt_p1.Items = nms;
+        if any(strcmp(nms, prev_p1)), dd_tgt_p1.Value = prev_p1; else, dd_tgt_p1.Value = nms{1}; end
         if numel(nms) >= 2
-            dd_tgt_p2.Items = nms; dd_tgt_p2.Value = nms{2};
+            dd_tgt_p2.Items = nms;
+            if any(strcmp(nms, prev_p2)), dd_tgt_p2.Value = prev_p2; else, dd_tgt_p2.Value = nms{2}; end
             dd_tgt_p2.Visible = 'on'; ax_tgt2.Visible = 'on';
         else
             dd_tgt_p2.Items = nms; dd_tgt_p2.Value = nms{1};
@@ -447,6 +530,71 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
         if isempty(state.tgt) || ~isfield(state.tgt.curves, nm), return; end
         c = state.tgt.curves.(nm);
         tbl_tgt.Data = [c.x(:), c.y(:)];
+        sync_target_shaper_fields(c);
+    end
+
+    function sync_target_shaper_fields(c)
+        if numel(c.x) < 2, return; end
+        p_lin = polyfit(c.x(:), c.y(:), 1);
+        edt_tslp.Value = round(p_lin(1), 5);
+        edt_ty0.Value  = round(interp1(c.x(:), c.y(:), 0, 'linear', 'extrap'), 4);
+        lbl_tinfo.Text = sprintf('Y(0)=%.3f | Mered.=%.4f | Végpontok: [%.2f .. %.2f]', ...
+            edt_ty0.Value, p_lin(1), c.y(1), c.y(end));
+    end
+
+    function set_sel_tgt_rows(evt)
+        if isempty(evt.Indices), sel_tgt_rows = []; else, sel_tgt_rows = unique(evt.Indices(:, 1)); end
+    end
+
+    function shift_target_curve(sgn)
+        nm = dd_tgt_edit.Value;
+        if isempty(state.tgt) || ~isfield(state.tgt.curves, nm), return; end
+        step = edt_tstep.Value;
+        state.tgt.curves.(nm).y = state.tgt.curves.(nm).y + sgn * step;
+        populate_target_table();
+        update_target_plots();
+    end
+
+    function tilt_target_curve(sgn)
+        nm = dd_tgt_edit.Value;
+        if isempty(state.tgt) || ~isfield(state.tgt.curves, nm), return; end
+        c = state.tgt.curves.(nm);
+        step = edt_tstep.Value;
+        xmax = max(abs(c.x));
+        if xmax < 1e-9, return; end
+        % Vegpontokban +-step meredekseg-valtozas X=0 korul billentve (gorbuletet megtartja)
+        state.tgt.curves.(nm).y = c.y + sgn * step * (c.x / xmax);
+        populate_target_table();
+        update_target_plots();
+    end
+
+    function apply_linear_target()
+        nm = dd_tgt_edit.Value;
+        if isempty(state.tgt) || ~isfield(state.tgt.curves, nm), return; end
+        c = state.tgt.curves.(nm);
+        state.tgt.curves.(nm).y = edt_ty0.Value + edt_tslp.Value * c.x;
+        populate_target_table();
+        update_target_plots();
+    end
+
+    function flip_target_sign()
+        nm = dd_tgt_edit.Value;
+        if isempty(state.tgt) || ~isfield(state.tgt.curves, nm), return; end
+        state.tgt.curves.(nm).y = -state.tgt.curves.(nm).y;
+        populate_target_table();
+        update_target_plots();
+    end
+
+    function nudge_selected_rows(sgn)
+        nm = dd_tgt_edit.Value;
+        if isempty(state.tgt) || ~isfield(state.tgt.curves, nm) || isempty(sel_tgt_rows), return; end
+        step = edt_tstep.Value;
+        n = numel(state.tgt.curves.(nm).y);
+        rows = sel_tgt_rows(sel_tgt_rows >= 1 & sel_tgt_rows <= n);
+        if isempty(rows), return; end
+        state.tgt.curves.(nm).y(rows) = state.tgt.curves.(nm).y(rows) + sgn * step;
+        populate_target_table();
+        update_target_plots();
     end
 
     function on_target_edited(evt)
@@ -454,6 +602,7 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
         if ~isfinite(val), return; end
         nm = dd_tgt_edit.Value;
         state.tgt.curves.(nm).y(r) = val;
+        sync_target_shaper_fields(state.tgt.curves.(nm));
         update_target_plots();
     end
 

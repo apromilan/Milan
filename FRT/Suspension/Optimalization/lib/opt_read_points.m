@@ -3,7 +3,7 @@ function [tbl, pts_struct] = opt_read_points(filepath, kind, model_type)
 %   kind: 'Points' | 'Rocker' | 'ARB'
 %   model_type: 'DAA' | 'Multilink'
 
-    T = readtable(filepath);
+    T = read_table_safe(filepath);
     if ~ismember('Name', T.Properties.VariableNames)
         error('opt:badExcel', 'Hiányzó "Name" oszlop: %s', filepath);
     end
@@ -56,6 +56,25 @@ function [tbl, pts_struct] = opt_read_points(filepath, kind, model_type)
     for k = 1:numel(out_names)
         fld = matlab.lang.makeValidName(out_names{k});
         pts_struct.(fld) = [X(k), Y(k), Z(k)];
+    end
+end
+
+function T = read_table_safe(filepath)
+    % Biztonsagos Excel olvasas akkor is, ha a fajl meg nyitva van Excelben (Ctrl+S utan)
+    try
+        T = readtable(filepath, 'UseExcel', false);
+        return;
+    catch
+    end
+    tmp_f = [tempname '.xlsx'];
+    cleanup = onCleanup(@() delete_if_exists(tmp_f)); %#ok<NASGU>
+    copyfile(filepath, tmp_f, 'f');
+    T = readtable(tmp_f, 'UseExcel', false);
+end
+
+function delete_if_exists(fp)
+    if exist(fp, 'file') == 2
+        try, delete(fp); catch, end
     end
 end
 

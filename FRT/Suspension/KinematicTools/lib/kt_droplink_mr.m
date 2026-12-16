@@ -1,9 +1,16 @@
-function MR = kt_droplink_mr(wheel_travel_range, blade, zero_idx)
-%KT_DROPLINK_MR ARB áttétel: kerékút / a blade végének ívmenti elmozdulása.
+function MR = kt_droplink_mr(wheel_travel_range, blade, zero_idx, axis_dir)
+%KT_DROPLINK_MR ARB áttétel: kerékút / a blade végének ívmenti (tangenciális) elmozdulása.
 %   blade    : [nW nS nR 3] blade vektor (blade vég - torziós rúd pont)
 %   zero_idx : [iz ir iroll] statikus állapot – az előjelet úgy állítja, hogy
 %              statikusan pozitív legyen.
-%   A blade szöge az X-Z síkban: phi = atan2(b_x, b_z), ívhossz = r * dphi.
+%   axis_dir : opcionális 1x3 egységvektor a torziós tengely irányába (alap: [0 1 0]).
+%   A merőleges erőkar: r_perp = norm(b - (b·a)*a), ívhossz: ds = r_perp * dphi.
+
+    if nargin < 4 || isempty(axis_dir) || norm(axis_dir) < 1e-9
+        ax = [0 1 0];
+    else
+        ax = axis_dir(:)' / norm(axis_dir);
+    end
 
     wt = wheel_travel_range(:);
     [nW, nS, nR, ~] = size(blade);
@@ -15,12 +22,16 @@ function MR = kt_droplink_mr(wheel_travel_range, blade, zero_idx)
                 [m, p] = kt_neighbor_steps(iz, nW);
                 b_m = reshape(blade(m, ir, iroll, :), 1, 3);
                 b_p = reshape(blade(p, ir, iroll, :), 1, 3);
-                phi_m = atan2(b_m(1), b_m(3));
-                phi_p = atan2(b_p(1), b_p(3));
-                dphi  = atan2(sin(phi_p - phi_m), cos(phi_p - phi_m));
-                ds    = norm(b_m + b_p) / 2 * dphi;
-                if abs(ds) > 1e-9
-                    MR(iz, ir, iroll) = (wt(p) - wt(m)) / ds;
+                bm_p = b_m - dot(b_m, ax) * ax;
+                bp_p = b_p - dot(b_p, ax) * ax;
+                rm = norm(bm_p);
+                rp = norm(bp_p);
+                if rm > 1e-9 && rp > 1e-9
+                    dphi = atan2(dot(cross(bm_p, bp_p), ax), dot(bm_p, bp_p));
+                    ds   = 0.5 * (rm + rp) * dphi;
+                    if abs(ds) > 1e-9
+                        MR(iz, ir, iroll) = (wt(p) - wt(m)) / ds;
+                    end
                 end
             end
         end

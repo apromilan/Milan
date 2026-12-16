@@ -73,6 +73,7 @@ function res = kt_ml_axle(cfg)
         L.arb_angle = L.arb_phi; R.arb_angle = R.arb_phi;
         L.arb_blade = reshape(arb_hist(:, :, :, 2, :) - arb_hist(:, :, :, 3, :), nW, nS, nR, 3);
         R.arb_blade = reshape(arb_hist(:, :, :, 5, :) - arb_hist(:, :, :, 6, :), nW, nS, nR, 3);
+        L.arb_axis  = arb.axis_dir; R.arb_axis = arb.axis_dir;
     end
     pidx = struct('push_rocker', 12, 'push_upright', 13);
     L = kt_side_post(L, wt, st, [zw zs zr], pidx);

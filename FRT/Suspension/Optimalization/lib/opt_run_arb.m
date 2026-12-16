@@ -63,7 +63,8 @@ function out = opt_run_arb(model_type, pts_tbl, rk_tbl, arb_tbl, tgt, settings, 
 
     arb_ax = u.mirror_y(arb0.ARBBladeTorsionBar) - arb0.ARBBladeTorsionBar;
     arb_ax = arb_ax / max(norm(arb_ax), 1e-12);
-    r_blade = norm(arb0.ARBDroplinkBlade - arb0.ARBBladeTorsionBar);
+    b_vec0 = arb0.ARBDroplinkBlade - arb0.ARBBladeTorsionBar;
+    r_blade = norm(b_vec0 - dot(b_vec0, arb_ax) * arb_ax); % torzios tengelyre meroleges erokar
 
     c_mr = tgt.curves.ARB_Motion_Ratio;
     mr_tgt_vec = interp1(c_mr.x, c_mr.y, dz_vec(2:nW-1), 'pchip', 'extrap');
