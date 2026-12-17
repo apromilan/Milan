@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" width="1100" height="540" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2c3e50"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="1100" height="540" fill="#ffffff"/>
+  <text x="550" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#102a4e">A Suspension Updated Hárommodulos Rendszerarchitektúrája és Adatáramlása</text>
+
+  <!-- Suspension 2027 -->
+  <rect x="40" y="75" width="290" height="190" rx="10" fill="#eef4fc" stroke="#1d4e89" stroke-width="2.2" filter="url(#shadow)"/>
+  <rect x="40" y="75" width="290" height="36" rx="10" fill="#1d4e89"/>
+  <text x="185" y="99" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1. Suspension 2027</text>
+  <text x="185" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4e89">Járműdinamika és Set-up Optimalizáló</text>
+  <text x="58" y="158" font-size="11.5" fill="#223">• Kerék- és roll-merevség (soros gumi)</text>
+  <text x="58" y="178" font-size="11.5" fill="#223">• Aero hasmagasság (rugó + gumi squat)</text>
+  <text x="58" y="198" font-size="11.5" fill="#223">• 2-DOF negyedautó A<tspan dy="3" font-size="8.5">RMS</tspan><tspan dy="-3" font-size="11.5"> &amp; Damper klikk</tspan></text>
+  <text x="58" y="218" font-size="11.5" fill="#223">• Szlalom fáziskésés &amp; RK4 tranziens</text>
+  <text x="58" y="242" font-size="10.5" font-style="italic" fill="#445">Bemenet: Vehicle_Params*.xlsx, Damper_Matrix*.xlsx</text>
+
+  <!-- Optimalization -->
+  <rect x="405" y="75" width="290" height="190" rx="10" fill="#eef9f1" stroke="#1f7a3e" stroke-width="2.2" filter="url(#shadow)"/>
+  <rect x="405" y="75" width="290" height="36" rx="10" fill="#1f7a3e"/>
+  <text x="550" y="99" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2. Optimalization (Standard &amp; Pro)</text>
+  <text x="550" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#1f7a3e">3-Fázisú Geometriai Optimalizáló</text>
+  <text x="423" y="158" font-size="11.5" fill="#223">• 1. Fázis: Rudazat (DAA / 5-linkes ML)</text>
+  <text x="423" y="178" font-size="11.5" fill="#223">• 2. Fázis: 9D Rocker (himbakar)</text>
+  <text x="423" y="198" font-size="11.5" fill="#223">• 3. Fázis: 2D ARB droplink pozíció</text>
+  <text x="423" y="218" font-size="11.5" fill="#223">• Hybrid Racing (Gauss–Newton QP + SQP)</text>
+  <text x="423" y="242" font-size="10.5" font-style="italic" fill="#445">Bemenet: *_Targets.xlsx, *_Points.xlsx</text>
+
+  <!-- KinematicTools -->
+  <rect x="770" y="75" width="290" height="190" rx="10" fill="#fff6eb" stroke="#c05600" stroke-width="2.2" filter="url(#shadow)"/>
+  <rect x="770" y="75" width="290" height="36" rx="10" fill="#c05600"/>
+  <text x="915" y="99" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3. KinematicTools</text>
+  <text x="915" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#c05600">3D Teljes Tengely &amp; Ütközésvizsgálat</text>
+  <text x="788" y="158" font-size="11.5" fill="#223">• Heave × Steer × Roll teljes rács</text>
+  <text x="788" y="178" font-size="11.5" fill="#223">• Chalmers (2018) 3D Roll Center</text>
+  <text x="788" y="198" font-size="11.5" fill="#223">• ARB droplink erő (virtuális munka)</text>
+  <text x="788" y="218" font-size="11.5" fill="#223">• Ericson szakasz- és felni-ütközés</text>
+  <text x="788" y="242" font-size="10.5" font-style="italic" fill="#445">Kimenet: Output/*.mat &amp; 3D Dashboard</text>
+
+  <!-- ANSYS Workbench -->
+  <rect x="130" y="355" width="340" height="135" rx="10" fill="#f5f2fa" stroke="#5b3a82" stroke-width="2" filter="url(#shadow)"/>
+  <text x="300" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#5b3a82">ANSYS Workbench (Végeselemes Iteráció)</text>
+  <text x="150" y="410" font-size="11.5" fill="#223">• Blade + torziós rúd nemlineáris merevség (±10°)</text>
+  <text x="150" y="430" font-size="11.5" fill="#223">• Ellenőrzés: K<tspan dy="3" font-size="8.5">ARB</tspan><tspan dy="-3" font-size="11.5">, K</tspan><tspan dy="3" font-size="8.5">ARB</tspan><tspan dy="-3" font-size="11.5">/2, K</tspan><tspan dy="3" font-size="8.5">ARB</tspan><tspan dy="-3" font-size="11.5">/4</tspan></text>
+  <text x="150" y="452" font-size="11.5" fill="#223">• Valós droplink-erő összevetése a KinematicTools-szal</text>
+
+  <!-- OptimumKinematics -->
+  <rect x="630" y="355" width="340" height="135" rx="10" fill="#f4f5f7" stroke="#3c4654" stroke-width="2" filter="url(#shadow)"/>
+  <text x="800" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#3c4654">OptimumKinematics (Külső Kereszt-validáció)</text>
+  <text x="650" y="410" font-size="11.5" fill="#223">• DAA és Multilink bekötési pontok importja</text>
+  <text x="650" y="430" font-size="11.5" fill="#223">• Elfogadás: |ΔSzög| &lt; 0.05°, |ΔRC| &lt; 1.0 mm</text>
+  <text x="650" y="450" font-size="11.5" fill="#223">• Ackermann: OptimumG referencia összevetés</text>
+
+  <!-- Arrows -->
+  <line x1="332" y1="155" x2="401" y2="155" stroke="#2c3e50" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="367" y="142" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4e89">MR(x), K<tspan dy="3" font-size="8">ARB</tspan></text>
+
+  <line x1="697" y1="155" x2="766" y2="155" stroke="#2c3e50" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="731" y="144" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f7a3e">Optimalizált</text>
+  <text x="731" y="172" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f7a3e">Excel pontok</text>
+
+  <line x1="766" y1="195" x2="697" y2="195" stroke="#7f8c8d" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+
+  <line x1="210" y1="268" x2="275" y2="351" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="178" y="315" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5b3a82">Handover tábla</text>
+
+  <line x1="895" y1="268" x2="825" y2="351" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="910" y="315" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3c4654">3D görbék &amp; RC</text>
+
+  <line x1="340" y1="351" x2="340" y2="272" stroke="#5b3a82" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+  <text x="415" y="315" text-anchor="middle" font-size="10" fill="#5b3a82">Iterált K<tspan dy="3" font-size="8">ARB</tspan><tspan dy="-3" font-size="10"> visszacsatolás</tspan></text>
+</svg>

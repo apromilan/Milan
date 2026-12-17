@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 460" width="1100" height="460" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c2430"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="460" fill="#ffffff"/>
+  <text x="550" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#102a4e">Mechanikai Helyettesítő Modellek (Szabadtest-ábrák)</text>
+
+  <!-- Panel 1: 2-DOF Quarter-Car -->
+  <rect x="25" y="55" width="330" height="380" rx="8" fill="#f9fbfd" stroke="#cfd9e6" stroke-width="1.5"/>
+  <text x="190" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4e89">A) 2-DOF Negyedautó Rezgéstani Modell</text>
+  <rect x="115" y="105" width="150" height="52" rx="5" fill="#dce9fa" stroke="#1d4e89" stroke-width="2"/>
+  <text x="190" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#102a4e">m₁ (rugózott)</text>
+  <line x1="150" y1="157" x2="150" y2="235" stroke="#1d4e89" stroke-width="2.5"/>
+  <text x="122" y="200" font-size="12" font-weight="700" fill="#1d4e89">K<tspan dy="3" font-size="9">w</tspan></text>
+  <line x1="230" y1="157" x2="230" y2="235" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="242" y="200" font-size="12" font-weight="700" fill="#c0392b">c<tspan dy="3" font-size="9">w</tspan></text>
+  <rect x="115" y="235" width="150" height="48" rx="5" fill="#e2f4e7" stroke="#1f7a3e" stroke-width="2"/>
+  <text x="190" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#145228">m₂ (rugózatlan)</text>
+  <line x1="190" y1="283" x2="190" y2="355" stroke="#2c3e50" stroke-width="2.8"/>
+  <text x="205" y="325" font-size="12" font-weight="700" fill="#2c3e50">K<tspan dy="3" font-size="9">tire</tspan></text>
+  <line x1="80" y1="355" x2="300" y2="355" stroke="#2c3e50" stroke-width="3"/>
+  <text x="190" y="382" text-anchor="middle" font-size="12" fill="#334">Útgerjesztés r(t) (0–50 Hz)</text>
+  <text x="190" y="410" text-anchor="middle" font-size="11" fill="#445">G(jω) = K<tspan dy="3" font-size="8.5">tire</tspan><tspan dy="-3" font-size="11"> · (Z₂(jω) − 1)</tspan></text>
+
+  <!-- Panel 2: Series Tire Roll Model -->
+  <rect x="385" y="55" width="330" height="380" rx="8" fill="#f9fbfd" stroke="#cfd9e6" stroke-width="1.5"/>
+  <text x="550" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f7a3e">B) Soros Gumiabroncs Roll-modell</text>
+  <rect x="440" y="105" width="220" height="52" rx="5" fill="#fff2e2" stroke="#c05600" stroke-width="2"/>
+  <text x="550" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3800">Rugózott tömeg m<tspan dy="3" font-size="9">SM</tspan></text>
+  <text x="550" y="148" text-anchor="middle" font-size="11" fill="#7c3800">φ<tspan dy="3" font-size="8.5">F</tspan><tspan dy="-3" font-size="11"> ↔ K</tspan><tspan dy="3" font-size="8.5">ch</tspan><tspan dy="-3" font-size="11"> (váz) ↔ φ</tspan><tspan dy="3" font-size="8.5">R</tspan></text>
+  <line x1="485" y1="157" x2="485" y2="235" stroke="#1d4e89" stroke-width="2.5"/>
+  <line x1="615" y1="157" x2="615" y2="235" stroke="#1d4e89" stroke-width="2.5"/>
+  <rect x="435" y="235" width="230" height="34" rx="4" fill="#eef4fc" stroke="#1d4e89" stroke-width="1.5"/>
+  <text x="550" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4e89">K<tspan dy="3" font-size="8.5">r,susp</tspan><tspan dy="-3" font-size="11.5"> = K</tspan><tspan dy="3" font-size="8.5">w</tspan><tspan dy="-3" font-size="11.5">·T²/2 + K</tspan><tspan dy="3" font-size="8.5">ARB</tspan><tspan dy="-3" font-size="11.5">·T²/(4·MR²)</tspan></text>
+  <line x1="485" y1="269" x2="485" y2="335" stroke="#2c3e50" stroke-width="2.5"/>
+  <line x1="615" y1="269" x2="615" y2="335" stroke="#2c3e50" stroke-width="2.5"/>
+  <rect x="450" y="290" width="200" height="30" rx="4" fill="#f0f2f5" stroke="#2c3e50" stroke-width="1.5"/>
+  <text x="550" y="310" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2c3e50">Soros K<tspan dy="3" font-size="8.5">rt</tspan><tspan dy="-3" font-size="11.5"> = 0.5 · K</tspan><tspan dy="3" font-size="8.5">tire</tspan><tspan dy="-3" font-size="11.5"> · T²</tspan></text>
+  <line x1="425" y1="355" x2="675" y2="355" stroke="#2c3e50" stroke-width="3"/>
+  <text x="550" y="388" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f7a3e">K<tspan dy="3" font-size="8.5">roll,ax</tspan><tspan dy="-3" font-size="11.5"> = (K</tspan><tspan dy="3" font-size="8.5">r,susp</tspan><tspan dy="-3" font-size="11.5"> · K</tspan><tspan dy="3" font-size="8.5">rt</tspan><tspan dy="-3" font-size="11.5">) / (K</tspan><tspan dy="3" font-size="8.5">r,susp</tspan><tspan dy="-3" font-size="11.5"> + K</tspan><tspan dy="3" font-size="8.5">rt</tspan><tspan dy="-3" font-size="11.5">)</tspan></text>
+  <text x="550" y="410" text-anchor="middle" font-size="11" fill="#445">Reális dőlésszög és roll sajátfrekvencia</text>
+
+  <!-- Panel 3: Jacking Force Equilibrium -->
+  <rect x="745" y="55" width="330" height="380" rx="8" fill="#f9fbfd" stroke="#cfd9e6" stroke-width="1.5"/>
+  <text x="910" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5b3a82">C) Jacking-hatás Erőegyensúlya</text>
+  <circle cx="910" cy="145" r="14" fill="#5b3a82"/>
+  <text x="910" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#5b3a82">CG<tspan dy="3" font-size="9">SM</tspan><tspan dy="-3" font-size="12"> (h</tspan><tspan dy="3" font-size="9">SM</tspan><tspan dy="-3" font-size="12">)</tspan></text>
+  <line x1="910" y1="145" x2="1015" y2="145" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arr2)"/>
+  <text x="985" y="136" font-size="11.5" font-weight="700" fill="#c0392b">F<tspan dy="3" font-size="8.5">y,SM</tspan><tspan dy="-3" font-size="11.5"> = m</tspan><tspan dy="3" font-size="8.5">SM</tspan><tspan dy="-3" font-size="11.5">·a</tspan><tspan dy="3" font-size="8.5">lat</tspan></text>
+  <circle cx="910" cy="255" r="8" fill="#c05600"/>
+  <text x="910" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#c05600">RC<tspan dy="3" font-size="9">dyn</tspan><tspan dy="-3" font-size="12"> (h</tspan><tspan dy="3" font-size="9">RC,dyn</tspan><tspan dy="-3" font-size="12">)</tspan></text>
+  <line x1="910" y1="255" x2="910" y2="185" stroke="#1f7a3e" stroke-width="2.5" marker-end="url(#arr2)"/>
+  <text x="920" y="210" font-size="11.5" font-weight="700" fill="#1f7a3e">F<tspan dy="3" font-size="8.5">jack</tspan><tspan dy="-3" font-size="11.5"> (felfelé)</tspan></text>
+  <line x1="805" y1="355" x2="1015" y2="355" stroke="#2c3e50" stroke-width="3"/>
+  <line x1="815" y1="355" x2="910" y2="255" stroke="#1d4e89" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="1005" y1="355" x2="910" y2="255" stroke="#1d4e89" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="910" y="388" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5b3a82">Δh<tspan dy="3" font-size="8.5">jack</tspan><tspan dy="-3" font-size="11.5"> = F</tspan><tspan dy="3" font-size="8.5">jack</tspan><tspan dy="-3" font-size="11.5"> / K</tspan><tspan dy="3" font-size="8.5">h0</tspan><tspan dy="-3" font-size="11.5"> (rugózási merevség)</tspan></text>
+  <text x="910" y="410" text-anchor="middle" font-size="11" fill="#445">m<tspan dy="3" font-size="8.5">NSM</tspan><tspan dy="-3" font-size="11"> közvetlenül a gumiabroncson adódik át</tspan></text>
+</svg>

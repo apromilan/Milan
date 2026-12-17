@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2c3e50"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="440" fill="#ffffff"/>
+  <text x="550" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#102a4e">Többlépcsős Optimalizálási Folyamatábra (Suspension 2027 &amp; Optimalization)</text>
+
+  <!-- Suspension 2027 Pro SQP -->
+  <rect x="35" y="65" width="315" height="205" rx="10" fill="#eef4fc" stroke="#1d4e89" stroke-width="2"/>
+  <text x="192" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4e89">Suspension 2027 — Pro SQP</text>
+  <text x="52" y="120" font-size="11.5" fill="#223">0. 2D A<tspan dy="3" font-size="8.5">RMS</tspan><tspan dy="-3" font-size="11.5"> LUT előszámítás (~0.04 s)</tspan></text>
+  <text x="52" y="144" font-size="11.5" fill="#223">1. Analitikus előszűrés (ride &amp; aero korlátok)</text>
+  <text x="52" y="168" font-size="11.5" fill="#223">2. 1. kör: Gyors SQP + Softmin simítás</text>
+  <text x="52" y="192" font-size="11.5" fill="#223">3. 2. kör: Finom centrális FD SQP</text>
+  <text x="52" y="216" font-size="11.5" fill="#223">4. LUT nélküli pontos diszkrét klikk-értékelés</text>
+  <text x="52" y="246" font-size="11" font-weight="600" fill="#1d4e89">Kimenet: MR<tspan dy="3" font-size="8.5">sp</tspan><tspan dy="-3" font-size="11">(x), MR</tspan><tspan dy="3" font-size="8.5">arb</tspan><tspan dy="-3" font-size="11">(x), K</tspan><tspan dy="3" font-size="8.5">ARB</tspan><tspan dy="-3" font-size="11">, K</tspan><tspan dy="3" font-size="8.5">heave</tspan></text>
+
+  <!-- Optimalization Phase 1 -->
+  <rect x="392" y="65" width="315" height="205" rx="10" fill="#eef9f1" stroke="#1f7a3e" stroke-width="2"/>
+  <text x="550" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f7a3e">Optimalization — 1. Fázis: Rudazat</text>
+  <text x="410" y="120" font-size="11.5" fill="#223">• Bemenet: DAA (12D) vagy 5-linkes ML (5D)</text>
+  <text x="410" y="144" font-size="11.5" fill="#223">• Heave, Steer és Roll warm-start sweep</text>
+  <text x="410" y="168" font-size="11.5" fill="#223">• Milliken Ackermann + 6×6 ML csavar-Jakobi</text>
+  <text x="410" y="192" font-size="11.5" fill="#223">• Pro mód: ablakozott súly + holtsáv</text>
+  <text x="410" y="216" font-size="11.5" fill="#223">• Felni/lengőkar ütközési kényszer</text>
+  <text x="410" y="246" font-size="11" font-weight="600" fill="#1f7a3e">Kimenet: Optimalizált váz/upright pontok</text>
+
+  <!-- Optimalization Phase 2-3 -->
+  <rect x="750" y="65" width="315" height="205" rx="10" fill="#fff6eb" stroke="#c05600" stroke-width="2"/>
+  <text x="907" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c05600">Optimalization — 2–3. Fázis: Rocker &amp; ARB</text>
+  <text x="768" y="120" font-size="11.5" fill="#223">• 2. Fázis: 9D Rocker pontok optimalizálása</text>
+  <text x="768" y="144" font-size="11.5" fill="#223">  (Pushrod, Rocker közép, Damper pontok)</text>
+  <text x="768" y="168" font-size="11.5" fill="#223">• Síkban tartási kényszer (Rocker sík)</text>
+  <text x="768" y="192" font-size="11.5" fill="#223">• 3. Fázis: 2D ARB Droplink a rocker síkban</text>
+  <text x="768" y="216" font-size="11.5" fill="#223">• Célgörbe: MR<tspan dy="3" font-size="8.5">sp</tspan><tspan dy="-3" font-size="11.5">(z) és MR</tspan><tspan dy="3" font-size="8.5">arb</tspan><tspan dy="-3" font-size="11.5">(z)</tspan></text>
+  <text x="768" y="246" font-size="11" font-weight="600" fill="#c05600">Kimenet: Verziózott Rocker &amp; ARB Excel</text>
+
+  <!-- Hybrid Racing Engine -->
+  <rect x="140" y="310" width="820" height="105" rx="10" fill="#f5f2fa" stroke="#5b3a82" stroke-width="2"/>
+  <text x="550" y="338" text-anchor="middle" font-size="14" font-weight="700" fill="#5b3a82">Közös Megoldómotor: opt_hybrid_racing.m (Gauss–Newton QP + fmincon SQP)</text>
+  <text x="550" y="365" text-anchor="middle" font-size="12" fill="#223">1. Strukturált multi-start durva szűrés  →  2. Gauss–Newton quadprog finomítás  →  3. Centrális FD SQP</text>
+  <text x="550" y="392" text-anchor="middle" font-size="11" font-style="italic" fill="#445">Megszakítható bármikor GUI Stop gombbal vagy stop_opt.txt fájllal az aktuális legjobb pontkészlet megtartásával</text>
+
+  <line x1="350" y1="168" x2="388" y2="168" stroke="#2c3e50" stroke-width="2.2" marker-end="url(#arr3)"/>
+  <line x1="707" y1="168" x2="746" y2="168" stroke="#2c3e50" stroke-width="2.2" marker-end="url(#arr3)"/>
+  <line x1="550" y1="270" x2="550" y2="306" stroke="#5b3a82" stroke-width="2" marker-end="url(#arr3)"/>
+  <line x1="907" y1="270" x2="860" y2="306" stroke="#5b3a82" stroke-width="2" marker-end="url(#arr3)"/>
+</svg>
