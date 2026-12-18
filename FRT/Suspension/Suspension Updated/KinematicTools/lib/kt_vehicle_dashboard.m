@@ -103,7 +103,7 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
     gl_bar.Padding = [0 0 0 0]; gl_bar.ColumnSpacing = 6;
 
     axle_items  = {'Mindkettő (Front + Rear)', 'Első tengely', 'Hátsó tengely'};
-    angle_items = {'Elölnézet (Y-Z)', 'Oldalnézet (X-Z)', 'Felülnézet (X-Y)', '3D Izometrikus'};
+    angle_items = {'3D Izometrikus', 'Elölnézet (Y-Z)', 'Oldalnézet (X-Z)', 'Felülnézet (X-Y)'};
     uilabel(gl_bar, 'Text', 'Tengely:', 'FontWeight', 'bold', 'FontSize', fs_tab1);
     dd_axle = uidropdown(gl_bar, 'Items', axle_items, ...
         'Value', pick(opts, 'axle', axle_items{1}, axle_items), 'FontSize', fs_tab1, ...
@@ -120,9 +120,9 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
     [lim_x, lim_y, lim_z] = vehicle_limits(F, R);
     ax_selected = make_view_axes(gl_vis, 2, fs_tab1);
     ax_3d_both  = make_view_axes(gl_vis, 3, fs_tab1);
-    view(ax_3d_both, 35, 22);
+    kt_setup_3d_view(ax_selected, [120, 22]);
+    kt_setup_3d_view(ax_3d_both, [120, 22]);
     title(ax_3d_both, 'Forgatható 3D Nézet — Front és Rear Rudak & Kerekek Együtt', 'FontSize', fs_tab1);
-    try, rotate3d(ax_3d_both, 'on'); catch, end
     sc_sel  = kt_scene(ax_selected);
     sc_both = kt_scene(ax_3d_both);
 
@@ -246,7 +246,7 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
             case 'Elölnézet (Y-Z)',  view(ax_selected, 90, 0);
             case 'Oldalnézet (X-Z)', view(ax_selected, 0, 0);
             case 'Felülnézet (X-Y)', view(ax_selected, 0, 90);
-            case '3D Izometrikus',   view(ax_selected, 38, 24);
+            case '3D Izometrikus',   view(ax_selected, 120, 22);
         end
         update_overview_only();
     end

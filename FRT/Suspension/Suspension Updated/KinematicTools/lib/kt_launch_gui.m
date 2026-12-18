@@ -196,7 +196,7 @@ function out = kt_launch_gui(case_name, mode, model_type, axle_pos, default_file
             end
             cfg_prev = kt_load_split_config(case_name, mode, model_type, axle_pos, files_sel, cur_set);
             T = cfg_prev.all_points_table;
-            tbl_pts.Data = [cellstr(T.Forras), cellstr(T.Name), num2cell(T.X), num2cell(T.Y), num2cell(T.Z)];
+            tbl_pts.Data = [cellstr(T.Forras), cellstr(T.Name), kt_fmt3(T.X), kt_fmt3(T.Y), kt_fmt3(T.Z)];
             points_dirty = false;
             plot_points_preview(ax_pts, T);
             lbl_status.Text = sprintf('Betöltve: %d pont (%s | %s | %s)', height(T), ...
@@ -227,7 +227,14 @@ function out = kt_launch_gui(case_name, mode, model_type, axle_pos, default_file
             T_out = [];
             return;
         end
-        T_out = table(string(d(:,1)), string(d(:,2)), cellfun(@double, d(:,3)), cellfun(@double, d(:,4)), cellfun(@double, d(:,5)), ...
+        n = size(d, 1);
+        xv = nan(n, 1); yv = nan(n, 1); zv = nan(n, 1);
+        for r = 1:n
+            xv(r) = kt_parse_num(d{r, 3});
+            yv(r) = kt_parse_num(d{r, 4});
+            zv(r) = kt_parse_num(d{r, 5});
+        end
+        T_out = table(string(d(:,1)), string(d(:,2)), xv, yv, zv, ...
             'VariableNames', {'Forras', 'Name', 'X', 'Y', 'Z'});
     end
 

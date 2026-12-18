@@ -53,9 +53,9 @@ function [meta, tbl] = kt_settings_metadata(settings, model_type, mode)
         val = settings.(key);
         if isnumeric(val)
             if isscalar(val)
-                val_str = num2str(val, '%.6g');
+                val_str = kt_fmt3(val);
             else
-                val_str = strtrim(sprintf('%.6g ', val));
+                val_str = strjoin(kt_fmt3(val(:)'), ' ');
             end
         else
             val_str = char(string(val));

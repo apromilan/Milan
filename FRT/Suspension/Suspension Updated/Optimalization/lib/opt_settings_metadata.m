@@ -1,72 +1,91 @@
-function [s, rows] = opt_settings_metadata(s, tbl_data)
-%OPT_SETTINGS_METADATA Settings struct <-> uitable sorok oda-vissza konverzioja.
+function [s, rows] = opt_settings_metadata(s, tbl_data, topic)
+%OPT_SETTINGS_METADATA Settings struct <-> uitable sorok oda-vissza konverzioja temak szerint.
+%   topic: 'all' (alap) | 'points' | 'rocker' | 'arb' | 'general'
 
+    if nargin < 3 || isempty(topic), topic = 'all'; end
+
+    % {kulcs, mertekegyseg, leiras, tema}
     meta = {
-        'Wheelbase',             'mm',    'Tengelytáv';
-        'Trackwidth',            'mm',    'Nyomtáv';
-        'CGHeight',              'mm',    'Statikus rugózott tömeg CG magasság';
-        'AntiPitchMode',         '-',     'dive (első) vagy squat (hátsó)';
-        'AntiPitchPercent',      '%',     'Fékerő elosztás (első %) vagy hajtás (hátsó %)';
-        'WheelRadius',           'mm',    'Keréksugár (alap: 203.2 mm)';
-        'RimDiameter',           'mm',    'Felni átmérő (pl. 254 = 10")';
-        'TireWidth',             'mm',    'Gumiabroncs szélesség';
-        'TireAlpha',             '-',     'Gumi átlátszóság (0..1)';
-        'RimAlpha',              '-',     'Felni átlátszóság (0..1)';
-        'SprungMass',            'kg',    'Rugózott tömeg (Rocker Ride Freq-hez)';
-        'SpringRate',            'N/m',   'Rugómerevség (Rocker KWH-hoz)';
-        'TireRate',              'N/m',   'Gumiabroncs merevség (Rocker KWH-hoz)';
-        'InertiaRC',             'kgm2',  'Roll tehetetlenségi nyomaték';
-        'ARBType',               '-',     'Stabilizátor típusa: U vagy Z';
-        'PushrodMount',          '-',     'Multilink pushrod bekötés: Link1..Link5 vagy Upright';
-        'RodDiamUpper',          'mm',    'Felső lengőkar csőátmérő (ütközéshez)';
-        'RodDiamLower',          'mm',    'Alsó lengőkar csőátmérő (ütközéshez)';
-        'RodDiamTie',            'mm',    'Tie rod / toe link csőátmérő';
-        'RodDiamPushrod',        'mm',    'Pushrod csőátmérő';
-        'MinClearance',          'mm',    'Minimális távolság (rúd-rúd, rúd-motor, rúd-felni)';
-        'MotorRadius',           'mm',    'Kerékagy motor sugara';
-        'MotorLength',           'mm',    'Kerékagy motor hossza';
-        'MotorOffset',           'mm',    'Motor Y eltolás a kerékközépponttól';
-        'RimInnerRadius',        'mm',    'Felni belső sugár (ütközéshez)';
-        'RimOuterRadius',        'mm',    'Felni külső sugár (ütközéshez)';
-        'RimWidth',              'mm',    'Felni szélesség (ütközéshez)';
-        'RimOffset',             'mm',    'Felni Y eltolás';
-        'CollisionPenalty',      '-',     'Ütközési büntetés súly';
-        'W_Camber',              '-',     'Súly: Camber (Heave), 0 = ki';
-        'W_Toe',                 '-',     'Súly: Toe (Heave), 0 = ki';
-        'W_RC_Z',                '-',     'Súly: Roll Center Z (Heave), 0 = ki';
-        'W_AntiPitch',           '-',     'Súly: Anti-Dive / Anti-Squat (Heave), 0 = ki';
-        'W_Camber_Steer',        '-',     'Súly: Camber (Steer), 0 = ki';
-        'W_Toe_Steer',           '-',     'Súly: Toe (Steer), 0 = ki';
-        'W_KPI',                 '-',     'Súly: KPI (Steer), 0 = ki';
-        'W_Caster',              '-',     'Súly: Caster (Steer), 0 = ki';
-        'W_Trail',               '-',     'Súly: Mechanical Trail (Steer), 0 = ki';
-        'W_Scrub',               '-',     'Súly: Scrub Radius (Steer), 0 = ki';
-        'W_Ackermann',           '-',     'Súly: Ackermann Milliken (Steer), 0 = ki';
-        'W_Camber_Roll',         '-',     'Súly: Camber (Roll), 0 = ki';
-        'W_Toe_Roll',            '-',     'Súly: Toe (Roll), 0 = ki';
-        'OptimizerStrategy',     '-',     'Optimalizáló mód: hybrid (többlépcsős QP+SQP racing) vagy fast (1-start SQP)';
-        'MultiStartCount',       'db',    'Kezdeti keresési irányok száma hybrid módban (pl. 18)';
-        'UseParallel',           '0/1',   'Többmagos párhuzamos futtatás (Parallel Computing Toolbox, 1=be, 0=ki)';
-        'ScaleProblem',          '0/1',   'Automatikus változó- és kényszerskálázás (1=be, 0=ki)';
-        'SolverAlgorithm',       '-',     'fmincon algoritmus: auto (sqp), sqp, interior-point, active-set';
-        'MaxFunEvals',           '-',     'fmincon MaxFunctionEvaluations (végső finomítás kerete)';
-        'MaxIterations',         '-',     'fmincon MaxIterations (max. iterációszám)';
-        'StepTolerance',         '-',     'fmincon StepTolerance (lépés tolerancia)';
-        'OptimalityTolerance',   '-',     'fmincon OptimalityTolerance';
-        'ConstraintTolerance',   '-',     'fmincon ConstraintTolerance (kényszer tolerancia)';
-        'FiniteDiffStepSize',    '-',     'fmincon FiniteDifferenceStepSize';
-        'SolverDisplay',         '-',     'Command Window kimenet: iter, iter-detailed, final, off';
-        'LinkageBoundChassisXY', 'mm',    'Rudazat vázpont +- határ X-ben [mm]';
-        'LinkageBoundChassisZ',  'mm',    'Rudazat vázpont +- határ Z-ben [mm]';
-        'LinkageBoundUpright',   'mm',    'Rudazat csonkállvány pont +- határ XYZ [mm]';
-        'RockerBound',           'mm',    'Rocker pontok +- határ XYZ [mm]';
-        'EnforceRockerPlane',    '0/1',   'Rocker eredeti síkjának tartása (1=igen, 0=szabad)';
-        'RockerAxisDist',        'mm',    'Rocker Axis-Center fix távolság (0 = auto)';
-        'RockerMaxArea',         'mm2',   'Rocker max felület (0 = nincs korlát)';
-        'ARBMinDist',            'mm',    'ARB pont min. távolság a meglévőktől';
-        'ARBMaxArea',            'mm2',   'ARB + Rocker max. négyszög terület';
-        'ARBPlaneDev',           'mm',    'ARB pont +- mozgástér a rocker síkban';
-        'PointBounds',           'mm',    'Pontonkénti egyedi határok (±X, ±Y, ±Z) — kattints ide!';
+        % --- PONTOK (RUDAZAT): Sulyok, hatarok, utkozes ---
+        'W_Camber',              '-',     'Súly: Camber (Heave), 0 = ki',                                    'points';
+        'W_Toe',                 '-',     'Súly: Toe (Heave), 0 = ki',                                       'points';
+        'W_RC_Z',                '-',     'Súly: Roll Center Z (Heave), 0 = ki',                             'points';
+        'W_AntiPitch',           '-',     'Súly: Anti-Dive / Anti-Squat (Heave), 0 = ki',                    'points';
+        'W_Camber_Steer',        '-',     'Súly: Camber (Steer), 0 = ki',                                    'points';
+        'W_Toe_Steer',           '-',     'Súly: Toe (Steer), 0 = ki',                                       'points';
+        'W_KPI',                 '-',     'Súly: KPI (Steer), 0 = ki',                                       'points';
+        'W_Caster',              '-',     'Súly: Caster (Steer), 0 = ki',                                    'points';
+        'W_Trail',               '-',     'Súly: Mechanical Trail (Steer), 0 = ki',                          'points';
+        'W_Scrub',               '-',     'Súly: Scrub Radius (Steer), 0 = ki',                              'points';
+        'W_Ackermann',           '-',     'Súly: Ackermann Milliken (Steer), 0 = ki',                        'points';
+        'W_Camber_Roll',         '-',     'Súly: Camber (Roll), 0 = ki',                                     'points';
+        'W_Toe_Roll',            '-',     'Súly: Toe (Roll), 0 = ki',                                        'points';
+        'LinkageBoundChassisXY', 'mm',    'Rudazat vázpont +- határ X-ben [mm]',                             'points';
+        'LinkageBoundChassisZ',  'mm',    'Rudazat vázpont +- határ Z-ben [mm]',                             'points';
+        'LinkageBoundUpright',   'mm',    'Rudazat csonkállvány pont +- határ XYZ [mm]',                     'points';
+        'PointBounds',           'mm',    'Pontonkénti egyedi határok (±X, ±Y, ±Z) — kattints ide!',         'points';
+        'RodDiamUpper',          'mm',    'Felső lengőkar csőátmérő (ütközéshez)',                           'points';
+        'RodDiamLower',          'mm',    'Alsó lengőkar csőátmérő (ütközéshez)',                            'points';
+        'RodDiamTie',            'mm',    'Tie rod / toe link csőátmérő',                                    'points';
+        'RodDiamPushrod',        'mm',    'Pushrod csőátmérő',                                               'points';
+        'MinClearance',          'mm',    'Minimális távolság (rúd-rúd, rúd-motor, rúd-felni)',              'points';
+        'MotorRadius',           'mm',    'Kerékagy motor sugara',                                           'points';
+        'MotorLength',           'mm',    'Kerékagy motor hossza',                                           'points';
+        'MotorOffset',           'mm',    'Motor Y eltolás a kerékközépponttól',                             'points';
+        'RimInnerRadius',        'mm',    'Felni belső sugár (ütközéshez)',                                  'points';
+        'RimOuterRadius',        'mm',    'Felni külső sugár (ütközéshez)',                                  'points';
+        'RimWidth',              'mm',    'Felni szélesség (ütközéshez)',                                    'points';
+        'RimOffset',             'mm',    'Felni Y eltolás',                                                 'points';
+        'CollisionPenalty',      '-',     'Ütközési büntetés súly',                                          'points';
+
+        % --- ROCKER ---
+        'RockerBound',           'mm',    'Rocker pontok +- határ XYZ [mm]',                                 'rocker';
+        'EnforceRockerPlane',    '0/1',   'Rocker eredeti síkjának tartása (1=igen, 0=szabad)',              'rocker';
+        'RockerAxisDist',        'mm',    'Rocker Axis-Center fix távolság (0 = auto)',                      'rocker';
+        'RockerMaxArea',         'mm2',   'Rocker max felület (0 = nincs korlát)',                           'rocker';
+        'PushrodMount',          '-',     'Multilink pushrod bekötés: Link1..Link5 vagy Upright',            'rocker';
+        'SprungMass',            'kg',    'Rugózott tömeg (Rocker Ride Freq-hez)',                           'rocker';
+        'SpringRate',            'N/m',   'Rugómerevség (Rocker Wheel Rate-hez)',                            'rocker';
+        'TireRate',              'N/m',   'Gumiabroncs merevség (Rocker Ride Freq-hez)',                     'rocker';
+        'PointBounds',           'mm',    'Pontonkénti egyedi határok (±X, ±Y, ±Z) — kattints ide!',         'rocker';
+
+        % --- ARB ---
+        'ARBType',               '-',     'Stabilizátor típusa: U vagy Z',                                   'arb';
+        'ARBOptimizeBladeAngle', '0/1',   'Blade kezdeti szöge szabadon optimalizálható (1=igen, 0=fix)',    'arb';
+        'ARBBladeAngleMin',      'deg',   'Blade elforgatás alsó határa a kezdeti helyzettől [deg]',         'arb';
+        'ARBBladeAngleMax',      'deg',   'Blade elforgatás felső határa a kezdeti helyzettől [deg]',        'arb';
+        'ARBMinTransAngle',      'deg',   'Min. 3D erőátadási szög droplink és blade között (befeszülés ellen)', 'arb';
+        'ARBMinDroplinkLen',     'mm',    'Minimális droplink hossz [mm]',                                   'arb';
+        'ARBPlaneDev',           'mm',    'ARB Droplink Rocker +- mozgástér a rocker síkban',                'arb';
+        'ARBMinDist',            'mm',    'ARB pont min. távolság a rocker meglévő pontjaitól',              'arb';
+        'ARBMaxArea',            'mm2',   'ARB + Rocker max. négyszög terület (0 = nincs korlát)',           'arb';
+        'ARBStiffness',          'N/mm',  'Opcionális ARB rúd merevség (ha >0, valós ARB Wheel Rate [N/mm])','arb';
+        'PointBounds',           'mm',    'Pontonkénti egyedi határok (±X, ±Y, ±Z) — kattints ide!',         'arb';
+
+        % --- JARMU & SOLVER (kozos) ---
+        'Wheelbase',             'mm',    'Tengelytáv',                                                      'general';
+        'Trackwidth',            'mm',    'Nyomtáv',                                                         'general';
+        'CGHeight',              'mm',    'Statikus rugózott tömeg CG magasság',                             'general';
+        'AntiPitchMode',         '-',     'dive (első) vagy squat (hátsó)',                                  'general';
+        'AntiPitchPercent',      '%',     'Fékerő elosztás (első %) vagy hajtás (hátsó %)',                  'general';
+        'WheelRadius',           'mm',    'Keréksugár (alap: 203.2 mm)',                                     'general';
+        'RimDiameter',           'mm',    'Felni átmérő (pl. 254 = 10")',                                    'general';
+        'TireWidth',             'mm',    'Gumiabroncs szélesség',                                           'general';
+        'TireAlpha',             '-',     'Gumi átlátszóság (0..1)',                                         'general';
+        'RimAlpha',              '-',     'Felni átlátszóság (0..1)',                                        'general';
+        'InertiaRC',             'kgm2',  'Roll tehetetlenségi nyomaték',                                    'general';
+        'OptimizerStrategy',     '-',     'Optimalizáló mód: hybrid (többlépcsős QP+SQP racing) vagy fast',  'general';
+        'MultiStartCount',       'db',    'Kezdeti keresési irányok száma hybrid módban (pl. 18)',           'general';
+        'UseParallel',           '0/1',   'Többmagos párhuzamos futtatás (1=be, 0=ki)',                      'general';
+        'ScaleProblem',          '0/1',   'Automatikus változó- és kényszerskálázás (1=be, 0=ki)',           'general';
+        'SolverAlgorithm',       '-',     'fmincon algoritmus: auto (sqp), sqp, interior-point, active-set', 'general';
+        'MaxFunEvals',           '-',     'fmincon MaxFunctionEvaluations (végső finomítás kerete)',         'general';
+        'MaxIterations',         '-',     'fmincon MaxIterations (max. iterációszám)',                       'general';
+        'StepTolerance',         '-',     'fmincon StepTolerance (lépés tolerancia)',                        'general';
+        'OptimalityTolerance',   '-',     'fmincon OptimalityTolerance',                                     'general';
+        'ConstraintTolerance',   '-',     'fmincon ConstraintTolerance (kényszer tolerancia)',               'general';
+        'FiniteDiffStepSize',    '-',     'fmincon FiniteDifferenceStepSize',                                'general';
+        'SolverDisplay',         '-',     'Command Window kimenet: iter, iter-detailed, final, off',         'general';
     };
 
     if nargin >= 2 && ~isempty(tbl_data)
@@ -95,11 +114,29 @@ function [s, rows] = opt_settings_metadata(s, tbl_data)
         end
     end
 
-    n = size(meta, 1);
+    if strcmpi(topic, 'all')
+        % Ne duplikaljuk a PointBounds sort 'all' modban
+        keep = true(size(meta, 1), 1);
+        pb_seen = false;
+        for k = 1:size(meta, 1)
+            if strcmp(meta{k, 1}, 'PointBounds')
+                if pb_seen, keep(k) = false; else, pb_seen = true; end
+            end
+        end
+        sub = meta(keep, :);
+    else
+        sub = meta(strcmpi(meta(:, 4), topic), :);
+    end
+
+    n = size(sub, 1);
     rows = cell(n, 4);
     for k = 1:n
-        key = meta{k, 1};
-        val = s.(key);
+        key = sub{k, 1};
+        if isfield(s, key)
+            val = s.(key);
+        else
+            val = '';
+        end
         if strcmp(key, 'PointBounds')
             if isstruct(val) && isfield(val, 'custom') && val.custom
                 v_str = 'Egyedi (kattints a szerkesztéshez)';
@@ -109,13 +146,13 @@ function [s, rows] = opt_settings_metadata(s, tbl_data)
         elseif islogical(val)
             v_str = sprintf('%d', double(val));
         elseif isnumeric(val)
-            v_str = sprintf('%g', val);
+            v_str = opt_fmt3(val);
         else
             v_str = char(val);
         end
         rows{k, 1} = key;
         rows{k, 2} = v_str;
-        rows{k, 3} = meta{k, 2};
-        rows{k, 4} = meta{k, 3};
+        rows{k, 3} = sub{k, 2};
+        rows{k, 4} = sub{k, 3};
     end
 end

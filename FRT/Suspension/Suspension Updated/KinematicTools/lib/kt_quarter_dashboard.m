@@ -58,7 +58,7 @@ function [fig, api] = kt_quarter_dashboard(res, parent_container, opts)
     gl_views.Layout.Row = 1; gl_views.Layout.Column = 1;
     gl_views.Padding = [2 2 2 2]; gl_views.RowSpacing = 4; gl_views.ColumnSpacing = 4;
 
-    vview = {[135 10], [0 90], [180 0], [90 0]};
+    vview = {[120 22], [0 90], [180 0], [90 0]};
     vname = {'3D view', 'Top view', 'Side view', 'Front view'};
     ax3 = gobjects(4, 1);
     for k = 1:4
@@ -68,7 +68,7 @@ function [fig, api] = kt_quarter_dashboard(res, parent_container, opts)
         hold(ax3(k), 'on'); grid(ax3(k), 'on'); axis(ax3(k), 'equal');
         xlim(ax3(k), lim.x); ylim(ax3(k), lim.y); zlim(ax3(k), lim.z);
         xlabel(ax3(k), 'X [mm]'); ylabel(ax3(k), 'Y [mm]'); zlabel(ax3(k), 'Z [mm]');
-        view(ax3(k), vview{k}(1), vview{k}(2)); box(ax3(k), 'on');
+        kt_setup_3d_view(ax3(k), vview{k}); box(ax3(k), 'on');
         lighting(ax3(k), 'gouraud'); material(ax3(k), 'dull');
         title(ax3(k), vname{k});
     end
@@ -107,7 +107,7 @@ function [fig, api] = kt_quarter_dashboard(res, parent_container, opts)
     gl_ia = uigridlayout(tab_ia, [1, 1]); gl_ia.Padding = [8 8 8 8];
     ax_ia = uiaxes(gl_ia);
     hold(ax_ia, 'on'); grid(ax_ia, 'on');
-    axis(ax_ia, 'equal'); view(ax_ia, [-35, 20]);
+    axis(ax_ia, 'equal'); kt_setup_3d_view(ax_ia, [120, 22]);
     xlabel(ax_ia, 'X (mm)'); ylabel(ax_ia, 'Y (mm)'); zlabel(ax_ia, 'Z (mm)');
     xlim(ax_ia, WC0(1) + [-1000, 1000]); ylim(ax_ia, [-200, 1500]); zlim(ax_ia, [-100, 1000]);
     light('Parent', ax_ia, 'Position', [1 1 1], 'Style', 'infinite');
@@ -116,7 +116,7 @@ function [fig, api] = kt_quarter_dashboard(res, parent_container, opts)
     % --- 8. FUL: 3x3 TABLAZATOK (EXCEL HELYETT) ---
     tab_3x3 = uitab(tg, 'Title', '3x3 Táblázat');
     g3 = uigridlayout(tab_3x3, [1, 1]); g3.Padding = [10 10 10 10];
-    uitable(g3, 'Data', res.tables.matrix_3x3_L, ...
+    uitable(g3, 'Data', kt_fmt3(res.tables.matrix_3x3_L), ...
         'ColumnName', {'Kormányzás', 'Paraméter', 'Compression', 'Static', 'Rebound'}, ...
         'RowName', {}, 'FontSize', 12);
 
@@ -384,7 +384,7 @@ function build_corner_and_report_tab(tab, res, has_right)
         end
         idx = find(strcmp({clist.name}, dd_p.Value), 1);
         if ~isempty(idx)
-            tbl_c.Data = round(clist(idx).values, 4);
+            tbl_c.Data = kt_fmt3(clist(idx).values);
         end
     end
 end

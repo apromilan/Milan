@@ -15,8 +15,14 @@ function opt_results_panel(parent_gl, out, tgt, settings, out_excel_path)
 
     [~, fn, ext] = fileparts(out_excel_path);
     if isempty(fn), excel_lbl = 'Nincs mentve'; else, excel_lbl = [fn ext]; end
-    uilabel(bar, 'Text', sprintf('Fázis: %s | Cost: %.4f | Idő: %.1f s | Mentett Excel: %s', ...
-        out.stage, out.fval, out.elapsed, excel_lbl), 'FontSize', 12, 'FontWeight', 'bold');
+    sum_txt = sprintf('Fázis: %s | Cost: %.4f | Idő: %.1f s | Mentett Excel: %s', ...
+        out.stage, out.fval, out.elapsed, excel_lbl);
+    if strcmpi(out.stage, 'ARB') && isfield(out, 'arb_blade_info')
+        bi = out.arb_blade_info;
+        sum_txt = sprintf('Fázis: ARB | Cost: %.4f | Δθ_blade: %+.1f° | MinTrans: %.1f° | Idő: %.1f s | %s', ...
+            out.fval, bi.theta0_opt_deg, bi.min_trans_opt_deg, out.elapsed, excel_lbl);
+    end
+    uilabel(bar, 'Text', sum_txt, 'FontSize', 12, 'FontWeight', 'bold');
 
     dd_3d_mode = uidropdown(bar, 'Items', {'Optimalizált 3D', 'Kezdeti 3D'}, 'Value', 'Optimalizált 3D', 'FontSize', 11);
     btn_top   = uibutton(bar, 'push', 'Text', 'Top',   'FontSize', 11, 'FontWeight', 'bold');
@@ -54,10 +60,9 @@ function opt_results_panel(parent_gl, out, tgt, settings, out_excel_path)
         surf(ax3d, Xf, Yf, zeros(size(Xf)), 'FaceColor', [0.85 0.88 0.94], 'EdgeColor', 'none', 'FaceAlpha', 0.30, ...
             'HandleVisibility', 'off', 'PickableParts', 'none');
     end
-    view(ax3d, [-35, 20]);
+    opt_setup_3d_view(ax3d, [120, 22]);
     lighting(ax3d, 'gouraud'); material(ax3d, 'dull');
     light('Parent', ax3d, 'Position', [1 1 1], 'Style', 'infinite');
-    try, rotate3d(ax3d, 'on'); catch, end
     sc_3d = kt_scene(ax3d);
 
     pnl_ctl = uipanel(gl_3d, 'BorderType', 'none');
@@ -109,7 +114,7 @@ function opt_results_panel(parent_gl, out, tgt, settings, out_excel_path)
     btn_top.ButtonPushedFcn     = @(~, ~) view(ax3d, [0, 90]);
     btn_side.ButtonPushedFcn    = @(~, ~) view(ax3d, [0, 0]);
     btn_front.ButtonPushedFcn   = @(~, ~) view(ax3d, [90, 0]);
-    btn_reset_v.ButtonPushedFcn = @(~, ~) view(ax3d, [-35, 20]);
+    btn_reset_v.ButtonPushedFcn = @(~, ~) view(ax3d, [120, 22]);
     update_3d(cur_fz, cur_fr, cur_fl);
 end
 
@@ -266,13 +271,13 @@ function [items, def4] = get_curve_options(out, settings)
              'Mechanical Trail (Steer)', 'Scrub Radius (Steer)', 'Ackermann (Steer)', 'Ackermann OptimumG ref. (Steer)', ...
              'Camber (Roll)', 'Toe (Roll)', ...
              'Rocker Motion Ratio (Heave)', 'Wheel Rate (Heave)', 'Ride Frequency (Heave)', 'Rocker Angle (Heave)', ...
-             'ARB Motion Ratio (Heave)', 'ARB Blade Angle (Heave)'};
+             'ARB Motion Ratio (Heave)', 'ARB Wheel Rate (Heave)', 'ARB Blade Angle (Heave)', 'ARB Erőátadási Szög (Heave)'};
 
     switch out.stage
         case 'Rocker'
             def4 = {'Rocker Motion Ratio (Heave)', 'Wheel Rate (Heave)', 'Ride Frequency (Heave)', 'Rocker Angle (Heave)'};
         case 'ARB'
-            def4 = {'ARB Motion Ratio (Heave)', 'ARB Blade Angle (Heave)', 'Rocker Motion Ratio (Heave)', 'Rocker Angle (Heave)'};
+            def4 = {'ARB Motion Ratio (Heave)', 'ARB Wheel Rate (Heave)', 'ARB Blade Angle (Heave)', 'ARB Erőátadási Szög (Heave)'};
         otherwise
             def4 = {'Camber (Heave)', 'Toe (Heave)', 'Roll Center Z (Heave)', anti_lbl};
     end
@@ -343,8 +348,34 @@ function draw_one_plot(ax, cname, out, tgt, settings)
         case 'ARB Motion Ratio (Heave)'
             x = ro.dz; yi = ri.ARB_MR; yo = ro.ARB_MR; xl = 'Rugóút Z [mm]'; yl = 'ARB MR [mm/mm]';
             [xt, yt] = get_t(tgt, 'ARB_Motion_Ratio');
+        case 'ARB Wheel Rate (Heave)'
+            x = ro.dz; xl = 'Rugóút Z [mm]';
+            k_bar = 0;
+            if isfield(settings, 'ARBStiffness') && settings.ARBStiffness > 0
+                k_bar = settings.ARBStiffness;
+            end
+            if k_bar > 0
+                yl = 'ARB Wheel Rate [N/mm]';
+                if isfield(ri, 'ARB_WheelRate'), yi = ri.ARB_WheelRate; else, yi = k_bar ./ (ri.ARB_MR.^2); end
+                if isfield(ro, 'ARB_WheelRate'), yo = ro.ARB_WheelRate; else, yo = k_bar ./ (ro.ARB_MR.^2); end
+            else
+                yl = 'Relatív ARB Wheel Rate (1/MR^2)';
+                if isfield(ri, 'ARB_WheelRate'), yi = ri.ARB_WheelRate; else, yi = 1 ./ (ri.ARB_MR.^2); end
+                if isfield(ro, 'ARB_WheelRate'), yo = ro.ARB_WheelRate; else, yo = 1 ./ (ro.ARB_MR.^2); end
+            end
+            [xt, y_mr] = get_t(tgt, 'ARB_Motion_Ratio');
+            if ~isempty(y_mr)
+                if k_bar > 0, yt = k_bar ./ (y_mr.^2); else, yt = 1 ./ (y_mr.^2); end
+            end
         case 'ARB Blade Angle (Heave)'
             x = ro.dz; yi = ri.ARB_Angle; yo = ro.ARB_Angle; xl = 'Rugóút Z [mm]'; yl = 'ARB Blade [deg]';
+        case 'ARB Erőátadási Szög (Heave)'
+            x = ro.dz; xl = 'Rugóút Z [mm]'; yl = '3D Erőátadási szög [deg]';
+            if isfield(ri, 'ARB_TransAngle'), yi = ri.ARB_TransAngle; end
+            if isfield(ro, 'ARB_TransAngle'), yo = ro.ARB_TransAngle; end
+            if isfield(settings, 'ARBMinTransAngle') && isfinite(settings.ARBMinTransAngle)
+                yline(ax, settings.ARBMinTransAngle, 'k--', 'LineWidth', 1.4, 'DisplayName', 'Min. korlát');
+            end
     end
 
     if ~isempty(xt) && ~isempty(yt)

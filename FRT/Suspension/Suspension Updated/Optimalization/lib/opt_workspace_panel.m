@@ -159,13 +159,28 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
     gl3.RowHeight = {36, '1x'}; gl3.Padding = [8 8 8 8]; gl3.RowSpacing = 6;
     gl3_bar = uigridlayout(gl3, [1, 2]);
     gl3_bar.ColumnWidth = {'1x', 230}; gl3_bar.Padding = [0 0 0 0];
-    uilabel(gl3_bar, 'Text', 'Összeérés méretek, súlyok, járműparaméterek és solver határok (Érték oszlop szerkeszthető).', 'FontSize', 12);
+    uilabel(gl3_bar, 'Text', 'Témákra bontott beállítások: Pontok (Rudazat), Rocker, ARB és közös Jármű & Solver (Érték oszlop szerkeszthető).', 'FontSize', 12);
     btn_reset_set = uibutton(gl3_bar, 'push', 'Text', 'Alapértelmezett visszaállítása', 'FontSize', 11);
-    [~, init_rows] = opt_settings_metadata(state.settings);
-    tbl_set = uitable(gl3, 'Data', init_rows, ...
-        'ColumnName', {'Paraméter', 'Érték', 'Mértékegység', 'Leírás'}, ...
-        'ColumnWidth', {170, 140, 85, '1x'}, ...
-        'ColumnEditable', [false true false false], 'RowName', {}, 'FontSize', 12);
+
+    tg_set = uitabgroup(gl3);
+    set_topics = {
+        'points',  'Pontok (Rudazat)';
+        'rocker',  'Rocker';
+        'arb',     'ARB';
+        'general', 'Jármű & Solver';
+    };
+    set_tabs = gobjects(size(set_topics, 1), 1);
+    tbl_set_list = gobjects(size(set_topics, 1), 1);
+    for ti = 1:size(set_topics, 1)
+        set_tabs(ti) = uitab(tg_set, 'Title', set_topics{ti, 2});
+        gl_ti = uigridlayout(set_tabs(ti), [1, 1]);
+        gl_ti.Padding = [4 4 4 4];
+        [~, t_rows] = opt_settings_metadata(state.settings, [], set_topics{ti, 1});
+        tbl_set_list(ti) = uitable(gl_ti, 'Data', t_rows, ...
+            'ColumnName', {'Paraméter', 'Érték', 'Mértékegység', 'Leírás'}, ...
+            'ColumnWidth', {185, 145, 85, '1x'}, ...
+            'ColumnEditable', [false true false false], 'RowName', {}, 'FontSize', 12);
+    end
 
     % ==================== TAB 4: EREDMENYEK + SOLVER MONITOR ====================
     gl_res_root = uigridlayout(tab_res, [2, 1]);
@@ -223,8 +238,10 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
     btn_ref_tgt.ButtonPushedFcn   = @(~, ~) on_refresh_targets_clicked();
     btn_save_tgt.ButtonPushedFcn  = @(~, ~) save_targets_excel();
 
-    tbl_set.CellEditCallback      = @(~, ~) on_settings_edited();
-    tbl_set.CellSelectionCallback = @(~, evt) on_settings_selected(evt);
+    for ti = 1:numel(tbl_set_list)
+        tbl_set_list(ti).CellEditCallback      = @(src, ~) on_settings_edited(src);
+        tbl_set_list(ti).CellSelectionCallback = @(src, evt) on_settings_selected(src, evt);
+    end
     btn_reset_set.ButtonPushedFcn = @(~, ~) reset_settings();
 
     % --- Kezdeti betoltes ---
@@ -240,7 +257,7 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
     api.update_stage_points = @update_stage_points_fn;
 
     function st = get_live_state()
-        state.settings = opt_settings_metadata(state.settings, tbl_set.Data);
+        sync_all_settings_from_tables();
         st = state;
     end
 
@@ -319,10 +336,13 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
         v = dd_stage.Value;
         if contains(v, 'Rocker')
             state.stage = 'Rocker';
+            tg_set.SelectedTab = set_tabs(2);
         elseif contains(v, 'ARB')
             state.stage = 'ARB';
+            tg_set.SelectedTab = set_tabs(3);
         else
             state.stage = 'Linkage';
+            tg_set.SelectedTab = set_tabs(1);
         end
         refresh_target_file_list();
         reload_targets_from_file();
@@ -382,17 +402,17 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
         rows = {};
         if ~isempty(state.pts_tbl)
             for k = 1:height(state.pts_tbl)
-                rows(end+1, :) = {'Points', state.pts_tbl.Name{k}, state.pts_tbl.X(k), state.pts_tbl.Y(k), state.pts_tbl.Z(k)}; %#ok<AGROW>
+                rows(end+1, :) = {'Points', state.pts_tbl.Name{k}, opt_fmt3(state.pts_tbl.X(k)), opt_fmt3(state.pts_tbl.Y(k)), opt_fmt3(state.pts_tbl.Z(k))}; %#ok<AGROW>
             end
         end
         if ~isempty(state.rk_tbl)
             for k = 1:height(state.rk_tbl)
-                rows(end+1, :) = {'Rocker', state.rk_tbl.Name{k}, state.rk_tbl.X(k), state.rk_tbl.Y(k), state.rk_tbl.Z(k)}; %#ok<AGROW>
+                rows(end+1, :) = {'Rocker', state.rk_tbl.Name{k}, opt_fmt3(state.rk_tbl.X(k)), opt_fmt3(state.rk_tbl.Y(k)), opt_fmt3(state.rk_tbl.Z(k))}; %#ok<AGROW>
             end
         end
         if ~isempty(state.arb_tbl)
             for k = 1:height(state.arb_tbl)
-                rows(end+1, :) = {'ARB', state.arb_tbl.Name{k}, state.arb_tbl.X(k), state.arb_tbl.Y(k), state.arb_tbl.Z(k)}; %#ok<AGROW>
+                rows(end+1, :) = {'ARB', state.arb_tbl.Name{k}, opt_fmt3(state.arb_tbl.X(k)), opt_fmt3(state.arb_tbl.Y(k)), opt_fmt3(state.arb_tbl.Z(k))}; %#ok<AGROW>
             end
         end
         tbl_pts.Data = rows;
@@ -400,8 +420,12 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
 
     function on_points_edited(evt)
         r = evt.Indices(1); c = evt.Indices(2);
-        val = evt.NewData;
-        if ~isfinite(val), return; end
+        val = opt_parse_num(evt.NewData);
+        if ~isfinite(val)
+            populate_points_table();
+            return;
+        end
+        tbl_pts.Data{r, c} = opt_fmt3(val);
         src_name = tbl_pts.Data{r, 1};
         pt_name  = tbl_pts.Data{r, 2};
         col_xyz  = {'X', 'Y', 'Z'};
@@ -529,7 +553,7 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
         nm = dd_tgt_edit.Value;
         if isempty(state.tgt) || ~isfield(state.tgt.curves, nm), return; end
         c = state.tgt.curves.(nm);
-        tbl_tgt.Data = [c.x(:), c.y(:)];
+        tbl_tgt.Data = [opt_fmt3(c.x(:)), opt_fmt3(c.y(:))];
         sync_target_shaper_fields(c);
     end
 
@@ -598,8 +622,13 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
     end
 
     function on_target_edited(evt)
-        r = evt.Indices(1); val = evt.NewData;
-        if ~isfinite(val), return; end
+        r = evt.Indices(1);
+        val = opt_parse_num(evt.NewData);
+        if ~isfinite(val)
+            populate_target_table();
+            return;
+        end
+        tbl_tgt.Data{r, 2} = opt_fmt3(val);
         nm = dd_tgt_edit.Value;
         state.tgt.curves.(nm).y(r) = val;
         sync_target_shaper_fields(state.tgt.curves.(nm));
@@ -640,17 +669,30 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
         status_cb(['Új célgörbe Excel mentve: ' fn ex], [0.15 0.55 0.25]);
     end
 
-    function on_settings_edited()
-        state.settings = opt_settings_metadata(state.settings, tbl_set.Data);
+    function sync_all_settings_from_tables()
+        for ti = 1:numel(tbl_set_list)
+            state.settings = opt_settings_metadata(state.settings, tbl_set_list(ti).Data);
+        end
     end
 
-    function on_settings_selected(evt)
+    function populate_all_settings_tables()
+        for ti = 1:numel(tbl_set_list)
+            [~, t_rows] = opt_settings_metadata(state.settings, [], set_topics{ti, 1});
+            tbl_set_list(ti).Data = t_rows;
+        end
+    end
+
+    function on_settings_edited(src_tbl)
+        state.settings = opt_settings_metadata(state.settings, src_tbl.Data);
+    end
+
+    function on_settings_selected(src_tbl, evt)
         if isempty(evt.Indices), return; end
         r = evt.Indices(1);
-        if strcmp(tbl_set.Data{r, 1}, 'PointBounds')
+        if strcmp(src_tbl.Data{r, 1}, 'PointBounds')
             is_dk = false;
             try
-                fig_anc = ancestor(tbl_set, 'figure');
+                fig_anc = ancestor(src_tbl, 'figure');
                 if ~isempty(fig_anc) && isprop(fig_anc, 'Theme') && strcmpi(fig_anc.Theme.BaseColorStyle, 'dark')
                     is_dk = true;
                 end
@@ -659,8 +701,7 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
             [pb_new, ok_pb] = opt_edit_bounds_dialog(state.settings.PointBounds, state.model_type, is_dk);
             if ok_pb
                 state.settings.PointBounds = pb_new;
-                [~, rows] = opt_settings_metadata(state.settings);
-                tbl_set.Data = rows;
+                populate_all_settings_tables();
                 status_cb('Egyedi pont határok (Boundary) frissítve.', [0.15 0.55 0.25]);
             end
         end
@@ -668,8 +709,7 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
 
     function reset_settings()
         state.settings = opt_default_settings(state.model_type, state.axle_pos);
-        [~, rows] = opt_settings_metadata(state.settings);
-        tbl_set.Data = rows;
+        populate_all_settings_tables();
         status_cb('Beállítások visszaállítva az alapértelmezettre.', [0.15 0.35 0.55]);
     end
 
@@ -689,7 +729,7 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
 
     function run_optimization(note_str)
         if ~check_dependencies(), return; end
-        state.settings = opt_settings_metadata(state.settings, tbl_set.Data);
+        sync_all_settings_from_tables();
         txt_solver_log.Value = {'Iter   F-count           f(x)   Feasibility   Optimality        Step'};
         lbl_solver_live.Text = 'Indítás...';
         delete(gl_res.Children);

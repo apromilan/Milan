@@ -80,9 +80,15 @@ function s = opt_default_settings(model_type, axle_pos)
     s.EnforceRockerPlane = false;
     s.RockerAxisDist     = 0;     % 0 = auto (szabad)
     s.RockerMaxArea      = 0;     % 0 = nincs korlat
-    s.ARBMinDist         = 8;
-    s.ARBMaxArea         = 6500;
-    s.ARBPlaneDev        = 50;
+    s.ARBMinDist            = 8;
+    s.ARBMaxArea            = 6500;
+    s.ARBPlaneDev           = 50;
+    s.ARBOptimizeBladeAngle = true;
+    s.ARBBladeAngleMin      = -180;
+    s.ARBBladeAngleMax      = 180;
+    s.ARBMinTransAngle      = 20;
+    s.ARBMinDroplinkLen     = 30;
+    s.ARBStiffness          = 0;
 
     % --- Pontonkenti egyedi boundary-k [dXmin dXmax dYmin dYmax dZmin dZmax] ---
     if strcmpi(model_type, 'DAA'), nU = 3; else, nU = 5; end

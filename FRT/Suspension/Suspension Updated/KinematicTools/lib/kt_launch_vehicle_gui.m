@@ -177,7 +177,7 @@ function out = kt_launch_vehicle_gui(front_def, rear_def, front_set, rear_set, t
             cur_s.SuspensionType = ui.dd_type.Value;
             cfg_p = kt_load_split_config(['Vehicle_' axle_pos], 'Axle', ui.dd_type.Value, axle_pos, fsel, cur_s);
             T = cfg_p.all_points_table;
-            ui.tbl.Data = [cellstr(T.Forras), cellstr(T.Name), num2cell(T.X), num2cell(T.Y), num2cell(T.Z)];
+            ui.tbl.Data = [cellstr(T.Forras), cellstr(T.Name), kt_fmt3(T.X), kt_fmt3(T.Y), kt_fmt3(T.Z)];
             lbl_status.Text = sprintf('Pontok frissítve (%s: %d pont).', axle_pos, height(T));
             lbl_status.FontColor = [0.15 0.25 0.45];
         catch err

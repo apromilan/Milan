@@ -14,7 +14,7 @@ function opt_draw_3d(target, stL, stR, rkL, rkR, arb_state, rc_pt, model_type, s
         if had_children
             [cur_az, cur_el] = view(ax);
         else
-            cur_az = -35; cur_el = 20;
+            cur_az = 120; cur_el = 22;
         end
         cla(ax);
         hold(ax, 'on');
@@ -117,8 +117,7 @@ function opt_draw_3d(target, stL, stR, rkL, rkR, arb_state, rc_pt, model_type, s
         if nargin >= 10 && ~isempty(title_str)
             title(ax, title_str, 'FontWeight', 'bold');
         end
-        view(ax, [cur_az, cur_el]);
-        try, rotate3d(ax, 'on'); catch, end
+        opt_setup_3d_view(ax, [cur_az, cur_el]);
     end
 end
 

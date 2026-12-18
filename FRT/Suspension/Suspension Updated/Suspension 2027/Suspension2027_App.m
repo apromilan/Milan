@@ -422,17 +422,21 @@ classdef Suspension2027_App < matlab.apps.AppBase
             p = sd_paths(); pio = sd_params_io();
             if strcmp(app.dd_damp.Value, '-'), app.C_mat = pio.default_damper();
             else, app.C_mat = pio.read_damper_excel(fullfile(p.damper_dir, app.dd_damp.Value)); end
-            app.tbl_damp.Data = [{'LSR'; 'LSC'; 'HSR'; 'HSC'}, num2cell(app.C_mat)];
+            app.tbl_damp.Data = [{'LSR'; 'LSC'; 'HSR'; 'HSC'}, sd_fmt3(num2cell(app.C_mat))];
         end
 
         function onDamperEdited(app)
             d = app.tbl_damp.Data;
             for r = 1:4
                 for c = 1:6
-                    v = d{r, c+1};
-                    if isnumeric(v) && isfinite(v), app.C_mat(r, c) = double(v); end
+                    v = sd_parse_num(d{r, c+1});
+                    if isfinite(v)
+                        app.C_mat(r, c) = v;
+                        d{r, c+1} = sd_fmt3(v);
+                    end
                 end
             end
+            app.tbl_damp.Data = d;
         end
 
         function saveDamperExcel(app)
@@ -517,12 +521,17 @@ classdef Suspension2027_App < matlab.apps.AppBase
         end
 
         function populateMRTable(app)
-            app.tbl_mr.Data = [app.mr_curves.x(:), app.mr_curves.(app.cur_mr_fld)(:)];
+            app.tbl_mr.Data = [sd_fmt3(app.mr_curves.x(:)), sd_fmt3(app.mr_curves.(app.cur_mr_fld)(:))];
         end
 
         function onMREdited(app, evt)
-            r = evt.Indices(1); val = evt.NewData;
-            if ~isfinite(val), return; end
+            r = evt.Indices(1);
+            val = sd_parse_num(evt.NewData);
+            if ~isfinite(val)
+                app.populateMRTable();
+                return;
+            end
+            app.tbl_mr.Data{r, 2} = sd_fmt3(val);
             app.mr_curves.(app.cur_mr_fld)(r) = val;
             app.updateMRPlot();
         end

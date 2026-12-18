@@ -342,7 +342,7 @@ function sd_results_calc_panel(parent_gl, res, get_ctx_cb)
             for r = 1:4
                 data = [data, Rx.best_tgt(r, idx).', Rx.best_arms(r, idx).']; %#ok<AGROW>
             end
-            uitable(gd, 'Data', data, 'ColumnName', cn, 'RowName', {}, 'FontSize', 10);
+            uitable(gd, 'Data', sd_fmt3(data), 'ColumnName', cn, 'RowName', {}, 'FontSize', 10);
         end
     end
     draw_damper_view(1);

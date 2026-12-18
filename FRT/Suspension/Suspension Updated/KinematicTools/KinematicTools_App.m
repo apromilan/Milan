@@ -465,7 +465,7 @@ classdef KinematicTools_App < matlab.apps.AppBase
                 end
                 cfg_prev = kt_load_split_config(spec.case_name, spec.mode, spec.model_type, spec.axle_pos, files_sel, cur_set);
                 T = cfg_prev.all_points_table;
-                app.tbl_pts.Data = [cellstr(T.Forras), cellstr(T.Name), num2cell(T.X), num2cell(T.Y), num2cell(T.Z)];
+                app.tbl_pts.Data = [cellstr(T.Forras), cellstr(T.Name), kt_fmt3(T.X), kt_fmt3(T.Y), kt_fmt3(T.Z)];
                 app.points_dirty = false;
                 app.plotPointsPreview(app.ax_pts, T, 'Statikus pontok (bal oldal)');
                 app.setStatus(sprintf('Betöltve: %d pont (%s | %s | %s)', height(T), ...
@@ -715,7 +715,7 @@ classdef KinematicTools_App < matlab.apps.AppBase
                 cur_s.SuspensionType = ui.dd_type.Value;
                 cfg_p = kt_load_split_config(['Vehicle_' axle_pos], 'Axle', ui.dd_type.Value, axle_pos, fsel, cur_s);
                 T = cfg_p.all_points_table;
-                ui.tbl.Data = [cellstr(T.Forras), cellstr(T.Name), num2cell(T.X), num2cell(T.Y), num2cell(T.Z)];
+                ui.tbl.Data = [cellstr(T.Forras), cellstr(T.Name), kt_fmt3(T.X), kt_fmt3(T.Y), kt_fmt3(T.Z)];
                 if is_front
                     app.fv_F_ui = ui; app.fv_F_dirty = false;
                 else
@@ -1007,7 +1007,7 @@ classdef KinematicTools_App < matlab.apps.AppBase
                 end
                 if isfield(res, 'tables') && isfield(res.tables, 'input_points') && ~isempty(res.tables.input_points)
                     T = res.tables.input_points;
-                    app.tbl_pts.Data = [cellstr(T.Forras), cellstr(T.Name), num2cell(T.X), num2cell(T.Y), num2cell(T.Z)];
+                    app.tbl_pts.Data = [cellstr(T.Forras), cellstr(T.Name), kt_fmt3(T.X), kt_fmt3(T.Y), kt_fmt3(T.Z)];
                     app.points_dirty = true;
                     app.plotPointsPreview(app.ax_pts, T, 'Visszatöltött pontok');
                 end
@@ -1323,7 +1323,14 @@ classdef KinematicTools_App < matlab.apps.AppBase
                 T_out = [];
                 return;
             end
-            T_out = table(string(d(:,1)), string(d(:,2)), cellfun(@double, d(:,3)), cellfun(@double, d(:,4)), cellfun(@double, d(:,5)), ...
+            n = size(d, 1);
+            xv = nan(n, 1); yv = nan(n, 1); zv = nan(n, 1);
+            for r = 1:n
+                xv(r) = kt_parse_num(d{r, 3});
+                yv(r) = kt_parse_num(d{r, 4});
+                zv(r) = kt_parse_num(d{r, 5});
+            end
+            T_out = table(string(d(:,1)), string(d(:,2)), xv, yv, zv, ...
                 'VariableNames', {'Forras', 'Name', 'X', 'Y', 'Z'});
         end
 
@@ -1342,11 +1349,11 @@ classdef KinematicTools_App < matlab.apps.AppBase
             g1 = uigridlayout(p1, [1, 1]); g1.Padding = [6 6 6 6];
             if isfield(res, 'tables') && isfield(res.tables, 'input_points') && ~isempty(res.tables.input_points)
                 T = res.tables.input_points;
-                uitable(g1, 'Data', [cellstr(T.Forras), cellstr(T.Name), num2cell(T.X), num2cell(T.Y), num2cell(T.Z)], ...
+                uitable(g1, 'Data', [cellstr(T.Forras), cellstr(T.Name), kt_fmt3(T.X), kt_fmt3(T.Y), kt_fmt3(T.Z)], ...
                     'ColumnName', {'Forrás', 'Pont neve', 'X [mm]', 'Y [mm]', 'Z [mm]'}, 'RowName', {});
             elseif isfield(res, 'L') && isfield(res.L, 'positions')
                 P0 = res.L.positions(:, :, res.zero_wheel, res.zero_steer, 1);
-                uitable(g1, 'Data', [res.point_names(:), num2cell(P0)], ...
+                uitable(g1, 'Data', [res.point_names(:), kt_fmt3(num2cell(P0))], ...
                     'ColumnName', {'Pont neve', 'X [mm]', 'Y [mm]', 'Z [mm]'}, 'RowName', {});
             end
 
@@ -1355,7 +1362,7 @@ classdef KinematicTools_App < matlab.apps.AppBase
             g2 = uigridlayout(p2, [1, 1]); g2.Padding = [6 6 6 6];
             if isfield(res, 'tables') && isfield(res.tables, 'settings_table') && ~isempty(res.tables.settings_table)
                 Ts = res.tables.settings_table;
-                uitable(g2, 'Data', table2cell(Ts), 'ColumnName', Ts.Properties.VariableNames, 'RowName', {});
+                uitable(g2, 'Data', kt_fmt3(table2cell(Ts)), 'ColumnName', Ts.Properties.VariableNames, 'RowName', {});
             elseif isfield(res, 'settings')
                 [~, srows] = kt_settings_metadata(res.settings, res.model, res.mode);
                 uitable(g2, 'Data', srows, 'ColumnName', {'Paraméter', 'Érték', 'Mértékegység', 'Leírás'}, 'RowName', {});
@@ -1378,7 +1385,7 @@ classdef KinematicTools_App < matlab.apps.AppBase
                 gp = uigridlayout(pnl, [1, 1]); gp.Padding = [6 6 6 6];
                 if isfield(r_sub, 'tables') && isfield(r_sub.tables, 'input_points')
                     T = r_sub.tables.input_points;
-                    uitable(gp, 'Data', [cellstr(T.Forras), cellstr(T.Name), num2cell(T.X), num2cell(T.Y), num2cell(T.Z)], ...
+                    uitable(gp, 'Data', [cellstr(T.Forras), cellstr(T.Name), kt_fmt3(T.X), kt_fmt3(T.Y), kt_fmt3(T.Z)], ...
                         'ColumnName', {'Forrás', 'Pont neve', 'X [mm]', 'Y [mm]', 'Z [mm]'}, 'RowName', {});
                 end
             end

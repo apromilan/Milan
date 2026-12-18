@@ -391,7 +391,11 @@ function rows = params_to_rows(cfg, group_filter)
         nm = meta{k, 1};
         v  = cfg.(nm);
         if isnumeric(v)
-            vstr = num2str(v);
+            if isscalar(v)
+                vstr = sd_fmt3(v);
+            else
+                vstr = strjoin(sd_fmt3(v(:)'), ' ');
+            end
         else
             vstr = char(v);
         end

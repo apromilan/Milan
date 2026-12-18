@@ -34,7 +34,7 @@ function [pb_out, accepted] = opt_edit_bounds_dialog(pb_in, model_type, is_dark)
     % 1. Rudazat tab
     t_lnk = uitab(tg, 'Title', 'Rudazat pontok');
     gl_l = uigridlayout(t_lnk, [1, 1]); gl_l.Padding = [6 6 6 6];
-    d_lnk = [lnk_names(:), num2cell(pb_in.Linkage)];
+    d_lnk = [lnk_names(:), opt_fmt3(num2cell(pb_in.Linkage))];
     tbl_lnk = uitable(gl_l, 'Data', d_lnk, ...
         'ColumnName', {'Pont neve', 'dX min', 'dX max', 'dY min', 'dY max', 'dZ min', 'dZ max'}, ...
         'ColumnWidth', {190, 85, 85, 85, 85, 85, 85}, ...
@@ -43,7 +43,7 @@ function [pb_out, accepted] = opt_edit_bounds_dialog(pb_in, model_type, is_dark)
     % 2. Rocker tab
     t_rk = uitab(tg, 'Title', 'Rocker pontok');
     gl_r = uigridlayout(t_rk, [1, 1]); gl_r.Padding = [6 6 6 6];
-    d_rk = [rk_names(:), num2cell(pb_in.Rocker)];
+    d_rk = [rk_names(:), opt_fmt3(num2cell(pb_in.Rocker))];
     tbl_rk = uitable(gl_r, 'Data', d_rk, ...
         'ColumnName', {'Pont neve', 'dX min', 'dX max', 'dY min', 'dY max', 'dZ min', 'dZ max'}, ...
         'ColumnWidth', {190, 85, 85, 85, 85, 85, 85}, ...
@@ -52,7 +52,7 @@ function [pb_out, accepted] = opt_edit_bounds_dialog(pb_in, model_type, is_dark)
     % 3. ARB tab
     t_arb = uitab(tg, 'Title', 'ARB pont (Rocker sík)');
     gl_a = uigridlayout(t_arb, [1, 1]); gl_a.Padding = [6 6 6 6];
-    d_arb = [arb_names(:), num2cell(pb_in.ARB)];
+    d_arb = [arb_names(:), opt_fmt3(num2cell(pb_in.ARB))];
     tbl_arb = uitable(gl_a, 'Data', d_arb, ...
         'ColumnName', {'Pont neve', 'dU min', 'dU max', 'dV min', 'dV max'}, ...
         'ColumnWidth', {260, 100, 100, 100, 100}, ...
@@ -79,15 +79,15 @@ function [pb_out, accepted] = opt_edit_bounds_dialog(pb_in, model_type, is_dark)
 
     function reset_defaults()
         def_s = opt_default_settings(model_type, 'Front');
-        tbl_lnk.Data = [lnk_names(:), num2cell(def_s.PointBounds.Linkage)];
-        tbl_rk.Data  = [rk_names(:),  num2cell(def_s.PointBounds.Rocker)];
-        tbl_arb.Data = [arb_names(:), num2cell(def_s.PointBounds.ARB)];
+        tbl_lnk.Data = [lnk_names(:), opt_fmt3(num2cell(def_s.PointBounds.Linkage))];
+        tbl_rk.Data  = [rk_names(:),  opt_fmt3(num2cell(def_s.PointBounds.Rocker))];
+        tbl_arb.Data = [arb_names(:), opt_fmt3(num2cell(def_s.PointBounds.ARB))];
     end
 
     function save_and_close()
-        pb_out.Linkage = cell2mat(tbl_lnk.Data(:, 2:7));
-        pb_out.Rocker  = cell2mat(tbl_rk.Data(:, 2:7));
-        pb_out.ARB     = cell2mat(tbl_arb.Data(:, 2:5));
+        pb_out.Linkage = cellfun(@opt_parse_num, tbl_lnk.Data(:, 2:7));
+        pb_out.Rocker  = cellfun(@opt_parse_num, tbl_rk.Data(:, 2:7));
+        pb_out.ARB     = cellfun(@opt_parse_num, tbl_arb.Data(:, 2:5));
         pb_out.custom  = true;
         accepted = true;
         if isvalid(fig), uiresume(fig); delete(fig); end

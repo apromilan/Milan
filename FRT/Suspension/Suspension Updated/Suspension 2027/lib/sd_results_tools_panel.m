@@ -184,6 +184,6 @@ function render_rc_sweep(parent_gl, res)
 
     pnl = uipanel(g, 'Title', sprintf('Megfelelő RC párosok (%d találat)', size(res.matches, 1)), 'FontWeight', 'bold');
     gt = uigridlayout(pnl, [1, 1]); gt.Padding = [4 4 4 4];
-    uitable(gt, 'Data', res.matches, 'ColumnName', {'Front RC [mm]', 'Rear RC [mm]', 'GLT [%]', 'Erőkar [mm]'}, ...
+    uitable(gt, 'Data', sd_fmt3(res.matches), 'ColumnName', {'Front RC [mm]', 'Rear RC [mm]', 'GLT [%]', 'Erőkar [mm]'}, ...
         'RowName', {}, 'FontSize', 11);
 end

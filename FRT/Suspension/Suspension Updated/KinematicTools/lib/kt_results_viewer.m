@@ -175,11 +175,11 @@ function add_single_inputs_tab(tg, res)
     g1 = uigridlayout(p1, [1, 1]); g1.Padding = [6 6 6 6];
     if isfield(res, 'tables') && isfield(res.tables, 'input_points') && ~isempty(res.tables.input_points)
         T = res.tables.input_points;
-        uitable(g1, 'Data', [cellstr(T.Forras), cellstr(T.Name), num2cell(T.X), num2cell(T.Y), num2cell(T.Z)], ...
+        uitable(g1, 'Data', [cellstr(T.Forras), cellstr(T.Name), kt_fmt3(T.X), kt_fmt3(T.Y), kt_fmt3(T.Z)], ...
             'ColumnName', {'Forrás', 'Pont neve', 'X [mm]', 'Y [mm]', 'Z [mm]'}, 'RowName', {});
     elseif isfield(res, 'L') && isfield(res.L, 'positions')
         P0 = res.L.positions(:, :, res.zero_wheel, res.zero_steer, 1);
-        uitable(g1, 'Data', [res.point_names(:), num2cell(P0)], ...
+        uitable(g1, 'Data', [res.point_names(:), kt_fmt3(num2cell(P0))], ...
             'ColumnName', {'Pont neve', 'X [mm]', 'Y [mm]', 'Z [mm]'}, 'RowName', {});
     end
 
@@ -188,7 +188,7 @@ function add_single_inputs_tab(tg, res)
     g2 = uigridlayout(p2, [1, 1]); g2.Padding = [6 6 6 6];
     if isfield(res, 'tables') && isfield(res.tables, 'settings_table') && ~isempty(res.tables.settings_table)
         Ts = res.tables.settings_table;
-        uitable(g2, 'Data', table2cell(Ts), 'ColumnName', Ts.Properties.VariableNames, 'RowName', {});
+        uitable(g2, 'Data', kt_fmt3(table2cell(Ts)), 'ColumnName', Ts.Properties.VariableNames, 'RowName', {});
     elseif isfield(res, 'settings')
         [~, srows] = kt_settings_metadata(res.settings, res.model, res.mode);
         uitable(g2, 'Data', srows, 'ColumnName', {'Paraméter', 'Érték', 'Mértékegység', 'Leírás'}, 'RowName', {});
@@ -211,7 +211,7 @@ function add_vehicle_inputs_tab(tg, res)
         gp = uigridlayout(pnl, [1, 1]); gp.Padding = [6 6 6 6];
         if isfield(r_sub, 'tables') && isfield(r_sub.tables, 'input_points')
             T = r_sub.tables.input_points;
-            uitable(gp, 'Data', [cellstr(T.Forras), cellstr(T.Name), num2cell(T.X), num2cell(T.Y), num2cell(T.Z)], ...
+            uitable(gp, 'Data', [cellstr(T.Forras), cellstr(T.Name), kt_fmt3(T.X), kt_fmt3(T.Y), kt_fmt3(T.Z)], ...
                 'ColumnName', {'Forrás', 'Pont neve', 'X [mm]', 'Y [mm]', 'Z [mm]'}, 'RowName', {});
         end
     end

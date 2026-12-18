@@ -76,11 +76,11 @@ function [fig, api] = kt_axle_dashboard(res, parent_container, opts)
     hold(ax, 'on'); grid(ax, 'on'); axis(ax, 'equal');
     xlabel(ax, 'X [mm]'); ylabel(ax, 'Y [mm]'); zlabel(ax, 'Z [mm]');
     xlim(ax, xl); ylim(ax, yl); zlim(ax, zl);
-    view(ax, -35, 20);
+    kt_setup_3d_view(ax, [120, 22]);
     btn_top.ButtonPushedFcn   = @(~, ~) view(ax, [0, 90]);
     btn_side.ButtonPushedFcn  = @(~, ~) view(ax, [0, 0]);
     btn_front.ButtonPushedFcn = @(~, ~) view(ax, [90, 0]);
-    btn_3d.ButtonPushedFcn    = @(~, ~) view(ax, [-35, 20]);
+    btn_3d.ButtonPushedFcn    = @(~, ~) view(ax, [120, 22]);
     lighting(ax, 'gouraud'); material(ax, 'dull');
     light('Parent', ax, 'Position', [1 1 1], 'Style', 'infinite');
     surf(ax, Xf, Yf, zeros(size(Xf)), 'FaceColor', [0.92 0.94 0.98], 'EdgeColor', 'none', 'FaceAlpha', 0.45, ...
@@ -99,13 +99,13 @@ function [fig, api] = kt_axle_dashboard(res, parent_container, opts)
     p3L = uipanel(g3, 'Title', 'Bal kerék (Left) 3x3', 'FontWeight', 'bold');
     p3L.Layout.Row = 1; p3L.Layout.Column = 1;
     g3L = uigridlayout(p3L, [1, 1]); g3L.Padding = [4 4 4 4];
-    uitable(g3L, 'Data', res.tables.matrix_3x3_L, ...
+    uitable(g3L, 'Data', kt_fmt3(res.tables.matrix_3x3_L), ...
         'ColumnName', {'Kormányzás', 'Paraméter', 'Compression', 'Static', 'Rebound'}, 'RowName', {});
 
     p3R = uipanel(g3, 'Title', 'Jobb kerék (Right) 3x3', 'FontWeight', 'bold');
     p3R.Layout.Row = 1; p3R.Layout.Column = 2;
     g3R = uigridlayout(p3R, [1, 1]); g3R.Padding = [4 4 4 4];
-    uitable(g3R, 'Data', res.tables.matrix_3x3_R, ...
+    uitable(g3R, 'Data', kt_fmt3(res.tables.matrix_3x3_R), ...
         'ColumnName', {'Kormányzás', 'Paraméter', 'Compression', 'Static', 'Rebound'}, 'RowName', {});
 
     % --- 8. FUL: SAROKERTEKEK & ARB RIPORT ---
@@ -302,7 +302,7 @@ function build_axle_report_tab(tab, res)
         end
         idx = find(strcmp({clist.name}, dd_p.Value), 1);
         if ~isempty(idx)
-            tbl_c.Data = round(clist(idx).values, 4);
+            tbl_c.Data = kt_fmt3(clist(idx).values);
         end
     end
 end

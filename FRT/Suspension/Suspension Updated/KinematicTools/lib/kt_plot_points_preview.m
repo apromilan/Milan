@@ -139,7 +139,7 @@ function kt_plot_points_preview(ax, T, ttl, opts)
     axis(ax, 'equal');
     xlabel(ax, 'X [mm]'); ylabel(ax, 'Y [mm]'); zlabel(ax, 'Z [mm]');
     title(ax, ttl);
-    view(ax, -35, 22);
+    kt_setup_3d_view(ax, [120, 22]);
     if ~isempty(leg_h)
         legend(ax, leg_h, leg_l, 'Location', 'best');
     end
