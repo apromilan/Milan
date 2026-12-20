@@ -309,17 +309,17 @@ function res = sd_run_calc(cfg, C_mat, mr_curves, model_type, note_str, save_out
             'Célfüggvény J', E.J, '-';
             'Max korlátsértés', E.maxviol, '-';
             'Egyensúlyi dőlés (F / R)', sprintf('%.3f / %.3f', M.phiF_deg, M.phiR_deg), 'deg';
-            'Magic Number (MN / MD)', sprintf('%.2f / %.2f', M.MN, M.MD), '%';
+            'Magic Number (MN / MD)', sprintf('%.3f / %.3f', M.MN, M.MD), '%';
             'TLTD (Első arány)', M.TLTD, '%';
-            'Ride frekvencia (F / R)', sprintf('%.2f / %.2f', M.fF, M.fR), 'Hz';
+            'Ride frekvencia (F / R)', sprintf('%.3f / %.3f', M.fF, M.fR), 'Hz';
             'Roll frekvencia', M.f_roll, 'Hz';
             'Dőlésgradiens', M.roll_grad, 'deg/g';
             'Jacking', 1000 * M.dh_jack, 'mm';
             'Geometriai terhelésátadás', M.GEO_SHARE, '%';
             'Szlalom fáziskésés', E.Rd.lag_deg, 'deg';
-            'Min hasmagasság (F / R)', sprintf('%.1f / %.1f', X.h_min_F, X.h_min_R), 'mm';
-            'Damper löket (F / R)', sprintf('%.1f / %.1f', X.S_F, X.S_R), 'mm';
-            'Statikus damper hossz (F / R)', sprintf('%.1f / %.1f', X.L_stat_F, X.L_stat_R), 'mm';
+            'Min hasmagasság (F / R)', sprintf('%.3f / %.3f', X.h_min_F, X.h_min_R), 'mm';
+            'Damper löket (F / R)', sprintf('%.3f / %.3f', X.S_F, X.S_R), 'mm';
+            'Statikus damper hossz (F / R)', sprintf('%.3f / %.3f', X.L_stat_F, X.L_stat_R), 'mm';
         };
         try
             writecell(summary_tbl, xlsx_path, 'Sheet', 'Osszefoglalo');

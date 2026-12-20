@@ -52,9 +52,9 @@ function s = mr_text(c, name, active)
     if ~active
         s = '- (nincs stabilizátor ezen a tengelyen)';
     elseif abs(c(3)) < 1e-12
-        s = sprintf('%s(x) = %.4f %+.5f*x', name, c(1), c(2));
+        s = sprintf('%s(x) = %.3f %+.3f*x', name, c(1), c(2));
     else
-        s = sprintf('%s(x) = %.4f %+.5f*x %+.3e*x^2', name, c(1), c(2), c(3));
+        s = sprintf('%s(x) = %.3f %+.3f*x %+.3e*x^2', name, c(1), c(2), c(3));
     end
 end
 
@@ -73,7 +73,7 @@ function s = mr_curve_text(f, name, active, O)
     end
     if isa(f, 'function_handle')
         [c, e] = curve_fit(f, O);
-        s = [mr_text(c, name, true) sprintf(' [max eltérés %.4f]', e)];
+        s = [mr_text(c, name, true) sprintf(' [max eltérés %.3f]', e)];
     else
         s = mr_text(f, name, true);
     end
@@ -606,9 +606,9 @@ function write_handover_txt(file, k, S, E, ~, P, O, stamp)
     if fid < 0, return; end
     fprintf(fid, 'STRUKTURÁLIS ÁTADÁSI ADATLAP - %d. rang (futás: %s)\n', k, stamp);
     fprintf(fid, '%s\n', repmat('=', 1, 72));
-    fprintf(fid, 'Roll center (statikus): első = %.1f mm, hátsó = %.1f mm\n', 1000 * S.hRC_F, 1000 * S.hRC_R);
+    fprintf(fid, 'Roll center (statikus): első = %.3f mm, hátsó = %.3f mm\n', 1000 * S.hRC_F, 1000 * S.hRC_R);
     fprintf(fid, 'Főrugók: első %g lbs/in, hátsó %g lbs/in\n', S.kF, S.kR);
-    fprintf(fid, 'Dőlésgradiens: %.3f deg/g | jacking: %.2f mm | geo átadás: %.1f %%\n\n', ...
+    fprintf(fid, 'Dőlésgradiens: %.3f deg/g | jacking: %.3f mm | geo átadás: %.3f %%\n\n', ...
         E.M.roll_grad, 1000 * E.M.dh_jack, E.M.GEO_SHARE);
     for ax = 1:size(rows, 1)
         fprintf(fid, '--- %s tengely ---\n', rows{ax, 2});

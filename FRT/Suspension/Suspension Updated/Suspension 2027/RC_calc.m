@@ -18,7 +18,7 @@ a_lat   = a_lat_g * g;
 
 % --- FIX SÚLYPONT MAGASSÁGOK ---
 h_CG_SM = 0.290;            % Rugózott tömeg CoG magassága [m] (Fix paraméter, nem módosul)
-h_CG_total = 0.274;         % Teljes autó CoG magassága [m] (Ebből számoljuk az erőkart)
+h_CG_total = 0.273;         % Teljes autó CoG magassága [m] (Ebből számoljuk az erőkart)
 
 %% 2. SWEEP VEKTOROK ÉS ERŐKAR TARTOMÁNY
 % Roll Center tartományok
@@ -82,7 +82,7 @@ keresett_RC_R_max = 0.126; % Hátsó RC max
 fprintf('\n=================================================================================\n');
 fprintf('   KERESÉSI EREDMÉNYEK: MEGFELELŐ ROLL CENTER PÁROSOK\n');
 fprintf('   Feltételek:\n');
-fprintf('     - GLT:       %.1f%% - %.1f%%\n', keresett_GLT_min, keresett_GLT_max);
+fprintf('     - GLT:       %.3f%% - %.3f%%\n', keresett_GLT_min, keresett_GLT_max);
 fprintf('     - Erőkar:    %d mm - %d mm\n', keresett_erokar_min*1000, keresett_erokar_max*1000);
 fprintf('     - Front RC:  %d mm - %d mm\n', keresett_RC_F_min*1000, keresett_RC_F_max*1000);
 fprintf('     - Rear RC:   %d mm - %d mm\n', keresett_RC_R_min*1000, keresett_RC_R_max*1000);
@@ -103,7 +103,7 @@ else
     fprintf('---------------------------------------------------------------------------------\n');
     for k = 1:length(match_idx)
         idx = match_idx(k);
-        fprintf(' %-12.1f | %-12.1f | %-10.2f | %-15.1f\n', ...
+        fprintf(' %-12.3f | %-12.3f | %-10.3f | %-15.3f\n', ...
             h_RC_F_grid(idx)*1000, h_RC_R_grid(idx)*1000, ...
             geom_load_transfer_ratio(idx), d_perp_calc(idx)*1000);
     end

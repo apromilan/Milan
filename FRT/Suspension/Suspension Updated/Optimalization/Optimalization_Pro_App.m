@@ -199,7 +199,7 @@ classdef Optimalization_Pro_App < matlab.apps.AppBase
                     txt_log(1).Value = lines;
                     try, scroll(txt_log(1), 'bottom'); catch, end
                 end
-                app.setStatus(sprintf('Pro fut: Iter %d | F-count %d | NormCost %.4f | Feas %.2e', ...
+                app.setStatus(sprintf('Pro fut: Iter %d | F-count %d | NormCost %.3f | Feas %.2e', ...
                     info.iteration, info.funccount, info.fval, info.constrviolation), [0.80 0.45 0.05]);
             end
 
@@ -224,7 +224,7 @@ classdef Optimalization_Pro_App < matlab.apps.AppBase
             if isfield(out, 'solver_meta') && out.solver_meta.stopped
                 app.setStatus(sprintf('Leállítva (eddigi eredmény)! Mentve: %s.xlsx', fn), [0.18 0.45 0.78]);
             else
-                app.setStatus(sprintf('Pro Kész! (%.1f s) | Mentve: %s.xlsx — Nézd meg az 5. Pro Diagnosztika fület!', out.elapsed, fn), [0.15 0.55 0.25]);
+                app.setStatus(sprintf('Pro Kész! (%.3f s) | Mentve: %s.xlsx — Nézd meg az 5. Pro Diagnosztika fület!', out.elapsed, fn), [0.15 0.55 0.25]);
             end
         end
 

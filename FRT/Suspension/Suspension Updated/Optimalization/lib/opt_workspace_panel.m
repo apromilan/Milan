@@ -68,12 +68,24 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
 
     pnl_pt_prev = uipanel(gl1_body, 'Title', '3D és Kezdeti Görbe Előnézet', 'FontWeight', 'bold', 'FontSize', 12);
     pnl_pt_prev.Layout.Row = 1; pnl_pt_prev.Layout.Column = 2;
-    gp1 = uigridlayout(pnl_pt_prev, [3, 1]);
-    gp1.RowHeight = {'1.15x', 28, '1x'}; gp1.Padding = [6 6 6 6]; gp1.RowSpacing = 4;
+    gp1 = uigridlayout(pnl_pt_prev, [4, 1]);
+    gp1.RowHeight = {26, '1.15x', 28, '1x'}; gp1.Padding = [6 6 6 6]; gp1.RowSpacing = 4;
+    g_p3bar = uigridlayout(gp1, [1, 6]);
+    g_p3bar.Layout.Row = 1; g_p3bar.Layout.Column = 1;
+    g_p3bar.ColumnWidth = {'1x', 46, 46, 76, 70, 92}; g_p3bar.Padding = [0 0 0 0]; g_p3bar.ColumnSpacing = 3;
+    uilabel(g_p3bar, 'Text', '3D Előnézet:', 'FontSize', 11, 'FontWeight', 'bold');
+    chk_prev_cp  = uicheckbox(g_p3bar, 'Text', 'CP',          'Value', false, 'FontSize', 11, 'ValueChangedFcn', @(~, ~) update_points_preview());
+    chk_prev_rc  = uicheckbox(g_p3bar, 'Text', 'RC',          'Value', false, 'FontSize', 11, 'ValueChangedFcn', @(~, ~) update_points_preview());
+    chk_prev_fic = uicheckbox(g_p3bar, 'Text', 'Front IC',    'Value', false, 'FontSize', 11, 'ValueChangedFcn', @(~, ~) update_points_preview());
+    chk_prev_sic = uicheckbox(g_p3bar, 'Text', 'Side IC',     'Value', false, 'FontSize', 11, 'ValueChangedFcn', @(~, ~) update_points_preview());
+    chk_prev_crd = uicheckbox(g_p3bar, 'Text', 'Koordináták', 'Value', true,  'FontSize', 11, 'ValueChangedFcn', @(~, ~) update_points_preview());
     ax_pt3d = uiaxes(gp1);
+    ax_pt3d.Layout.Row = 2; ax_pt3d.Layout.Column = 1;
     dd_init_curve = uidropdown(gp1, 'Items', {'Camber (Heave)', 'Toe (Heave)', 'Roll Center Z (Heave)', 'Rocker Motion Ratio', 'ARB Motion Ratio'}, ...
         'Value', 'Camber (Heave)', 'FontSize', 11);
+    dd_init_curve.Layout.Row = 3; dd_init_curve.Layout.Column = 1;
     ax_pt_curve = uiaxes(gp1);
+    ax_pt_curve.Layout.Row = 4; ax_pt_curve.Layout.Column = 1;
 
     % ==================== TAB 2: CELGORBEK ====================
     gl2 = uigridlayout(tab_tgt, [2, 1]);
@@ -126,7 +138,7 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
     uilabel(g_r2, 'Text', 'Y(0):', 'FontSize', 11, 'FontWeight', 'bold');
     edt_ty0 = uieditfield(g_r2, 'numeric', 'Value', 0, 'FontSize', 11);
     uilabel(g_r2, 'Text', 'Mered. [dY/dX]:', 'FontSize', 11, 'FontWeight', 'bold', 'HorizontalAlignment', 'right');
-    edt_tslp = uieditfield(g_r2, 'numeric', 'Value', 0, 'ValueDisplayFormat', '%.4f', 'FontSize', 11);
+    edt_tslp = uieditfield(g_r2, 'numeric', 'Value', 0, 'ValueDisplayFormat', '%.3f', 'FontSize', 11);
     btn_lin_apply = uibutton(g_r2, 'push', 'Text', 'Lineáris', 'FontSize', 11, 'FontWeight', 'bold');
     btn_flip_sgn  = uibutton(g_r2, 'push', 'Text', '±', 'FontSize', 12, 'FontWeight', 'bold', ...
         'Tooltip', 'Előjel megfordítása (y = -y)');
@@ -468,7 +480,12 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
                     'TR', u.mirror_y(arb_pts.ARBBladeTorsionBar));
             end
             rc_pt = [st0.CP(1), 0, st0.rc_z];
-            opt_draw_3d(ax_pt3d, st0, [], rkL, rkR, arb_st, rc_pt, state.model_type, state.settings, 'Kezdeti tengely (3D)');
+            vis_prev = struct('show_cp',       logical(chk_prev_cp.Value), ...
+                              'show_rc',       logical(chk_prev_rc.Value), ...
+                              'show_front_ic', logical(chk_prev_fic.Value), ...
+                              'show_side_ic',  logical(chk_prev_sic.Value), ...
+                              'show_coords',   logical(chk_prev_crd.Value));
+            opt_draw_3d(ax_pt3d, st0, [], rkL, rkR, arb_st, rc_pt, state.model_type, state.settings, 'Kezdeti tengely (3D)', vis_prev);
             update_init_curve_preview();
         catch
         end
@@ -562,7 +579,7 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
         p_lin = polyfit(c.x(:), c.y(:), 1);
         edt_tslp.Value = round(p_lin(1), 5);
         edt_ty0.Value  = round(interp1(c.x(:), c.y(:), 0, 'linear', 'extrap'), 4);
-        lbl_tinfo.Text = sprintf('Y(0)=%.3f | Mered.=%.4f | Végpontok: [%.2f .. %.2f]', ...
+        lbl_tinfo.Text = sprintf('Y(0)=%.3f | Mered.=%.3f | Végpontok: [%.3f .. %.3f]', ...
             edt_ty0.Value, p_lin(1), c.y(1), c.y(end));
     end
 
@@ -714,7 +731,7 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
     end
 
     function on_solver_progress(info)
-        lbl_solver_live.Text = sprintf('Iter: %d | F-count: %d | Cost: %.4f | Feasibility: %.3e | Optimality: %.3e | Step: %.3e', ...
+        lbl_solver_live.Text = sprintf('Iter: %d | F-count: %d | Cost: %.3f | Feasibility: %.3e | Optimality: %.3e | Step: %.3e', ...
             info.iteration, info.funccount, info.fval, info.constrviolation, info.firstorderopt, info.stepsize);
         lines = txt_solver_log.Value;
         lines{end+1, 1} = info.line;
@@ -723,7 +740,7 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
         end
         txt_solver_log.Value = lines;
         try, scroll(txt_solver_log, 'bottom'); catch, end
-        status_cb(sprintf('Fut (%s): Iter %d | F-count %d | Cost %.2f | Feas %.2e', ...
+        status_cb(sprintf('Fut (%s): Iter %d | F-count %d | Cost %.3f | Feas %.2e', ...
             state.stage, info.iteration, info.funccount, info.fval, info.constrviolation), [0.80 0.45 0.05]);
     end
 
@@ -771,9 +788,9 @@ function api = opt_workspace_panel(parent_tg, case_name, model_type, axle_pos, s
         opt_results_panel(gl_res, out, state.tgt, state.settings, out_excel);
         parent_tg.SelectedTab = tab_res;
         if isfield(out, 'solver_meta') && out.solver_meta.stopped
-            status_cb(sprintf('Leállítva (eddigi eredmény)! Cost = %.4f | Mentve: %s.xlsx', out.fval, fn), [0.18 0.45 0.78]);
+            status_cb(sprintf('Leállítva (eddigi eredmény)! Cost = %.3f | Mentve: %s.xlsx', out.fval, fn), [0.18 0.45 0.78]);
         else
-            status_cb(sprintf('Kész! Cost = %.4f | Mentve: %s.xlsx', out.fval, fn), [0.15 0.55 0.25]);
+            status_cb(sprintf('Kész! Cost = %.3f | Mentve: %s.xlsx', out.fval, fn), [0.15 0.55 0.25]);
         end
     end
 

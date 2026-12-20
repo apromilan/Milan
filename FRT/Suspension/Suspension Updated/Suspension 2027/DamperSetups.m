@@ -44,13 +44,13 @@ MR_R_fix = sqrt((K_spring_R_chosen * valtoszam) / K_wheel_R_target);
 fprintf('=========================================================================\n');
 fprintf('  1. TENGELYENKÉNTI STRUKTURÁLIS ÉS FLAT-RIDE PARAMÉTEREK\n');
 fprintf('=========================================================================\n');
-fprintf('Első sarki tömeg (m1_F) : %5.2f kg | Cél f_ride: %.2f Hz | K_wheel: %6.0f N/m\n', ...
+fprintf('Első sarki tömeg (m1_F) : %5.3f kg | Cél f_ride: %.3f Hz | K_wheel: %6.3f N/m\n', ...
     m1_F, f_ride_F_target, K_wheel_F_target);
-fprintf('Hátsó sarki tömeg (m1_R): %5.2f kg | Cél f_ride: %.2f Hz | K_wheel: %6.0f N/m\n', ...
+fprintf('Hátsó sarki tömeg (m1_R): %5.3f kg | Cél f_ride: %.3f Hz | K_wheel: %6.3f N/m\n', ...
     m1_R, f_ride_R_target, K_wheel_R_target);
 fprintf('-------------------------------------------------------------------------\n');
 fprintf('Választott Rugók: Első = %d lbs/in | Hátsó = %d lbs/in\n', K_spring_F_chosen, K_spring_R_chosen);
-fprintf('Kiszámított Fix Motion Ratio-k: MR_F = %.4f | MR_R = %.4f\n', MR_F_fix, MR_R_fix);
+fprintf('Kiszámított Fix Motion Ratio-k: MR_F = %.3f | MR_R = %.3f\n', MR_F_fix, MR_R_fix);
 fprintf('=========================================================================\n\n');
 
 %% 3. Target Motion Ratio Görbe: MR(x_wheel) Előállítása
@@ -172,12 +172,12 @@ end
 
 function print_axle_results(axle_name, m1, MR, K_spring_vec, f_ride_vec, best_click_t, best_click_a, xi_target, regime_names)
     fprintf('=========================================================================\n');
-    fprintf('  OPTIMÁLIS BEÁLLÍTÁSOK: %s (m1=%.2f kg, MR=%.3f)\n', axle_name, m1, MR);
+    fprintf('  OPTIMÁLIS BEÁLLÍTÁSOK: %s (m1=%.3f kg, MR=%.3f)\n', axle_name, m1, MR);
     fprintf('=========================================================================\n');
     for k = 1:length(K_spring_vec)
-        fprintf('Rugó: %3d lbs/in | f_ride = %.2f Hz\n', K_spring_vec(k), f_ride_vec(k));
+        fprintf('Rugó: %3d lbs/in | f_ride = %.3f Hz\n', K_spring_vec(k), f_ride_vec(k));
         for row = 1:4
-            fprintf('  %-28s -> Target xi: %.2f | Opt. Kattintás (Target): %d. | Opt. Kattintás (A_RMS min): %d.\n', ...
+            fprintf('  %-28s -> Target xi: %.3f | Opt. Kattintás (Target): %d. | Opt. Kattintás (A_RMS min): %d.\n', ...
                 regime_names{row}, xi_target(row), best_click_t(row, k), best_click_a(row, k));
         end
         fprintf('-------------------------------------------------------------------------\n');
@@ -203,11 +203,11 @@ function plot_damping_comparison(title_str, MR_val, K_spring_vec, f_ride_vec, xi
             xi_act_vec = squeeze(xi_actual(row, :, k));
             p_handles(k) = plot(setting_indices, xi_act_vec, '-o', 'Color', colors(k, :), 'LineWidth', 1.5, 'MarkerFaceColor', colors(k, :));
             yline(xi_opt_Arms(k), '--', 'Color', colors(k, :), 'LineWidth', 0.8, 'HandleVisibility', 'off');
-            legend_entries{k} = sprintf('K = %.0f lbs/in (f_{ride} = %.2f Hz)', K_spring_vec(k), f_ride_vec(k));
+            legend_entries{k} = sprintf('K = %.3f lbs/in (f_{ride} = %.3f Hz)', K_spring_vec(k), f_ride_vec(k));
         end
 
         p_handles(num_springs + 1) = p_target;
-        legend_entries{num_springs + 1} = sprintf('Target \\xi = %.2f', xi_target(row));
+        legend_entries{num_springs + 1} = sprintf('Target \\xi = %.3f', xi_target(row));
 
         title(regime_names{row}, 'FontWeight', 'bold');
         xlabel('Damper Kattintási Fokozat (1 - 6)', 'FontWeight', 'bold');
@@ -229,7 +229,7 @@ function plot_optimum_xi(title_str, f_ride_vec, xi_opt_Arms, K_spring_vec)
     ylabel('Optimum \xi (Minimum A_{RMS}) [-]', 'FontWeight', 'bold', 'FontSize', 11);
     title(title_str, 'FontWeight', 'bold', 'FontSize', 12);
     for k = 1:length(K_spring_vec)
-        text(f_ride_vec(k) + 0.05, xi_opt_Arms(k), sprintf('%.0f lb/in', K_spring_vec(k)), 'FontSize', 9);
+        text(f_ride_vec(k) + 0.05, xi_opt_Arms(k), sprintf('%.3f lb/in', K_spring_vec(k)), 'FontSize', 9);
     end
 end
 

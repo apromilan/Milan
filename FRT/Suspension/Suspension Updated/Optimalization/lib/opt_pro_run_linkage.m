@@ -143,7 +143,7 @@ function diag_info = build_pro_diagnostics(x_opt, lb, ub, res_opt, nC, nK, model
     end
     tot_c = sum(costs);
     for k = 1:numel(costs)
-        rows_rms{k, 6} = round(100 * costs(k) / max(tot_c, 1e-12), 1);
+        rows_rms{k, 6} = round(100 * costs(k) / max(tot_c, 1e-12), 3);
     end
 
     % 2. Aktiv boundary lista
@@ -152,9 +152,9 @@ function diag_info = build_pro_diagnostics(x_opt, lb, ub, res_opt, nC, nK, model
     rows_bnd = {};
     for ii = free_idx(:)'
         if abs(x_opt(ii) - lb(ii)) < 0.25
-            rows_bnd(end+1, :) = {pt_labels{ii}, round(x_opt(ii), 2), round(lb(ii), 2), 'Alsó határ (LB)'}; %#ok<AGROW>
+            rows_bnd(end+1, :) = {pt_labels{ii}, round(x_opt(ii), 3), round(lb(ii), 3), 'Alsó határ (LB)'}; %#ok<AGROW>
         elseif abs(x_opt(ii) - ub(ii)) < 0.25
-            rows_bnd(end+1, :) = {pt_labels{ii}, round(x_opt(ii), 2), round(ub(ii), 2), 'Felső határ (UB)'}; %#ok<AGROW>
+            rows_bnd(end+1, :) = {pt_labels{ii}, round(x_opt(ii), 3), round(ub(ii), 3), 'Felső határ (UB)'}; %#ok<AGROW>
         end
     end
 

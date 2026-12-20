@@ -8,9 +8,9 @@ function s = opt_default_settings(model_type, axle_pos)
     s.AxlePosition   = axle_pos;
 
     % --- Jarmuparameterek ---
-    s.Wheelbase      = 1530;
+    s.Wheelbase      = 1540;
     s.Trackwidth     = 1200;
-    s.CGHeight       = 280;
+    s.CGHeight       = 273;
     if is_front
         s.AntiPitchMode    = 'dive';
         s.AntiPitchPercent = 64;
@@ -23,23 +23,28 @@ function s = opt_default_settings(model_type, axle_pos)
     s.TireWidth      = 190;
     s.TireAlpha      = 0.35;
     s.RimAlpha       = 0.85;
+    s.MotorAlpha     = 1.0;
     s.SprungMass     = 208;
     s.SpringRate     = 225 * 175.127;
     s.TireRate       = 588 * 175.127;
     s.InertiaRC      = 14.9;
     s.ARBType        = 'U';
-    s.PushrodMount   = 'Link1';
+    if strcmpi(model_type, 'DAA')
+        s.PushrodMount = 'upper';
+    else
+        s.PushrodMount = 'upright';
+    end
 
     % --- Utkozes / Clearance ---
     s.RodDiamUpper   = 20;
     s.RodDiamLower   = 20;
     s.RodDiamTie     = 12;
     s.RodDiamPushrod = 16;
-    s.MinClearance   = 5;
+    s.MinClearance   = 3;
     s.MotorRadius    = 48;
     s.MotorLength    = 160.2;
     s.MotorOffset    = -63.4;
-    s.RimInnerRadius = 117;
+    s.RimInnerRadius = 119;
     s.RimOuterRadius = 124.5;
     s.RimWidth       = 195;
     s.RimOffset      = 0;

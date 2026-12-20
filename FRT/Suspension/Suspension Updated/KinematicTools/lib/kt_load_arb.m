@@ -49,13 +49,13 @@ function arb = kt_load_arb(arb_type, T)
     arb.axis_dir = ax / norm(ax);
     off = norm(cross(arb.T_R - arb.T_L, arb.axis_dir));
     if off > 0.5
-        arb.warnings{end+1} = sprintf('Az ''ARB Blade Torsion Bar Right'' pont %.2f mm-re van a torziós tengelytől!', off);
+        arb.warnings{end+1} = sprintf('Az ''ARB Blade Torsion Bar Right'' pont %.3f mm-re van a torziós tengelytől!', off);
     end
     arb.L_drop_L = norm(arb.D_L - arb.B_L);
     arb.L_drop_R = norm(arb.D_R - arb.B_R);
     arb.blade_r_L = norm(arb.B_L - arb.T_L);
     arb.blade_r_R = norm(arb.B_R - arb.T_R);
     arb.has = true;
-    arb.status_msg = sprintf('ARB betöltve: %s-bar | torziós tengely = [%.3f %.3f %.3f] | droplink L/R = %.1f / %.1f mm', ...
+    arb.status_msg = sprintf('ARB betöltve: %s-bar | torziós tengely = [%.3f %.3f %.3f] | droplink L/R = %.3f / %.3f mm', ...
         arb.type, arb.axis_dir, arb.L_drop_L, arb.L_drop_R);
 end

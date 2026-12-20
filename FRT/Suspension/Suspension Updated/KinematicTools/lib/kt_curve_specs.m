@@ -71,7 +71,7 @@ function tabs = kt_curve_specs(res)
         a_name = 'Anti-Dive';  a_pct = '%%Fbrake'; phi = '\Phi_F';
     end
     a_ttl = sprintf(['%s (W=%.0f mm, ' a_pct '=%.0f, h_{CG,SM,stat}=%.0f mm)'], a_name, st.wheelbase, st.anti_percent, st.cg_height);
-    p = plt(1, a_ttl, [a_name ' [%]'], ser(abs1('anti_pitch'), vabs1('anti_pitch'), [a_name ' = %.2f %%'], 'o', 'r'), 1, 5, [0.2 0.4 0.8]);
+    p = plt(1, a_ttl, [a_name ' [%]'], ser(abs1('anti_pitch'), vabs1('anti_pitch'), [a_name ' = %.3f %%'], 'o', 'r'), 1, 5, [0.2 0.4 0.8]);
     p(2) = plt(2, ['Side-view swing-arm angle ' phi ' (CP \rightarrow Side IC)'], [phi ' [°]'], ...
         ser(abs1('phi_side'), vabs1('phi_side'), [strrep(phi, '\', '\\') ' = %.3f °'], 'o', 'r'), 1, 2, [0.8 0.3 0.1]);
     tabs(end+1) = struct('title', [a_name ' / ' phi(2:end)], 'grid', [1 2], 'plots', p);

@@ -91,7 +91,7 @@ function api = sd_concept_panel(parent_gl, get_ctx_cb, status_cb)
             'filt_GLT', glt, 'filt_dperp', dp, 'filt_RC_F', rcf, 'filt_RC_R', rcr);
         res = sd_run_quarter_tools().rc_sweep(ctx.cfg, op);
         sd_results_tools_panel(g_rc_body, res);
-        status_cb(sprintf('RC & GLT kész (%d találat | Bemeneti RC: %.1f/%.1f mm -> GLT=%.1f%%)', ...
+        status_cb(sprintf('RC & GLT kész (%d találat | Bemeneti RC: %.3f/%.3f mm -> GLT=%.3f%%)', ...
             size(res.matches, 1), res.cur_RC_F_mm, res.cur_RC_R_mm, res.cur_GLT), [0.15 0.55 0.25]);
     end
 
@@ -104,7 +104,7 @@ function api = sd_concept_panel(parent_gl, get_ctx_cb, status_cb)
             'K_map_min', km(1), 'K_map_max', km(2), 'c_map_min', cm(1), 'c_map_max', cm(2));
         res = sd_run_quarter_tools().freq_sweep(ctx.cfg, ctx.C_mat, ctx.mr_curves, op);
         sd_results_tools_panel(g_fs_body, res);
-        status_cb(sprintf('Hangolási térkép kész (%s | Bemenet: f_ride=%.2f Hz, xi=%.3f)', ...
+        status_cb(sprintf('Hangolási térkép kész (%s | Bemenet: f_ride=%.3f Hz, xi=%.3f)', ...
             sw_fs.Value, res.test_f_ride, res.test_xi), [0.15 0.55 0.25]);
     end
 
@@ -115,7 +115,7 @@ function api = sd_concept_panel(parent_gl, get_ctx_cb, status_cb)
         op = struct('axle', sw_ar.Value, 'c_vec', cv);
         res = sd_run_quarter_tools().arms_freq(ctx.cfg, ctx.C_mat, ctx.mr_curves, op);
         sd_results_tools_panel(g_ar_body, res);
-        status_cb(sprintf('A_RMS átviteli fv kész (%s | f_saját = %.2f / %.2f Hz)', ...
+        status_cb(sprintf('A_RMS átviteli fv kész (%s | f_saját = %.3f / %.3f Hz)', ...
             sw_ar.Value, res.f_eig(1), res.f_eig(2)), [0.15 0.55 0.25]);
     end
 
@@ -125,7 +125,7 @@ function api = sd_concept_panel(parent_gl, get_ctx_cb, status_cb)
             'K_min', 100, 'K_max', 2000, 'c_min', 500, 'c_max', 10000);
         res = sd_run_quarter_tools().arms_optim(ctx.cfg, ctx.C_mat, ctx.mr_curves, op);
         sd_results_tools_panel(g_ar_body, res);
-        status_cb(sprintf('A_RMS Optimum kész (%s | f_ride=%.2f Hz, MR=%.3f, K=%.1f lb/in)', ...
+        status_cb(sprintf('A_RMS Optimum kész (%s | f_ride=%.3f Hz, MR=%.3f, K=%.3f lb/in)', ...
             sw_ar.Value, res.f_ride_opt, res.MR_opt, res.K_opt), [0.15 0.55 0.25]);
     end
 end

@@ -15,8 +15,8 @@ function kt_print_corner_tables(res)
         fprintf('=========================================================\n');
         fprintf('              | Min Kormány |   0 Kormány  | Max Kormány |\n');
         fprintf('---------------------------------------------------------\n');
-        fprintf('Max Berugózás | %11.4f | %12.4f | %11.4f |\n', M(nW, 1), M(nW, zs), M(nW, nS));
-        fprintf('0 Rugózás     | %11.4f | %12.4f | %11.4f |\n', M(zw, 1), M(zw, zs), M(zw, nS));
-        fprintf('Max Kirugózás | %11.4f | %12.4f | %11.4f |\n', M(1, 1),  M(1, zs),  M(1, nS));
+        fprintf('Max Berugózás | %11.3f | %12.3f | %11.3f |\n', M(nW, 1), M(nW, zs), M(nW, nS));
+        fprintf('0 Rugózás     | %11.3f | %12.3f | %11.3f |\n', M(zw, 1), M(zw, zs), M(zw, nS));
+        fprintf('Max Kirugózás | %11.3f | %12.3f | %11.3f |\n', M(1, 1),  M(1, zs),  M(1, nS));
     end
 end

@@ -91,7 +91,7 @@ for i = 1:length(c_vec)
     
     % Görbe rajzolása
     plot(f, A_f, 'Color', colors(i,:), 'LineWidth', 1.5, ...
-        'DisplayName', sprintf('\\xi = %.4f   c = %d [Ns/m]', xi_vec(i), c_vec(i)));
+        'DisplayName', sprintf('\\xi = %.3f   c = %d [Ns/m]', xi_vec(i), c_vec(i)));
 end
 
 xlabel('f [Hz]', 'FontWeight', 'bold');

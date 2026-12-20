@@ -64,8 +64,26 @@ function res = kt_ml_axle(cfg)
         pivot_z = pure_rc_z;
     end
 
+    % 5-rudas Jakobi IC (csapszeg-csatolas mentesitve) es 3-sikos Roll Center
+    icL_all = kt_ic_jacobian(L.positions, L.contact_patch, 'MULTILINK', L.R_hist, n0L);
+    icR_all = kt_ic_jacobian(R.positions, R.contact_patch, 'MULTILINK', R.R_hist, n0R);
+    f_ic = {'front_ic', 'side_ic', 'ia_dir', 'ia_point', 'front_vsa', 'side_vsa'};
+    for fi = 1:numel(f_ic)
+        L.(f_ic{fi}) = icL_all.(f_ic{fi});
+        R.(f_ic{fi}) = icR_all.(f_ic{fi});
+    end
+    for iz = 1:nW
+        for ir = 1:nS
+            for iroll = 1:nR
+                g = @(S, f) reshape(S.(f)(iz, ir, iroll, :), 1, 3);
+                RC(iz, ir, iroll, :) = kt_rc_3d(g(L, 'contact_patch'), g(L, 'front_ic'), g(L, 'side_ic'), ...
+                                                g(R, 'contact_patch'), g(R, 'front_ic'), g(R, 'side_ic'));
+            end
+        end
+    end
+
     arb_rep = kt_arb_report(arb, arb_twist(:, zs, zr), arb_twist(zw, zs, :), rr);
-    stat_sum = sprintf('Pushrod: %s | Static damper L/R = %.2f / %.2f mm | Static rocker L/R = %.3f / %.3f°', ...
+    stat_sum = sprintf('Pushrod: %s | Static damper L/R = %.3f / %.3f mm | Static rocker L/R = %.3f / %.3f°', ...
         st.pushrod_mount, L.damper_length(zw, zs, zr), R.damper_length(zw, zs, zr), ...
         L.rocker_angle(zw, zs, zr), R.rocker_angle(zw, zs, zr));
 

@@ -58,8 +58,8 @@ function render_damper_setups(parent_gl, res)
     rows = cell(ns, 7);
     for k = 1:ns
         rows(k, :) = {res.K_spring_vec(k), ...
-            sprintf('%.2f Hz', res.F.f_ride(k)), sprintf('[%d %d %d %d]', res.F.best_tgt(:, k)), sprintf('[%d %d %d %d]', res.F.best_arms(:, k)), ...
-            sprintf('%.2f Hz', res.R.f_ride(k)), sprintf('[%d %d %d %d]', res.R.best_tgt(:, k)), sprintf('[%d %d %d %d]', res.R.best_arms(:, k))};
+            sprintf('%.3f Hz', res.F.f_ride(k)), sprintf('[%d %d %d %d]', res.F.best_tgt(:, k)), sprintf('[%d %d %d %d]', res.F.best_arms(:, k)), ...
+            sprintf('%.3f Hz', res.R.f_ride(k)), sprintf('[%d %d %d %d]', res.R.best_tgt(:, k)), sprintf('[%d %d %d %d]', res.R.best_arms(:, k))};
     end
     uitable(g4, 'Data', rows, 'ColumnName', {'Rugó [lbs/in]', 'F f_ride', 'F Click (Target)', 'F Click (A_RMS)', ...
         'R f_ride', 'R Click (Target)', 'R Click (A_RMS)'}, 'RowName', {}, 'FontSize', 11);
@@ -70,7 +70,7 @@ function plot_4_regimes(tab, ax_res, K_vec, xi_tgt, reg_names, pfx)
     cols = lines(numel(K_vec));
     for r = 1:4
         ax = uiaxes(g); hold(ax, 'on'); grid(ax, 'on');
-        yline(ax, xi_tgt(r), 'k:', 'LineWidth', 2, 'DisplayName', sprintf('Target=%.2f', xi_tgt(r)));
+        yline(ax, xi_tgt(r), 'k:', 'LineWidth', 2, 'DisplayName', sprintf('Target=%.3f', xi_tgt(r)));
         for k = 1:numel(K_vec)
             plot(ax, 1:6, squeeze(ax_res.xi_act(r, :, k)), '-o', 'Color', cols(k,:), 'LineWidth', 1.4, ...
                 'DisplayName', sprintf('%g lb/in', K_vec(k)));
@@ -92,12 +92,12 @@ function render_arms_freq(parent_gl, res)
     end
     xlim(ax1, [0 25]);
     xlabel(ax1, 'f [Hz]'); ylabel(ax1, 'A(f) [N/m]');
-    title(ax1, sprintf('Normálerő Átviteli Függvény (f_{saját} = %.2f Hz, %.2f Hz)', res.f_eig(1), res.f_eig(2)));
+    title(ax1, sprintf('Normálerő Átviteli Függvény (f_{saját} = %.3f Hz, %.3f Hz)', res.f_eig(1), res.f_eig(2)));
     legend(ax1, 'Location', 'northeast');
 
     ax2 = uiaxes(g); ax2.Layout.Row = 2; ax2.Layout.Column = 1;
     plot(ax2, res.c_vec, res.A_RMS_vec, '-ko', 'LineWidth', 1.8); hold(ax2, 'on'); grid(ax2, 'on');
-    if isfield(res, 'c_act'), xline(ax2, res.c_act, 'r--', 'LineWidth', 1.5, 'DisplayName', sprintf('Aktuális c=%.0f', res.c_act)); end
+    if isfield(res, 'c_act'), xline(ax2, res.c_act, 'r--', 'LineWidth', 1.5, 'DisplayName', sprintf('Aktuális c=%.3f', res.c_act)); end
     xlabel(ax2, 'c_{damper} [Ns/m]'); ylabel(ax2, 'A_{RMS}'); title(ax2, 'A_{RMS} vs Csillapítás (c)');
 
     ax3 = uiaxes(g); ax3.Layout.Row = 2; ax3.Layout.Column = 2;
@@ -110,22 +110,22 @@ function render_arms_optim(parent_gl, res)
     g = uigridlayout(parent_gl, [1, 2]); g.ColumnWidth = {'0.85x', '1.35x'}; g.Padding = [6 6 6 6];
     rows = {
         'Maximális Ride Frequency',   sprintf('%.3f Hz', res.f_ride_opt);
-        'Optimum Motion Ratio (MR)',  sprintf('%.4f', res.MR_opt);
-        'Optimum Rugómerevség',       sprintf('%.2f lbs/in', res.K_opt);
-        'Optimum Csillapítás (c)',    sprintf('%.1f Ns/m', res.c_opt);
-        'Tényleges \xi',              sprintf('%.4f (cél: %.2f)', res.xi_actual, res.xi_target);
-        'A_{RMS} minimum helye \xi',  sprintf('%.4f', res.xi_curve_min);
+        'Optimum Motion Ratio (MR)',  sprintf('%.3f', res.MR_opt);
+        'Optimum Rugómerevség',       sprintf('%.3f lbs/in', res.K_opt);
+        'Optimum Csillapítás (c)',    sprintf('%.3f Ns/m', res.c_opt);
+        'Tényleges \xi',              sprintf('%.3f (cél: %.3f)', res.xi_actual, res.xi_target);
+        'A_{RMS} minimum helye \xi',  sprintf('%.3f', res.xi_curve_min);
         'Solver exitflag',            sprintf('%d', res.exitflag);
     };
     uitable(g, 'Data', rows, 'ColumnName', {'Eredmény', 'Érték'}, 'ColumnWidth', {200, '1x'}, 'RowName', {}, 'FontSize', 12);
 
     ax = uiaxes(g); hold(ax, 'on'); grid(ax, 'on');
     plot(ax, res.xi_grid, res.A_RMS_vec, 'b-', 'LineWidth', 2, 'DisplayName', 'A_{RMS}(\xi)');
-    xline(ax, res.xi_target, 'r--', 'LineWidth', 1.5, 'DisplayName', sprintf('Cél \\xi=%.2f', res.xi_target));
+    xline(ax, res.xi_target, 'r--', 'LineWidth', 1.5, 'DisplayName', sprintf('Cél \\xi=%.3f', res.xi_target));
     plot(ax, res.xi_curve_min, min(res.A_RMS_vec), 'ro', 'MarkerSize', 9, 'MarkerFaceColor', 'r', 'DisplayName', 'Görbe minimuma');
     y_act = interp1(res.xi_grid, res.A_RMS_vec, res.xi_actual, 'pchip');
     plot(ax, res.xi_actual, y_act, 'g*', 'MarkerSize', 12, 'LineWidth', 2, 'DisplayName', 'Optimalizált pont');
-    xlabel(ax, '\xi [-]'); ylabel(ax, 'A_{RMS}'); title(ax, sprintf('ARMS Optim (f_{ride} = %.2f Hz)', res.f_ride_opt));
+    xlabel(ax, '\xi [-]'); ylabel(ax, 'A_{RMS}'); title(ax, sprintf('ARMS Optim (f_{ride} = %.3f Hz)', res.f_ride_opt));
     legend(ax, 'Location', 'best');
 end
 
@@ -150,7 +150,7 @@ function render_freq_sweep(parent_gl, res)
     contour(ax2, res.Kg, res.cg, res.xi_g, [xi_c xi_c], 'r', 'LineWidth', 2.5);
     plot(ax2, res.test_K, res.test_c, 'w*', 'MarkerSize', 11, 'LineWidth', 2);
     xlabel(ax2, 'K_{spring} [lbs/in]'); ylabel(ax2, 'c_{damper} [Ns/m]');
-    title(ax2, sprintf('\\xi Térkép (MR=%.3f | Bemenet: f=%.2f Hz, \\xi=%.3f)', res.MR_baseline, res.test_f_ride, res.test_xi));
+    title(ax2, sprintf('\\xi Térkép (MR=%.3f | Bemenet: f=%.3f Hz, \\xi=%.3f)', res.MR_baseline, res.test_f_ride, res.test_xi));
 
     % 3. f_ride contour map
     ax3 = uiaxes(g);
@@ -179,7 +179,7 @@ function render_rc_sweep(parent_gl, res)
     colormap(ax, 'jet'); cb = colorbar(ax); cb.Label.String = 'GLT Első [%]';
     grid(ax, 'on'); view(ax, 45, 30);
     xlabel(ax, 'Front RC h_{RC,F} [mm]'); ylabel(ax, 'Rear RC h_{RC,R} [mm]'); zlabel(ax, 'GLT [%]');
-    title(ax, sprintf('Szűrt GLT (Bemeneti RC: %.1f/%.1f mm -> GLT=%.1f%%, d=%.1f mm)', ...
+    title(ax, sprintf('Szűrt GLT (Bemeneti RC: %.3f/%.3f mm -> GLT=%.3f%%, d=%.3f mm)', ...
         res.cur_RC_F_mm, res.cur_RC_R_mm, res.cur_GLT, res.cur_dperp_mm));
 
     pnl = uipanel(g, 'Title', sprintf('Megfelelő RC párosok (%d találat)', size(res.matches, 1)), 'FontWeight', 'bold');

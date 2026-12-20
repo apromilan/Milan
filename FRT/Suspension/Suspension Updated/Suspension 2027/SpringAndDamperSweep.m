@@ -89,8 +89,8 @@ test_c_crit    = 2 * sqrt(test_K_wheel_s * params.m1);
 test_xi        = test_c_wheel / test_c_crit;
 
 fprintf('--- PRÓBA BEÁLLÍTÁS (Teszteset) ---\n');
-fprintf('Teszt Rugó:         %.1f lbs/in\n', test_K);
-fprintf('Teszt Csillapítás:  %.1f Ns/m\n', test_c);
+fprintf('Teszt Rugó:         %.3f lbs/in\n', test_K);
+fprintf('Teszt Csillapítás:  %.3f Ns/m\n', test_c);
 fprintf('-----------------------------------\n');
 fprintf('Eredmény -> f_ride: %.3f Hz\n', test_f_ride);
-fprintf('Eredmény -> xi:     %.4f\n\n', test_xi);
+fprintf('Eredmény -> xi:     %.3f\n\n', test_xi);

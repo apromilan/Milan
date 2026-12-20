@@ -129,7 +129,7 @@ function res = sd_run_optim(cfg, C_mat, model_type, note_str, progress_cb)
             all_final(k) = refined;
         end
         if ~isempty(progress_cb)
-            progress_cb(sprintf('2. kör (Finomítás): %d/%d | F:%g R:%g | J=%.4f, viol=%.4f', ...
+            progress_cb(sprintf('2. kör (Finomítás): %d/%d | F:%g R:%g | J=%.3f, viol=%.3f', ...
                 k, nTop2, all_final(k).cs.kF, all_final(k).cs.kR, all_final(k).E.J, all_final(k).E.maxviol), k, nTop2);
         end
     end

@@ -7,6 +7,7 @@ function u = opt_math_utils()
     u.circle_angle    = @solve_circle_angle;
     u.anti_pitch      = @calc_anti_pitch;
     u.rc_2d           = @calc_rc_2d;
+    u.rc_3d           = @calc_rc_3d;
     u.seg_dist        = @segment_distance;
     u.seg_cyl_dist    = @segment_cylinder_distance;
     u.seg_rim_dist    = @segment_rim_distance;
@@ -94,6 +95,41 @@ function RC = calc_rc_2d(mL, cpL, mR, cpR)
         RC = [0.5 * (cpL(1) + cpR(1)), y, z];
     else
         RC = [0.5 * (cpL(1) + cpR(1)), 0, 0];
+    end
+end
+
+function RC = calc_rc_3d(cp_L, fic_L, sic_L, cp_R, fic_R, sic_R)
+%CALC_RC_3D Kinematikus Roll Center 3D-ben (3-sikos modszer).
+    CP_L = cp_L(:)'; CP_R = cp_R(:)';
+    F_L  = fic_L(:)'; F_R = fic_R(:)';
+    S_L  = sic_L(:)'; S_R = sic_R(:)';
+    x_mid = 0.5 * (CP_L(1) + CP_R(1));
+    if ~all(isfinite([CP_L F_L S_L CP_R F_R S_R]))
+        RC = [x_mid, 0, 0.5 * (CP_L(3) + CP_R(3))];
+        return;
+    end
+    N_L  = cross(F_L - CP_L, S_L - CP_L);
+    N_R  = cross(F_R - CP_R, S_R - CP_R);
+    N_CP = cross(CP_R - CP_L, [0 0 1]);
+    if norm(N_L) < 1e-10 || norm(N_R) < 1e-10 || norm(N_CP) < 1e-10
+        RC = [x_mid, 0, 0.5 * (CP_L(3) + CP_R(3))];
+        return;
+    end
+    N_L  = N_L  / norm(N_L);
+    N_R  = N_R  / norm(N_R);
+    N_CP = N_CP / norm(N_CP);
+    A = [N_L; N_R; N_CP];
+    b = [dot(N_L, CP_L); dot(N_R, CP_R); dot(N_CP, CP_L)];
+    if abs(det(A)) > 1e-10
+        RC = (A \ b)';
+    else
+        M = [N_L(2) N_L(3); N_R(2) N_R(3)];
+        if abs(det(M)) > 1e-12
+            yz = M \ [N_L(2)*CP_L(2) + N_L(3)*CP_L(3); N_R(2)*CP_R(2) + N_R(3)*CP_R(3)];
+            RC = [x_mid, yz(1), yz(2)];
+        else
+            RC = [x_mid, 0, 0.5 * (CP_L(3) + CP_R(3))];
+        end
     end
 end
 

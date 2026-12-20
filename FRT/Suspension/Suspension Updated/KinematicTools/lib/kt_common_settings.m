@@ -16,6 +16,7 @@ function st = kt_common_settings(cfg)
     st.tire_width   = kt_setting(cfg, 'TireWidth');
     st.tire_alpha   = kt_setting(cfg, 'TireAlpha');
     st.rim_alpha    = kt_setting(cfg, 'RimAlpha');
+    st.motor_alpha  = opt_set(cfg, 'MotorAlpha', 1.0);
 
     st.wheelbase          = kt_setting(cfg, 'Wheelbase');
     st.cg_height          = kt_setting(cfg, 'CGHeight');
@@ -29,9 +30,10 @@ function st = kt_common_settings(cfg)
 
     st.arb_type = upper(strtrim(char(kt_setting(cfg, 'ARBType'))));
     if strcmp(cfg.type, 'MULTILINK')
-        st.pushrod_mount = char(kt_setting(cfg, 'PushrodMount'));
+        st.pushrod_mount = char(opt_set(cfg, 'PushrodMount', 'upright'));
+        st.pushrod_mount = char(string(st.pushrod_mount));
     else
-        st.pushrod_mount = '';
+        st.pushrod_mount = char(string(opt_set(cfg, 'PushrodMount', 'upper')));
     end
 
     if strcmpi(cfg.mode, 'Quarter')
@@ -45,6 +47,26 @@ function st = kt_common_settings(cfg)
         c.rim_width        = kt_setting(cfg, 'RimWidth');
         c.rim_y_offset     = kt_setting(cfg, 'RimOffset');
         st.collision = c;
+    else
+        c.rod_diameter     = opt_set(cfg, 'RodDiameters',   [20 20 20 20 12 16]);
+        c.min_clearance    = opt_set(cfg, 'MinClearance',   3);
+        c.motor_radius     = opt_set(cfg, 'MotorRadius',    48);
+        c.motor_length     = opt_set(cfg, 'MotorLength',    160.2);
+        c.motor_y_offset   = opt_set(cfg, 'MotorOffset',    -63.4);
+        c.rim_inner_radius = opt_set(cfg, 'RimInnerRadius', 119);
+        c.rim_outer_radius = opt_set(cfg, 'RimOuterRadius', 124.5);
+        c.rim_width        = opt_set(cfg, 'RimWidth',       195);
+        c.rim_y_offset     = opt_set(cfg, 'RimOffset',      0);
+        st.collision = c;
+    end
+end
+
+function v = opt_set(cfg, name, def)
+    try
+        v = kt_setting(cfg, name);
+        if isnumeric(def) && numel(def) > 1, v = double(v(:)'); end
+    catch
+        v = def;
     end
 end
 

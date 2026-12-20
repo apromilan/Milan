@@ -41,7 +41,7 @@ P.L          = 1.54;
 P.T_F        = 1.20;
 P.T_R        = 1.20;
 P.h_CG_SM    = 0.290;
-P.h_CG_total = 0.274;
+P.h_CG_total = 0.273;
 P.h_CG_NSM   = 0.193;
 P.h_RC_F     = 0.123;   % [m] ALAP RC magasság (O.OPT_RC = true esetén az optimalizáló felülírja; az önellenőrzés ezzel számol)
 P.h_RC_R     = 0.127;   % [m] ALAP RC magasság (hátsó)
@@ -51,8 +51,8 @@ P.rho_air    = 1.2;
 P.CLA        = 5.5;
 P.aero_distr_F = 0.50;
 P.v_max_kmh  = 120;                  % [km/h] a hasmagasság-vizsgálat felső sebessége
-P.h_static_F_mm = 34;
-P.h_static_R_mm = 34;
+P.h_static_F_mm = 30;
+P.h_static_R_mm = 30;
 % --- 0.4b DINAMIKUS MAGASSÁGOK: A ROLL CENTER A CoG-GAL EGYÜTT MOZOG ---------------
 % A kasztni függőleges elmozdulása (jacking felfelé, aero lesüllyedés lefelé) a CoG-t ÉS a roll centert is viszi.
 P.DYN_HEIGHT = true;     % true: dinamikus CoG + RC (aero lesüllyedés + jacking); false: a korábbi modell (RC fix, a CoG csak jackinggel emelkedik)
@@ -229,7 +229,7 @@ stamp = datestr(now, 'yyyymmdd_HHMMSS');
 if O.OPT_RC
     rcTag = 'RCopt';
 else
-    rcTag = sprintf('RCfix_F%03.0f_R%03.0f', 1000 * P.h_RC_F, 1000 * P.h_RC_R);
+    rcTag = sprintf('RCfix_F%03.3f_R%03.3f', 1000 * P.h_RC_F, 1000 * P.h_RC_R);
 end
 runName = sprintf('Futas_%s_%s', stamp, rcTag);
 if ~isempty(O.RUN_TAG), runName = [runName '_' O.RUN_TAG]; end
@@ -244,17 +244,17 @@ catch
 end
 fprintf('Futás-mappa: %s\n', runDir);
 if O.OPT_RC
-    fprintf('RC mód: optimalizált (első %.0f...%.0f mm, hátsó %.0f...%.0f mm)\n', 1000 * O.RC_RANGE_F, 1000 * O.RC_RANGE_R);
+    fprintf('RC mód: optimalizált (első %.3f...%.3f mm, hátsó %.3f...%.3f mm)\n', 1000 * O.RC_RANGE_F, 1000 * O.RC_RANGE_R);
 else
-    fprintf('RC mód: fix (első %.1f mm, hátsó %.1f mm)\n', 1000 * P.h_RC_F, 1000 * P.h_RC_R);
+    fprintf('RC mód: fix (első %.3f mm, hátsó %.3f mm)\n', 1000 * P.h_RC_F, 1000 * P.h_RC_R);
 end
 
 %% 3. ÖNELLENŐRZÉS: a baszogep.m alapeset (175/175 lbs/in, konstans MR, ARB nélkül)
 p_base = [0.82 0 0,  0.85 0 0,  0.85 0 0,  0.80 0 0,  0 0 0 0,  P.h_RC_F P.h_RC_R];
 M0 = model_mech(p_base, 175, 175, P);
-fprintf('Önellenőrzés (baszogep.m alapeset): phi_F = %.3f deg | phi_R = %.3f deg | MN = %.2f %% | TLTD = %.2f %% | f_ride = %.2f / %.2f Hz\n', ...
+fprintf('Önellenőrzés (baszogep.m alapeset): phi_F = %.3f deg | phi_R = %.3f deg | MN = %.3f %% | TLTD = %.3f %% | f_ride = %.3f / %.3f Hz\n', ...
     M0.phiF_deg, M0.phiR_deg, M0.MN, M0.TLTD, M0.fF, M0.fR);
-fprintf('                                    RC = %.1f / %.1f mm | jacking = %.2f mm (F_jack %.0f / %.0f N) | geometriai átadás = %.1f %% | dőlésgradiens = %.3f deg/g | f_roll = %.2f Hz\n\n', ...
+fprintf('                                    RC = %.3f / %.3f mm | jacking = %.3f mm (F_jack %.3f / %.3f N) | geometriai átadás = %.3f %% | dőlésgradiens = %.3f deg/g | f_roll = %.3f Hz\n\n', ...
     1000 * M0.hRC_F, 1000 * M0.hRC_R, 1000 * M0.dh_jack, M0.F_jack_F, M0.F_jack_R, M0.GEO_SHARE, M0.roll_grad, M0.f_roll);
 
 %% 4. ESETEK FELSOROLÁSA ÉS OPTIMALIZÁLÁS
@@ -282,7 +282,7 @@ R = [results{:}];
 if isempty(R)
     error('Egyetlen esetre sem sikerült optimalizálni - ellenőrizd az Optimization Toolbox meglétét és a beállításokat.');
 end
-fprintf('Optimalizálás kész (%.1f s).\n', toc(t_all));
+fprintf('Optimalizálás kész (%.3f s).\n', toc(t_all));
 
 %% 5. VÁLOGATÁS, DEDUPLIKÁLÁS, PONTOS (finom rácsú) ÚJRAÉRTÉKELÉS
 % "nincs stabilizátor"-ra átcímkézés, ha a merevség gyakorlatilag nulla
@@ -334,7 +334,7 @@ fprintf('%-3s %-7s %-4s %-5s %-5s %-12s | %-6s %-6s %-6s | %-9s | %-11s | %-6s %
     '#', 'J', 'fok', 'rugF', 'rugR', 'stab (F-R)', 'phi[°]', 'TLTD', 'MN', 'f_ride F/R', 'RC F/R [mm]', 'jack', 'geo%', 'lag°', 'Megfelel', 'click F | click R');
 for k = 1:min(10, numel(sol))
     s = sol(k); E = s.E;
-    fprintf('%-3d %-7.4f %-4d %-5g %-5g %-12s | %-6.3f %-6.1f %-6.1f | %4.2f/%4.2f | %5.1f/%5.1f | %-6.2f %-5.1f %-5.1f | %-8s | [%s] | [%s]\n', ...
+    fprintf('%-3d %-7.3f %-4d %-5g %-5g %-12s | %-6.3f %-6.3f %-6.3f | %4.3f/%4.3f | %5.3f/%5.3f | %-6.3f %-5.3f %-5.3f | %-8s | [%s] | [%s]\n', ...
         k, E.J, s.cs.order, s.cs.kF, s.cs.kR, [modeName{s.cs.modeF+1} '-' modeName{s.cs.modeR+1}], ...
         E.M.phiF_deg, E.M.TLTD, E.M.MN, E.M.fF, E.M.fR, ...
         1000 * s.p(17), 1000 * s.p(18), 1000 * E.M.dh_jack, E.M.GEO_SHARE, E.Rd.lag_deg, ...
@@ -344,12 +344,12 @@ fprintf('\nJ felbontás (melyik tag viszi a célfüggvényt):\n');
 fprintf('%-3s %-8s | %-8s %-8s %-8s %-8s %-8s %-8s %-8s | %-8s\n', '#', 'J', 'ride', 'damper', 'jacking', 'geo', 'react', 'TLTD', 'froll', 'f_roll[Hz]');
 for k = 1:min(5, numel(sol))
     E = sol(k).E;
-    fprintf('%-3d %-8.3f | %-8.3f %-8.3f %-8.3f %-8.3f %-8.3f %-8.3f %-8.3f | %-8.2f\n', k, E.J, E.J_ride, E.J_dmp, E.J_jack, E.J_geo, E.J_react, E.J_tltd, E.J_froll, E.M.f_roll);
+    fprintf('%-3d %-8.3f | %-8.3f %-8.3f %-8.3f %-8.3f %-8.3f %-8.3f %-8.3f | %-8.3f\n', k, E.J, E.J_ride, E.J_dmp, E.J_jack, E.J_geo, E.J_react, E.J_tltd, E.J_froll, E.M.f_roll);
 end
 s = sol(1);
-fprintf('\nA legjobb megoldás roll center magasságai (%s): első = %.1f mm, hátsó = %.1f mm  (alap: %.1f / %.1f mm)\n', ...
+fprintf('\nA legjobb megoldás roll center magasságai (%s): első = %.3f mm, hátsó = %.3f mm  (alap: %.3f / %.3f mm)\n', ...
     ternary(O.OPT_RC, 'optimalizált', 'fix'), 1000 * s.p(17), 1000 * s.p(18), 1000 * P.h_RC_F, 1000 * P.h_RC_R);
-fprintf('Dinamikus RC (%.0f km/h, DYN_HEIGHT = %s): első = %.1f mm, hátsó = %.1f mm | CoG elmozdulás = %+.1f mm (aero berugózás: %.1f / %.1f mm)\n', ...
+fprintf('Dinamikus RC (%.3f km/h, DYN_HEIGHT = %s): első = %.3f mm, hátsó = %.3f mm | CoG elmozdulás = %+.3f mm (aero berugózás: %.3f / %.3f mm)\n', ...
     P.v_corner_kmh, mat2str(logical(P.DYN_HEIGHT)), 1000 * s.E.M.hRC_F_dyn, 1000 * s.E.M.hRC_R_dyn, 1000 * s.E.M.dz_CG, 1000 * s.E.M.xaero_cor_F, 1000 * s.E.M.xaero_cor_R);
 if O.OPT_RC
     % diagnosztika (v3): hány a top-10 megoldásból fut az RC-tartomány szélére (<= 2 % a határtól)?
@@ -457,13 +457,13 @@ writecell(stOut, xlsx_file, 'Sheet', 'Strukturalis_atadas');
 % --- Bemenetek lap ---
 inp = {
     'Egyensúlyi dőlésszög tartomány [deg]', sprintf('%.3f ... %.3f', O.PHI_RANGE_DEG);
-    'TLTD tartomány [%]',                   sprintf('%.2f ... %.2f', O.TLTD_RANGE);
-    'MN tartomány [%]',                     sprintf('%.2f ... %.2f', O.MN_RANGE);
-    'Ride freq tartomány első [Hz]',        sprintf('%.2f ... %.2f', O.F_RIDE_RANGE_F);
-    'Ride freq tartomány hátsó [Hz]',       sprintf('%.2f ... %.2f', O.F_RIDE_RANGE_R);
-    'Ride freq lágy cél első / hátsó [Hz]', sprintf('%.2f / %.2f (W_F = %g)', O.F_RIDE_TARGET, O.W_F);
-    'Cél xi első [LSR LSC HSR HSC]',        sprintf('%.2f ', O.XI_TARGET(:, 1));
-    'Cél xi hátsó [LSR LSC HSR HSC]',       sprintf('%.2f ', O.XI_TARGET(:, 2));
+    'TLTD tartomány [%]',                   sprintf('%.3f ... %.3f', O.TLTD_RANGE);
+    'MN tartomány [%]',                     sprintf('%.3f ... %.3f', O.MN_RANGE);
+    'Ride freq tartomány első [Hz]',        sprintf('%.3f ... %.3f', O.F_RIDE_RANGE_F);
+    'Ride freq tartomány hátsó [Hz]',       sprintf('%.3f ... %.3f', O.F_RIDE_RANGE_R);
+    'Ride freq lágy cél első / hátsó [Hz]', sprintf('%.3f / %.3f (W_F = %g)', O.F_RIDE_TARGET, O.W_F);
+    'Cél xi első [LSR LSC HSR HSC]',        sprintf('%.3f ', O.XI_TARGET(:, 1));
+    'Cél xi hátsó [LSR LSC HSR HSC]',       sprintf('%.3f ', O.XI_TARGET(:, 2));
     'Min. hasmagasság [mm]',                O.H_MIN_MM;
     'Kerékút összesen / berugózás [mm]',    sprintf('%g / %g', O.TRAVEL_TOTAL_MM, O.TRAVEL_BUMP_MM);
     'Damper löket / max hossz [mm]',        sprintf('%g / %g', O.DAMPER_STROKE_MM, O.DAMPER_LMAX_MM);
@@ -473,15 +473,15 @@ inp = {
     'A_RMS értékelési pozíciók [mm]',       sprintf('%g ', O.ARMS_POS_MM);
     'ARB roll-merevség T^2/4 szorzóval',    ternary(P.ARB_ROLL_T2_4, 'igen', 'nem');
     'RC optimalizálás',                     ternary(O.OPT_RC, 'igen', 'nem (fix RC)');
-    'RC tartomány első / hátsó [mm]',       sprintf('%.0f ... %.0f / %.0f ... %.0f', 1000 * O.RC_RANGE_F, 1000 * O.RC_RANGE_R);
-    'Alap RC első / hátsó [mm]',            sprintf('%.1f / %.1f', 1000 * P.h_RC_F, 1000 * P.h_RC_R);
-    'Dinamikus CoG/RC: be / k_RC F-R / v_kanyar [km/h]', sprintf('%s / %.2f - %.2f / %g', mat2str(logical(P.DYN_HEIGHT)), P.k_RC_F, P.k_RC_R, P.v_corner_kmh);
+    'RC tartomány első / hátsó [mm]',       sprintf('%.3f ... %.3f / %.3f ... %.3f', 1000 * O.RC_RANGE_F, 1000 * O.RC_RANGE_R);
+    'Alap RC első / hátsó [mm]',            sprintf('%.3f / %.3f', 1000 * P.h_RC_F, 1000 * P.h_RC_R);
+    'Dinamikus CoG/RC: be / k_RC F-R / v_kanyar [km/h]', sprintf('%s / %.3f - %.3f / %g', mat2str(logical(P.DYN_HEIGHT)), P.k_RC_F, P.k_RC_R, P.v_corner_kmh);
     'Jacking: súly / ref [mm] / max [mm]',  sprintf('%g / %g / %g', O.W_JACK, O.JACK_REF_MM, O.JACK_MAX_MM);
     'Reaktivitás: súly / ref [deg] / max késés [deg]', sprintf('%g / %g / %g', O.W_REACT, O.LAG_REF_DEG, O.LAG_MAX_DEG);
     'Geometriai átadás lágy tag: súly / cél [%] / ref [%]', sprintf('%g / %g / %g', O.W_GEO, O.GEO_TARGET, O.GEO_REF);
     'Roll frekvencia lágy tag: súly / ref [Hz]', sprintf('%g / %g', O.W_FROLL, O.F_ROLL_REF);
     'TLTD lágy tag: súly / cél [%] / ref [%]', sprintf('%g / %g / %g', O.W_TLTD, O.TLTD_TARGET, O.TLTD_REF);
-    'Szlalom frekvencia [Hz]',              sprintf('%.3f (%.0f km/h, %.1f m bójatáv)', O.F_SLALOM_HZ, O.SLALOM_V_KMH, O.SLALOM_SPACING_M);
+    'Szlalom frekvencia [Hz]',              sprintf('%.3f (%.3f km/h, %.3f m bójatáv)', O.F_SLALOM_HZ, O.SLALOM_V_KMH, O.SLALOM_SPACING_M);
     'Geometriai ter.átadás minimum [%]',    O.GEO_SHARE_MIN;
     'Max. dőlésgradiens [deg/g]',           O.ROLL_GRAD_MAX_DEG_G;
     '* Stat. damperhossz',                  'ha a damper teljes kirugózásnál éppen teljesen kihúzott (L_max); megengedett tartomány: L_max - löket + S_bump ... L_max - S_reb'};
@@ -493,13 +493,13 @@ fid = fopen(fullfile(runDir, 'RC_osszefoglalo.txt'), 'w', 'n', 'UTF-8');
 if fid > 0
     fprintf(fid, 'ROLL CENTER ÖSSZEFOGLALÓ - futás: %s\n', stamp);
     fprintf(fid, 'RC mód: %s\n', ternary(O.OPT_RC, 'optimalizált', 'fix'));
-    fprintf(fid, 'Alap RC (P.h_RC_F / P.h_RC_R): első %.1f mm, hátsó %.1f mm\n', 1000 * P.h_RC_F, 1000 * P.h_RC_R);
+    fprintf(fid, 'Alap RC (P.h_RC_F / P.h_RC_R): első %.3f mm, hátsó %.3f mm\n', 1000 * P.h_RC_F, 1000 * P.h_RC_R);
     if O.OPT_RC
-        fprintf(fid, 'RC tartomány: első %.0f...%.0f mm, hátsó %.0f...%.0f mm\n', 1000 * O.RC_RANGE_F, 1000 * O.RC_RANGE_R);
+        fprintf(fid, 'RC tartomány: első %.3f...%.3f mm, hátsó %.3f...%.3f mm\n', 1000 * O.RC_RANGE_F, 1000 * O.RC_RANGE_R);
     end
     fprintf(fid, '\n%-5s %-10s %-10s %-13s %-15s %-13s %-10s\n', 'Rang', 'RC_F [mm]', 'RC_R [mm]', 'Jacking [mm]', 'Jack alap-RC', 'Geo átadás %', 'Késés [°]');
     for k = 1:numel(sol)
-        fprintf(fid, '%-5d %-10.1f %-10.1f %-13.2f %-15.2f %-13.1f %-10.2f\n', k, 1000 * sol(k).p(17), 1000 * sol(k).p(18), ...
+        fprintf(fid, '%-5d %-10.3f %-10.3f %-13.3f %-15.3f %-13.3f %-10.3f\n', k, 1000 * sol(k).p(17), 1000 * sol(k).p(18), ...
             1000 * sol(k).E.M.dh_jack, Xs{k}.dh_jack_base_mm, sol(k).E.M.GEO_SHARE, sol(k).E.Rd.lag_deg);
     end
     fclose(fid);
@@ -511,7 +511,7 @@ for k = 1:min(O.N_MR_FILES, numel(sol))
     write_handover_txt(fullfile(runDir, sprintf('Strukturalis_atadas_rang%d.txt', k)), k, sol(k), P, O, stamp);
 end
 fprintf('MR-fájlok (baszogep.m formátum, nevezd át Célgörbe_MotionRatios.xlsx-re) és strukturális adatlapok: %s\n', runDir);
-fprintf('Összes futásidő: %.1f s\n', toc(t_all));
+fprintf('Összes futásidő: %.3f s\n', toc(t_all));
 diary off;
 
 %% ========================================================================
@@ -535,9 +535,9 @@ function s = mr_text(c, name, active)
     if ~active
         s = '- (nincs stabilizátor ezen a tengelyen)';
     elseif abs(c(3)) < 1e-12
-        s = sprintf('%s(x) = %.4f %+.5f*x', name, c(1), c(2));
+        s = sprintf('%s(x) = %.3f %+.3f*x', name, c(1), c(2));
     else
-        s = sprintf('%s(x) = %.4f %+.5f*x %+.3e*x^2', name, c(1), c(2), c(3));
+        s = sprintf('%s(x) = %.3f %+.3f*x %+.3e*x^2', name, c(1), c(2), c(3));
     end
 end
 
@@ -1076,9 +1076,9 @@ function write_handover_txt(file, k, s, P, O, stamp)
     end
     fprintf(fid, 'STRUKTURÁLIS ÁTADÁSI ADATLAP - %d. rang (futás: %s)\n', k, stamp);
     fprintf(fid, '%s\n', repmat('=', 1, 72));
-    fprintf(fid, 'Roll center (statikus): első = %.1f mm, hátsó = %.1f mm  [%s]\n', 1000 * s.p(17), 1000 * s.p(18), ternary(O.OPT_RC, 'optimalizált', 'fix'));
+    fprintf(fid, 'Roll center (statikus): első = %.3f mm, hátsó = %.3f mm  [%s]\n', 1000 * s.p(17), 1000 * s.p(18), ternary(O.OPT_RC, 'optimalizált', 'fix'));
     fprintf(fid, 'Főrugók: első %g lbs/in, hátsó %g lbs/in\n', s.cs.kF, s.cs.kR);
-    fprintf(fid, 'Dőlésgradiens: %.3f deg/g | jacking: %.2f mm | geometriai terhelésátadás: %.1f %%\n\n', ...
+    fprintf(fid, 'Dőlésgradiens: %.3f deg/g | jacking: %.3f mm | geometriai terhelésátadás: %.3f %%\n\n', ...
         s.E.M.roll_grad, 1000 * s.E.M.dh_jack, s.E.M.GEO_SHARE);
     for ax = 1:size(rows, 1)
         fprintf(fid, '--- %s tengely ---\n', rows{ax, 2});

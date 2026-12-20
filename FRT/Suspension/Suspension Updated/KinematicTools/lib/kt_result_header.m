@@ -16,5 +16,6 @@ function res = kt_result_header(cfg, st, points, has_arb)
         res.roll_range = st.roll_range;
     end
     res.wheel_radius = st.wheel_radius;
-    res.draw = kt_draw_spec(cfg.type, numel(points), has_arb);
+    pm = ''; if isfield(st, 'pushrod_mount'), pm = st.pushrod_mount; end
+    res.draw = kt_draw_spec(cfg.type, numel(points), has_arb, pm);
 end

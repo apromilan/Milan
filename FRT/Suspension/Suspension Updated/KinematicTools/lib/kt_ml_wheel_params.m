@@ -39,14 +39,12 @@ function w = kt_ml_wheel_params(s, is_left)
 
     P_isa = s.WC' + cross(omega, v_WC) / (omega_norm^2);
     v_cp  = cross(omega, s.cp(:) - P_isa);
-    delta = deg2rad(w.toe);
-    if ~is_left, delta = -delta; end
     od = omega(3);
     if abs(od) > 1e-8
-        sc = (v_cp(1) * cos(delta) + v_cp(2) * sin(delta)) / od;
-        if is_left, sc = -sc; end
+        sc = -v_cp(1) / od;
+        if ~is_left, sc = -sc; end
         w.scrub = sc;
-        w.trail = (v_cp(1) * sin(delta) - v_cp(2) * cos(delta)) / od;
+        w.trail = -v_cp(2) / od;
     else
         w.scrub = NaN;
         w.trail = NaN;

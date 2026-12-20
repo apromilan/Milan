@@ -62,7 +62,7 @@ function ctl = opt_dashboard_controls(parent, dz_vec, dy_vec, droll_vec, callbac
         fi = max(1, min(nv, fi));
         i0 = floor(fi); i1 = min(nv, i0 + 1); t = fi - i0;
         real_val = (1 - t) * vals(i0) + t * vals(i1);
-        s = sprintf('%s: %.1f %s', defs{k, 1}, real_val, defs{k, 4});
+        s = sprintf('%s: %.3f %s', defs{k, 1}, real_val, defs{k, 4});
     end
 
     function idx = get_idx(ok, ov)

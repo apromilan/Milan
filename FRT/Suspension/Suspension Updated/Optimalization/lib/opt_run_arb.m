@@ -63,7 +63,7 @@ function out = opt_run_arb(model_type, pts_tbl, rk_tbl, arb_tbl, tgt, settings, 
             heave_states{k} = st;
         end
     end
-    push_loc = (s0.R' * (rk0.PushrodUpright(:) - s0.WC(:)))';
+    pm_set = ''; if isfield(settings, 'PushrodMount'), pm_set = settings.PushrodMount; end
     L_push   = norm(rk0.PushrodRocker - rk0.PushrodUpright);
     rk_axis  = rk0.RockerCenter - rk0.RockerAxis;
 
@@ -72,7 +72,7 @@ function out = opt_run_arb(model_type, pts_tbl, rk_tbl, arb_tbl, tgt, settings, 
         st = heave_states{k};
         if ~st.ok, continue; end
         dz = dz_vec(k);
-        P10 = st.WC + (st.R * push_loc')';
+        P10 = opt_pushrod_point(model_type, s0, st, rk0.PushrodUpright, pm_set);
         Rc  = rk0.RockerCenter - [0 0 dz];
         P9s = rk0.PushrodRocker - [0 0 dz];
         rock_th(k) = u.circle_angle(P9s, Rc, rk_axis, P10, L_push, 0);

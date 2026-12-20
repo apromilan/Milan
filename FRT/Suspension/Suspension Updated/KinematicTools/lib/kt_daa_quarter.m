@@ -9,7 +9,7 @@ function res = kt_daa_quarter(cfg)
     free_idx  = find(~[points.fixed]);
     x7_init = P0(7, 1);
 
-    cons = kt_daa_constraints(P0, has_arb);
+    cons = kt_daa_constraints(P0, has_arb, st.pushrod_mount);
     [P0, static_res_norm, static_warn] = kt_daa_static(P0, cons, free_idx, cfg.name);
 
     wt = st.wheel_travel_range;  nW = numel(wt);
@@ -67,16 +67,18 @@ function res = kt_daa_quarter(cfg)
     S = kt_daa_side_params(positions, ref, true, has_arb);
     S.initial_normal = n0;
 
-    ic = kt_ic_sweep(S.R_hist, S.wheel_center, S.contact_patch, wt);
+    ic = kt_ic_jacobian(S.positions, S.contact_patch, 'DAA', S.R_hist, S.initial_normal);
     S = merge_ic(S, ic);
 
     RC = zeros(nW, nS, 1, 3);
     rc_diag_static = struct();
     for iz = 1:nW
         for ir = 1:nS
-            cp = reshape(S.contact_patch(iz, ir, 1, :), 1, 3);
-            [RC(iz, ir, 1, :), dg] = kt_rc_mirrored(cp, reshape(S.ia_point(iz, ir, 1, :), 1, 3), ...
-                reshape(S.ia_dir(iz, ir, 1, :), 1, 3));
+            cp  = reshape(S.contact_patch(iz, ir, 1, :), 1, 3);
+            fic = reshape(S.front_ic(iz, ir, 1, :), 1, 3);
+            sic = reshape(S.side_ic(iz, ir, 1, :), 1, 3);
+            [RC(iz, ir, 1, :), dg] = kt_rc_3d(cp, fic, sic, ...
+                kt_mirror_y(cp), kt_mirror_y(fic), kt_mirror_y(sic));
             if iz == zw && ir == zs
                 rc_diag_static = dg;
                 rc_diag_static.RC = reshape(RC(iz, ir, 1, :), 1, 3);

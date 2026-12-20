@@ -86,7 +86,7 @@ function ctl = kt_dashboard_controls(parent, res, callback, init_idx)
         i0 = floor(fi); i1 = min(nv, i0 + 1);
         t = fi - i0;
         real_val = (1 - t) * vals(i0) + t * vals(i1);
-        s = sprintf('%s: %.1f %s', defs{k, 1}, real_val, defs{k, 4});
+        s = sprintf('%s: %.3f %s', defs{k, 1}, real_val, defs{k, 4});
     end
 
     function idx = get_idx(override_k, override_v)

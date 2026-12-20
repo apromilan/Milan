@@ -45,9 +45,8 @@ function w = kt_daa_wheel_params(P, ref, is_left)
     end
     kpi_proj = [kp(2); kp(3)] / norm([kp(2); kp(3)]);
     w.kpi = -rad2deg(atan2(kpi_proj(1), abs(kpi_proj(2))));
-    delta_cp = w.cp - kg;
-    w.scrub = dot(delta_cp(1:2), transverse(1:2));
-    w.trail = -dot(delta_cp(1:2), heading(1:2));
+    w.scrub = w.cp(2) - kg(2);
+    w.trail = kg(1) - w.cp(1);
     cas_proj = [kp(1); kp(3)] / norm([kp(1); kp(3)]);
     w.caster = -rad2deg(atan2(cas_proj(1), cas_proj(2)));
 

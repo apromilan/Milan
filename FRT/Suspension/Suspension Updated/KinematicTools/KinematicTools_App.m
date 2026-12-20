@@ -57,7 +57,6 @@ classdef KinematicTools_App < matlab.apps.AppBase
         fv_R_dirty      logical = false
 
         % Tab 3: Aktualis eredmeny
-        btn_res_export  matlab.ui.control.Button
         lbl_res_info    matlab.ui.control.Label
         gl_res_body     matlab.ui.container.GridLayout
         current_res     = []
@@ -69,7 +68,6 @@ classdef KinematicTools_App < matlab.apps.AppBase
         % Tab 4: Mentett eredmenyek & verziozo
         dd_hist         matlab.ui.control.DropDown
         btn_hist_load   matlab.ui.control.Button
-        btn_hist_exp    matlab.ui.control.Button
         btn_hist_del    matlab.ui.control.Button
         lbl_hist_meta   matlab.ui.control.Label
         gl_hist_body    matlab.ui.container.GridLayout
@@ -179,14 +177,14 @@ classdef KinematicTools_App < matlab.apps.AppBase
 
         function spec = getPresetSpec(~, sim_label)
             base_q_coll = struct( ...
-                'RodDiameters',   '16 16 16 16 12 14', ...
-                'MinClearance',   5, ...
-                'MotorRadius',    60, ...
-                'MotorLength',    120, ...
-                'MotorOffset',    -40, ...
-                'RimInnerRadius', 118, ...
-                'RimOuterRadius', 127, ...
-                'RimWidth',       180, ...
+                'RodDiameters',   '20 20 20 20 12 16', ...
+                'MinClearance',   3, ...
+                'MotorRadius',    48, ...
+                'MotorLength',    160.2, ...
+                'MotorOffset',    -63.4, ...
+                'RimInnerRadius', 119, ...
+                'RimOuterRadius', 124.5, ...
+                'RimWidth',       195, ...
                 'RimOffset',      0);
 
             if startsWith(sim_label, 'Full Vehicle')
@@ -196,18 +194,18 @@ classdef KinematicTools_App < matlab.apps.AppBase
                 spec.rear_def  = struct('type', 'DAA', 'points', 'DAA_Rear_Points.xlsx',  'arb', 'DAA_Rear_ARB.xlsx',  'rocker', 'DAA_Rear_Rocker.xlsx');
                 spec.front_set = struct( ...
                     'SuspensionType', 'DAA', 'AxlePosition', 'Front', ...
-                    'WheelTravel', '-30:5:30', 'Steering', '-20:5:20', 'Roll', '-3:1:3', ...
-                    'WheelRadius', 203.2, 'RimDiameter', 254, 'TireWidth', 190, 'TireAlpha', 0.35, 'RimAlpha', 0.85, ...
-                    'Wheelbase', 1530, 'CGHeight', 280, 'StaticRideHeight', 40, ...
+                    'WheelTravel', '-30:5:30', 'Steering', '-30:5:30', 'Roll', '-3:1:3', ...
+                    'WheelRadius', 203.2, 'RimDiameter', 254, 'TireWidth', 190, 'TireAlpha', 0.35, 'RimAlpha', 0.85, 'MotorAlpha', 1.0, ...
+                    'Wheelbase', 1540, 'CGHeight', 273, 'StaticRideHeight', 30, ...
                     'AntiPitchMode', 'dive', 'AntiPitchPercent', 50, 'PushrodForce', 1000, ...
-                    'ARBType', 'U', 'PushrodMount', 'upright');
+                    'ARBType', 'U', 'PushrodMount', 'upper');
                 spec.rear_set = struct( ...
                     'SuspensionType', 'DAA', 'AxlePosition', 'Rear', ...
                     'WheelTravel', '-30:5:30', 'Steering', '0', 'Roll', '-3:1:3', ...
-                    'WheelRadius', 203.2, 'RimDiameter', 254, 'TireWidth', 190, 'TireAlpha', 0.35, 'RimAlpha', 0.85, ...
-                    'Wheelbase', 1530, 'CGHeight', 280, 'StaticRideHeight', 40, ...
+                    'WheelRadius', 203.2, 'RimDiameter', 254, 'TireWidth', 190, 'TireAlpha', 0.35, 'RimAlpha', 0.85, 'MotorAlpha', 1.0, ...
+                    'Wheelbase', 1540, 'CGHeight', 273, 'StaticRideHeight', 30, ...
                     'AntiPitchMode', 'squat', 'AntiPitchPercent', 50, 'PushrodForce', 1000, ...
-                    'ARBType', 'U', 'PushrodMount', 'upright');
+                    'ARBType', 'U', 'PushrodMount', 'upper');
                 return;
             end
 
@@ -232,8 +230,8 @@ classdef KinematicTools_App < matlab.apps.AppBase
 
             if contains(sim_label, 'Front')
                 spec.axle_pos = 'Front';
-                steer_def = '-20:2:20';
-                if strcmp(spec.mode, 'Axle'), steer_def = '-20:5:20'; end
+                steer_def = '-30:5:30';
+                if strcmp(spec.mode, 'Axle'), steer_def = '-30:5:30'; end
                 anti_m = 'dive';
             else
                 spec.axle_pos = 'Rear';
@@ -264,9 +262,10 @@ classdef KinematicTools_App < matlab.apps.AppBase
                 'TireWidth',        190, ...
                 'TireAlpha',        0.35, ...
                 'RimAlpha',         0.85, ...
-                'Wheelbase',        1530, ...
-                'CGHeight',         280, ...
-                'StaticRideHeight', 40, ...
+                'MotorAlpha',       1.0, ...
+                'Wheelbase',        1540, ...
+                'CGHeight',         273, ...
+                'StaticRideHeight', 30, ...
                 'AntiPitchMode',    anti_m, ...
                 'AntiPitchPercent', 50, ...
                 'PushrodForce',     1000, ...
@@ -274,6 +273,8 @@ classdef KinematicTools_App < matlab.apps.AppBase
 
             if strcmp(spec.model_type, 'MULTILINK')
                 s.PushrodMount = 'upright';
+            else
+                s.PushrodMount = 'upper';
             end
 
             if strcmp(spec.mode, 'Quarter')
@@ -771,16 +772,12 @@ classdef KinematicTools_App < matlab.apps.AppBase
             pnl_bar.Layout.Row = 1;
             pnl_bar.Layout.Column = 1;
 
-            gb = uigridlayout(pnl_bar, [1, 2]);
-            gb.ColumnWidth = {'1x', 240};
+            gb = uigridlayout(pnl_bar, [1, 1]);
+            gb.ColumnWidth = {'1x'};
             gb.Padding = [8 4 8 4];
 
             app.lbl_res_info = uilabel(gb, 'Text', 'Még nincs lefuttatott szimuláció ebben a munkamenetben.', ...
                 'FontSize', 12, 'FontWeight', 'bold');
-
-            app.btn_res_export = uibutton(gb, 'push', 'Text', '📊 3x3 Mátrix export Excelbe...', ...
-                'FontSize', 12, 'Enable', 'off', ...
-                'ButtonPushedFcn', @(~, ~) app.export3x3Dialog(app.current_res));
 
             app.gl_res_body = uigridlayout(gl, [1, 1]);
             app.gl_res_body.Layout.Row = 2;
@@ -801,8 +798,8 @@ classdef KinematicTools_App < matlab.apps.AppBase
             pnl_top.Layout.Row = 1;
             pnl_top.Layout.Column = 1;
 
-            gt = uigridlayout(pnl_top, [1, 7]);
-            gt.ColumnWidth = {165, 360, 88, 200, 145, 115, '1x'};
+            gt = uigridlayout(pnl_top, [1, 6]);
+            gt.ColumnWidth = {165, 360, 88, 200, 115, '1x'};
             gt.Padding = [8 6 8 6];
             gt.ColumnSpacing = 6;
 
@@ -814,10 +811,6 @@ classdef KinematicTools_App < matlab.apps.AppBase
             app.btn_hist_load = uibutton(gt, 'push', 'Text', '📥 Betöltés szerkesztésre', ...
                 'FontSize', 12, 'FontWeight', 'bold', ...
                 'ButtonPushedFcn', @(~, ~) app.loadHistoryToEditor());
-
-            app.btn_hist_exp = uibutton(gt, 'push', 'Text', '📊 3x3 Export (.xlsx)', ...
-                'FontSize', 12, ...
-                'ButtonPushedFcn', @(~, ~) app.export3x3Dialog(app.hist_loaded_res));
 
             app.btn_hist_del = uibutton(gt, 'push', 'Text', '🗑 Törlés', ...
                 'FontSize', 12, 'BackgroundColor', [0.85 0.25 0.25], 'FontColor', 'w', ...
@@ -886,7 +879,6 @@ classdef KinematicTools_App < matlab.apps.AppBase
                 app.dd_hist.Items = {'(Nincs .mat eredményfájl az Output mappában)'};
                 app.dd_hist.Enable = 'off';
                 app.btn_hist_load.Enable = 'off';
-                app.btn_hist_exp.Enable  = 'off';
                 app.btn_hist_del.Enable  = 'off';
                 app.hist_loaded_res = [];
                 delete(app.gl_hist_body.Children);
@@ -899,7 +891,6 @@ classdef KinematicTools_App < matlab.apps.AppBase
             app.hist_file_map = fmap;
             app.dd_hist.Enable = 'on';
             app.btn_hist_load.Enable = 'on';
-            app.btn_hist_exp.Enable  = 'on';
             app.btn_hist_del.Enable  = 'on';
             app.dd_hist.Items = labels;
             if keep_current && any(strcmp(labels, prev_val))
@@ -1032,34 +1023,6 @@ classdef KinematicTools_App < matlab.apps.AppBase
             end
         end
 
-        function export3x3Dialog(app, res)
-            if isempty(res)
-                uialert(app.UIFigure, 'Nincs exportálható eredmény.', 'Export');
-                return;
-            end
-            p = kt_paths();
-            default_fn = fullfile(p.output, sprintf('%s_%s_3x3.xlsx', res.name, res.mode));
-            [fn, fpath] = uiputfile('*.xlsx', '3x3 mátrix exportálása Excelbe', default_fn);
-            if isequal(fn, 0), return; end
-            out_file = fullfile(fpath, fn);
-            try
-                if isfield(res, 'resF') || (isfield(res, 'mode') && strcmpi(res.mode, 'FullVehicle'))
-                    writecell(res.resF.tables.matrix_3x3_L, out_file, 'Sheet', 'Front_Left');
-                    writecell(res.resF.tables.matrix_3x3_R, out_file, 'Sheet', 'Front_Right');
-                    writecell(res.resR.tables.matrix_3x3_L, out_file, 'Sheet', 'Rear_Left');
-                    writecell(res.resR.tables.matrix_3x3_R, out_file, 'Sheet', 'Rear_Right');
-                else
-                    writecell(res.tables.matrix_3x3_L, out_file, 'Sheet', 'Left');
-                    if isfield(res.tables, 'matrix_3x3_R') && ~isempty(res.tables.matrix_3x3_R)
-                        writecell(res.tables.matrix_3x3_R, out_file, 'Sheet', 'Right');
-                    end
-                end
-                app.setStatus(['3x3 mátrix exportálva: ' out_file], [0.1 0.5 0.2]);
-            catch err
-                uialert(app.UIFigure, err.message, 'Excel export hiba');
-            end
-        end
-
         %% ==================== SIMULATION EXECUTION ====================
         function runSimulation(app)
             app.btn_run.Enable = 'off';
@@ -1078,7 +1041,6 @@ classdef KinematicTools_App < matlab.apps.AppBase
                 app.current_api = [];
                 app.renderCurrent(false);
 
-                app.btn_res_export.Enable = 'on';
                 [~, sf_n, sf_e] = fileparts(saved_file);
                 app.lbl_res_info.Text = sprintf('Aktuális eredmény: %s%s (%s | %s)', sf_n, sf_e, res.meta.version_str, res.meta.timestamp);
                 app.tg_main.SelectedTab = app.tab_res;

@@ -112,7 +112,7 @@ function [x_best, fval_best, exitflag, solver_meta] = opt_hybrid_racing(prob, se
     function bridged_progress(info)
         info.iteration = base_iter + info.iteration;
         info.funccount = base_fc   + info.funccount;
-        info.line = sprintf('%4d   %6d   %12.4f   %10.3e   %10.3e   %10.3e', ...
+        info.line = sprintf('%4d   %6d   %12.3f   %10.3e   %10.3e   %10.3e', ...
             info.iteration, info.funccount, info.fval, ...
             info.constrviolation, info.firstorderopt, info.stepsize);
         meta.iterations      = info.iteration;
@@ -222,7 +222,7 @@ function [x_best, fval_best, exitflag, solver_meta] = opt_hybrid_racing(prob, se
 
     function report_job_done(tag, done_i, total_n, f_i, v_i, fc_tot, ~)
         best_disp = min(fval_best, f_i);
-        ln = sprintf('%4d   %6d   %12.4f   %10.3e   [%s %d/%d]', ...
+        ln = sprintf('%4d   %6d   %12.3f   %10.3e   [%s %d/%d]', ...
             meta.iterations, fc_tot, f_i, v_i, tag, done_i, total_n);
         meta.log_lines{end+1} = ln;
         if show_cmd, fprintf('%s\n', ln); end

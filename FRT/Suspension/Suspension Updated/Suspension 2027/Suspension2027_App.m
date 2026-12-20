@@ -331,7 +331,7 @@ classdef Suspension2027_App < matlab.apps.AppBase
                 sd_results_calc_panel(app.gl_calc_body, res, @() app.getLiveContext());
                 app.scanHistory();
                 if app.is_dark, sd_apply_theme(app.UIFigure, true); end
-                app.setStatus(sprintf('Analízis kész (%.2f s) | Phi=%.2f° | MN=%.1f%% | TLTD=%.1f%% | f=%.2f/%.2f Hz', ...
+                app.setStatus(sprintf('Analízis kész (%.3f s) | Phi=%.3f° | MN=%.3f%% | TLTD=%.3f%% | f=%.3f/%.3f Hz', ...
                     res.elapsed, res.M.phiF_deg, res.M.MN, res.M.TLTD, res.M.fF, res.M.fR), [0.15 0.55 0.25]);
             catch err
                 app.setStatus(['Hiba: ' err.message], [0.75 0.15 0.15]);
@@ -349,7 +349,7 @@ classdef Suspension2027_App < matlab.apps.AppBase
                 sd_results_optim_panel(app.gl_opt_body, res, @(rk) app.applyOptimRank(rk), @(rk) app.exportOptimRankToOpt(rk));
                 app.scanHistory();
                 if app.is_dark, sd_apply_theme(app.UIFigure, true); end
-                app.setStatus(sprintf('Optimalizálás kész (%.1f s) | Megfelelő: %d/%d | Rang 1 J=%.3f', ...
+                app.setStatus(sprintf('Optimalizálás kész (%.3f s) | Megfelelő: %d/%d | Rang 1 J=%.3f', ...
                     res.elapsed, res.n_feasible, res.n_cases, res.ranked(1).E.J), [0.15 0.55 0.25]);
             catch err
                 app.setStatus(['Optimalizáló hiba: ' err.message], [0.75 0.15 0.15]);

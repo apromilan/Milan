@@ -42,12 +42,18 @@ function out = opt_run_rocker(model_type, pts_tbl, rk_tbl, tgt, settings, progre
             heave_states{k} = st;
         end
     end
-    push_loc = (s0.R' * (rk0.PushrodUpright(:) - s0.WC(:)))';
+    pm_set = ''; if isfield(settings, 'PushrodMount'), pm_set = settings.PushrodMount; end
+    P10_heave = nan(nW, 3);
+    for k = 1:nW
+        if heave_states{k}.ok
+            P10_heave(k, :) = opt_pushrod_point(model_type, s0, heave_states{k}, rk0.PushrodUpright, pm_set);
+        end
+    end
 
     c_mr = tgt.curves.Motion_Ratio;
     mr_tgt_vec = interp1(c_mr.x, c_mr.y, dz_vec(2:nW-1), 'pchip', 'extrap');
 
-    res_fn  = @(x) rocker_residuals(x, rk0, heave_states, push_loc, dz_vec, mr_tgt_vec, u);
+    res_fn  = @(x) rocker_residuals(x, rk0, heave_states, P10_heave, dz_vec, mr_tgt_vec, u);
     nonlcon = @(x) rocker_nonlcon(x, rk0, settings, n0_plane);
 
     struct_dirs = {
@@ -96,7 +102,7 @@ function out = opt_run_rocker(model_type, pts_tbl, rk_tbl, tgt, settings, progre
         'solver_meta', solver_meta);
 end
 
-function res_vec = rocker_residuals(x, rk0, heave_states, push_loc, dz_vec, mr_tgt_vec, u)
+function res_vec = rocker_residuals(x, rk0, heave_states, P10_heave, dz_vec, mr_tgt_vec, u)
     x = x(:)';
     P9_0  = x(1:3); Rc_0 = x(4:6); P13_0 = x(7:9);
     nW = numel(dz_vec);
@@ -114,7 +120,7 @@ function res_vec = rocker_residuals(x, rk0, heave_states, push_loc, dz_vec, mr_t
         st = heave_states{k};
         if ~st.ok, continue; end
         dz = dz_vec(k);
-        P10 = st.WC + (st.R * push_loc')';
+        P10 = P10_heave(k, :);
         Rc  = Rc_0 - [0 0 dz];
         P9s = P9_0 - [0 0 dz];
         P13s= P13_0 - [0 0 dz];

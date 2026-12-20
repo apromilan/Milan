@@ -41,19 +41,19 @@ function sd_results_calc_panel(parent_gl, res, get_ctx_cb)
     feas_str = 'NEM'; if E.maxviol <= 1e-3, feas_str = 'IGEN ✓'; end
     sum_rows = {
         'Korlátok teljesülnek',        feas_str,                                       '-';
-        'Célfüggvény J (aktuális)',    sprintf('%.4f (opt click: %.4f)', E.J, E.J_best_clicks), '-';
-        'Max korlátsértés',            sprintf('%.4f', E.maxviol),                     '-';
+        'Célfüggvény J (aktuális)',    sprintf('%.3f (opt click: %.3f)', E.J, E.J_best_clicks), '-';
+        'Max korlátsértés',            sprintf('%.3f', E.maxviol),                     '-';
         'Egyensúlyi dőlés (F / R)',    sprintf('%.3f / %.3f', M.phiF_deg, M.phiR_deg), 'deg';
-        'Magic Number (MN / MD)',      sprintf('%.2f / %.2f', M.MN, M.MD),             '%';
-        'TLTD (Első arány)',           sprintf('%.2f', M.TLTD),                        '%';
-        'Ride frekvencia (F / R)',     sprintf('%.2f / %.2f', M.fF, M.fR),             'Hz';
-        'Roll frekvencia / Dőlésgrad', sprintf('%.2f Hz | %.3f deg/g', M.f_roll, M.roll_grad), '-';
-        'Jacking (a_lat mellett)',     sprintf('%.2f', 1000 * M.dh_jack),              'mm';
-        'Geometriai terhelésátadás',   sprintf('%.1f', M.GEO_SHARE),                   '%';
-        'Szlalom fáziskésés / zeta',   sprintf('%.2f deg | zeta=%.2f', E.Rd.lag_deg, E.Rd.zeta), '-';
-        'Min hasmagasság (F / R)',     sprintf('%.1f / %.1f', X.h_min_F, X.h_min_R),   'mm';
-        'Damper löket (F / R)',        sprintf('%.1f / %.1f', X.S_F, X.S_R),           'mm';
-        'Stat. damper hossz (F / R)',  sprintf('%.1f / %.1f', X.L_stat_F, X.L_stat_R), 'mm';
+        'Magic Number (MN / MD)',      sprintf('%.3f / %.3f', M.MN, M.MD),             '%';
+        'TLTD (Első arány)',           sprintf('%.3f', M.TLTD),                        '%';
+        'Ride frekvencia (F / R)',     sprintf('%.3f / %.3f', M.fF, M.fR),             'Hz';
+        'Roll frekvencia / Dőlésgrad', sprintf('%.3f Hz | %.3f deg/g', M.f_roll, M.roll_grad), '-';
+        'Jacking (a_lat mellett)',     sprintf('%.3f', 1000 * M.dh_jack),              'mm';
+        'Geometriai terhelésátadás',   sprintf('%.3f', M.GEO_SHARE),                   '%';
+        'Szlalom fáziskésés / zeta',   sprintf('%.3f deg | zeta=%.3f', E.Rd.lag_deg, E.Rd.zeta), '-';
+        'Min hasmagasság (F / R)',     sprintf('%.3f / %.3f', X.h_min_F, X.h_min_R),   'mm';
+        'Damper löket (F / R)',        sprintf('%.3f / %.3f', X.S_F, X.S_R),           'mm';
+        'Stat. damper hossz (F / R)',  sprintf('%.3f / %.3f', X.L_stat_F, X.L_stat_R), 'mm';
         'Ajánlott click (F / R)',      sprintf('[%d %d %d %d] / [%d %d %d %d]', E.DF.click_best, E.DR.click_best), '1..6';
     };
     uitable(gs, 'Data', sum_rows, 'ColumnName', {'Mutató', 'Érték', 'Egység'}, ...
@@ -66,7 +66,7 @@ function sd_results_calc_panel(parent_gl, res, get_ctx_cb)
     con_rows = cell(nc, 3);
     for k = 1:nc
         st_txt = 'OK'; if E.c(k) > 1e-3, st_txt = 'SÉRTÉS!'; end
-        con_rows(k, :) = {E.cnames{k}, sprintf('%.4f', E.c(k)), st_txt};
+        con_rows(k, :) = {E.cnames{k}, sprintf('%.3f', E.c(k)), st_txt};
     end
     uitable(gc, 'Data', con_rows, 'ColumnName', {'Korlát', 'Érték (c)', 'Állapot'}, ...
         'ColumnWidth', {'1x', 95, 80}, 'RowName', {}, 'FontSize', 11);
@@ -83,20 +83,20 @@ function sd_results_calc_panel(parent_gl, res, get_ctx_cb)
     ax = uiaxes(g2); hold(ax, 'on'); grid(ax, 'on');
     plot(ax, R.phi_deg, R.Kw_F / 1000, 'b-',  'LineWidth', 1.8, 'DisplayName', 'K_{wheel,F}');
     plot(ax, R.phi_deg, R.Kw_R / 1000, 'r--', 'LineWidth', 1.8, 'DisplayName', 'K_{wheel,R}');
-    xline(ax, M.phiF_deg, 'k:', 'LineWidth', 1.4, 'DisplayName', sprintf('\\phi_{eq}=%.2f°', M.phiF_deg));
+    xline(ax, M.phiF_deg, 'k:', 'LineWidth', 1.4, 'DisplayName', sprintf('\\phi_{eq}=%.3f°', M.phiF_deg));
     xlabel(ax, '\phi_F [deg]'); ylabel(ax, 'K_{wheel} [kN/m]'); title(ax, 'Kerékmerevség Dőlésnél'); legend(ax, 'Location', 'best');
 
     ax = uiaxes(g2); hold(ax, 'on'); grid(ax, 'on');
     plot(ax, R.phi_deg, R.MN, 'm-',  'LineWidth', 1.8, 'DisplayName', 'Magic Number');
     plot(ax, R.phi_deg, R.MD, 'k--', 'LineWidth', 1.5, 'DisplayName', 'Vázmerevséges MD');
     xline(ax, M.phiF_deg, 'k:', 'LineWidth', 1.4, 'HandleVisibility', 'off');
-    yline(ax, R.MN(eqi),  'm:', 'LineWidth', 1.2, 'DisplayName', sprintf('MN=%.1f%%', R.MN(eqi)));
+    yline(ax, R.MN(eqi),  'm:', 'LineWidth', 1.2, 'DisplayName', sprintf('MN=%.3f%%', R.MN(eqi)));
     xlabel(ax, '\phi_F [deg]'); ylabel(ax, '[%]'); title(ax, 'Magic Number & MD'); legend(ax, 'Location', 'best');
 
     ax = uiaxes(g2); hold(ax, 'on'); grid(ax, 'on');
     plot(ax, R.phi_deg, R.TLTD, 'g-', 'LineWidth', 1.8, 'DisplayName', 'TLTD (Első %)');
     xline(ax, M.phiF_deg,  'k:', 'LineWidth', 1.4, 'HandleVisibility', 'off');
-    yline(ax, R.TLTD(eqi), 'g:', 'LineWidth', 1.2, 'DisplayName', sprintf('TLTD=%.1f%%', R.TLTD(eqi)));
+    yline(ax, R.TLTD(eqi), 'g:', 'LineWidth', 1.2, 'DisplayName', sprintf('TLTD=%.3f%%', R.TLTD(eqi)));
     xlabel(ax, '\phi_F [deg]'); ylabel(ax, 'TLTD [%]'); title(ax, 'Teljes Átterhelődés-eloszlás'); legend(ax, 'Location', 'best');
 
     ax = uiaxes(g2); hold(ax, 'on'); grid(ax, 'on');
@@ -129,14 +129,14 @@ function sd_results_calc_panel(parent_gl, res, get_ctx_cb)
     ax = uiaxes(g3); hold(ax, 'on'); grid(ax, 'on');
     plot(ax, A.v_kmh, A.h_F_mm, 'b-',  'LineWidth', 1.8, 'DisplayName', 'Első');
     plot(ax, A.v_kmh, A.h_R_mm, 'r--', 'LineWidth', 1.8, 'DisplayName', 'Hátsó');
-    yline(ax, res.cfg.H_MIN_MM, 'k:', 'LineWidth', 1.2, 'DisplayName', sprintf('Min=%.0f mm', res.cfg.H_MIN_MM));
+    yline(ax, res.cfg.H_MIN_MM, 'k:', 'LineWidth', 1.2, 'DisplayName', sprintf('Min=%.3f mm', res.cfg.H_MIN_MM));
     xlabel(ax, 'v [km/h]'); ylabel(ax, 'Hasmagasság [mm]'); title(ax, 'Aero Hasmagasság'); legend(ax, 'Location', 'best');
 
     ax = uiaxes(g3); hold(ax, 'on'); grid(ax, 'on');
     plot(ax, A.v_kmh, A.F_down_tot, 'k-',  'LineWidth', 1.8, 'DisplayName', 'Összes');
     plot(ax, A.v_kmh, A.F_down_F,   'b-',  'LineWidth', 1.4, 'DisplayName', 'Első');
     plot(ax, A.v_kmh, A.F_down_R,   'r--', 'LineWidth', 1.4, 'DisplayName', 'Hátsó');
-    xlabel(ax, 'v [km/h]'); ylabel(ax, 'Leszorítóerő [N]'); title(ax, sprintf('Leszorítóerő (CLA=%.1f)', res.cfg.CLA)); legend(ax, 'Location', 'best');
+    xlabel(ax, 'v [km/h]'); ylabel(ax, 'Leszorítóerő [N]'); title(ax, sprintf('Leszorítóerő (CLA=%.3f)', res.cfg.CLA)); legend(ax, 'Location', 'best');
 
     ax = uiaxes(g3); hold(ax, 'on'); grid(ax, 'on');
     if isfield(A, 'K_heave_F_v')

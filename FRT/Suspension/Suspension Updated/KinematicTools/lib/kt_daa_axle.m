@@ -14,12 +14,12 @@ function res = kt_daa_axle(cfg)
     free_idx  = find(~[points_L.fixed]);
     x7L = P0L(7, 1); x7R = P0R(7, 1);
 
-    consL = kt_daa_constraints(P0L, false);
-    consR = kt_daa_constraints(P0R, false);
+    consL = kt_daa_constraints(P0L, false, st.pushrod_mount);
+    consR = kt_daa_constraints(P0R, false, st.pushrod_mount);
     [P0L, res_norm_L, warn_L] = kt_daa_static(P0L, consL, free_idx, [cfg.name ' L']);
     [P0R, res_norm_R, warn_R] = kt_daa_static(P0R, consR, free_idx, [cfg.name ' R']);
 
-    spec = kt_draw_spec('DAA', nP, false);
+    spec = kt_draw_spec('DAA', nP, false, st.pushrod_mount);
     rk_rows = spec.rocker_rows;
     arb = kt_load_arb(st.arb_type, cfg.arb_table);
 
@@ -84,8 +84,8 @@ function res = kt_daa_axle(cfg)
     R = kt_daa_side_params(posR, ref_R, false, false);
     L.initial_normal = [0;  1; 0];
     R.initial_normal = [0; -1; 0];
-    L = merge_ic(L, kt_ic_sweep(L.R_hist, L.wheel_center, L.contact_patch, wt, rr, pivot));
-    R = merge_ic(R, kt_ic_sweep(R.R_hist, R.wheel_center, R.contact_patch, wt, rr, pivot));
+    L = merge_ic(L, kt_ic_jacobian(L.positions, L.contact_patch, 'DAA', L.R_hist, L.initial_normal));
+    R = merge_ic(R, kt_ic_jacobian(R.positions, R.contact_patch, 'DAA', R.R_hist, R.initial_normal));
     L.rocker_angle = rocker_L; R.rocker_angle = rocker_R;
     L.arb_phi = arb_phi_L;     R.arb_phi = arb_phi_R;
     if arb.has
@@ -100,8 +100,8 @@ function res = kt_daa_axle(cfg)
         for ir = 1:nS
             for iroll = 1:nR
                 g = @(S, f) reshape(S.(f)(iz, ir, iroll, :), 1, 3);
-                RC(iz, ir, iroll, :) = kt_rc_3d(g(L, 'contact_patch'), g(L, 'ia_point'), g(L, 'ia_dir'), ...
-                                                g(R, 'contact_patch'), g(R, 'ia_point'), g(R, 'ia_dir'));
+                RC(iz, ir, iroll, :) = kt_rc_3d(g(L, 'contact_patch'), g(L, 'front_ic'), g(L, 'side_ic'), ...
+                                                g(R, 'contact_patch'), g(R, 'front_ic'), g(R, 'side_ic'));
             end
         end
     end

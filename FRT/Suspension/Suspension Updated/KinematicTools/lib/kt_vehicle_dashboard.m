@@ -38,16 +38,16 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
 
     %% ==================== 1. FUL ====================
     g_t1 = uigridlayout(tab1, [1, 2]);
-    g_t1.ColumnWidth = {440, '1x'};
+    g_t1.ColumnWidth = {'0.95x', '1.25x'};
     g_t1.Padding = [6 6 6 6]; g_t1.ColumnSpacing = 8;
 
-    pnl_ctrl = uipanel(g_t1, 'Title', 'Szimulációs Paraméterek & Aktuális Értékek', ...
+    pnl_ctrl = uipanel(g_t1, 'Title', 'Szimulációs Paraméterek & Aktuális Értékek (Teljes autó + Tengelyek)', ...
         'FontWeight', 'bold', 'FontSize', fs_tab1);
     pnl_ctrl.Layout.Row = 1; pnl_ctrl.Layout.Column = 1;
 
     g_ctrl = uigridlayout(pnl_ctrl, [4, 1]);
-    g_ctrl.RowHeight = {92, 92, 92, '1x'};
-    g_ctrl.Padding = [8 8 8 8]; g_ctrl.RowSpacing = 4;
+    g_ctrl.RowHeight = {64, 64, 64, '1x'};
+    g_ctrl.Padding = [6 6 6 6]; g_ctrl.RowSpacing = 2;
 
     wt_lims    = safe_limits([F.wt; R.wt]);
     roll_lims  = safe_limits([F.roll; R.roll]);
@@ -79,65 +79,108 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
         'rc_height',   'Roll Center Height [mm]', '11. Wheel Travel - Roll Center Height',   tab4, [2, 1];
     };
     nPlot = size(plot_defs, 1);
-    param_names = cell(nPlot, 1);
+    fv_names = {
+        'Front roll center [mm]';
+        'Rear roll center [mm]';
+        'Left pitch center [mm]';
+        'Right pitch center [mm]';
+        'Turn radius [m]';
+        'Ackermann percentage [%]';
+        'Front track [mm]';
+        'Rear track [mm]';
+        'Left wheelbase [mm]';
+        'Right wheelbase [mm]';
+        'Left steering ratio [-]';
+        'Right steering ratio [-]';
+        'Average steering ratio [-]';
+        'Center of gravity [mm]'};
+    nFV = numel(fv_names);
+    param_names = cell(nFV + nPlot, 1);
+    for k = 1:nFV
+        param_names{k} = fv_names{k};
+    end
     for p = 1:nPlot
-        param_names{p} = sprintf('%d. %s', p, plot_defs{p, 2});
+        param_names{nFV + p} = sprintf('%d. %s', p, plot_defs{p, 2});
     end
     tbl_vals = uitable(g_ctrl, ...
-        'ColumnName', {'Paraméter', 'Front', 'Rear'}, 'ColumnWidth', {210, 90, 90}, ...
-        'RowName', {}, 'FontSize', fs_tab1, 'Data', [param_names, cell(nPlot, 2)]);
+        'ColumnName', {'Paraméter', 'Front / Teljes autó', 'Rear'}, 'ColumnWidth', {'5x', '5x', '3x'}, ...
+        'RowName', {}, 'FontSize', 12, 'Data', [param_names, cell(nFV + nPlot, 2)]);
     tbl_vals.Layout.Row = 4; tbl_vals.Layout.Column = 1;
 
-    pnl_vis = uipanel(g_t1, 'Title', 'Felfüggesztés Nézetek', ...
+    pnl_vis = uipanel(g_t1, 'Title', 'Felfüggesztés Nézet', ...
         'FontWeight', 'bold', 'FontSize', fs_tab1);
     pnl_vis.Layout.Row = 1; pnl_vis.Layout.Column = 2;
 
-    gl_vis = uigridlayout(pnl_vis, [3, 1]);
-    gl_vis.RowHeight = {42, '1x', '1x'};
+    gl_vis = uigridlayout(pnl_vis, [2, 1]);
+    gl_vis.RowHeight = {42, '1x'};
     gl_vis.Padding = [8 8 8 8];
     gl_vis.RowSpacing = 6;
 
-    gl_bar = uigridlayout(gl_vis, [1, 6]);
+    gl_bar = uigridlayout(gl_vis, [1, 11]);
     gl_bar.Layout.Row = 1; gl_bar.Layout.Column = 1;
-    gl_bar.ColumnWidth = {65, 215, 55, 175, 85, 80};
-    gl_bar.Padding = [0 0 0 0]; gl_bar.ColumnSpacing = 6;
+    gl_bar.ColumnWidth = {52, 150, 44, 130, 68, 60, 46, 46, 74, 70, 96};
+    gl_bar.Padding = [0 0 0 0]; gl_bar.ColumnSpacing = 4;
 
     axle_items  = {'Mindkettő (Front + Rear)', 'Első tengely', 'Hátsó tengely'};
     angle_items = {'3D Izometrikus', 'Elölnézet (Y-Z)', 'Oldalnézet (X-Z)', 'Felülnézet (X-Y)'};
-    uilabel(gl_bar, 'Text', 'Tengely:', 'FontWeight', 'bold', 'FontSize', fs_tab1);
+    uilabel(gl_bar, 'Text', 'Tengely:', 'FontWeight', 'bold', 'FontSize', 12);
     dd_axle = uidropdown(gl_bar, 'Items', axle_items, ...
-        'Value', pick(opts, 'axle', axle_items{1}, axle_items), 'FontSize', fs_tab1, ...
+        'Value', pick(opts, 'axle', axle_items{1}, axle_items), 'FontSize', 12, ...
         'ValueChangedFcn', @(~, ~) on_view_changed());
-    uilabel(gl_bar, 'Text', 'Nézet:', 'FontWeight', 'bold', 'FontSize', fs_tab1);
+    uilabel(gl_bar, 'Text', 'Nézet:', 'FontWeight', 'bold', 'FontSize', 12);
     dd_angle = uidropdown(gl_bar, 'Items', angle_items, ...
-        'Value', pick(opts, 'angle', angle_items{1}, angle_items), 'FontSize', fs_tab1, ...
+        'Value', pick(opts, 'angle', angle_items{1}, angle_items), 'FontSize', 12, ...
         'ValueChangedFcn', @(~, ~) on_view_changed());
     chk_labels = uicheckbox(gl_bar, 'Text', 'Címkék', 'Value', pick_bool(opts, 'labels', true), ...
-        'FontSize', fs_tab1, 'ValueChangedFcn', @(~, ~) update_overview_only());
+        'FontSize', 11, 'ValueChangedFcn', @(~, ~) update_overview_only());
     chk_wheel = uicheckbox(gl_bar, 'Text', 'Kerék', 'Value', pick_bool(opts, 'wheel', true), ...
-        'FontSize', fs_tab1, 'ValueChangedFcn', @(~, ~) update_overview_only());
+        'FontSize', 11, 'ValueChangedFcn', @(~, ~) update_overview_only());
+    chk_cp = uicheckbox(gl_bar, 'Text', 'CP', 'Value', pick_bool(opts, 'cp', false), ...
+        'FontSize', 11, 'ValueChangedFcn', @(~, ~) update_overview_only());
+    chk_rc = uicheckbox(gl_bar, 'Text', 'RC', 'Value', pick_bool(opts, 'rc', false), ...
+        'FontSize', 11, 'ValueChangedFcn', @(~, ~) update_overview_only());
+    chk_fic = uicheckbox(gl_bar, 'Text', 'Front IC', 'Value', pick_bool(opts, 'front_ic', false), ...
+        'FontSize', 11, 'ValueChangedFcn', @(~, ~) update_overview_only());
+    chk_sic = uicheckbox(gl_bar, 'Text', 'Side IC', 'Value', pick_bool(opts, 'side_ic', false), ...
+        'FontSize', 11, 'ValueChangedFcn', @(~, ~) update_overview_only());
+    chk_pc = uicheckbox(gl_bar, 'Text', 'Pitch Center', 'Value', pick_bool(opts, 'pitch_center', false), ...
+        'FontSize', 11, 'ValueChangedFcn', @(~, ~) update_overview_only());
 
     [lim_x, lim_y, lim_z] = vehicle_limits(F, R);
     ax_selected = make_view_axes(gl_vis, 2, fs_tab1);
-    ax_3d_both  = make_view_axes(gl_vis, 3, fs_tab1);
     kt_setup_3d_view(ax_selected, [120, 22]);
-    kt_setup_3d_view(ax_3d_both, [120, 22]);
-    title(ax_3d_both, 'Forgatható 3D Nézet — Front és Rear Rudak & Kerekek Együtt', 'FontSize', fs_tab1);
-    sc_sel  = kt_scene(ax_selected);
-    sc_both = kt_scene(ax_3d_both);
+    sc_sel = kt_scene(ax_selected);
+
+    % Statikus CG pozicio (tengelytav kozepen, Y=0, Z=cg_height)
+    stF0 = interpolated_state(F, 0, 0, 0);
+    stR0 = interpolated_state(R, 0, 0, 0);
+    cg_static = [0.5 * (mean([stF0.cpL(1), stF0.cpR(1)]) + mean([stR0.cpL(1), stR0.cpR(1)])), 0, F.st.cg_height];
 
     %% ==================== 2-4. FUL ====================
     gl = struct();
     gl.t2 = make_grid(tab2); gl.t3 = make_grid(tab3); gl.t4 = make_grid(tab4);
     nT = numel(target_rolls);
+    [~, zero_r_idx] = min(abs(target_rolls));
     front_lines = gobjects(nPlot, nT);
     rear_lines  = gobjects(nPlot, nT);
     for p = 1:nPlot
         fname = plot_defs{p, 1};
         if plot_defs{p, 4} == tab2, g = gl.t2; elseif plot_defs{p, 4} == tab3, g = gl.t3; else, g = gl.t4; end
-        ax = uiaxes(g);
-        ax.Layout.Row = plot_defs{p, 5}(1);
-        ax.Layout.Column = plot_defs{p, 5}(2);
+        cell_gl = uigridlayout(g, [2, 1]);
+        cell_gl.Layout.Row = plot_defs{p, 5}(1);
+        cell_gl.Layout.Column = plot_defs{p, 5}(2);
+        cell_gl.RowHeight = {24, '1x'};
+        cell_gl.Padding = [0 0 0 0]; cell_gl.RowSpacing = 2;
+
+        % Gorbenkenti valaszthato doles (Roll) kapcsolok: alapbol csak 0° van bekapcsolva
+        rb = uigridlayout(cell_gl, [1, nT + 1]);
+        rb.Layout.Row = 1; rb.Layout.Column = 1;
+        rb.ColumnWidth = [{46}, repmat({'1x'}, 1, nT)];
+        rb.Padding = [2 0 2 0]; rb.ColumnSpacing = 2;
+        uilabel(rb, 'Text', 'Roll:', 'FontSize', 10, 'FontWeight', 'bold');
+
+        ax = uiaxes(cell_gl);
+        ax.Layout.Row = 2; ax.Layout.Column = 1;
         ax.FontSize = fs_plots;
         hold(ax, 'on'); grid(ax, 'on'); box(ax, 'on');
         title(ax, plot_defs{p, 3}, 'FontSize', fs_plots);
@@ -145,11 +188,31 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
         ylabel(ax, plot_defs{p, 2}, 'FontSize', fs_plots);
         for r_idx = 1:nT
             r_val = target_rolls(r_idx);
+            is_def = (r_idx == zero_r_idx);
+            vis_str = 'off'; if is_def, vis_str = 'on'; end
             lw = 1.6; if r_val == 0, lw = 2.6; end
             col = roll_colors(r_idx, :);
-            front_lines(p, r_idx) = plot(ax, F.wt, get_curve_vs_wt(F, fname, 0, r_val), '-',  'Color', col, 'LineWidth', lw);
-            rear_lines(p, r_idx)  = plot(ax, R.wt, get_curve_vs_wt(R, fname, 0, r_val), '--', 'Color', col, 'LineWidth', lw);
+            front_lines(p, r_idx) = plot(ax, F.wt, get_curve_vs_wt(F, fname, 0, r_val), '-',  ...
+                'Color', col, 'LineWidth', lw, 'Visible', vis_str);
+            rear_lines(p, r_idx)  = plot(ax, R.wt, get_curve_vs_wt(R, fname, 0, r_val), '--', ...
+                'Color', col, 'LineWidth', lw, 'Visible', vis_str);
+            if r_val == 0
+                r_lbl = '0°';
+            elseif abs(r_val - round(r_val)) < 1e-9
+                r_lbl = sprintf('%+.0f°', r_val);
+            else
+                r_lbl = sprintf('%+g°', r_val);
+            end
+            uicheckbox(rb, 'Text', r_lbl, 'Value', is_def, ...
+                'FontSize', 10, 'FontWeight', 'bold', 'FontColor', col, ...
+                'ValueChangedFcn', @(src, ~) toggle_roll_curve(p, r_idx, src.Value));
         end
+    end
+
+    function toggle_roll_curve(p_i, r_i, val)
+        v = 'off'; if val, v = 'on'; end
+        front_lines(p_i, r_i).Visible = v;
+        rear_lines(p_i, r_i).Visible  = v;
     end
 
     ax_leg = uiaxes(gl.t4);
@@ -166,9 +229,9 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
         lw = 1.8; if r_val == 0, lw = 2.8; end
         leg_h(r_idx + 2) = plot(ax_leg, NaN, NaN, '-', 'Color', roll_colors(r_idx, :), 'LineWidth', lw);
         if r_val == 0
-            leg_l{r_idx + 2} = sprintf('Roll: %+.1f° (Alap)', r_val);
+            leg_l{r_idx + 2} = sprintf('Roll: %+.3f° (Alap)', r_val);
         else
-            leg_l{r_idx + 2} = sprintf('Roll: %+.1f°', r_val);
+            leg_l{r_idx + 2} = sprintf('Roll: %+.3f°', r_val);
         end
     end
     lgd = legend(ax_leg, leg_h, leg_l, 'Location', 'west', 'FontSize', fs_leg, 'NumColumns', 1, 'Box', 'on');
@@ -194,7 +257,9 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
     function s = get_state()
         s = struct('wt', sld_wt.Value, 'roll', sld_roll.Value, 'steer', sld_steer.Value, ...
             'axle', dd_axle.Value, 'angle', dd_angle.Value, 'labels', chk_labels.Value, ...
-            'wheel', chk_wheel.Value, 'tab', find(tg.Children == tg.SelectedTab, 1));
+            'wheel', chk_wheel.Value, 'cp', chk_cp.Value, 'rc', chk_rc.Value, ...
+            'front_ic', chk_fic.Value, 'side_ic', chk_sic.Value, ...
+            'pitch_center', chk_pc.Value, 'tab', find(tg.Children == tg.SelectedTab, 1));
     end
 
     function [sld, edt, btn] = make_slider(parent_gl, row_i, label, unit, lims, setter, grid_vals)
@@ -206,7 +271,7 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
         lbl = uilabel(sub, 'Text', label, 'FontWeight', 'bold', 'FontSize', fs_tab1);
         lbl.Layout.Row = 1; lbl.Layout.Column = 1;
         edt = uieditfield(sub, 'numeric', 'Value', 0, ...
-            'FontSize', fs_tab1, 'HorizontalAlignment', 'right', 'ValueDisplayFormat', '%.2f', ...
+            'FontSize', fs_tab1, 'HorizontalAlignment', 'right', 'ValueDisplayFormat', '%.3f', ...
             'ValueChangedFcn', @(src, ~) setter(src.Value));
         edt.Layout.Row = 1; edt.Layout.Column = 2;
         btn = uibutton(sub, 'push', 'Text', '0', ...
@@ -290,32 +355,72 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
             wt_v = sld_wt.Value; roll_v = sld_roll.Value; steer_v = sld_steer.Value;
         end
         edt_wt.Value = wt_v; edt_roll.Value = roll_v; edt_steer.Value = steer_v;
-        tdata = tbl_vals.Data;
-        for p_i = 1:nPlot
-            fn = plot_defs{p_i, 1};
-            tdata{p_i, 2} = sprintf('%.3f', get_single_val(F, fn, wt_v, steer_v, roll_v));
-            tdata{p_i, 3} = sprintf('%.3f', get_single_val(R, fn, wt_v, steer_v, roll_v));
-        end
-        tbl_vals.Data = tdata;
-        show_lbl = logical(chk_labels.Value);
-        show_wheel = logical(chk_wheel.Value);
 
         stF = interpolated_state(F, wt_v, steer_v, roll_v);
         stR = interpolated_state(R, wt_v, steer_v, roll_v);
 
+        % --- Teljes autos parameterek (Excel 5-6. lap alapjan) ---
+        fv = compute_full_vehicle_metrics(F, R, stF, stR, cg_static, wt_v, steer_v, roll_v);
+        fmt3v = @(v) sprintf('[%.3f; %.3f; %.3f]', v(1), v(2), v(3));
+        tdata = tbl_vals.Data;
+        fv_vals = {
+            fmt3v(fv.front_rc);
+            fmt3v(fv.rear_rc);
+            fmt3v(fv.left_pc);
+            fmt3v(fv.right_pc);
+            sprintf('%.3f', fv.turn_radius_m);
+            sprintf('%.3f', fv.ackermann_pct);
+            sprintf('%.3f', fv.front_track);
+            sprintf('%.3f', fv.rear_track);
+            sprintf('%.3f', fv.left_wb);
+            sprintf('%.3f', fv.right_wb);
+            sprintf('%.3f', fv.sr_left);
+            sprintf('%.3f', fv.sr_right);
+            sprintf('%.3f', fv.sr_avg);
+            fmt3v(fv.cg)};
+        for k = 1:nFV
+            tdata{k, 2} = fv_vals{k};
+            tdata{k, 3} = '-';
+        end
+        for p_i = 1:nPlot
+            fn = plot_defs{p_i, 1};
+            tdata{nFV + p_i, 2} = sprintf('%.3f', get_single_val(F, fn, wt_v, steer_v, roll_v));
+            tdata{nFV + p_i, 3} = sprintf('%.3f', get_single_val(R, fn, wt_v, steer_v, roll_v));
+        end
+        tbl_vals.Data = tdata;
+
+        show_lbl = logical(chk_labels.Value);
+        show_wheel = logical(chk_wheel.Value);
+        vis_v = struct('show_cp',       logical(chk_cp.Value), ...
+                       'show_rc',       logical(chk_rc.Value), ...
+                       'show_front_ic', logical(chk_fic.Value), ...
+                       'show_side_ic',  logical(chk_sic.Value), ...
+                       'show_pc',       logical(chk_pc.Value), ...
+                       'show_lbl',      show_lbl);
+
         show_front = any(strcmp(dd_axle.Value, axle_items([1 2])));
         show_rear  = any(strcmp(dd_axle.Value, axle_items([1 3])));
         sc_sel.begin();
-        if show_front, draw_axle(sc_sel, F, stF, show_lbl, show_wheel); end
-        if show_rear,  draw_axle(sc_sel, R, stR, show_lbl, show_wheel); end
+        coll_pairs = {};
+        if show_front
+            ccF = draw_axle(sc_sel, F, stF, show_lbl, show_wheel, vis_v);
+            coll_pairs = [coll_pairs, kt_collision_text(ccF{1}, 'Első-Bal'), kt_collision_text(ccF{2}, 'Első-Jobb')]; %#ok<AGROW>
+        end
+        if show_rear
+            ccR = draw_axle(sc_sel, R, stR, show_lbl, show_wheel, vis_v);
+            coll_pairs = [coll_pairs, kt_collision_text(ccR{1}, 'Hátsó-Bal'), kt_collision_text(ccR{2}, 'Hátsó-Jobb')]; %#ok<AGROW>
+        end
+        if show_front && show_rear && vis_v.show_pc
+            draw_pitch_centers(sc_sel, stF, stR);
+        end
         sc_sel.finish();
-        title(ax_selected, sprintf('%s — %s (WT: %.1f mm | Roll: %+.2f° | Steer: %.1f mm)', ...
+        title(ax_selected, sprintf('%s — %s (WT: %.3f mm | Roll: %+.3f° | Steer: %.3f mm)', ...
             dd_axle.Value, dd_angle.Value, wt_v, roll_v, steer_v), 'FontSize', fs_tab1);
-
-        sc_both.begin();
-        draw_axle(sc_both, F, stF, show_lbl, show_wheel);
-        draw_axle(sc_both, R, stR, show_lbl, show_wheel);
-        sc_both.finish();
+        if isempty(coll_pairs)
+            subtitle(ax_selected, '');
+        else
+            subtitle(ax_selected, ['ÜTKÖZÉS: ' strjoin(coll_pairs, ' | ')], 'Color', [0.85 0 0], 'FontWeight', 'bold', 'FontSize', 10);
+        end
     end
 end
 
@@ -378,6 +483,7 @@ function D = parse_axle(res)
     L = res.L;
     D.camber      = L.camber;
     D.toe         = L.toe;
+    D.toe_R       = res.R.toe;
     D.caster      = L.caster;
     D.kpi         = L.kpi;
     D.scrub       = L.scrub_radius;
@@ -386,8 +492,9 @@ function D = parse_axle(res)
     D.damper_len  = L.damper_length;
     D.damper_mr   = L.damper_MR;
     D.droplink_mr = L.arb_MR_droplink;
-    D.rc_height   = res.roll_center(:, :, :, 3);
+    D.rc_x        = res.roll_center(:, :, :, 1);
     D.rc_y        = res.roll_center(:, :, :, 2);
+    D.rc_height   = res.roll_center(:, :, :, 3);
     D.spec = res.draw;
     D.st   = res.settings;
     D.prefix = res.axle(1);
@@ -438,12 +545,26 @@ function s = interpolated_state(D, wt_v, steer_v, roll_v)
     s.nR = interp_normal(D.res.R, D, wt_v, steer_v, roll_v);
     s.cpL = reshape(kt_interp_state(D.res.L.contact_patch, D, wt_v, steer_v, roll_v), 1, 3);
     s.cpR = reshape(kt_interp_state(D.res.R.contact_patch, D, wt_v, steer_v, roll_v), 1, 3);
+    if isfield(D.res.L, 'front_ic')
+        s.ficL = reshape(kt_interp_state(D.res.L.front_ic, D, wt_v, steer_v, roll_v), 1, 3);
+        s.ficR = reshape(kt_interp_state(D.res.R.front_ic, D, wt_v, steer_v, roll_v), 1, 3);
+    else
+        s.ficL = nan(1, 3); s.ficR = nan(1, 3);
+    end
+    if isfield(D.res.L, 'side_ic')
+        s.sicL = reshape(kt_interp_state(D.res.L.side_ic, D, wt_v, steer_v, roll_v), 1, 3);
+        s.sicR = reshape(kt_interp_state(D.res.R.side_ic, D, wt_v, steer_v, roll_v), 1, 3);
+    else
+        s.sicL = nan(1, 3); s.sicR = nan(1, 3);
+    end
     s.Parb = [];
     if D.res.has_arb
         Parb = kt_interp_state(D.res.arb_hist, D, wt_v, steer_v, roll_v);
         if all(isfinite(Parb(:))), s.Parb = Parb; end
     end
-    s.rc = [NaN, get_single_val(D, 'rc_y', wt_v, steer_v, roll_v), get_single_val(D, 'rc_height', wt_v, steer_v, roll_v)];
+    s.rc = [get_single_val(D, 'rc_x', wt_v, steer_v, roll_v), ...
+            get_single_val(D, 'rc_y', wt_v, steer_v, roll_v), ...
+            get_single_val(D, 'rc_height', wt_v, steer_v, roll_v)];
 end
 
 function n = interp_normal(S, D, wt_v, steer_v, roll_v)
@@ -458,15 +579,44 @@ function n = interp_normal(S, D, wt_v, steer_v, roll_v)
     n = n / max(norm(n), 1e-12);
 end
 
-function draw_axle(sc, D, s, show_lbl, show_wheel)
+function cc_both = draw_axle(sc, D, s, show_lbl, show_wheel, vis)
+    if nargin < 6 || isempty(vis), vis = struct('show_front_ic', false, 'show_side_ic', false); end
     pL = s.pL; pR = s.pR; Parb = s.Parb;
     spec = D.spec; st = D.st;
     rod_col = [0.2 0.6 1.0];
-    for P = {pL, pR}
-        p = P{1};
+    Ps = {pL, pR}; ns = {s.nL, s.nR};
+    coll = []; if isfield(st, 'collision'), coll = st.collision; end
+    cc_both = cell(1, 2);
+    for side_i = 1:2
+        p = Ps{side_i}; n_s = ns{side_i};
+        cc = kt_collision_check(p, n_s, spec, coll);
+        cc_both{side_i} = cc;
+        mot_r = 48; mot_l = 160.2; mot_off = -63.4;
+        if ~isempty(coll)
+            if isfield(coll, 'motor_radius'),   mot_r   = coll.motor_radius; end
+            if isfield(coll, 'motor_length'),   mot_l   = coll.motor_length; end
+            if isfield(coll, 'motor_y_offset'), mot_off = coll.motor_y_offset; end
+        end
+        mot_a = 1.0; if isfield(st, 'motor_alpha'), mot_a = st.motor_alpha; end
+        nu = n_s(:) / max(norm(n_s), 1e-12);
+        kt_draw_cylinder(sc, p(spec.wc, :)' + mot_off * nu, nu, mot_r, mot_l, [0.4 0.4 0.4], mot_a);
+        for i = 1:numel(cc)
+            col = rod_col; if cc(i).collided, col = [1 0 0]; end
+            kt_draw_rod(sc, cc(i).C, cc(i).K, cc(i).radius, col, 0.95);
+        end
+        n_coll = numel(spec.collision_C);
         for k = 1:size(spec.vehicle_rods, 1)
             i1 = spec.vehicle_rods(k, 1); i2 = spec.vehicle_rods(k, 2);
-            kt_draw_rod(sc, p(i1, :), p(i2, :), spec.vehicle_rods(k, 3), rod_col, 0.95);
+            is_main = false;
+            for mc = 1:n_coll
+                if (i1 == spec.collision_C(mc) && i2 == spec.collision_K(mc)) || ...
+                   (i1 == spec.collision_K(mc) && i2 == spec.collision_C(mc))
+                    is_main = true; break;
+                end
+            end
+            if ~is_main && max(i1, i2) <= size(p, 1)
+                kt_draw_rod(sc, p(i1, :), p(i2, :), spec.vehicle_rods(k, 3), rod_col, 0.95);
+            end
         end
     end
     if show_wheel
@@ -492,19 +642,176 @@ function draw_axle(sc, D, s, show_lbl, show_wheel)
             end
         end
     end
+    show_cp = isfield(vis, 'show_cp') && vis.show_cp;
+    show_rc = isfield(vis, 'show_rc') && vis.show_rc;
     kt_gplot3(sc, [pL(:,1); NaN; pR(:,1)], [pL(:,2); NaN; pR(:,2)], [pL(:,3); NaN; pR(:,3)], 'o', 'MarkerSize', 5, ...
         'MarkerFaceColor', [1 0.85 0.1], 'MarkerEdgeColor', 'k', 'LineWidth', 1.0);
-    kt_gplot3(sc, [s.cpL(1); s.cpR(1)], [s.cpL(2); s.cpR(2)], [s.cpL(3); s.cpR(3)], 'p', 'MarkerSize', 12, ...
-        'MarkerFaceColor', [1 0.85 0.1], 'MarkerEdgeColor', 'k', 'LineWidth', 1.0, 'LineStyle', 'none');
     if show_lbl
         for k = 1:size(pL, 1)
             kt_gtext(sc, pL(k,1) + 5, pL(k,2) + 5, pL(k,3) + 5, sprintf('%sL%d', D.prefix, k), 'FontSize', 10, 'FontWeight', 'bold');
             kt_gtext(sc, pR(k,1) + 5, pR(k,2) + 5, pR(k,3) + 5, sprintf('%sR%d', D.prefix, k), 'FontSize', 10, 'FontWeight', 'bold');
         end
-        kt_gtext(sc, s.cpL(1) + 5, s.cpL(2) + 5, s.cpL(3) + 5, sprintf('%sL CP', D.prefix), 'FontSize', 10, 'FontWeight', 'bold');
-        kt_gtext(sc, s.cpR(1) + 5, s.cpR(2) + 5, s.cpR(3) + 5, sprintf('%sR CP', D.prefix), 'FontSize', 10, 'FontWeight', 'bold');
     end
-    rc = s.rc;
-    rc(1) = mean([pL(spec.wc, 1), pR(spec.wc, 1)]);
-    kt_gplot3(sc, rc(1), rc(2), rc(3), 'p', 'MarkerSize', 11, 'MarkerFaceColor', [0.8 0 0.8], 'MarkerEdgeColor', 'k');
+    if show_cp
+        kt_gplot3(sc, [s.cpL(1); s.cpR(1)], [s.cpL(2); s.cpR(2)], [s.cpL(3); s.cpR(3)], 'p', 'MarkerSize', 12, ...
+            'MarkerFaceColor', [1 0.85 0.1], 'MarkerEdgeColor', 'k', 'LineWidth', 1.0, 'LineStyle', 'none');
+        if all(isfinite(s.cpL))
+            kt_gtext(sc, s.cpL(1) + 8, s.cpL(2) + 8, s.cpL(3) + 8, ...
+                sprintf('%sL CP (%.3f, %.3f, %.3f)', D.prefix, s.cpL(1), s.cpL(2), s.cpL(3)), ...
+                'Color', [0.45 0.30 0.0], 'FontSize', 9, 'FontWeight', 'bold');
+        end
+        if all(isfinite(s.cpR))
+            kt_gtext(sc, s.cpR(1) + 8, s.cpR(2) + 8, s.cpR(3) + 8, ...
+                sprintf('%sR CP (%.3f, %.3f, %.3f)', D.prefix, s.cpR(1), s.cpR(2), s.cpR(3)), ...
+                'Color', [0.45 0.30 0.0], 'FontSize', 9, 'FontWeight', 'bold');
+        end
+    end
+    if show_rc
+        rc = s.rc;
+        if ~isfinite(rc(1))
+            rc(1) = mean([pL(spec.wc, 1), pR(spec.wc, 1)]);
+        end
+        kt_gplot3(sc, rc(1), rc(2), rc(3), 'p', 'MarkerSize', 13, 'MarkerFaceColor', [0.8 0 0.8], 'MarkerEdgeColor', 'k');
+        kt_gplot3(sc, [rc(1) rc(1)], [rc(2) rc(2)], [0 rc(3)], 'm--', 'LineWidth', 1.3);
+        if all(isfinite(rc))
+            kt_gtext(sc, rc(1) + 10, rc(2) + 10, rc(3) + 15, ...
+                sprintf('%s RC (%.3f, %.3f, %.3f)', D.prefix, rc(1), rc(2), rc(3)), ...
+                'Color', [0.65 0.0 0.65], 'FontSize', 9, 'FontWeight', 'bold');
+        end
+    end
+    if isfield(vis, 'show_front_ic') && vis.show_front_ic
+        kt_draw_ic_line(sc, s.cpL, s.ficL, [0.85 0.1 0.1], [D.prefix 'L Front IC']);
+        kt_draw_ic_line(sc, s.cpR, s.ficR, [0.85 0.1 0.1], [D.prefix 'R Front IC']);
+    end
+    if isfield(vis, 'show_side_ic') && vis.show_side_ic
+        kt_draw_ic_line(sc, s.cpL, s.sicL, [0.05 0.35 0.85], [D.prefix 'L Side IC']);
+        kt_draw_ic_line(sc, s.cpR, s.sicR, [0.05 0.35 0.85], [D.prefix 'R Side IC']);
+    end
+end
+
+function draw_pitch_centers(sc, stF, stR)
+    pairs = {stF.cpL, stF.sicL, stR.cpL, stR.sicL, 'L PC'; ...
+             stF.cpR, stF.sicR, stR.cpR, stR.sicR, 'R PC'};
+    col = [0.0 0.55 0.35];
+    for k = 1:2
+        cpF = pairs{k, 1}; siF = pairs{k, 2};
+        cpR = pairs{k, 3}; siR = pairs{k, 4};
+        tag = pairs{k, 5};
+        pc = intersect_xz_3d(cpF, siF, cpR, siR);
+        if all(isfinite(pc)) && norm(pc - 0.5*(cpF + cpR)) < 1e4
+            kt_gplot3(sc, [cpF(1) pc(1) cpR(1)], [cpF(2) pc(2) cpR(2)], [cpF(3) pc(3) cpR(3)], ...
+                '-.', 'Color', col, 'LineWidth', 1.4);
+            kt_gplot3(sc, pc(1), pc(2), pc(3), 'd', 'MarkerFaceColor', col, 'MarkerEdgeColor', 'k', 'MarkerSize', 10);
+            kt_gtext(sc, pc(1) + 10, pc(2) + 10, pc(3) + 14, ...
+                sprintf('%s (%.3f, %.3f, %.3f)', tag, pc(1), pc(2), pc(3)), ...
+                'Color', col, 'FontSize', 9, 'FontWeight', 'bold');
+        else
+            kt_gplot3(sc, [NaN NaN NaN], [NaN NaN NaN], [NaN NaN NaN], '-.', 'Color', col, 'LineWidth', 1.4);
+            kt_gplot3(sc, NaN, NaN, NaN, 'd', 'MarkerFaceColor', col, 'MarkerEdgeColor', 'k', 'MarkerSize', 10);
+            kt_gtext(sc, NaN, NaN, NaN, '', 'Color', col, 'FontSize', 9, 'FontWeight', 'bold');
+        end
+    end
+end
+
+function pc = intersect_xz_3d(cpF, siF, cpR, siR)
+    pc = nan(1, 3);
+    if ~all(isfinite([cpF, siF, cpR, siR])), return; end
+    d1 = [siF(1) - cpF(1); siF(3) - cpF(3)];
+    d2 = [siR(1) - cpR(1); siR(3) - cpR(3)];
+    n1 = norm(d1); n2 = norm(d2);
+    if n1 < 1e-6 || n2 < 1e-6, return; end
+    d1 = d1 / n1; d2 = d2 / n2;
+    M = [d1, -d2];
+    if abs(det(M)) < 1e-6, return; end
+    t = M \ [cpR(1) - cpF(1); cpR(3) - cpF(3)];
+    xz = [cpF(1); cpF(3)] + t(1) * d1;
+    pc = [xz(1), 0.5 * (cpF(2) + cpR(2)), xz(2)];
+end
+
+function fv = compute_full_vehicle_metrics(F, R, stF, stR, cg_static, wt_v, steer_v, roll_v)
+%COMPUTE_FULL_VEHICLE_METRICS Teljes jarmu parameterek (OptimumKinematics konvencio).
+    rcF = stF.rc;
+    if ~isfinite(rcF(1)), rcF(1) = mean([stF.pL(F.spec.wc, 1), stF.pR(F.spec.wc, 1)]); end
+    rcR = stR.rc;
+    if ~isfinite(rcR(1)), rcR(1) = mean([stR.pL(R.spec.wc, 1), stR.pR(R.spec.wc, 1)]); end
+
+    fv.front_rc    = rcF;
+    fv.rear_rc     = rcR;
+    fv.left_pc     = intersect_xz_3d(stF.cpL, stF.sicL, stR.cpL, stR.sicL);
+    fv.right_pc    = intersect_xz_3d(stF.cpR, stF.sicR, stR.cpR, stR.sicR);
+    fv.front_track = abs(stF.cpL(2) - stF.cpR(2));
+    fv.rear_track  = abs(stR.cpL(2) - stR.cpR(2));
+    fv.left_wb     = abs(stF.cpL(1) - stR.cpL(1));
+    fv.right_wb    = abs(stF.cpR(1) - stR.cpR(1));
+
+    wb_avg = 0.5 * (fv.left_wb + fv.right_wb);
+    t_f    = fv.front_track;
+
+    % Kerek-elkormanyzasi szogek (bal kanyar = pozitiv): bal=+toe_L, jobb=-toe_R
+    toeL_0 = get_single_val(F, 'toe',   0, 0, 0);
+    toeR_0 = get_single_val(F, 'toe_R', 0, 0, 0);
+    steerL =  (get_single_val(F, 'toe',   wt_v, steer_v, roll_v) - toeL_0);
+    steerR = -(get_single_val(F, 'toe_R', wt_v, steer_v, roll_v) - toeR_0);
+    delta_avg = 0.5 * (steerL + steerR);
+
+    % Turn radius [m] (jarmu kozeppontjara: sqrt((L/tan(d))^2 + (L/2)^2))
+    if abs(delta_avg) > 1e-3
+        r_mm = hypot(wb_avg / tand(abs(delta_avg)), 0.5 * wb_avg);
+        fv.turn_radius_m = r_mm / 1000;
+    else
+        fv.turn_radius_m = Inf;
+    end
+
+    % OptimumG Ackermann percentage [%]: 0% = parhuzamos, 100% = idealis Ackermann
+    % (+toe a bal kereken = toe-in = jobb kanyar -> delta_avg >= 0 eseten a JOBB kerek a belso!)
+    if abs(steerL) > 0.05 && abs(steerR) > 0.05
+        if delta_avg >= 0
+            d_in = abs(steerR); d_out = abs(steerL);
+        else
+            d_in = abs(steerL); d_out = abs(steerR);
+        end
+        denom = (wb_avg / tand(d_out)) - t_f;
+        if denom > 1e-3
+            d_ack = atand(wb_avg / denom);
+            if abs(d_ack - d_out) > 1e-6
+                fv.ackermann_pct = 100 * (d_in - d_out) / (d_ack - d_out);
+            else
+                fv.ackermann_pct = NaN;
+            end
+        else
+            fv.ackermann_pct = NaN;
+        end
+    else
+        fv.ackermann_pct = NaN;
+    end
+
+    % Steering ratios (d(SWA)/d(RWA)), SWA/rack = 99.546 / 30 deg/mm (FRED-006 attetel)
+    swa_per_mm = 99.546 / 30;
+    s_min = min(F.steer); s_max = max(F.steer);
+    if s_max - s_min > 1e-3
+        ds = min(1.0, 0.25 * (s_max - s_min));
+        s1 = max(s_min, steer_v - ds);
+        s2 = min(s_max, steer_v + ds);
+        if s2 - s1 > 1e-6
+            dL =  (get_single_val(F, 'toe',   wt_v, s2, roll_v) - get_single_val(F, 'toe',   wt_v, s1, roll_v));
+            dR = -(get_single_val(F, 'toe_R', wt_v, s2, roll_v) - get_single_val(F, 'toe_R', wt_v, s1, roll_v));
+            dSWA = swa_per_mm * (s2 - s1);
+            fv.sr_left  = abs(dSWA / dL);
+            fv.sr_right = abs(dSWA / dR);
+            fv.sr_avg   = abs(dSWA / (0.5 * (dL + dR)));
+        else
+            fv.sr_left = NaN; fv.sr_right = NaN; fv.sr_avg = NaN;
+        end
+    else
+        fv.sr_left = NaN; fv.sr_right = NaN; fv.sr_avg = NaN;
+    end
+
+    % Center of gravity [mm]: heave (-wt_v) + roll forgatas a roll-tengely korul
+    rc_z_avg = 0.5 * (rcF(3) + rcR(3));
+    if ~isfinite(rc_z_avg), rc_z_avg = 0; end
+    cg_h = [cg_static(1), cg_static(2), cg_static(3) - wt_v];
+    piv  = [cg_static(1), 0, rc_z_avg];
+    rr_rad = deg2rad(roll_v);
+    Rroll = [1 0 0; 0 cos(rr_rad) -sin(rr_rad); 0 sin(rr_rad) cos(rr_rad)];
+    fv.cg = (Rroll * (cg_h - piv)' + piv')';
 end

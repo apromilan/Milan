@@ -265,7 +265,7 @@ end
 % =========================================================================
 function results = runVehicleModel(params)
     m = 250; wd = 0.46; m_F = m * wd; m_R = m * (1 - wd);
-    t_F = 1.200; t_R = 1.150; CG_h = 0.280;
+    t_F = 1.200; t_R = 1.150; CG_h = 0.273;
     lb_in_to_Nm = 175.1268;
     
     K_spring_F_N = params.K_spring_F * lb_in_to_Nm;
@@ -306,7 +306,7 @@ function results = runVehicleModel(params)
     F_down_F = results.Aero.F_down_tot * 0.43;
     F_down_R = results.Aero.F_down_tot * (1 - 0.43);
     results.Aero.h_F_mm = 30 - (F_down_F ./ (2 * (KW_F_stat/1000))); 
-    results.Aero.h_R_mm = 32 - (F_down_R ./ (2 * (KW_R_stat/1000)));
+    results.Aero.h_R_mm = 30 - (F_down_R ./ (2 * (KW_R_stat/1000)));
     
     results.Params = params;
 end

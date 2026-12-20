@@ -54,18 +54,18 @@ function res = kt_ml_quarter(cfg)
         end
     end
 
-    Rk = kt_upright_rotations(UP, ml.A0);
-    ic = kt_ic_sweep(Rk, S.wheel_center, S.contact_patch, wt);
+    ic = kt_ic_jacobian(S.positions, S.contact_patch, 'MULTILINK', S.R_hist, S.initial_normal);
     f = {'front_ic', 'side_ic', 'ia_dir', 'ia_point', 'front_vsa', 'side_vsa'};
     for k = 1:numel(f), S.(f{k}) = ic.(f{k}); end
 
     RC = zeros(nW, nS, 1, 3);
     for iz = 1:nW
         for ir = 1:nS
-            cp = reshape(S.contact_patch(iz, ir, 1, :), 1, 3);
-            m = kt_rc_slope(reshape(ic.front_ic(iz, ir, 1, :), 1, 3), cp, ic.w(iz, ir, 1, 1), ...
-                reshape(ic.v(iz, ir, 1, :), 1, 3));
-            RC(iz, ir, 1, :) = kt_rc_2d(m, cp, -m, kt_mirror_y(cp));
+            cp  = reshape(S.contact_patch(iz, ir, 1, :), 1, 3);
+            fic = reshape(S.front_ic(iz, ir, 1, :), 1, 3);
+            sic = reshape(S.side_ic(iz, ir, 1, :), 1, 3);
+            RC(iz, ir, 1, :) = kt_rc_3d(cp, fic, sic, ...
+                kt_mirror_y(cp), kt_mirror_y(fic), kt_mirror_y(sic));
         end
     end
 
@@ -76,7 +76,7 @@ function res = kt_ml_quarter(cfg)
     res.roll_center = RC;
     res.L = S;
     res.reports = struct( ...
-        'static_summary', sprintf('Pushrod bekötés: %s | Static damper = %.2f mm | Static rocker = %.3f°', ...
+        'static_summary', sprintf('Pushrod bekötés: %s | Static damper = %.3f mm | Static rocker = %.3f°', ...
             st.pushrod_mount, S.damper_length(zw, zs), S.rocker_angle(zw, zs)), ...
         'warnings', {{}});
 end

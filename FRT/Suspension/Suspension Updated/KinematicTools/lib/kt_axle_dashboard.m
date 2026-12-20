@@ -62,10 +62,15 @@ function [fig, api] = kt_axle_dashboard(res, parent_container, opts)
     gl_ax_host.Layout.Row = 1; gl_ax_host.Layout.Column = 2;
     gl_ax_host.RowHeight = {30, '1x'}; gl_ax_host.Padding = [0 0 0 0]; gl_ax_host.RowSpacing = 2;
 
-    gl_vbar = uigridlayout(gl_ax_host, [1, 5]);
+    gl_vbar = uigridlayout(gl_ax_host, [1, 10]);
     gl_vbar.Layout.Row = 1; gl_vbar.Layout.Column = 1;
-    gl_vbar.ColumnWidth = {'1x', 65, 65, 65, 65}; gl_vbar.Padding = [0 0 0 0]; gl_vbar.ColumnSpacing = 4;
+    gl_vbar.ColumnWidth = {'1x', 46, 46, 76, 70, 92, 50, 50, 52, 46}; gl_vbar.Padding = [0 0 0 0]; gl_vbar.ColumnSpacing = 3;
     uilabel(gl_vbar, 'Text', '3D Nézet:', 'FontSize', 12, 'FontWeight', 'bold');
+    chk_cp    = uicheckbox(gl_vbar, 'Text', 'CP',          'Value', false, 'FontSize', 11, 'ValueChangedFcn', @(~, ~) refresh_cur());
+    chk_rc    = uicheckbox(gl_vbar, 'Text', 'RC',          'Value', false, 'FontSize', 11, 'ValueChangedFcn', @(~, ~) refresh_cur());
+    chk_fic   = uicheckbox(gl_vbar, 'Text', 'Front IC',    'Value', false, 'FontSize', 11, 'ValueChangedFcn', @(~, ~) refresh_cur());
+    chk_sic   = uicheckbox(gl_vbar, 'Text', 'Side IC',     'Value', false, 'FontSize', 11, 'ValueChangedFcn', @(~, ~) refresh_cur());
+    chk_crd   = uicheckbox(gl_vbar, 'Text', 'Koordináták', 'Value', true,  'FontSize', 11, 'ValueChangedFcn', @(~, ~) refresh_cur());
     btn_top   = uibutton(gl_vbar, 'push', 'Text', 'Top',   'FontSize', 11, 'FontWeight', 'bold');
     btn_side  = uibutton(gl_vbar, 'push', 'Text', 'Side',  'FontSize', 11, 'FontWeight', 'bold');
     btn_front = uibutton(gl_vbar, 'push', 'Text', 'Front', 'FontSize', 11, 'FontWeight', 'bold');
@@ -93,22 +98,7 @@ function [fig, api] = kt_axle_dashboard(res, parent_container, opts)
     % --- 2-6. FUL: GORBEK ---
     upd_curves = kt_curve_tabs(tg, res, {'L', 'R'});
 
-    % --- 7. FUL: 3x3 TABLAZATOK (BAL & JOBB) ---
-    tab_3x3 = uitab(tg, 'Title', '3x3 Táblázatok (L & R)');
-    g3 = uigridlayout(tab_3x3, [1, 2]); g3.Padding = [8 8 8 8]; g3.ColumnSpacing = 10;
-    p3L = uipanel(g3, 'Title', 'Bal kerék (Left) 3x3', 'FontWeight', 'bold');
-    p3L.Layout.Row = 1; p3L.Layout.Column = 1;
-    g3L = uigridlayout(p3L, [1, 1]); g3L.Padding = [4 4 4 4];
-    uitable(g3L, 'Data', kt_fmt3(res.tables.matrix_3x3_L), ...
-        'ColumnName', {'Kormányzás', 'Paraméter', 'Compression', 'Static', 'Rebound'}, 'RowName', {});
-
-    p3R = uipanel(g3, 'Title', 'Jobb kerék (Right) 3x3', 'FontWeight', 'bold');
-    p3R.Layout.Row = 1; p3R.Layout.Column = 2;
-    g3R = uigridlayout(p3R, [1, 1]); g3R.Padding = [4 4 4 4];
-    uitable(g3R, 'Data', kt_fmt3(res.tables.matrix_3x3_R), ...
-        'ColumnName', {'Kormányzás', 'Paraméter', 'Compression', 'Static', 'Rebound'}, 'RowName', {});
-
-    % --- 8. FUL: SAROKERTEKEK & ARB RIPORT ---
+    % --- 7. FUL: SAROKERTEKEK & ARB RIPORT ---
     tab_rep = uitab(tg, 'Title', 'Sarokértékek & ARB Riport');
     build_axle_report_tab(tab_rep, res);
 
@@ -122,8 +112,19 @@ function [fig, api] = kt_axle_dashboard(res, parent_container, opts)
 
     api.get_state = @() struct('idx', ctl.get(), 'tab', find(tg.Children == tg.SelectedTab, 1));
 
+    function refresh_cur()
+        if exist('ctl', 'var') && isstruct(ctl) && isfield(ctl, 'refresh')
+            ctl.refresh();
+        end
+    end
+
     function update_all(iz, ir, iroll, is_preview)
         if nargin < 4, is_preview = false; end
+        vis_ax = struct('show_cp',       logical(chk_cp.Value), ...
+                        'show_rc',       logical(chk_rc.Value), ...
+                        'show_front_ic', logical(chk_fic.Value), ...
+                        'show_side_ic',  logical(chk_sic.Value), ...
+                        'show_coords',   logical(chk_crd.Value));
         if is_preview
             % Huzas kozben: tort indexeket valodi ertekekre valtunk es trilinearisan
             % interpolalunk (sima mozgas), mint a Full Vehicle dashboard.
@@ -131,25 +132,36 @@ function [fig, api] = kt_axle_dashboard(res, parent_container, opts)
             st_q = idx2val(sr, ir);
             ro_q = idx2val(rr, iroll);
             istate = interp_state(wt_q, st_q, ro_q);
-            lbl_rc.Text = sprintf('Roll Center Height:\n%.1f mm', istate.rc(3));
+            lbl_rc.Text = sprintf('Roll Center [mm]:\n(%.3f, %.3f, %.3f)', istate.rc(1), istate.rc(2), istate.rc(3));
 
             sc_ax.begin();
-            kt_draw_axle_state(sc_ax, res, round(iz), round(ir), round(iroll), istate);
+            cc_both = kt_draw_axle_state(sc_ax, res, round(iz), round(ir), round(iroll), istate, vis_ax);
             sc_ax.finish();
-            title(ax, sprintf('%s %s | Travel %.1f mm | Rack %.1f mm | Roll %.1f°', res.axle, mdl, ...
+            title(ax, sprintf('%s %s | Travel %.3f mm | Rack %.3f mm | Roll %.3f°', res.axle, mdl, ...
                 wt_q, st_q, ro_q));
+            update_coll_subtitle(cc_both);
         else
             rc = reshape(res.roll_center(iz, ir, iroll, :), 1, 3);
-            lbl_rc.Text = sprintf('Roll Center Height:\n%.1f mm', rc(3));
+            lbl_rc.Text = sprintf('Roll Center [mm]:\n(%.3f, %.3f, %.3f)', rc(1), rc(2), rc(3));
             tbl_L.Data = side_rows(res.L, iz, ir, iroll, true);
             tbl_R.Data = side_rows(res.R, iz, ir, iroll, false);
 
             sc_ax.begin();
-            kt_draw_axle_state(sc_ax, res, iz, ir, iroll);
+            cc_both = kt_draw_axle_state(sc_ax, res, iz, ir, iroll, [], vis_ax);
             sc_ax.finish();
-            title(ax, sprintf('%s %s | Travel %.1f mm | Rack %.1f mm | Roll %.1f°', res.axle, mdl, ...
+            title(ax, sprintf('%s %s | Travel %.3f mm | Rack %.3f mm | Roll %.3f°', res.axle, mdl, ...
                 wt(iz), sr(ir), rr(iroll)));
+            update_coll_subtitle(cc_both);
             upd_curves(iz, ir, iroll);
+        end
+    end
+
+    function update_coll_subtitle(cc_both)
+        pairs = [kt_collision_text(cc_both{1}, 'Bal'), kt_collision_text(cc_both{2}, 'Jobb')];
+        if isempty(pairs)
+            subtitle(ax, '');
+        else
+            subtitle(ax, ['ÜTKÖZÉS: ' strjoin(pairs, ' | ')], 'Color', [0.85 0 0], 'FontWeight', 'bold', 'FontSize', 10);
         end
     end
 
@@ -172,6 +184,13 @@ function [fig, api] = kt_axle_dashboard(res, parent_container, opts)
         istate.cp_R  = reshape(kt_interp_state(res.R.contact_patch, Dintp, wt_q, st_q, ro_q), 1, 3);
         istate.fic_L = reshape(kt_interp_state(res.L.front_ic, Dintp, wt_q, st_q, ro_q), 1, 3);
         istate.fic_R = reshape(kt_interp_state(res.R.front_ic, Dintp, wt_q, st_q, ro_q), 1, 3);
+        if isfield(res.L, 'side_ic')
+            istate.sic_L = reshape(kt_interp_state(res.L.side_ic, Dintp, wt_q, st_q, ro_q), 1, 3);
+            istate.sic_R = reshape(kt_interp_state(res.R.side_ic, Dintp, wt_q, st_q, ro_q), 1, 3);
+        else
+            istate.sic_L = nan(1, 3);
+            istate.sic_R = nan(1, 3);
+        end
         istate.rc = reshape(kt_interp_state(res.roll_center, Dintp, wt_q, st_q, ro_q), 1, 3);
         istate.arb = []; istate.D_L = []; istate.D_R = [];
         if res.has_arb
@@ -199,20 +218,20 @@ function [fig, api] = kt_axle_dashboard(res, parent_container, opts)
     function rows = side_rows(S, iz, ir, iroll, with_twist)
         cp = reshape(S.contact_patch(iz, ir, iroll, :), 1, 3);
         rows = {
-            'Camber',     sprintf('%.2f°', S.camber(iz, ir, iroll));
-            'Toe',        sprintf('%.2f°', S.toe(iz, ir, iroll));
-            'KPI',        sprintf('%.2f°', S.kpi(iz, ir, iroll));
-            'Caster',     sprintf('%.2f°', S.caster(iz, ir, iroll));
-            'Scrub',      sprintf('%.1f mm', S.scrub_radius(iz, ir, iroll));
-            'Trail',      sprintf('%.1f mm', S.mechanical_trail(iz, ir, iroll));
-            'Damper',     sprintf('%.1f mm', S.damper_length(iz, ir, iroll));
-            'Rocker',     sprintf('%.2f°', S.rocker_angle(iz, ir, iroll));
-            'Half-track', sprintf('%.1f mm', S.half_track(iz, ir, iroll));
-            'Contact patch', sprintf('[%.1f, %.1f, %.1f]', cp(1), cp(2), cp(3))};
+            'Camber',     sprintf('%.3f°', S.camber(iz, ir, iroll));
+            'Toe',        sprintf('%.3f°', S.toe(iz, ir, iroll));
+            'KPI',        sprintf('%.3f°', S.kpi(iz, ir, iroll));
+            'Caster',     sprintf('%.3f°', S.caster(iz, ir, iroll));
+            'Scrub',      sprintf('%.3f mm', S.scrub_radius(iz, ir, iroll));
+            'Trail',      sprintf('%.3f mm', S.mechanical_trail(iz, ir, iroll));
+            'Damper',     sprintf('%.3f mm', S.damper_length(iz, ir, iroll));
+            'Rocker',     sprintf('%.3f°', S.rocker_angle(iz, ir, iroll));
+            'Half-track', sprintf('%.3f mm', S.half_track(iz, ir, iroll));
+            'Contact patch', sprintf('[%.3f, %.3f, %.3f]', cp(1), cp(2), cp(3))};
         if res.has_arb
-            rows(end+1, :) = {'ARB blade', sprintf('%.2f°', S.arb_phi(iz, ir, iroll))}; %#ok<AGROW>
+            rows(end+1, :) = {'ARB blade', sprintf('%.3f°', S.arb_phi(iz, ir, iroll))}; %#ok<AGROW>
             if with_twist
-                rows(end+1, :) = {sprintf('ARB twist (%s)', res.arb.type), sprintf('%.2f°', res.arb_twist(iz, ir, iroll))}; %#ok<AGROW>
+                rows(end+1, :) = {sprintf('ARB twist (%s)', res.arb.type), sprintf('%.3f°', res.arb_twist(iz, ir, iroll))}; %#ok<AGROW>
             end
         end
     end
@@ -222,21 +241,21 @@ function [fig, api] = kt_axle_dashboard(res, parent_container, opts)
         g = @(f) kt_interp_state(S.(f), Dintp, wt_q, st_q, ro_q);
         cp = reshape(kt_interp_state(S.contact_patch, Dintp, wt_q, st_q, ro_q), 1, 3);
         rows = {
-            'Camber',     sprintf('%.2f°', g('camber'));
-            'Toe',        sprintf('%.2f°', g('toe'));
-            'KPI',        sprintf('%.2f°', g('kpi'));
-            'Caster',     sprintf('%.2f°', g('caster'));
-            'Scrub',      sprintf('%.1f mm', g('scrub_radius'));
-            'Trail',      sprintf('%.1f mm', g('mechanical_trail'));
-            'Damper',     sprintf('%.1f mm', g('damper_length'));
-            'Rocker',     sprintf('%.2f°', g('rocker_angle'));
-            'Half-track', sprintf('%.1f mm', g('half_track'));
-            'Contact patch', sprintf('[%.1f, %.1f, %.1f]', cp(1), cp(2), cp(3))};
+            'Camber',     sprintf('%.3f°', g('camber'));
+            'Toe',        sprintf('%.3f°', g('toe'));
+            'KPI',        sprintf('%.3f°', g('kpi'));
+            'Caster',     sprintf('%.3f°', g('caster'));
+            'Scrub',      sprintf('%.3f mm', g('scrub_radius'));
+            'Trail',      sprintf('%.3f mm', g('mechanical_trail'));
+            'Damper',     sprintf('%.3f mm', g('damper_length'));
+            'Rocker',     sprintf('%.3f°', g('rocker_angle'));
+            'Half-track', sprintf('%.3f mm', g('half_track'));
+            'Contact patch', sprintf('[%.3f, %.3f, %.3f]', cp(1), cp(2), cp(3))};
         if res.has_arb
-            rows(end+1, :) = {'ARB blade', sprintf('%.2f°', g('arb_phi'))}; %#ok<AGROW>
+            rows(end+1, :) = {'ARB blade', sprintf('%.3f°', g('arb_phi'))}; %#ok<AGROW>
             if with_twist
                 rows(end+1, :) = {sprintf('ARB twist (%s)', res.arb.type), ...
-                    sprintf('%.2f°', kt_interp_state(res.arb_twist, Dintp, wt_q, st_q, ro_q))}; %#ok<AGROW>
+                    sprintf('%.3f°', kt_interp_state(res.arb_twist, Dintp, wt_q, st_q, ro_q))}; %#ok<AGROW>
             end
         end
     end

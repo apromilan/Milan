@@ -53,16 +53,16 @@ f_ride_opt = (1 / (2 * pi)) * sqrt(K_wheel_s_opt / params.m1);
 
 fprintf('\n=== OPTIMÁLIS EREDMÉNYEK ===\n');
 fprintf('Maximális Ride Frequency:  %.3f Hz\n', f_ride_opt);
-fprintf('Optimum Motion Ratio (MR): %.4f\n', MR_opt);
-fprintf('Optimum Rugómerevség:      %.2f lbs/in (%.2f N/m)\n', K_spring_opt, K_spring_opt * params.valtoszam);
-fprintf('Optimum Csillapítás (c):   %.2f Ns/m\n', c_damper_opt);
-fprintf('Tényleges xi érték:        %.4f\n', xi_actual_opt);
+fprintf('Optimum Motion Ratio (MR): %.3f\n', MR_opt);
+fprintf('Optimum Rugómerevség:      %.3f lbs/in (%.3f N/m)\n', K_spring_opt, K_spring_opt * params.valtoszam);
+fprintf('Optimum Csillapítás (c):   %.3f Ns/m\n', c_damper_opt);
+fprintf('Tényleges xi érték:        %.3f\n', xi_actual_opt);
 
 %% 4. Ellenőrző ábrázolás
 xi_grid = linspace(0.1, 1.2, 100);
 [A_RMS_vec, xi_opt_curve_min] = calculate_ARMS_curve(K_wheel_s_opt, params, xi_grid);
 
-fprintf('A görbe minimumhelye (xi): %.4f (Cél: 0.7000)\n', xi_opt_curve_min);
+fprintf('A görbe minimumhelye (xi): %.3f (Cél: 0.7000)\n', xi_opt_curve_min);
 
 figure('Name', 'Optimalizált A_RMS - Relatív csillapítás görbe', 'Position', [100, 100, 800, 500]);
 plot(xi_grid, A_RMS_vec, '-b', 'LineWidth', 2); hold on; grid on;
@@ -75,7 +75,7 @@ plot(xi_actual_opt, y_actual, 'g*', 'MarkerSize', 12, 'LineWidth', 2);
 
 xlabel('\xi [-]', 'FontWeight', 'bold');
 ylabel('A_{RMS}', 'FontWeight', 'bold');
-title(sprintf('Optimalizált eredmény (f_{ride} = %.2f Hz, MR = %.3f, c = %.0f Ns/m)', f_ride_opt, MR_opt, c_damper_opt));
+title(sprintf('Optimalizált eredmény (f_{ride} = %.3f Hz, MR = %.3f, c = %.3f Ns/m)', f_ride_opt, MR_opt, c_damper_opt));
 legend('A_{RMS}(\xi)', 'Cél (\xi=0.7)', 'Görbe minimuma', 'Ténylegesen beállított \xi', 'Location', 'northeast');
 
 % =========================================================================

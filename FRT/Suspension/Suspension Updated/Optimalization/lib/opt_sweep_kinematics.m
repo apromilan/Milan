@@ -102,7 +102,8 @@ function res = opt_sweep_kinematics(model_type, C, K, WC_init, rk_pts, arb_pts, 
             res.PhiPitch(k)  = st.phi_pitch;
 
             if has_rk
-                P10 = st.WC + (st.R * push_loc')';
+                pm_set = ''; if isfield(settings, 'PushrodMount'), pm_set = settings.PushrodMount; end
+                P10 = opt_pushrod_point(model_type, s0, st, rk_pts.PushrodUpright, pm_set);
                 A   = rk_pts.RockerAxis     - [0 0 dz];
                 Rc  = rk_pts.RockerCenter   - [0 0 dz];
                 P90 = rk_pts.PushrodRocker  - [0 0 dz];
@@ -210,7 +211,10 @@ function res = opt_sweep_kinematics(model_type, C, K, WC_init, rk_pts, arb_pts, 
             if stL_r.ok
                 res.Camber_Roll(k) = stL_r.camber;
                 res.Toe_Roll(k)    = stL_r.toe;
-                if stR_r.ok && isfinite(stL_r.rc_z) && isfinite(stR_r.rc_z)
+                if stR_r.ok && all(isfinite([stL_r.front_ic stL_r.side_ic stR_r.front_ic stR_r.side_ic]))
+                    res.RC_roll(k, :) = u.rc_3d(stL_r.CP, stL_r.front_ic, stL_r.side_ic, ...
+                                                stR_r.CP, stR_r.front_ic, stR_r.side_ic);
+                elseif stR_r.ok && isfinite(stL_r.rc_z) && isfinite(stR_r.rc_z)
                     res.RC_roll(k, :) = [0.5 * (stL_r.CP(1) + stR_r.CP(1)), 0, 0.5 * (stL_r.rc_z + stR_r.rc_z)];
                 else
                     res.RC_roll(k, :) = [stL_r.CP(1), 0, stL_r.rc_z];
@@ -222,7 +226,8 @@ function res = opt_sweep_kinematics(model_type, C, K, WC_init, rk_pts, arb_pts, 
                 piv = [0; 0; rc_static_z];
                 tf_r = @(p) (Rroll * (p(:) - piv) + piv)';
 
-                P10L = stL_r.WC + (stL_r.R * push_loc')';
+                pm_set = ''; if isfield(settings, 'PushrodMount'), pm_set = settings.PushrodMount; end
+                P10L = opt_pushrod_point(model_type, s0, stL_r, rk_pts.PushrodUpright, pm_set);
                 AL = tf_r(rk_pts.RockerAxis); RcL = tf_r(rk_pts.RockerCenter);
                 P90L = tf_r(rk_pts.PushrodRocker); P130L = tf_r(rk_pts.DamperRocker); P14L = tf_r(rk_pts.DamperChassis);
                 axL = RcL - AL;
@@ -231,8 +236,9 @@ function res = opt_sweep_kinematics(model_type, C, K, WC_init, rk_pts, arb_pts, 
                 P13L = RcL + u.rodrigues(P130L - RcL, axL, thL);
                 res.rocker_roll_L{k} = struct('A', AL, 'C', RcL, 'P9', P9L, 'P10', P10L, 'P13', P13L, 'P14', P14L);
 
-                push_loc_R = [push_loc(1), -push_loc(2), push_loc(3)];
-                P10R = stR_r.WC + (stR_r.R * push_loc_R')';
+                s0R = s0; s0R.C_cur(:,2) = -s0.C_cur(:,2); s0R.K_cur(:,2) = -s0.K_cur(:,2);
+                s0R.WC(2) = -s0.WC(2); s0R.R = diag([1 -1 1]) * s0.R * diag([1 -1 1]);
+                P10R = opt_pushrod_point(model_type, s0R, stR_r, u.mirror_y(rk_pts.PushrodUpright), pm_set);
                 AR = tf_r(u.mirror_y(rk_pts.RockerAxis)); RcR = tf_r(u.mirror_y(rk_pts.RockerCenter));
                 P90R = tf_r(u.mirror_y(rk_pts.PushrodRocker)); P130R = tf_r(u.mirror_y(rk_pts.DamperRocker)); P14R = tf_r(u.mirror_y(rk_pts.DamperChassis));
                 axR = RcR - AR;

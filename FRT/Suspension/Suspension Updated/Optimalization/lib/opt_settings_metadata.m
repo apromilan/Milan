@@ -43,7 +43,7 @@ function [s, rows] = opt_settings_metadata(s, tbl_data, topic)
         'EnforceRockerPlane',    '0/1',   'Rocker eredeti síkjának tartása (1=igen, 0=szabad)',              'rocker';
         'RockerAxisDist',        'mm',    'Rocker Axis-Center fix távolság (0 = auto)',                      'rocker';
         'RockerMaxArea',         'mm2',   'Rocker max felület (0 = nincs korlát)',                           'rocker';
-        'PushrodMount',          '-',     'Multilink pushrod bekötés: Link1..Link5 vagy Upright',            'rocker';
+        'PushrodMount',          '-',     'Pushrod/pullrod bekötés (DAA: upper/lower/upright | ML: upright/link1..link4)', 'rocker';
         'SprungMass',            'kg',    'Rugózott tömeg (Rocker Ride Freq-hez)',                           'rocker';
         'SpringRate',            'N/m',   'Rugómerevség (Rocker Wheel Rate-hez)',                            'rocker';
         'TireRate',              'N/m',   'Gumiabroncs merevség (Rocker Ride Freq-hez)',                     'rocker';
@@ -73,6 +73,7 @@ function [s, rows] = opt_settings_metadata(s, tbl_data, topic)
         'TireWidth',             'mm',    'Gumiabroncs szélesség',                                           'general';
         'TireAlpha',             '-',     'Gumi átlátszóság (0..1)',                                         'general';
         'RimAlpha',              '-',     'Felni átlátszóság (0..1)',                                        'general';
+        'MotorAlpha',            '-',     'Motor átlátszóság (0..1)',                                        'general';
         'InertiaRC',             'kgm2',  'Roll tehetetlenségi nyomaték',                                    'general';
         'OptimizerStrategy',     '-',     'Optimalizáló mód: hybrid (többlépcsős QP+SQP racing) vagy fast',  'general';
         'MultiStartCount',       'db',    'Kezdeti keresési irányok száma hybrid módban (pl. 18)',           'general';

@@ -133,7 +133,13 @@ function kt_plot_points_preview(ax, T, ttl, opts)
     end
     if opts.labels
         for k = 1:height(T)
-            text(ax, T.X(k) + 6, T.Y(k) + 6, T.Z(k) + 6, char(T.Name(k)), 'FontSize', 8);
+            nm_k = char(T.Name(k));
+            if src(k) == "Contact" || contains(lower(nm_k), 'contact')
+                lbl_k = sprintf('%s (%.3f, %.3f, %.3f)', nm_k, T.X(k), T.Y(k), T.Z(k));
+                text(ax, T.X(k) + 6, T.Y(k) + 6, T.Z(k) + 6, lbl_k, 'FontSize', 8, 'FontWeight', 'bold', 'Color', [0.45 0.30 0.0]);
+            else
+                text(ax, T.X(k) + 6, T.Y(k) + 6, T.Z(k) + 6, nm_k, 'FontSize', 8);
+            end
         end
     end
     axis(ax, 'equal');

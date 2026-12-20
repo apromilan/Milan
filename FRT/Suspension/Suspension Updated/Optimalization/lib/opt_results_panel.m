@@ -8,22 +8,27 @@ function opt_results_panel(parent_gl, out, tgt, settings, out_excel_path)
     parent_gl.RowSpacing = 6;
 
     % --- Felso osszefoglalo sav ---
-    bar = uigridlayout(parent_gl, [1, 6]);
+    bar = uigridlayout(parent_gl, [1, 11]);
     bar.Layout.Row = 1; bar.Layout.Column = 1;
-    bar.ColumnWidth = {'1x', 135, 65, 65, 65, 70};
-    bar.Padding = [4 2 4 2]; bar.ColumnSpacing = 6;
+    bar.ColumnWidth = {'1x', 46, 46, 76, 70, 92, 120, 50, 50, 52, 46};
+    bar.Padding = [4 2 4 2]; bar.ColumnSpacing = 4;
 
     [~, fn, ext] = fileparts(out_excel_path);
     if isempty(fn), excel_lbl = 'Nincs mentve'; else, excel_lbl = [fn ext]; end
-    sum_txt = sprintf('Fázis: %s | Cost: %.4f | Idő: %.1f s | Mentett Excel: %s', ...
+    sum_txt = sprintf('Fázis: %s | Cost: %.3f | Idő: %.3f s | Mentett Excel: %s', ...
         out.stage, out.fval, out.elapsed, excel_lbl);
     if strcmpi(out.stage, 'ARB') && isfield(out, 'arb_blade_info')
         bi = out.arb_blade_info;
-        sum_txt = sprintf('Fázis: ARB | Cost: %.4f | Δθ_blade: %+.1f° | MinTrans: %.1f° | Idő: %.1f s | %s', ...
+        sum_txt = sprintf('Fázis: ARB | Cost: %.3f | Δθ_blade: %+.3f° | MinTrans: %.3f° | Idő: %.3f s | %s', ...
             out.fval, bi.theta0_opt_deg, bi.min_trans_opt_deg, out.elapsed, excel_lbl);
     end
     uilabel(bar, 'Text', sum_txt, 'FontSize', 12, 'FontWeight', 'bold');
 
+    chk_cp  = uicheckbox(bar, 'Text', 'CP',          'Value', false, 'FontSize', 11);
+    chk_rc  = uicheckbox(bar, 'Text', 'RC',          'Value', false, 'FontSize', 11);
+    chk_fic = uicheckbox(bar, 'Text', 'Front IC',    'Value', false, 'FontSize', 11);
+    chk_sic = uicheckbox(bar, 'Text', 'Side IC',     'Value', false, 'FontSize', 11);
+    chk_crd = uicheckbox(bar, 'Text', 'Koordináták', 'Value', true,  'FontSize', 11);
     dd_3d_mode = uidropdown(bar, 'Items', {'Optimalizált 3D', 'Kezdeti 3D'}, 'Value', 'Optimalizált 3D', 'FontSize', 11);
     btn_top   = uibutton(bar, 'push', 'Text', 'Top',   'FontSize', 11, 'FontWeight', 'bold');
     btn_side  = uibutton(bar, 'push', 'Text', 'Side',  'FontSize', 11, 'FontWeight', 'bold');
@@ -104,13 +109,23 @@ function opt_results_panel(parent_gl, out, tgt, settings, out_excel_path)
             r = out.res_init;
         end
         [stL, stR, rkL, rkR, arb_st, rc_pt, wt_v, st_v, rl_v] = eval_combined_pose(r, fz, fr, fl);
-        ttl = sprintf('%s | WT=%.1f mm | Steer=%.1f mm | Roll=%.1f°', ...
+        ttl = sprintf('%s | WT=%.3f mm | Steer=%.3f mm | Roll=%.3f°', ...
             dd_3d_mode.Value, wt_v, st_v, rl_v);
-        opt_draw_3d(sc_3d, stL, stR, rkL, rkR, arb_st, rc_pt, out.model_type, settings, ttl);
+        vis_3d = struct('show_cp',       logical(chk_cp.Value), ...
+                        'show_rc',       logical(chk_rc.Value), ...
+                        'show_front_ic', logical(chk_fic.Value), ...
+                        'show_side_ic',  logical(chk_sic.Value), ...
+                        'show_coords',   logical(chk_crd.Value));
+        opt_draw_3d(sc_3d, stL, stR, rkL, rkR, arb_st, rc_pt, out.model_type, settings, ttl, vis_3d);
     end
 
     opt_dashboard_controls(pnl_ctl, out.res_opt.dz, out.res_opt.dy, out.res_opt.droll, @(fz, fr, fl) update_3d(fz, fr, fl));
-    dd_3d_mode.ValueChangedFcn = @(~, ~) update_3d(cur_fz, cur_fr, cur_fl);
+    chk_cp.ValueChangedFcn      = @(~, ~) update_3d(cur_fz, cur_fr, cur_fl);
+    chk_rc.ValueChangedFcn      = @(~, ~) update_3d(cur_fz, cur_fr, cur_fl);
+    chk_fic.ValueChangedFcn     = @(~, ~) update_3d(cur_fz, cur_fr, cur_fl);
+    chk_sic.ValueChangedFcn     = @(~, ~) update_3d(cur_fz, cur_fr, cur_fl);
+    chk_crd.ValueChangedFcn     = @(~, ~) update_3d(cur_fz, cur_fr, cur_fl);
+    dd_3d_mode.ValueChangedFcn  = @(~, ~) update_3d(cur_fz, cur_fr, cur_fl);
     btn_top.ButtonPushedFcn     = @(~, ~) view(ax3d, [0, 90]);
     btn_side.ButtonPushedFcn    = @(~, ~) view(ax3d, [0, 0]);
     btn_front.ButtonPushedFcn   = @(~, ~) view(ax3d, [90, 0]);
@@ -187,6 +202,12 @@ function st = mirror_state(s)
     st.K_cur(:,2) = -s.K_cur(:,2);
     st.WC(2)      = -s.WC(2);
     st.CP(2)      = -s.CP(2);
+    if isfield(s, 'front_ic') && numel(s.front_ic) == 3
+        st.front_ic = [s.front_ic(1), -s.front_ic(2), s.front_ic(3)];
+    end
+    if isfield(s, 'side_ic') && numel(s.side_ic) == 3
+        st.side_ic = [s.side_ic(1), -s.side_ic(2), s.side_ic(3)];
+    end
     st.R          = diag([1 -1 1]) * s.R * diag([1 -1 1]);
 end
 
@@ -204,6 +225,12 @@ function st = interp_state(cells, fi)
     st.K_cur = (1 - t) * s0.K_cur + t * s1.K_cur;
     st.WC    = (1 - t) * s0.WC    + t * s1.WC;
     st.CP    = (1 - t) * s0.CP    + t * s1.CP;
+    if isfield(s0, 'front_ic') && isfield(s1, 'front_ic')
+        st.front_ic = (1 - t) * s0.front_ic + t * s1.front_ic;
+    end
+    if isfield(s0, 'side_ic') && isfield(s1, 'side_ic')
+        st.side_ic = (1 - t) * s0.side_ic + t * s1.side_ic;
+    end
     [U, ~, V] = svd((1 - t) * s0.R + t * s1.R);
     st.R = U * V';
 end
@@ -216,6 +243,12 @@ function st = combine_state(s0, sh, ss, sr)
         st.K_cur = st.K_cur + (sh.K_cur - s0.K_cur);
         st.WC    = st.WC    + (sh.WC    - s0.WC);
         st.CP    = st.CP    + (sh.CP    - s0.CP);
+        if isfield(st, 'front_ic') && isfield(sh, 'front_ic') && all(isfinite(sh.front_ic))
+            st.front_ic = st.front_ic + (sh.front_ic - s0.front_ic);
+        end
+        if isfield(st, 'side_ic') && isfield(sh, 'side_ic') && all(isfinite(sh.side_ic))
+            st.side_ic = st.side_ic + (sh.side_ic - s0.side_ic);
+        end
         st.R     = sh.R * (s0.R' * st.R);
     end
     if ~isempty(ss) && ss.ok
@@ -223,6 +256,12 @@ function st = combine_state(s0, sh, ss, sr)
         st.K_cur = st.K_cur + (ss.K_cur - s0.K_cur);
         st.WC    = st.WC    + (ss.WC    - s0.WC);
         st.CP    = st.CP    + (ss.CP    - s0.CP);
+        if isfield(st, 'front_ic') && isfield(ss, 'front_ic') && all(isfinite(ss.front_ic))
+            st.front_ic = st.front_ic + (ss.front_ic - s0.front_ic);
+        end
+        if isfield(st, 'side_ic') && isfield(ss, 'side_ic') && all(isfinite(ss.side_ic))
+            st.side_ic = st.side_ic + (ss.side_ic - s0.side_ic);
+        end
         st.R     = ss.R * (s0.R' * st.R);
     end
     if ~isempty(sr) && sr.ok
@@ -230,6 +269,12 @@ function st = combine_state(s0, sh, ss, sr)
         st.K_cur = st.K_cur + (sr.K_cur - s0.K_cur);
         st.WC    = st.WC    + (sr.WC    - s0.WC);
         st.CP    = st.CP    + (sr.CP    - s0.CP);
+        if isfield(st, 'front_ic') && isfield(sr, 'front_ic') && all(isfinite(sr.front_ic))
+            st.front_ic = st.front_ic + (sr.front_ic - s0.front_ic);
+        end
+        if isfield(st, 'side_ic') && isfield(sr, 'side_ic') && all(isfinite(sr.side_ic))
+            st.side_ic = st.side_ic + (sr.side_ic - s0.side_ic);
+        end
         st.R     = sr.R * (s0.R' * st.R);
     end
 end

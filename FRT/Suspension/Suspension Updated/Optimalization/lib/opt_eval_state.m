@@ -11,7 +11,8 @@ function [st, q_sol] = opt_eval_state(model_type, C, K, WC_init, dz, dy, roll_de
     st = struct('ok', false, 'camber', 0, 'toe', 0, 'kpi', 0, 'caster', 0, ...
         'trail', 0, 'scrub', 0, 'rc_z', 0, 'anti_pitch', 0, 'phi_pitch', 0, ...
         'C_cur', C, 'K_cur', K, 'WC', WC_init, 'CP', [WC_init(1), WC_init(2), 0], ...
-        'R', eye(3), 'ia_point', [0 0 0], 'ia_dir', [0 1 0], 'side_ic', [NaN NaN NaN]);
+        'R', eye(3), 'ia_point', [0 0 0], 'ia_dir', [0 1 0], ...
+        'front_ic', [NaN NaN NaN], 'side_ic', [NaN NaN NaN]);
 
     pivot_z = 0;
     if abs(roll_deg) > 1e-9
@@ -231,13 +232,11 @@ function st = finish_wheel_metrics(st, C_cur, K_cur, wc, R, u_up, u_lo, dz, sett
                 caster = rad2deg(atan2(-U(1), U(3)));
                 P_isa  = wc' + cross(omega, v_WC) / (om_n^2);
                 v_cp   = cross(omega, cp(:) - P_isa);
-                delta  = -deg2rad(toe);
-                if ~is_left, delta = -delta; end
                 od = omega(3);
                 if abs(od) > 1e-8
-                    scrub = (v_cp(1) * cos(delta) + v_cp(2) * sin(delta)) / od;
-                    if is_left, scrub = -scrub; end
-                    trail = (v_cp(1) * sin(delta) - v_cp(2) * cos(delta)) / od;
+                    scrub = -v_cp(1) / od;
+                    if ~is_left, scrub = -scrub; end
+                    trail = -v_cp(2) / od;
                 else
                     scrub = 0; trail = 0;
                 end
@@ -266,50 +265,83 @@ function st = finish_wheel_metrics(st, C_cur, K_cur, wc, R, u_up, u_lo, dz, sett
         end
     end
 
-    if is_ml
-        % 6x6 csavar-Jakobi heave szabadsagi fokhoz (5 link rogzitett -> 1 DOF kerekut)
-        J_h = J;
-        J_h(6, :) = [0 0 1 0 0 0];
-        if rcond(J_h) > 1e-12
-            tw_h = J_h \ [0; 0; 0; 0; 0; 1];
-            v_cp_h = tw_h(1:3) + cross(tw_h(4:6), cp(:) - wc(:));
-            if abs(v_cp_h(3)) > 1e-9
-                rc_z = cp(3) + cp(2) * (v_cp_h(2) / v_cp_h(3));
-                side_ic = cp + [v_cp_h(3), 0, -v_cp_h(1)] * 1000;
-                st.side_ic = side_ic;
-                [st.anti_pitch, st.phi_pitch] = u.anti_pitch(side_ic, cp, dz, settings);
-            else
-                rc_z = 0;
-            end
+    % 5-rudas kenyszer-Jakobi alapu Front IC, Side IC es 3-sikos Roll Center (DAA es Multilink egyarant)
+    rc_z = 0;
+    if size(C_cur, 1) >= 5 && (is_ml || (valid_planes && size(K_cur, 1) >= 3))
+        if is_ml
+            K5 = K_cur(1:5, :);
         else
-            rc_z = 0;
+            K5 = [K_cur(1,:); K_cur(1,:); K_cur(2,:); K_cur(2,:); K_cur(3,:)];
         end
-    elseif valid_planes && size(C_cur, 1) >= 4
-        p_up_in = 0.5 * (C_cur(1,:) + C_cur(2,:));
-        p_lo_in = 0.5 * (C_cur(3,:) + C_cur(4,:));
-        ic_yz = line_intersect_2d(p_up_in(2:3), u_up(2:3), p_lo_in(2:3), u_lo(2:3));
-        if all(isfinite(ic_yz)) && abs(ic_yz(1) - cp(2)) > 1e-3
-            m = (ic_yz(2) - cp(3)) / (ic_yz(1) - cp(2));
-            rc_pt = u.rc_2d(m, cp, -m, u.mirror_y(cp));
-            rc_z = rc_pt(3);
+        J5 = zeros(5, 6);
+        for ii = 1:5
+            ui = K5(ii, :) - C_cur(ii, :);
+            nui = norm(ui);
+            if nui > 1e-12, ui = ui / nui; end
+            J5(ii, 1:3) = cross(K5(ii, :) - wc, ui);
+            J5(ii, 4:6) = ui;
+        end
+        [~, ~, V5] = svd(J5);
+        xi = V5(:, 6);
+        if xi(6) < 0, xi = -xi; end
+        if abs(xi(6)) > 1e-12
+            w_h    = xi(1:3)' / xi(6);
+            v_wc_h = xi(4:6)' / xi(6);
         else
-            rc_z = 0;
+            w_h    = xi(1:3)';
+            v_wc_h = xi(4:6)';
+        end
+        v_cp_h = v_wc_h + cross(w_h, cp - wc);
+
+        % Csapszegtengely (kingpin) koruli bump-steer -> doles csatolas levalasztasa
+        if is_ml
+            [~, ~, V4] = svd(J5(1:4, :));
+            N4 = V4(:, 5:6);
+            kp = (N4(1:3, :) * [-N4(6, 2); N4(6, 1)])';
+            if kp(3) < 0, kp = -kp; end
+        else
+            kp = u_up - u_lo;
+        end
+        nkp = norm(kp);
+        if nkp > 1e-12
+            kp = kp / nkp;
+            b_nokp = -dot(w_h, kp) * dot(cross(kp, cp - wc), n_vec);
+            N2 = v_cp_h + b_nokp * n_vec;
+        else
+            N2 = v_cp_h;
         end
 
-        n1 = cross(C_cur(2,:) - C_cur(1,:), u_up - C_cur(1,:));
-        n2 = cross(C_cur(4,:) - C_cur(3,:), u_lo - C_cur(3,:));
-        dir_ia = cross(n1, n2);
-        if norm(dir_ia) > 1e-6 && abs(dir_ia(2)) > 1e-6
-            M = [n1; n2; [0 1 0]];
-            rhs = [dot(n1, C_cur(1,:)); dot(n2, C_cur(3,:)); cp(2)];
-            if rcond(M) > 1e-10
-                side_ic = (M \ rhs)';
-                st.side_ic = side_ic;
-                [st.anti_pitch, st.phi_pitch] = u.anti_pitch(side_ic, cp, dz, settings);
-            end
+        Af = [v_wc_h; N2; 1 0 0];
+        if abs(det(Af)) > 1e-12
+            fic = (Af \ [dot(v_wc_h, wc); dot(N2, cp); cp(1)])';
+        elseif abs(w_h(1)) > 1e-10
+            fic = [cp(1), wc(2) - v_wc_h(3)/w_h(1), wc(3) + v_wc_h(2)/w_h(1)];
+        else
+            fic = [cp(1), cp(2) + sign(v_wc_h(2))*1e6, cp(3) + 1e6];
         end
-    else
-        rc_z = 0;
+
+        As = [v_wc_h; N2; 0 1 0];
+        if abs(det(As)) > 1e-12
+            sic = (As \ [dot(v_wc_h, wc); dot(N2, cp); cp(2)])';
+        elseif abs(w_h(2)) > 1e-10
+            sic = [wc(1) + v_wc_h(3)/w_h(2), cp(2), wc(3) - v_wc_h(1)/w_h(2)];
+        else
+            sic = [cp(1) + sign(v_wc_h(1))*1e6, cp(2), cp(3) + 1e6];
+        end
+
+        st.front_ic = fic;
+        st.side_ic  = sic;
+        ia_d = fic - sic;
+        if norm(ia_d) > 1e-10
+            st.ia_dir = ia_d / norm(ia_d);
+        elseif norm(w_h) > 1e-10
+            st.ia_dir = w_h / norm(w_h);
+        end
+        st.ia_point = fic;
+
+        rc_pt = u.rc_3d(cp, fic, sic, u.mirror_y(cp), u.mirror_y(fic), u.mirror_y(sic));
+        rc_z = rc_pt(3);
+        [st.anti_pitch, st.phi_pitch] = u.anti_pitch(sic, cp, dz, settings);
     end
 
     st.ok     = true;
@@ -325,15 +357,4 @@ function st = finish_wheel_metrics(st, C_cur, K_cur, wc, R, u_up, u_lo, dz, sett
     st.WC     = wc;
     st.CP     = cp;
     st.R      = R;
-end
-
-function pt = line_intersect_2d(A1, A2, B1, B2)
-    d1 = A2 - A1; d2 = B2 - B1;
-    M = [d1(:), -d2(:)];
-    if abs(det(M)) < 1e-9
-        pt = [NaN NaN];
-        return;
-    end
-    t = M \ (B1(:) - A1(:));
-    pt = A1 + t(1) * d1;
 end

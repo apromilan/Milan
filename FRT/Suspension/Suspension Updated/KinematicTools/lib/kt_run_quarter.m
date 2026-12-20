@@ -10,8 +10,6 @@ function res = kt_run_quarter(config_file, do_plots)
         case 'MULTILINK', res = kt_ml_quarter(cfg);
     end
     kt_print_corner_tables(res);
-    p = kt_paths();
-    kt_export_3x3(res, fullfile(p.output, sprintf('%s_Quarter_3x3.xlsx', res.name)));
     kt_save_results(res);
     if do_plots
         kt_quarter_dashboard(res);
