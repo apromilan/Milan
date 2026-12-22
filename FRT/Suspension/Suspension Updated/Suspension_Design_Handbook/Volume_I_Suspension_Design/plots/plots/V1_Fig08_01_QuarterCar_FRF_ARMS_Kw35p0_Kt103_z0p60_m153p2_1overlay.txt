@@ -1,0 +1,30 @@
+========================================================================
+INTERAKTÍV FUTÓMŰ KÉZIKÖNYV — ÁBRA EXPORT PARAMÉTER-NAPLÓ
+========================================================================
+Időbélyeg       : 2026-12-22 18:53:54
+Kötet / Ábra ID : V1 — 8.1. ábra
+Ábra címe       : 2-DOF negyedautó FRF és A_{RMS}(\zeta) optimum
+Képfájl         : V1_Fig08_01_QuarterCar_FRF_ARMS_Kw35p0_Kt103_z0p60_m153p2_1overlay.png (PNG, 300 DPI)
+Rögzített (+ )  : 1 db overlay görbe
+
+------------------------------------------------------------------------
+[AKTUÁLIS / LIVE GÖRBÉK PARAMÉTEREI]
+------------------------------------------------------------------------
+  Kerékmerevség, K_w                 (Kw          ) = 35.03        [N/mm]
+  Gumiabroncs-merevség, K_{tire}     (Kt          ) = 103          [N/mm]
+  Relatív csillapítás, \zeta         (zeta        ) = 0.6          [-]
+  Rugózott saroktömeg, m_1           (m1          ) = 53.17        [kg]
+  Rugózatlan saroktömeg, m_2         (m2          ) = 10.45        [kg]
+  Felső frekvenciahatár, f_{max}     (f_max       ) = 50           [Hz]
+
+------------------------------------------------------------------------
+[OVERLAY #1 — #1: Kw=55.0, Kt=103, z=0.30, m1=53.2 | Szín: Lila (#7C3AED) | Vonal: --]
+------------------------------------------------------------------------
+  Kerékmerevség, K_w                 (Kw          ) = 55           [N/mm]
+  Gumiabroncs-merevség, K_{tire}     (Kt          ) = 103          [N/mm]
+  Relatív csillapítás, \zeta         (zeta        ) = 0.3          [-]
+  Rugózott saroktömeg, m_1           (m1          ) = 53.17        [kg]
+  Rugózatlan saroktömeg, m_2         (m2          ) = 10.45        [kg]
+  Felső frekvenciahatár, f_{max}     (f_max       ) = 50           [Hz]
+
+========================================================================
