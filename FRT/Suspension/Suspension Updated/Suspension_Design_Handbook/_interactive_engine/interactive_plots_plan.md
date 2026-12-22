@@ -109,7 +109,7 @@ Ez a dokumentum a `Suspension_Design_Handbook/` mindhárom kötetének összes �
 
 ## 3. Ütemezési terv (B-fázis, 6 csomag)
 
-A **Pilot** és a **Batch 1–4** elkészült és MATLAB R2026a-ban ellenőrzésre került — a teljes **I. és II. kötet kész (38 / 54 kész)**.
+A **Pilot** és a **Batch 1–6** elkészült és MATLAB R2026a-ban ellenőrzésre került — mindhárom kötet 100%-ban kész (**54 / 54 kész**, teljes 2-füles paraméter-dokumentációval).
 
 | Csomag | Kötet & Fejezetek | Szkriptek száma | Állapot | Tartalom |
 |---|---|---:|---|---|
@@ -118,6 +118,6 @@ A **Pilot** és a **Batch 1–4** elkészült és MATLAB R2026a-ban ellenőrzés
 | **Batch 2** | Vol I — Ch05–Ch09 | 10 | **KÉSZ (10/10)** | `V1_Fig05_01` .. `V1_Fig09_04` (9 Overlay + 1 No-Overlay, pilot kivételével) |
 | **Batch 3** | Vol II — Ch01–Ch05 | 7 | **KÉSZ (7/7)** | `V2_Fig01_01` .. `V2_Fig05_01` (6 Overlay + 1 No-Overlay) |
 | **Batch 4** | Vol II — Ch06–Ch10 | 8 | **KÉSZ (8/8)** | `V2_Fig06_01` .. `V2_Fig10_02` (6 Overlay + 2 No-Overlay) |
-| **Batch 5** | Vol III — Ch01–Ch05 | 9 | Függőben | `V3_Fig01_01` .. `V3_Fig05_02` (9 Overlay) |
-| **Batch 6** | Vol III — Ch06–Ch10 | 7 | Függőben | `V3_Fig06_01` .. `V3_Fig10_02` (5 Overlay + 2 No-Overlay) |
-| **Összesen** | **Vol I–III** | **54** | **38 / 54 kész** | **45 Overlay + 9 No-Overlay** |
+| **Batch 5** | Vol III — Ch01–Ch05 | 9 | **KÉSZ (9/9)** | `V3_Fig01_01` .. `V3_Fig05_02` (9 Overlay) |
+| **Batch 6** | Vol III — Ch06–Ch10 | 7 | **KÉSZ (7/7)** | `V3_Fig06_01` .. `V3_Fig10_02` (5 Overlay + 2 No-Overlay) |
+| **Összesen** | **Vol I–III** | **54** | **54 / 54 KÉSZ** | **45 Overlay + 9 No-Overlay (2-füles)** |

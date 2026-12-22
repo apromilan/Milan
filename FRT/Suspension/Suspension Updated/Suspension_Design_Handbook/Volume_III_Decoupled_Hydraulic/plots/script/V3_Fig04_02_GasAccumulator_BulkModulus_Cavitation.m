@@ -1,0 +1,146 @@
+function varargout = V3_Fig04_02_GasAccumulator_BulkModulus_Cavitation(varargin)
+%V3_FIG04_02_GASACCUMULATOR_BULKMODULUS_CAVITATION  Interaktív N2 akkumulátor, beta_eff és kavitáció.
+%   III. kötet, 4. fejezet (fig_v3_4_2) — Futtatás: F5 bármely munkakönyvtárból.
+
+    scriptDir = fileparts(mfilename('fullpath'));
+    addpath(fullfile(scriptDir, '..', '..', '..', '_interactive_engine'));
+
+    spec = struct();
+    spec.figId        = 'V3 — 4.2. ábra';
+    spec.filePrefix   = 'V3_Fig04_02_GasAcc_BulkMod_Cav';
+    spec.title        = 'N_2 akkumulátor K_{acc}(x), \beta_{eff}(P) és kerékvető-kavitáció';
+    spec.chapterRef   = 'III. kötet, 4. fejezet — Hidraulikus folyadékmechanika és termodinamika';
+    spec.overview     = [ ...
+        'Ez a 3-paneles ábra a hidraulikus futómű (HIS) három meghatározó nemlineáris folyadékmechanikai ' ...
+        'jelenségét foglalja össze. Az (a) panel a nitrogén (N_2) gázakkumulátor progresszív merevségét ' ...
+        'K_{acc}(x) mutatja izotermikus (n=1.0) és politróp/adiabatikus (n=1.4) állapotváltozásnál; a (b) panel ' ...
+        'az effektív kompressziós modulus (\beta_{eff}) összeomlását a bezárt levegő (\alpha_{air}) és tömlő ' ...
+        'hatására; a (c) panel pedig a kerékvető-ütés alatti csúcsnyomást és a húzóági kavitációs kockázatot ábrázolja.' ];
+    spec.exportDir    = fullfile(scriptDir, '..', 'plots');
+    spec.layout       = [1, 3];
+    spec.allowOverlay = true;
+
+    spec.params = [ ...
+        make_p('P_sys',     'Statikus rendszernyomás, P_{sys}',    'bar',  'Psys', 10,   60,   30.0, 5,   150, '%.0f', true, ...
+            'A járműsúllyal terhelt statikus egyensúlyi üzemi nyomás az akkumulátorban és a munkahengerekben.', ...
+            'Arányosan növeli az akkumulátor-merevséget K_{acc}(x) (a) és felfelé tolja a (c) ábra zöld húzóági nyomását, nagyobb biztonsági tartalékot adva a 4 bar-os kavitációs padló fölött.', ...
+            'Puhább lesz az akkumulátor-rugó (a), viszont a húzóág nyomása gyorsan a kavitációs küszöb alá eshet kerékvető-ütéskor (c).', ...
+            'FS HIS rendszerekben tipikusan 20–40 bar; referencia: 30 bar.'); ...
+        make_p('V_stat',    'Statikus gáztérfogat, V_{stat}',      'cm³',  'Vst',  20,   120,  50.0, 10,  400, '%.0f', true, ...
+            'Az akkumulátorban statikus helyzetben lévő N_2 gáz térfogata; kisebb térfogat progresszívebb gázrugót eredményez.', ...
+            'Csökkenti az akkumulátor-merevséget és laposabbá (lineárisabbá) teszi a K_{acc}(x) görbét (a), viszont nagyobb és nehezebb akkumulátor-házat igényel.', ...
+            'Erősen progresszív, meredeken felkeményedő K_{acc}(x) karakterisztikát ad berugózásban (x > 0), ami hasznos aero-platformhoz, de érzékeny a töltési pontosságra.', ...
+            'FS gázakkumulátorokban tipikusan 35–80 cm³; referencia: 50 cm³.'); ...
+        make_p('Ap_cm2',    'Dugattyúfelület, A_p',                'cm²',  'Ap',   1.0,  5.0,  2.5,  0.4, 12.0,'%.2f', true, ...
+            'A munkahenger hatásos dugattyúfelülete, amely négyzetesen (A_p^2) skálázza az akkumulátor lineáris merevségét és a kiszorított olajtérfogatot.', ...
+            'Négyzetesen nő K_{acc}(x) és gyorsabban telítődik a gáztérfogat berugózáskor (a), miközben kisebb üzemi nyomás is elég ugyanahhoz az erőhöz.', ...
+            'Kisebb lesz K_{acc}(x) és lineárisabb a karakterisztika, viszont nagyobb üzemi nyomás szükséges ugyanakkora kerékerőhöz.', ...
+            'FS HIS munkahengerekben tipikusan 1.5–3.5 cm² (d_p \approx 14–21 mm); referencia: 2.50 cm².'); ...
+        make_p('n_poly',    'Politróp kitevő, n',                  '-',    'nPol', 1.00, 1.40, 1.40, 1.0, 1.67,'%.2f', false, ...
+            'A nitrogéngáz állapotváltozásának (P V^n = const) kitevője: lassú hőkiegyenlítődésnél izotermikus (n = 1.0), gyors úthibánál adiabatikus (n = 1.4).', ...
+            'A piros görbe eltávolodik a kék szaggatott izotermikus görbétől: dinamikus gerjesztésnél a gázrugó ~40%-kal merevebb, mint statikus préselésnél!', ...
+            'n \rightarrow 1.0 felé közelítve eltűnik a statikus és dinamikus gázrugó-merevség közötti különbség.', ...
+            'N_2 gázra lassú manőverben 1.05–1.15, gyors kerékvető-ütésnél 1.35–1.40; referencia: 1.40.'); ...
+        make_p('alpha_air', 'Bezárt levegő aránya, \alpha_{air}',  '%',    'air',  0.0,  5.0,  1.0,  0.0, 15.0,'%.1f', true, ...
+            'A hidraulikaolajban oldott vagy buborékként bezárt levegő térfogathányada (%), amely alacsony nyomáson drasztikusan lerontja az effektív \beta_{eff} modulust.', ...
+            'A (b) panel piros/sárga görbéje alacsony nyomáson (P < 30 bar) szinte nullára omlik össze — „szivacsos”, fáziskéséses hidraulikus csatolást és csillapításvesztést okozva.', ...
+            'Vákuumos légtelenítéssel (\alpha_{air} < 0.2%) \beta_{eff} már kis nyomáson is közel marad a tiszta olaj + PTFE tömlő felső korlátjához.', ...
+            'Vákuumozott versenyminőségű HIS cél: \alpha_{air} < 0.5% (1–3% már komoly teljesítményromlás); referencia: 1.0%.'); ...
+        make_p('P_peak',    'Kerékvető nyomáscsúcs, \DeltaP_{csúcs}','bar','dPk',  100,  400,  295,  20,  600, '%.0f', false, ...
+            'A nagy sebességű kerékvető-ütés által a nyomókamrában keltett dinamikus nyomásimpulzus amplitúdója a (c) ábrán.', ...
+            'Megugrik a piros nyomóági csúcsnyomás (tömlő- és tömítés-méretezési kritérium, 300–400 bar felett nagynyomású komponensek kellenek).', ...
+            'Kisebb nyomáscsúcs terheli a csővezetéket és a szelepházat (pl. puhább High-Speed szelepcsomaggal).', ...
+            'FS kerékvető-ütéskor a nyomóági csúcs 200–350 bar is lehet; referencia: +295 bar (325 bar csúcs).') ...
+    ];
+
+    spec.drawFn = @draw_figure;
+
+    if nargout > 0
+        varargout{1} = ihb_launch(spec, varargin{:});
+    else
+        ihb_launch(spec, varargin{:});
+    end
+end
+
+function d = make_p(name, label, unit, shortTag, mn, mx, def, hMin, hMax, fmt, isKey, desc, effUp, effDn, fsNote)
+    d = struct('name', name, 'label', label, 'unit', unit, 'shortTag', shortTag, ...
+        'min', mn, 'max', mx, 'default', def, ...
+        'hardMin', hMin, 'hardMax', hMax, 'displayFmt', fmt, 'isKey', isKey, ...
+        'description', desc, 'effect_up', effUp, 'effect_down', effDn, 'fs_note', fsNote);
+end
+
+function r = eval_v342(p)
+    P_pa   = p.P_sys * 1e5;
+    V_stat = p.V_stat * 1e-6;
+    Ap     = p.Ap_cm2 * 1e-4;
+    r.x    = linspace(-0.025, 0.045, 250);
+    V      = max(V_stat * 0.18, V_stat - Ap * r.x);
+    r.K_iso = 1.0 * P_pa * Ap^2 * (V_stat^1.0) ./ (V.^2.0) / 1e3;
+    r.K_pol = p.n_poly * P_pa * Ap^2 * (V_stat^p.n_poly) ./ (V.^(p.n_poly + 1)) / 1e3;
+
+    r.P_bar   = linspace(2, 120, 250);
+    P_v       = r.P_bar * 1e5;
+    beta_oil  = 1.6e9;
+    beta_ptfe = 2.5e9;
+    beta_rub  = 0.35e9;
+    a_live    = p.alpha_air / 100;
+    r.be_0    = 1 ./ (1/beta_oil + 1/beta_ptfe) / 1e9;
+    r.be_live = 1 ./ (1/beta_oil + 1/beta_ptfe + a_live ./ (1.4 * P_v)) / 1e9;
+    r.be_rub  = 1 ./ (1/beta_oil + 1/beta_rub  + a_live ./ (1.4 * P_v)) / 1e9;
+
+    r.t       = linspace(0, 0.22, 350);
+    pulse     = exp(-((r.t - 0.045)/0.012).^2) - 0.35 * exp(-((r.t - 0.085)/0.022).^2);
+    r.P_comp  = p.P_sys + p.P_peak * max(0, pulse);
+    r.P_reb   = max(0.1, p.P_sys - 0.80 * (p.P_peak / 295) * 30 * max(0, pulse));
+    r.P_cav   = max(0.1, 12 - 22 * (p.P_peak / 295) * max(0, pulse));
+end
+
+function draw_figure(axList, p, overlays, S)
+    ax1 = axList(1); ax2 = axList(2); ax3 = axList(3);
+    hold(ax1, 'on'); hold(ax2, 'on'); hold(ax3, 'on');
+
+    live = eval_v342(p);
+
+    for k = 1:numel(overlays)
+        ov = overlays(k); r = eval_v342(ov.params);
+        plot(ax1, r.x*1e3, r.K_pol,   ov.lineStyle, 'Color', ov.color, 'LineWidth', 1.6, 'DisplayName', ov.tag);
+        plot(ax2, r.P_bar, r.be_live, ov.lineStyle, 'Color', ov.color, 'LineWidth', 1.6, 'DisplayName', ov.tag);
+        plot(ax3, r.t*1e3, r.P_comp,  ov.lineStyle, 'Color', ov.color, 'LineWidth', 1.6, 'DisplayName', ov.tag);
+    end
+
+    % (a) N2 accumulator stiffness
+    plot(ax1, live.x*1e3, live.K_iso, '--', 'Color', S.blue, 'LineWidth', 1.8, 'DisplayName', 'Izotermikus (n = 1.0)');
+    plot(ax1, live.x*1e3, live.K_pol, '-',  'Color', S.red,  'LineWidth', 2.3, 'DisplayName', sprintf('Aktuális (n = %.2f)', p.n_poly));
+    xline(ax1, 0, ':', 'Color', S.slate, 'HandleVisibility', 'off');
+    xlabel(ax1, 'Dugattyú-elmozdulás, x [mm]', 'FontWeight', 'bold');
+    ylabel(ax1, 'Akkumulátor-merevség, K_{acc}(x) [N/mm]', 'FontWeight', 'bold');
+    title(ax1, 'a) N_2 akkumulátor progresszív merevsége', 'FontWeight', 'bold', 'Color', S.navy);
+    xlim(ax1, [-25 45]);
+    legend(ax1, 'Location', 'northwest', 'FontSize', 7.5);
+
+    % (b) Effective bulk modulus
+    yline(ax2, live.be_0, ':', 'Color', S.navy, 'LineWidth', 1.4, 'DisplayName', 'PTFE, \alpha_{air}=0%');
+    plot(ax2, live.P_bar, live.be_live, '-',  'Color', S.amber,  'LineWidth', 2.3, ...
+        'DisplayName', sprintf('Aktuális PTFE (\\alpha_{air}=%.1f%%)', p.alpha_air));
+    plot(ax2, live.P_bar, live.be_rub,  '--', 'Color', S.purple, 'LineWidth', 1.9, ...
+        'DisplayName', sprintf('Gumi tömlő (\\alpha_{air}=%.1f%%)', p.alpha_air));
+    xlabel(ax2, 'Üzemi nyomás, P [bar]', 'FontWeight', 'bold');
+    ylabel(ax2, 'Effektív modulus, \beta_{eff} [GPa]', 'FontWeight', 'bold');
+    title(ax2, 'b) \beta_{eff}(P) levegő és tömlő hatása', 'FontWeight', 'bold', 'Color', S.navy);
+    xlim(ax2, [0 120]); ylim(ax2, [0 1.25]);
+    legend(ax2, 'Location', 'southeast', 'FontSize', 7.5);
+
+    % (c) Curb impact pressure & cavitation
+    plot(ax3, live.t*1e3, live.P_comp, '-',  'Color', S.red,   'LineWidth', 2.2, ...
+        'DisplayName', sprintf('Nyomóág (%.0f bar csúcs)', max(live.P_comp)));
+    plot(ax3, live.t*1e3, live.P_reb,  '-',  'Color', S.green, 'LineWidth', 2.0, ...
+        'DisplayName', sprintf('Húzóág (P_{sys}=%.0f bar)', p.P_sys));
+    plot(ax3, live.t*1e3, live.P_cav,  '--', 'Color', S.amber, 'LineWidth', 1.9, ...
+        'DisplayName', 'Ref: alacsony P_0 (kavitáció!)');
+    yline(ax3, 4.0, ':', 'Color', S.navy, 'LineWidth', 1.3, 'DisplayName', 'Kavitációs padló (4 bar)');
+    xlabel(ax3, 'Idő, t [ms]', 'FontWeight', 'bold');
+    ylabel(ax3, 'Kamranyomás, P [bar]', 'FontWeight', 'bold');
+    title(ax3, 'c) Kerékvető-ütés: csúcsnyomás és kavitáció', 'FontWeight', 'bold', 'Color', S.navy);
+    xlim(ax3, [0 200]); ylim(ax3, [0 max(360, max(live.P_comp)*1.12)]);
+    legend(ax3, 'Location', 'northeast', 'FontSize', 7.2);
+end

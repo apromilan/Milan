@@ -10,16 +10,22 @@ function app = ihb_launch(spec, varargin)
 %     spec.exportDir    - absolute path to volume's plots/plots/ directory
 %     spec.layout       - [nRows, nCols] for tiledlayout (e.g. [1, 2] or [1, 1])
 %     spec.allowOverlay - logical (true for 2D overlay plots, false for contours/3D/bars)
+%     spec.overview     - (optional) Hungarian figure overview for Tab 2 ("Paraméterek magyarázata")
+%     spec.chapterRef   - (optional) Hungarian volume/chapter reference badge for Tab 2
 %     spec.params       - struct array of parameter definitions:
-%                           .name      (struct field name in p)
-%                           .label     (Hungarian label + symbol, e.g. 'Kerékmerevség, K_w')
-%                           .unit      (unit string, e.g. 'N/mm')
-%                           .shortTag  (compact tag for legend/filename, e.g. 'Kw')
-%                           .min, .max (default slider bounds)
-%                           .default   (default value)
-%                           .step      (optional rounding/increment hint)
+%                           .name        (struct field name in p)
+%                           .label       (Hungarian label + symbol, e.g. 'Kerékmerevség, K_w')
+%                           .unit        (unit string, e.g. 'N/mm')
+%                           .shortTag    (compact tag for legend/filename, e.g. 'Kw')
+%                           .min, .max   (default slider bounds)
+%                           .default     (default value)
+%                           .step        (optional rounding/increment hint)
 %                           .hardMin, .hardMax (optional physical clamp bounds)
-%                           .isKey     (logical: include in compact tag & filename)
+%                           .isKey       (logical: include in compact tag & filename)
+%                           .description (optional Hungarian physical meaning for Tab 2)
+%                           .effect_up   (optional Hungarian effect when increased)
+%                           .effect_down (optional Hungarian effect when decreased)
+%                           .fs_note     (optional Formula Student range / engineering note)
 %     spec.drawFn       - @(axList, pLive, overlays, S) draws live & overlay curves
 
     % Parse optional overrides (useful for automated headless verification)
@@ -51,8 +57,24 @@ function app = ihb_launch(spec, varargin)
         fig.WindowState = 'maximized';
     end
 
-    % --- 2-Panel Split Layout: Left Plot Area ('2.3x'), Right Control Panel ('430px') ---
-    mainGrid = uigridlayout(fig, [1, 2]);
+    % --- Full-Window 2-Tab Architecture (uitabgroup) ---
+    rootGrid = uigridlayout(fig, [1, 1]);
+    rootGrid.RowHeight       = {'1x'};
+    rootGrid.ColumnWidth     = {'1x'};
+    rootGrid.Padding         = [0 0 0 0];
+    rootGrid.BackgroundColor = [0.945 0.961 0.976];
+
+    tabGroup = uitabgroup(rootGrid);
+    tabGroup.Layout.Row    = 1;
+    tabGroup.Layout.Column = 1;
+
+    % Tab 1: Diagram & Controls
+    tabPlot = uitab(tabGroup, ...
+        'Title', 'Diagram és vezérlés', ...
+        'BackgroundColor', [0.945 0.961 0.976]);
+
+    % --- 2-Panel Split Layout inside Tab 1: Left Plot Area ('2.3x'), Right Control Panel ('430px') ---
+    mainGrid = uigridlayout(tabPlot, [1, 2]);
     mainGrid.ColumnWidth   = {'2.3x', 430};
     mainGrid.RowHeight     = {'1x'};
     mainGrid.Padding       = [10 10 10 10];
@@ -270,6 +292,21 @@ function app = ihb_launch(spec, varargin)
     btnReset.ButtonPushedFcn = @(~, ~) do_reset_defaults();
     btnSave.ButtonPushedFcn  = @(~, ~) do_save_export();
 
+    % --- Tab 2: Parameter Explanations (offline uihtml reference sheet) ---
+    tabDocs = uitab(tabGroup, ...
+        'Title', 'Paraméterek magyarázata', ...
+        'BackgroundColor', [0.945 0.961 0.976]);
+    docsGrid = uigridlayout(tabDocs, [1, 1]);
+    docsGrid.RowHeight       = {'1x'};
+    docsGrid.ColumnWidth     = {'1x'};
+    docsGrid.Padding         = [0 0 0 0];
+    docsGrid.BackgroundColor = [0.945 0.961 0.976];
+
+    docsHtml = ihb_param_docs_html(spec, paramDefs);
+    htmlDocs = uihtml(docsGrid, 'HTMLSource', docsHtml);
+    htmlDocs.Layout.Row    = 1;
+    htmlDocs.Layout.Column = 1;
+
     % Initial draw
     redraw_all();
 
@@ -277,6 +314,11 @@ function app = ihb_launch(spec, varargin)
     if nargout > 0
         app = struct();
         app.fig           = fig;
+        app.tabGroup      = tabGroup;
+        app.tabPlot       = tabPlot;
+        app.tabDocs       = tabDocs;
+        app.htmlDocs      = htmlDocs;
+        app.docsHtml      = docsHtml;
         app.plotPanel     = plotPanel;
         app.axes          = axList;
         app.sliders       = sliders;
@@ -399,12 +441,20 @@ function app = ihb_launch(spec, varargin)
         else
             fmt = ddFmt.Value;
         end
+        prevTab = tabGroup.SelectedTab;
+        if prevTab ~= tabPlot
+            tabGroup.SelectedTab = tabPlot;
+            drawnow;
+        end
         try
             res = ihb_export(plotPanel, spec, paramDefs, state.pLive, state.overlays, fmt);
             set_status(sprintf('Mentve (300 DPI): %s (+ .txt)', res.baseName), S.green);
         catch ME
             res = struct('error', ME.message);
             set_status(sprintf('Mentési hiba: %s', ME.message), S.red);
+        end
+        if prevTab ~= tabPlot
+            tabGroup.SelectedTab = prevTab;
         end
     end
 
@@ -473,7 +523,8 @@ function paramDefs = normalize_param_defs(rawParams)
         'name', '', 'label', '', 'unit', '', 'shortTag', '', ...
         'min', 0, 'max', 1, 'default', 0.5, ...
         'hardMin', -Inf, 'hardMax', Inf, ...
-        'displayFmt', '%.2f', 'isKey', false), 1, n);
+        'displayFmt', '%.2f', 'isKey', false, ...
+        'description', '', 'effect_up', '', 'effect_down', '', 'fs_note', ''), 1, n);
     for i = 1:n
         r = rawParams(i);
         paramDefs(i).name    = char(r.name);
@@ -507,6 +558,18 @@ function paramDefs = normalize_param_defs(rawParams)
         end
         if isfield(r, 'isKey') && ~isempty(r.isKey)
             paramDefs(i).isKey = logical(r.isKey);
+        end
+        if isfield(r, 'description') && ~isempty(r.description)
+            paramDefs(i).description = char(r.description);
+        end
+        if isfield(r, 'effect_up') && ~isempty(r.effect_up)
+            paramDefs(i).effect_up = char(r.effect_up);
+        end
+        if isfield(r, 'effect_down') && ~isempty(r.effect_down)
+            paramDefs(i).effect_down = char(r.effect_down);
+        end
+        if isfield(r, 'fs_note') && ~isempty(r.fs_note)
+            paramDefs(i).fs_note = char(r.fs_note);
         end
     end
 end
