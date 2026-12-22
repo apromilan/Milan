@@ -1,0 +1,2460 @@
+
+=================================================================
+SOURCE: Rensen_2019_Ch3_Ch4_Packaging_Compliance | PDF PAGES: [20 21 22 23 24 25 26 27 28 42 43 44 45 46]
+=================================================================
+
+--- [PDF p.20] ---
+2. Background information
+In this chapter an overview of the relevant background information is given, in order to have the correct
+
+information for a multi-link suspension design.
+
+
+2.1
+
+
+URE suspension history
+
+
+The suspension of the URE car has evolved over time. In Table 2.1 all the URE vehicles and corresponding
+suspension designs are listed. Several bachelor and master projects have already been dedicated to the
+suspension design of an URE vehicle. Next a short summary of these projects is given.
+
+
+Table 2.1: URE suspension history
+
+
+Year of
+production:
+2005
+2006
+2007
+2008
+2009
+2010
+2011
+2012
+2013
+2014
+2015
+2016
+2017
+2018
+
+
+Vehicle
+name:
+FSRTE01
+FSRTE02
+URE03
+URE04
+URE05
+URE05e
+URE06
+URE07
+URE08
+URE09
+URE10
+URE11
+URE12
+URE13
+
+
+Suspension
+
+layout:
+DW
+DW
+ML
+ML
+ML
+ML
+ML
+ML
+DW
+DW
+DW
+DW
+DW
+DW
+
+
+Front
+push/pull:
+Push
+Push
+Push
+Pull
+Pull
+Pull
+Pull
+Pull
+Pull
+Pull
+Push
+Push
+Push
+Push
+
+
+Rear
+push/pull:
+Push
+Push
+Push
+Push
+Push
+Push
+Push
+Push
+Push
+Push
+Push
+Push
+Push
+Push
+
+
+Remark:
+
+Never driven
+
+
+First electric car.
+
+
+First FWD.
+
+
+2008
+W. Lamers started the investigation of a multi-link suspension for racing applications [4]. A multi-link
+suspension was developed to improve handling, driver feedback and performance of the URE04. Because
+the tires play a crucial role in vehicle dynamics, first the tire behavior is analyzed. Based on this analyzes,
+the tire with the best characteristics is selected. Next, the tire characteristics are used to develop the
+appropriate suspension with optimal kinematics for the vehicle. The suspension kinematics have been
+determined using numerical optimization techniques. This method allows to adjust the position of the
+suspension hard-points and aims to meet the kinematic objectives as close as possible.
+
+
+The most important improvements of the suspension kinematics are the harmonization of camber de-
+pendent kinematics, which result in the optimal camber angle of the tires during cornering. Also the
+suspension is designed to have a constant ride height during cornering which causes the suspension to
+operate in a specific region. The driver feedback and suspension characteristics are evaluated with a
+multi-body vehicle model.
+
+
+2009
+R. Hoeke and M. Muller continued with the optimization of the multi-link suspension geometry designed
+by W. Lamers [5]. In the master thesis of W. Lamers [4] the design targets and considerations were not
+validated properly. This was a comment of the design judges at the FSAE events. As a result, they
+conducted a more extensive review on the advantages and disadvantages of the multi-link suspension.
+Also the multi-link model of W. Lamers was optimized for better performance. The performance is
+validated with the dynamic simulation model. This model is also used to gain more knowledge about
+the vehicle dynamic behavior for different changes to the suspension.
+
+
+2010
+M. Hopmans performed extensive research into the properties of the tires [6]. During his study a Force
+and Moment test program using the TNO tire Test Trailer was conducted. Research on the influence
+
+
+TU/e Mechanical Engineering
+
+
+5
+
+
+Multi-link suspension URE
+
+
+Chapter 2. Background information
+
+
+of tire inflation pressure and camber on the tire behavior where part of this test program. The Force
+and Moment measurements were conducted for three racing slick tires. Decreasing the tire inflation
+pressure results in an expected increase in cornering stiffness at low vertical tire forces and an increase
+in friction level. The cornering stiffness calculated from the tire test data was checked by performing
+Flatplank measurements. Using the Flatplank tire Tester located at the TU/e, the relation between the
+tire inflation pressure and the non-rolling tire stiffness is analyzed.
+
+
+The tire data has been used to determine a Magic Formula version 6.1 tire parameter set using a
+fit routine in matlab (MF-Toolbox). Also a simmechanics vehicle simulation model was used in order
+to evaluate the vehicle behavior of the URE race car for the new tire data. An extensive validation
+process has been conducted where most of the driving maneuvers are covered. The simulation results are
+compared with the measured data and simulation model is a curate for almost every driving condition.
+All the vehicle dynamic related parts, such as the suspension kinematics and tire characteristics, have
+been modeled in great detail for the simulation model.
+
+
+The internship of C. Ozturk covers the design and development of the rear suspension for the URE06 [7].
+The kinematic characteristics of the URE05 rear suspension have been investigated and using the results
+of this kinematic analysis a new rear suspension is designed. The challenge is found in satisfying the
+different requirements for the suspension design. The main goal of the design process was to optimize
+the camber gain for the outer wheel during cornering. By this the structural stiffness is kept high and
+roll center low. After many iterations a optimized double-wishbone suspension layout is acquired, with
+improved camber change over body roll and steering motion.
+
+
+S. van Rijk had a closer look to the damper settings of the URE05e during his internship [8]. The
+suspension system of the URE05e consists of a multi-link suspension that is connected to a damper using
+a pull-rod system. The damper is originally designed for formula 3 Euroseries cars, which is designed to
+use for high downforce aplications. The damping ratio at low damper velocities is therefore far above
+the intended region for the URE vehicle. Which resultied in a overdamped sytem whitout proper control
+of the body movement. This hard damping is not beneficial for roadholding performance Be this, the
+vehicle model of M. Hopmans [6] is used to simulate the driving behavior for specific maneuvers and a
+new damping curve is determined. The simulation results are used to specify the point of transition and
+the best damping constants for low- and high speed damping.
+
+
+2012
+R. van Hoek designed a completely new geometry for the suspension of the URE08 [9]. The emphasis of
+this new design lies on the 4WD concept for the future URE vehicle. The four wheel drive brings some
+complications with regard to driver feel. This problem originates from the combination of regenerative
+and mechanical braking and torque vectoring. By selecting a suitable combination between steering
+axis orientation and anti features, the driver feedback is optimized. Also camber gain was optimized by
+taking into account tire deformation and camber compliance during cornering. The maximum allowed
+roll angle was changed, which results in a smaller roll rate. This improves mechanical grip and reduces
+suspension travel.
+
+
+The damper use was further improved by increasing the travel on the damper. This decreases the
+influence of friction within the damper for small movements. This required a change in the rocker mech-
+anism and also different damper settings, because of increased damper travel and speed. A matlab
+script was developed which automatically generates coordinates for the suspension hard-points, based
+on the design and kinematic requirements.
+
+
+2017
+The bachelor end project of T. Verburg describes the validation process of the suspension model of the
+URE12 for longitudinal acceleration conditions [10]. The priority lies on the validation of the installation
+ratio, spring and damper travel, anti-effects and dynamic suspension behavior. Static measurements are
+conducted by prescribing a vertical motion on the rear and front axles. Dynamic measurements are done
+by driving various maneuvers and using different drive torque set points. The simulations are done using
+a matlab simmechanics multi-body model. However, only a small part of the suspension is validated
+and the results had larger deviations than expected. An additional research and improved measurement
+method is needed for further validation of the multi-body model.
+
+
+TU/e Mechanical Engineering
+
+
+6
+
+
+Multi-link suspension URE
+
+
+Chapter 2. Background information
+
+
+2.2
+
+
+Tire behavior and characteristics
+
+
+The tires of a vehicle are the only component with a connection to the ground surface. Besides the
+aerodynamics, the tires are to a large extent, responsible for the forces acting on the vehicle. The forces
+and moments generated in contact patch of the tire are a result of tire properties, orientation, vertical
+load, velocity, pressure and road surface. The combination of suspension kinematics and tires character-
+istics will determine to a large extent the vehicle behavior. This behavior is for a large extend expressed
+in terms of stability, comfort, driver feedback and most important the lateral and longitudinal vehicle
+performance. Already numerous studies have been performed in the research on tire characteristics,
+sources [11, 12] are used to in the remainder of this section.
+
+
+To describe the tire characteristics it is customary to use measured tire data and an advanced tire
+model. A widely used semi-empirical tire model for use in vehicle dynamics studies is the Magic Formula
+[12]. The Magic Formula tire model is used to calculate steady-state tire force and moment character-
+istics of a tire based on a set of input parameters: vertical force on the tire Fz, inclination angle γ,
+slip angle α and longitudinal slip κ. Applying a combination of these inputs will result in forces and
+moments: longitudinal force Fx, lateral force Fx, vertical reaction force Fz, overturning moment Mx,
+rolling resistance moment My and self aligning moment Mz. To analyze the steering feedback for the
+new suspension design, the self aligning moment and pneumatic trail are relevant.
+
+
+Self aligning moment and pneumatic trail
+
+The lateral forces Fy at the tire does not act at the center of the contact patch, but at a distance behind,
+see Figure 2.1. This distance is called the pneumatic trail tp, it is the distance where the resultant lateral
+force is applied behind the geometric center of the contact patch. The pneumatic trail is caused by the
+progressive build-up of lateral force along the contact patch, such that lateral forces are greater towards
+the rear of the contact patch and this creates a moment on the tire called the self-aligning moment Mz,
+see Figure 2.1. The self aligning moment Mz is the moment that the tire generates as it rolls along its
+direction of motion. The self aligning moment Mz is depended on the side slip and inclination angle.
+The For small values of side slip and inclination the self aligning moment can be described by
+
+
+Mz = − CMαα + CMγγ. (2.1)
+
+where CMα is the self aligning stiffness and CMγ is the camber torque stiffness of the tire. Using the
+self-aligning moment Mz and the lateral force Fy, the pneumatic trail tp can be calculated by
+
+tp = − MFyz .
+
+
+(2.2)
+
+
+V 
+
+
+x
+
+
+α
+
+
+δ  
+
+
+Contact
+patch
+
+
+F
+x
+
+
+Vcy 
+
+
+y
+
+
+Mz 
+
+
+tp
+
+
+Fy
+
+
+Figure 2.1: Self aligning moment Mz and pneumatic trail tp (top view tire)
+
+
+TU/e Mechanical Engineering
+
+
+7
+
+
+Multi-link suspension URE
+
+
+Chapter 2. Background information
+
+
+URE tire characteristics
+
+The available tire data of the current URE tire is fitted by using the Magic Formula [12]. In figure 2.2
+the longitudinal and lateral force for a kappa κ and alpha α sweep of the current 205/50 R10 Apollo
+tire are shown. These figures are generated using the data of the Magic Formula tire model [12]. The
+plotted data is normalized because of confidentially.
+
+
+(a) Longitudinal force
+
+
+(b) Lateral force
+
+
+Figure 2.2: Kappa κ and alpha α sweep, Ptire= 0.8 [bar], γ= 0 [deg]
+
+
+In figure 2.3a and 2.3b the self-aligning moment and pneumatic trail are plotted as function of slip angle.
+Pneumatic trail is at the maximum when the slip angle is zero and decreases as the slip angle increases,
+as can be seen in figure 2.3b.
+
+
+(a) Self aligning moment
+
+
+(b) Pneumatic trail
+
+
+Figure 2.3: Alpha α sweep, Ptire= 0.8 [bar], γ= 0 [deg]
+
+
+The pneumatic trail and self-aligning moment are important parameters for analyzing the compliance
+and steering torque for different load cases, which will be further discussed in the remainder of this thesis.
+
+
+2.3
+
+
+Summary
+
+
+In the literature study the history of the suspension layout of the URE car is investigated. The earlier
+performed research with respect to the suspension design of the URE racing car is reviewed. A summary
+of all performed studies is given, creating an clear overview of the research done so far. Furthermore,
+a general overview of the important tire data is given. This background information gives a good basis
+to start with the design of a multi-link suspension. Also the gained experience of the already performed
+research is used to further develop the suspension for the URE vehicle.
+
+
+TU/e Mechanical Engineering
+
+
+8
+
+
+3. Literature review suspension
+The ride and handling characteristics of the vehicle are to a large extend determined by the suspension.
+For a well designed suspension various aspects must be taken into account. In this chapter the suspension
+function, characteristics and different layout will be discussed. The advantages and disadvantages of
+a multi-link are examined in detail. Substantially research is available on the design of a multi-link
+suspension. However, many of these studies focus on multi-link suspension design for passenger vehicles.
+However, the focus of this thesis is a design for racing applications.
+
+
+3.1
+
+
+General function suspension
+
+
+The main function of the suspension is connecting the tire and the chassis, using one or more links,
+resulting in one degree of freedom. This degree of freedom is a vertical directed motion of the tire
+relative to the chassis. The forces, acting at the tire contact patch, will be applied to the chassis trough
+the suspension links. Depending on the suspension geometry a specific tire contact patch path can be
+realized during wheel travel or steering motion. The maximum achievable performance is dependent on
+a well considered combination between suspension design and tires. Following characteristics should be
+achieved using a suspension for race car application:
+
+• Maintain a large contact surface between tire and road surface for all driving conditions.
+
+
+• Ensure an optimal wheel load distribution.
+
+• Maintaining proper driving stability and feedback.
+
+• Simple and fine adjustment of wheel alignment and kinematics, like camber, caster and toe, by use
+
+of minimal tools and effort.
+
+
+• System reliability and rapid exchange possibility of wear parts such as: joints, bearings and tires.
+
+• For vehicles with extensive use of aerodynamics the suspension should have no or minimal influence
+on the airflow through the vehicle and maintain the desired alignment with the road surface, so
+minimal pitch, roll and heave are desired.
+
+• Light weight as possible.
+
+
+3.2
+
+
+Suspension characteristics
+
+
+The suspension characteristics are described by ISO 8855: Road vehicles, Vehicle dynamics and road-
+holding ability vocabulary [1]. The position and alignment of the tire relative to the chassis or road
+surface are prescribed by the suspension geometry and kinematics. These kinematics have influence on
+the driving performance and driver feedback of a vehicle. The suspension characteristics can be divided
+into the tire alignment features and the parameters that describe the position and orientation of the
+steering axis. These values will vary with the vertical and steer motion of the suspension.
+
+
+3.2.1 Tire alignment
+
+The tire alignment characteristics describe the orientation of the tire with respect to the road. Toe and
+inclination angle are the two tire alignment characteristics.
+
+
+Toe
+
+Toe defines the alignment of the tire with the longitudinal axis of the vehicle. Toe is a result of a
+combination of static geometry, suspension setup, kinematic and compliance effects. For the left tire
+a positive steering angle is described as toe-out and a negative angle as toe-in. For the right tire a
+negative steering angle is described as toe-out and a positive angle as toe-in, see Figure 3.1. Toe settings
+will influence three crucial performance parameters: tire wear, straight-line stability and corner entry
+handling characteristics [11]. Having a to large toe-in angle will cause the tire to scrub on the outboard
+edges and increasing tire wear.
+
+
+TU/e Mechanical Engineering
+
+
+9
+
+
+Multi-link suspension URE
+
+
+Chapter 3. Literature review suspension
+
+
+Excessive toe-out will cause the inboard edges to wear out and shorten the tire-life. However, the
+scrubbing effect can be used to increase the temperature and clean the tires of asphalt. Front wheel
+drive race cars are mostly set up with a small amount of toe-out, as this induces oversteer to counteract
+the understeer tendency of a front wheel drive car [11]. In case of a four-wheel independent suspension,
+also the toe must be set at the rear of the car. Toe settings at the rear have essentially the same effect
+on wear, stability and turn-in characteristics as they effect on the front. Setting toe-out at the rear of
+rear wheel drive race car will cause increased oversteer, specifically when driving torque at the rear tire
+is applied. The amount of toe-in or toe-out settings are highly dependent on the suspension compliance
+and the desired handling characteristics of the vehicle. The change in toe angle over vertical or steer
+motion is described by the toe gain. Toe gain is highly reliant on the steering axis orientation.
+
+-
+
+Front
+
+
++
+
+
+Front
+
+
+x
+y
+
+
+(a) Toe in (+)
+
+
+(b) Toe out (-)
+
+
+Figure 3.1: Toe angle front suspension [13]
+
+
+Inclination angle
+
+The inclination or camber angle γ is the angle between the vertical axis of the tire and the vertical axis
+normal to the road, see Figure 3.2. Positive camber is when the top of the tire is pointing away from
+the car. When cornering, having negative camber on the outer tire and positive camber on the inner
+tire will improve grip [12]. For straight-line acceleration or braking, the highest traction is achieved
+when the camber angle is equal to zero [11]. However, the camber influences on longitudinal forces
+are generally much smaller than on lateral forces [12]. A cambered tire will also generate lateral forces
+during straight-line acceleration [11, 12]. During cornering a negative camber can also compensate for
+the deformation of the tire due to lateral forces and the tire contact patch area will increase. However,
+like toe settings, if the static camber is to large, tire wear will increase. Also for a large camber angle
+it is possible that the tire will primarily roll on its inner or outer edge during straight-line motion. The
+change in inclination angle over vertical or steer motion is described by the camber gain. Camber gain
+is like the toe gain, highly reliant on the orientation of the steering axis and the unequal length of the
+upper and lower suspension arms.
+
+
+d 
+
+
+d 
+
+
+rc
+
+
+z
+y
+
+
+z
+WC x
+
+
+nr
+
+
+WC 
+
+γ
+
+
+ττ 
+
+
+σ
+
+
+rs
+
+
+n
+
+
+D 
+
+
+CP 
+
+
+CP D 
+
+
+Figure 3.2: Definition of suspension parameters [14]
+
+
+3.2.2 Steering axis
+
+The location and orientation of the steering axis is mainly described by four characteristics: king pin
+inclination angle, scrub radius, caster angle and mechanical trail.
+
+
+TU/e Mechanical Engineering
+
+
+10
+
+
+Multi-link suspension URE
+
+
+Chapter 3. Literature review suspension
+
+
+King pin inclination
+
+The king pin inclination KPI σ is the angle between king pin or steering axis d and the vertical z-axis
+normal to the road, see Figure 3.2. The king pin or steering axis is the line around which the tire and
+wheel hub will rotate. It is the line that runs through the center of the upper ball joint to the center of
+the lower ball joint, in case of a double wishbone suspension. Combined with the caster angle τ , the king
+pin angle influences the variations of the tire orientation when the tire is steered. The king pin angle
+should be positive to have camber variation over wheel travel and proper steering feedback. However, to
+large king pin angle could result in increased camber gain when steering.
+
+
+Scrub radius
+
+Scrub radius rs is defined as the distance between the intersection of the steering axis d to the center
+of the contact patch CP at road level, viewed in the y-z-plane, see Figure 3.2. The scrub radius is the
+lever arm of longitudinal forces applied at the contact patch, related to braking or traction forces when
+in-wheel motors are used. The scrub radius is positive as illustrated in Figure 3.2. A positive scrub radius
+will induce a self-centering action during steering, mainly sensitive at low speed. At high speed the self-
+centering action is usually minimal compared to other effects such as the caster angle effect. On the front
+suspension a positive scrub radius will improve stability, causing toe-out for braking and toe-in during
+accelerating, as result of suspension compliance. Having a small amount of scrub radius will furthermore
+increase the steering feedback due to longitudinal forces. In combination with torque vectoring the scrub
+radius should be minimized to reduce the induced torque on the steering wheel. However, when the
+scrub radius is zero it is conceivable that the tire will start oscillating at a specific velocity for straight
+line driving. At this point the scrub radius is fluctuating between positive and negative, resulting in a
+negative or positive moment around the steering axis, as result of the longitudinal tire forces.
+
+
+Caster
+
+Caster τ is defined as the angle between the steering axis and the vertical axis d in the x-z-plane, see
+Figure 3.2. In combination with the king pin angle, a positive caster angle will induce a self-centering
+moment of both tires and result in steering feedback during straight line driving, making the vehicle
+easier to drive with a better steering response and straight line stability. A positive caster will also affect
+the change in inclination angle when steering. A combination of positive king pin and positive caster
+angle will lead to a negative camber gain on the outer wheel and a positive camber gain on the inside
+wheel, when a steering motion is applied. The caster angle is often used in combination with the king
+pin angle to optimize camber gain during a steering and bump motion.
+
+
+Mechanical trail
+
+The mechanical trail n is the distance between the intersection of the steering axis to the center of
+the contact patch CP at road level, viewed in the x-z-plane, see Figure 3.2. The mechanical trail is
+defined positive as illustrated in Figure 3.2. For positive mechanical trail the tire is pulled by the vehicle
+comparable to a wheel of a shopping trolley. This causes a self-aligning effect for straight line driving
+and increase straight-line stability. A negative mechanical trail will increase the tendency of the tire to
+show shimmy effect. Shimmy is described as an oscillating motion of the tire. The mechanical trail in
+combination with the pneumatic trail, will transfer the lateral forces applied at the contact patch to a
+steering moment felt by the driver. The mechanical trail is mostly used to fine tune the steering torque
+during cornering.
+
+
+Wheel load lever arm
+
+The wheel load lever arm p is defined as the arm which transfers a vertical tire load to a torque around
+the steering axis. The arm is influenced by the KPI σ, the caster τ, mechanical trail n and scrub radius
+rs [14]. The wheel load lever arm result in self-centering action of the steering during straight line driving
+or cornering. The gradient of the wheel load lever arm describes the restoring forces due to the weight of
+the vehicle. This can be related to the moment which is needed to steer a vehicle during stand-still. For
+a suspension with the fixed kingpin axis to the upright, the wheel load lever arm p can be calculated by:
+
+
+p = rs tan(τ ) + n tan(σ)
+
+
+(3.1)
+
+
+TU/e Mechanical Engineering
+
+
+11
+
+
+Multi-link suspension URE
+
+
+Chapter 3. Literature review suspension
+
+
+3.3
+
+
+Suspension types
+
+
+The most used suspension layout for racing aplications, and also current suspension layout of the URE13,
+is a double wishbone suspension [3, 14]. A few high performance vehicles are equipped with a multi-link
+layout, for example the lately introduced AMG project one [15]. In this section the double wishbone and
+multi-link suspension layout are discussed and a comparison is conducted.
+
+
+3.3.1 Double Wishbone
+
+A double wishbone suspension is an independent suspension layout using two A-shaped arms to locate
+the upright, see Figure 3.3. Mostly these arms are parallel, and are called the upper and lower arm.
+Each wishbone or A-arm has two spherical mounting points to the chassis and one spherical joint with
+the upright. The upper and lower spherical joint on the upright define the steering axis d, see Figure
+3.4. Often the lower A-arm is used as support for the shock absorber.
+
+
+Figure 3.3: Double wishbone front suspension
+layout [16]
+
+
+Figure 3.4: Double wishbone suspension
+schematic representation [14]
+
+
+Generally, the upper arm is shorter to induce negative camber as the suspension is compressed. This type
+of double wishbone suspension, with unequal arm length, is also known as the short-long arm (SLA),
+type suspension. As result, body roll during cornering result in a positive camber gain on the inside
+wheel, whereas the outer wheel gains negative camber. In the case of the front axle, the upright is also
+connected to the steering rack by the steering link. Which has spherical joints at both ends. The steering
+link is intended to control or adjust the rotation around the steering axes. For this the connection point
+on the steering rack moves in lateral direction to the chassis. This lateral motion is transposed to a
+steering motion of the tire by the suspension mechanism and steering link. The rear suspensions contain
+a similar link, called toe or tie link, to control the static toe angle.
+
+
+3.3.2 Multi-link
+
+The multi-link suspension is similar in construction to the double wishbone. However, the upper and lower
+A-arms are now opened up into four separate links, result in a 5-link connection between the upright and
+chassis, see Figure 3.5. The multi-link suspension layout was first introduced on a production vehicle in
+1982 on the Mercedes-Benz 190E W201 serie. The main reason for introducing the multi-link suspension
+was to give compact models exactly the same suspension characteristics as larger Mercedes-Benz saloons.
+Furthermore, Mercedes-Benz want use suspension compliance in an effective way, to improve stability and
+ride comfort. This is achieved by proper positioning of the independent suspension links and effectively
+usage of the bushing compliance.
+
+
+TU/e Mechanical Engineering
+
+
+12
+
+
+Multi-link suspension URE
+
+
+Chapter 3. Literature review suspension
+
+
+Figure 3.6: Multi-link suspension
+schematic representation [14]
+
+
+Figure 3.5: Multi-link rear suspension
+layout [17]
+
+
+Derived from the double wishbone, the multi-link suspension uses three or more lateral links and one or
+more longitudinal links, which do not have to be of equal length and can be angled in different direction.
+The configuration is characterized by spherical joint connection at the end of each link. By this, the
+suspension links are only exposed to tension and compression forces. The steering axis d for a multi-
+link suspension is virtual and is defined as the imaginary axis where the extend of the four individual
+suspension links intersect with one virtual vector in space d, see Figure 3.6. Likewise for the double
+wishbone, the multi-link also consist of a steering or toe link which connects the upright to the steering
+rack respectively chassis.
+
+
+The multi-link suspensions can be divided into a 4-link or 5-link group. For a 5-link suspension lay-
+out all links are rods with spherical-joints at each end. In case of a 4-link suspension layout, the upper
+or lower suspension links are actually an A-arm. Thus the 4-link suspension is a combination between
+the double wishbone and 5-link suspension layout.
+
+
+3.4
+
+
+Multi-link characteristics
+
+
+A multi-link will have some benefits over other suspension layouts. In this section a literature review on
+the advantages and disadvantages is presented.
+
+
+3.4.1 Advantages
+
+
+kinematic freedom
+
+The first advantage is the increased design freedom, resulting in more possibilities for optimization of the
+suspension kinematics. Because of the additional kinematic freedom, the multi-link layout is more flexible
+and the extra hard-points could be comprehensive adjusted to fine-tune the suspension geometry. The
+multi-link layout offers much more options for adjusting the suspension kinematics compared to double
+wishbones, whereas the kinematics are to a large extend restricted by the upright geometry and in-wheel
+packaging. Also the steering axis is imaginary and therefore it is feasible to locate this axis anywhere
+with relation to the tire. The steering axis is usually determined by upper and lower spherical joint
+postion on the upright, in case of a double wishbone suspension. For a multi-link type suspension, a
+imaginary steering axis exists [18]. This imaginary steering axis is determined by the two virtual rotation
+points, located on the intersections of the extension lines of upper respectively lower links, see Figure
+3.7 and 3.8.
+
+
+TU/e Mechanical Engineering
+
+
+13
+
+
+Multi-link suspension URE
+
+
+Chapter 4. Suspension Design Tool
+
+
+By reduction of the distance between the roll axis and the center of gravity, the less the chassis will roll
+in a corner. The roll center height can be calculated using the following equation:
+
+  
+
+hRC = 2t VVCCPP,y,z
+
+
+(4.16)
+
+
+with t for the track-width, VCP,y and VCP,z for the velocity of the tire contact patch in y and z-direction.
+It should be noted that the track-width for front and rear can vary from each other.
+
+
+Tire contact path
+
+patch right 
+(Camber change) 
+
+
+Tire contact patch
+
+path left 
+(Camber change) 
+
+
+CG
+
+
+z
+y
+
+
+hCG
+
+
+ICR
+
+
+ICL
+
+
+VCP VCP,z 
+
+
+hrc
+
+
+φ ar
+
+
+VCP,y 
+
+
+t
+
+
+Figure 4.9: Roll-center height and front view support angles.
+
+
+Support angles
+
+The second characteristics are the support angles. The front view support angle controls the roll motion
+of the vehicle during cornering and is closely related to the roll center height. The support angle is
+calculated using the front view instant center IC, see Figure 4.9. The front view support angle can be
+calculated using the following equation:
+
+
+tan(φar ) = dydzcpcp = dydzcpcp/dt/dt = y ̇z ̇cpcp = VVCCPP,y,z
+
+
+(4.17)
+
+
+The side view support angle are determined by the side view instant centers ICf and ICf , see figure
+4.10. These control the pitch motion of the chassis when accelerating or braking. The instant center IC
+is also known as the instantaneous center of zero velocity. For a specific motion, the upright appears to
+rotate around this point. The front side view support angle is calculated by:
+
+
+tan(θgf ) = dxdzcpcp = dxdzcpcp/dt/dt = x ̇z ̇cpcp = VVCCPP,xf,zf
+
+
+(4.18)
+
+
+And the rear side view support angle by:
+
+
+tan(θgr ) = VVCCPP,xr,zr
+
+
+(4.19)
+
+
+Anti-features
+
+The third characteristic are the anti-features. When a vehicle brakes or accelerates, load transfer will
+take place. Load transfer is described as the change in the vertical load of the tires. As result of this
+load transfer, the suspensions will be actuated. During braking the front suspension will be compressed
+whereas the rear will extend. By this the pitch angle of the vehicle will change. The chassis pitches
+forward during during braking and pitches backward during acceleration. The force acting at the tire
+contact patch, during acceleration or braking, are transmitted to the suspension links and push/pull rod.
+The part which is transmitted trough the push/pull rod is called the elastic part.
+
+
+TU/e Mechanical Engineering
+
+
+27
+
+
+Multi-link suspension URE
+
+
+Chapter 4. Suspension Design Tool
+
+
+The remaining forces are transmitted trough the upper and lower suspension links. Because the springs
+and dampers are not actuated this is called the direct part. The amount of forces which are transmitted
+to the suspension links are described by the anti-features [11, 14]. The values for the anti-features are
+expressed in terms of percentages. A value of 100% means that the longitudinal tire forces are totally
+transmitted by the suspension links, and not through the spring and damper system. The description of
+the anti-feature also holds for lateral acceleration of the vehicle.
+
+
+Wheel contact
+path patch rear 
+(Caster change) 
+
+
+Wheel contact
+patch path front 
+(Caster change) 
+
+
+CG
+
+
+z
+x
+
+
+hCG
+
+
+ICR
+
+
+VCP,f 
+
+
+VCP,zr 
+
+
+VCP,r 
+
+
+VCP,zf 
+
+
+ICF
+
+
+VCP,xf 
+
+
+θgf
+
+
+θgr
+
+
+VCP,xr 
+
+
+lwheelbase
+
+
+Figure 4.10: Side view support angles.
+
+
+Using the support angles the anti-features such as anti-roll, anti-dive, anti-rise, anti-squat, anti-lift are
+determined. The front view support angle φar is used to calculate the anti-roll percentage, which relates
+the amount of lateral force at the tire contact point that is transmitted to the chassis to generate a roll
+moment. Anti-roll describes the percentage a body will roll during cornering. 100% anti-roll means no
+roll during cornering. Anti-roll is calculated by
+
+
+anti − roll = tan(φar) · 100%.
+hCG/t
+
+with hCG as the vertical distance between the center of gravity of the vehicle and the road surface.
+
+
+(4.20)
+
+
+Anti-dive is defined as the amount of longitudinal force directed trough the suspension links of the
+front suspension during braking, and describes the amount that the front suspension will be compressed.
+The anti-dive percentage at the front is calculated by:
+
+anti − dive = tan(θgf ) ∗ 100%
+hCG/pblwheelbase
+
+where lwheelbase is described as the wheelbase of the vehicle and pb the brake force distribution between
+the front and rear axle.
+
+
+(4.21)
+
+
+Anti-rise is defined as the amount of longitudinal force that is transmitted through the links of the
+rear suspension during braking, and describes the amount that the rear suspension will be extended.
+The anti-rise on the rear is calculated according by:
+
+anti − rise = tan(θgr) · 100%
+hCG/(1 − pb)lwheelbase
+
+A four wheel driven vehicle, like the current URE vehicle, also has an amount of anti-lift at the front and
+anti-squat at the rear during accelerating. Anti-lift is defined as the amount of longitudinal force that is
+transmitted through the links of the front suspension during acceleration. Also it describes the amount
+the front suspension will extend during acceleration. The anti-lift percentage at the front is calculated
+by:
+
+
+(4.22)
+
+
+anti − lif t = tan(θgf ) · 100%
+hCG/pdlwheelbase
+
+
+(4.23)
+
+
+TU/e Mechanical Engineering
+
+
+28
+
+
+Multi-link suspension URE
+
+
+Chapter 4. Suspension Design Tool
+
+
+Where pd the driving torque distribution between the front and rear axle. Anti-squat is defined as
+the amount of longitudinal force that is transmitted through the links of the rear suspension during
+acceleration. Also it describes the amount the rear suspension will compress during acceleration. The
+anti-squat percentage at the rear is calculated by:
+
+
+anti − squat = tan(θgr) · 100%
+hCG/(1 − pd)lwheelbase
+
+
+(4.24)
+
+
+Camber and toe increase
+
+The camber and toe change rates over wheel travel are determined by using the wheel rotation matrix
+R of (4.3). For the rear suspension only the camber and toe change with vertical motion are crucial.
+Whereas, at the front also the camber gain over steering angle is taking into consideration.
+
+
+Tire contact path trajectory
+
+The tire contact path trajectory in x, y and z-direction during vertical suspension travel or steering, are
+measured in the kinematic suspension model by using a body sensor. The body sensor is connected the
+point where the tire makes contact with the wheel pad surface.
+
+
+4.2
+
+
+Collision check
+
+
+During the complete motion range of the suspension, the suspension rods should remain clear from
+collisions. Currently the collision check is done by a visual inspection using the CAD assembly in
+Siemens NX. However, this is a very time consuming task. Using Siemens NX, every possible position
+of the suspension needs to be checked by hand. During the kinematic analysis, discussed in Section 4.1,
+already every possible position of the suspension is simulated. A collision check is implemented in the
+simulation model and runs together with the kinematic analysis. The most critical parts during collision
+are the outer case of the motor and the inner rim radius. In figure 4.11 and 4.12 these occurrences of a
+collision are shown. The exact implementation method will be explained in more detail in the remainder
+of this section.
+
+
+Figure 4.11: Collision with rim (Indicated with
+yellow circle).
+
+
+Figure 4.12: Collision with motor (Indicated with
+yellow circle).
+
+
+Collision with motor housing
+
+The possibility of having collision with the motor housing is determined by calculating the distance
+between the middle point of the back-end of the motor V0 and the closest point on the suspension rod I.
+
+
+TU/e Mechanical Engineering
+
+
+29
+
+
+Multi-link suspension URE
+
+
+Chapter 4. Suspension Design Tool
+
+
+The collision point is the position where the vector, between start and end point of the suspension rods,
+crosses the reference plane parallel with the back of the motor housing. This distance is determined by
+using different vectors and the position of the suspension hard-points, see Figure 4.13.
+
+
+Tire
+
+
+Wc
+
+
+P1
+
+
+D
+
+
+Motor
+housing
+
+
+lmr
+
+
+n
+
+V0
+
+w
+
+
+u
+
+
+plane
+backend
+motor
+
+
+I
+
+sI σ
+
+P0
+
+
+N
+
+
+θ
+
+
+dmotor
+
+
+Chassis
+
+
+Figure 4.13: Vector notation collision motor.
+
+
+The vector normal to intersection plane, pointing at wheel center, with V0 as base is described by:
+
+
+n = Wc − V0 (4.25)
+
+where, WC is the center position of the tire. V0 is the center point on the back-end of the motor housing.
+The vector u is described as the vector of a suspension link, pointing from ball-joint to ball-joint and is
+noted by:
+
+
+u = P1 − P0 (4.26)
+
+where, P0 is related to the hard-point on the chassis and P1 to the hard-point on the upright. The vector
+pointing from the chassis hard-point the back-end of the motor is described by:
+
+
+w = V0 − P0
+
+
+(4.27)
+
+
+Both vectors w and u are projected to the normal vector n. Vector w is projected on the normal vector
+n, resulting in vector N, calculated by:
+
+
+N = w · n =| w | cos(θ)
+
+
+(4.28)
+
+
+Also vector u is projected on the normal vector, resulting in vector D, calculated by:
+
+
+D = u · n =| w | cos(σ)
+
+
+(4.29)
+
+
+Using vector u and the fraction between vector N and D, the vector sI pointing from P0 to point I is
+determined. Point I is the position where the vector u intersects with the reference plane, parallel with
+the back of the motor housing. Vector sI is calculated according to:
+
+
+N
+sI = u
+
+D
+
+The position of the intersection point I of the suspension rod with the crossing plane is described by:
+
+
+(4.30)
+
+
+I = P0 + sI
+
+
+(4.31)
+
+
+Finally, the distance from motor housing to suspension rods is determined by:
+
+
+lmr =| V0 − I |
+
+
+(4.32)
+
+
+TU/e Mechanical Engineering
+
+
+30
+
+
+Multi-link suspension URE
+
+
+Chapter 4. Suspension Design Tool
+
+
+This distance should not be smaller then the the sum of the motor housing diameter dmotor and the
+suspension rods thickness drod divided by two. No collision between the back-end of the motor housing
+and the suspension rods occurs if the following condition is satisfied:
+
+lmr ≥ dmotor2+ drod
+
+
+(4.33)
+
+
+Collision with rim
+
+For determination of the possibility of having collision with inner side of the rim, the same method as
+described above is used. But now by calculating the distance between the wheel center, at the inner side
+of the rim V0, and the virtual collision point at the suspension rods I. The collision point is the position
+where the vector, between start and end point of the suspension rods, crosses the reference plane parallel
+with the inner side of the rim.
+
+
+dinnerrim
+
+
+Tire
+
+
+n
+
+Wc
+
+
+P1
+
+
+D
+
+V0
+
+
+I
+
+u
+
+
+plane 
+inside 
+rim
+
+
+lrr
+w
+
+
+sI 
+
+
+N
+
+
+σ
+
+
+θ
+
+
+P0
+
+
+Chassis
+
+
+Figure 4.14: Vector notation collision rim.
+
+
+The distance from the inner side center of the rim to suspension rods is calculated by:
+
+
+lrr =| V0 − I |
+
+
+(4.34)
+
+
+This distance should not be larger then the the sum of the inner rim diameter drim and the suspension
+rods thickness drod divided by two. No collision with the inner side of the rim and the suspension rods
+occurs if the following condition is met:
+
+
+lrr ≤ dinnerrim2 + drod
+
+
+(4.35)
+
+
+4.3
+
+
+Mechanical free-play and compliance
+
+
+From the literature study of section 3.4, the conclusion is drawn that a the multi-link suspension layout
+can use compliance in an advantages way. Also in the first multi-link suspension of URE there where some
+problems with high suspension rod forces due to suspension play. Using this knowledge, the suspension
+simulation model is extend by adding compliance. The compliance is introduced by mechanical free-play
+of the ball-joints and an axial stiffness of the suspension rods. In Figure 4.15 a simplified multi-link
+suspension is loaded with a lateral force. This force is applied at the tire contact patch with a offset in
+y-direction due to the pneumatic trail tp. The applied force will be transmitted via the tire and upright
+to the suspension rods. The suspension rods may be loaded with a tension or compression force. As a
+result of these forces, mechanical free-play and compliance, the length of the suspension rods will change
+and suspension kinematics like toe and camber will be affected.
+
+
+TU/e Mechanical Engineering
+
+
+31
+
+=================================================================
+SOURCE: Kadar_2014_Ch5_3_6_Multilink_Variants | PDF PAGES: [172 173 174 175 176 177 178 179 180]
+=================================================================
+
+--- [PDF p.172] ---
+Futóművek korszerű jellemző  
+
+típusai, azok analízise 
+
+
+ 
+
+
+ 
+
+
+5.30. ábra - Suzuki Ignis mellső felfüggesztés 
+
+
+ 
+
+
+150  
+Created by XMLmind XSL-FO Converter. 
+
+
+Futóművek korszerű jellemző  
+
+típusai, azok analízise 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+151  
+Created by XMLmind XSL-FO Converter. 
+
+
+Futóművek korszerű jellemző  
+
+típusai, azok analízise 
+
+
+ 
+
+
+5.31. ábra - Mercedes C240 hátsó futómű 
+
+
+ 
+
+
+3.5. Wiessach típusú futóművek 
+
+
+A Weissach típusú futómű a csatolt hosszlengőkaros futómű továbbfejlesztett válto5za.32ta..  áb(ra - 
+Elsőgenerációs Audi TT Weissach típusú hátsó futómű, 5v.3e3. ábra - Mitsubishi Eclipse (Crysler Laser) 
+Weissach típusú hátsó futómű)v Ae tengelycsonk továbbra is mereven kapcsolódik a hosszirányú lengőkarhoz. 
+Ez a kapcsolat kivitelezhető csavarkötéssel vagy hegesztéssel is. Ez a hoszirányú lengőkar megakadályzzoa a 
+kerék x tengely irányú elmozdulását és megakadályozza a tengelycsonk y tengely körüli elfordulását, vagyis 
+felveszi a fékerő és hajtóerő reakciónyomatékát. A tengelycsonk alsó és felső nyúlványához -eeggyy 
+keresztirányú lengőrúd csatlakozik, amelyebkelső  csuklója a kocsitesthez vagy segédkerethez csatlakozik. A 
+csuklókat kis térfogatú gumiperselyek, szilentblokkok alkotják. Egyes konstrukcióknál az alsó lengőrúdhoz 
+kapcsolódik a hordrugó vagy a rugóstag, ezért erősített kivitelű, általában lemezbőajtol lt salkatrész, de alakjától 
+függetlenül kinematikailag rúdnak számít. Ez a rúd megakadályozza a kerék y tengely irányú elmozdulását. A 
+felső, rövidebb keresztrúd az alsó rúddal együttműködve felveszi az x és a z tengely körüli 
+reakciónyomatékokat. Tehát ennél a típusú futóműnél a kerék a felépítményhez viszonyított mozgásában 
+egyetlen szabadságfokkal rendelkezik. Ugyanakkor a keresztrudak hosszának, bekötési szögének megfelelő 
+variálásával elérhető, hogy a tengelycsonk kis tartományban mellékmozgásként az x tengely körül elfordulhat, 
+ami a kerékdőlés változását eredményezi. Tehát ez a futómű önszabályzásra képes, de nem tudja változtatni az 
+összetartás értéket, viszont kedvező a billenési és bólintási centruma és a nyomtávváltozási karakterisztikája. 
+Ilyen futóművel szerelték fel a Golf IV, Audi TT, BMW 3, Mitsubishi, Chrysler középkategóriás 
+személygépkocsikat. 
+
+
+5.32. ábra - Elsőgenerációs Audi TT Weissach típusú hátsó futómű ve
+
+
+ 
+
+
+152  
+Created by XMLmind XSL-FO Converter. 
+
+
+Futóművek korszerű jellemző  
+
+típusai, azok analízise 
+
+
+ 
+
+
+ 
+
+
+5.33. ábra - Mitsubishi Eclipse (Crysler Laser) Weissach típusú hátsó futóműe v
+
+
+ 
+
+
+153  
+Created by XMLmind XSL-FO Converter. 
+
+
+Futóművek korszerű jellemző  
+
+típusai, azok analízise 
+
+
+ 
+
+
+ 
+
+
+3.6. Multilink futóművek 
+
+
+A multilink futóművek elnevezés arra utal, hogy valamely felfüggesztő elemből több van, mint amennyi a kerék 
+mozgásának megfelelő szabadságfokú szabályzásához szükséges. A tengelycsonk egyik nyúlványhoz elegendő 
+egy gömbcsuklóval csatlakoztatni egy felfüggesztő lengőkart, de ha ott két csuklót találunk, akkor a 
+tengelycsonk elfordulásakor a tényleges forgáspont a két csuklóponton kívüli momentán centrum formájában 
+szerkeszthető meg. Az ilyen futómű jogosan kapta az elnevezést:u pdla csuklós (DGP: dual gelenk princip) 
+futómű. Ha a felfüggesztő rudakból a szükségesnél több található, akkor többrudas (Mehrlenker, Raumlenker) 
+futóműről beszélü nk.
+
+3.6.1. Duplacsuklós futóművek  
+
+
+Az első duplacsuklós futóművek a BMW 5 típusú gépkocsikojnelen tek meg az 1980-as évek elején. A 
+konstrukció a McPherson típusú futómű továbbfejlesztésével, korszerűsítésével alakult ki. A tengelycsonk 
+függőleges megvezetését továbbra is a lengéscsillapító végzi, viszont az alsó csonknyúlványon két gömbcsuklós 
+található, melyekhez egy-egy alumíniumból készült lengőrúd csatlakozik. Első futóműről lévén szó, meg kell 
+határozni az elkormányzási tengelyt. A tengely felső pontját a támcsapágy deformációs középpontja adja, míg 
+az alsó pontja momentán centrum formában határozható meg. A két rúd pozíciójának ismeretében ez a 
+momentán centrum meghatározható. Így az elkormányzási tengely virtuális és momentán tengelyként 
+jelentkezik, aminek kerékdőlése és az útfelülettel adódó döféspontja lényegesen eltér a hagyományos 
+egycsuklós változatoktól. A csapterpesztési szög jóval nagyobb lesz, döféspont a kerék talppontján kívülre 
+kerül, ami negatív elkormányzási sugarat eredményez. Ezek a geometriai változások javítják a jármű 
+iránytartásának menetstabilitását. A momentán centrum pozícióját a lengőrudak helyzete határozza meg, amely 
+függ a kerekek elkormányzási szögétől, a ki-berugózástól és a kerekekre ható hossz- és keresztirányú erőktől. 
+(5.34. ábra - Duplacsuklós futóművek alsó csuklópont vándása orl elkormányzás hatására.) Mindezek együttesen 
+szabályozzák a kormányzási csapgeometriát, tehát az önszabályzás elmozdulás és erő alapú, integrált 
+szabályzás. (5.35. ábra - BMW 5 integrált szabályzású első futóműv) e.
+
+
+ 
+
+
+154  
+Created by XMLmind XSL-FO Converter. 
+
+
+Futóművek korszerű jellemző  
+
+típusai, azok analízise 
+
+
+ 
+
+
+5.34. ábra - Duplacsuklós futóművek alsó csuklópont vándorlása elkormányzás 
+hatására. 
+
+
+ 
+
+
+5.35. ábra - BMW 5 integrált szabályzású első futómű ve.
+
+
+ 
+
+1 - stabilizátor kapcsoló rúd; 2 - hátsó kereszt lengőrúd; -3 s tabilizátor; 4 - kormánygép; 5 - rugós tag; 6 - 
+futómű test; 7 - középső összekötő rúd;- 8 első  kereszt lengőrú d
+
+
+5.36. ábra - BMW 5 duplacsuklós első futómű ve
+
+
+ 
+
+
+155  
+Created by XMLmind XSL-FO Converter. 
+
+
+Futóművek korszerű jellemző  
+
+típusai, azok analízise 
+
+
+ 
+
+
+ 
+
+
+A korszerű intelligens futóművek elmozdulás és erő hatására egyaránt változtatják a jármű stabilitására 
+leginkább kiható paramétereket. Az erőszabályozást elasztóméterek végzik, ezek általában nagytérfogatú 
+
+önbeálló gumiágyazások, de már megjelentek az acélrugóval kombinált elasztóméterek (ld. Ford Focus C-MAX, 
+vagy a VW Golf VII hátsó futóműv e).
+
+
+A Mercedes C240 típusú gépjármű DGP első futóműnekv féelfüggesztése azonos szerkezetű a BMW-kel. (5.37. 
+ábra - Mercedes C240 típusú gépkocsi duplacsuklós McPherson futómű)v eA Mercedes CL gépkocsinál a 
+
+tengelycsonk megvezetése nem a lengéscsillapítóval, hanem háromszög alakú keresztlengőkarral történik5 .(38. 
+
+ábra - Mercedes CL típusú gépkocsi duplacsuklós háromszög lengőkaros futómű). ve
+
+
+5.37. ábra - Mercedes C240 típusú gépkocsi duplacsuklós McPherson futómű ve
+
+
+ 
+
+
+156  
+Created by XMLmind XSL-FO Converter. 
+
+
+Futóművek korszerű jellemző  
+
+típusai, azok analízise 
+
+
+ 
+
+
+ 
+
+5.38. ábra - Mercedes CL típusú gépkocsi duplacsuklós háromszög lengőkaros 
+futómű ve
+
+
+ 
+
+
+157  
+Created by XMLmind XSL-FO Converter. 
+
+
+Futóművek korszerű jellemző  
+
+típusai, azok analízise 
+
+
+ 
+
+
+ 
+
+
+5.39. ábra - Audi DGP futómű 
+
+
+ 
+
+A DGP futóművek csúcstípusát az Audi 4, 6, 8 járművek első futóművei képv5is.3el9ik. áb. (ra - Audi DGP 
+futómű) Ezeknél a tengelycsonk felnyúlik a gumiabroncshoz, és a megvezetésére két alumíniumból készült rúd 
+szolgál. Ezeknél a futóműveknél a csapgeometria mind a négy összetevője (csapterpesztés, csaphátradőlés, 
+elkormányzási sugár, utánfutás) integrált módon önszabályozott. Hasonló szerkezetű a Lancia Thesis 
+duplacsuklós első futómű5v.4e.0 .( ábra - Lancia Thesis DGP futómű) 
+
+
+5.40. ábra - Lancia Thesis DGP futómű 
+
+
+ 
+
+
+158  
+Created by XMLmind XSL-FO Converter. 
+
+=================================================================
+SOURCE: Heo_2009_Kingpin_ScrewAxis_Surface | PDF PAGES: [4 5 6 7 8 9]
+=================================================================
+
+--- [PDF p.4] ---
+Method to compute the kingpin axis using screw axis theory
+
+
+521
+
+
+[D3] 5 w rotation around the z axis
+
+[D ] 52b rotation around the x axis
+4
+
+[D5] 5 a rotation around the y axis
+
+
+The rotation angles a and b are given by
+
+
+sin a~ pffiffiffiffiffiffiffiffiffiffiffiffiffiux ffiffi
+
+u2zu2
+x z
+
+cos a~ pffiffiffiffiffiffiffiffiuz ffiffiffiffiffiffiffi
+
+u2zu2
+x z
+
+sin b~uy
+
+
+ð2Þ
+
+
+By substituting equation (2) into equation (1), the
+rotation matrix becomes
+
+
+Fig. 2
+
+
+Rotation about an arbitrary axis u in space
+
+
+2 3
+
+a11 a12 a13
+
+6 7
+
+1⁄2DR ~46 a21 a22 a23 57
+
+a31 a32 a33
+
+2
+
+u2ðÞ1{cos w zcos w
+x
+
+6
+
+~46 uxuy ðÞ1{cos w zuz sin w
+
+uxuzðÞ1{cos w {uy sin w
+
+
+ð3Þ
+
+
+3
+
+uxuzðÞ1{cos w zuy sin w
+
+7
+
+uy uzðÞ1{cos w {ux sin w 57
+
+u2ðÞ1{cos w zcos w
+z
+
+
+uxuy ðÞ1{cos w {uz sin w
+
+u2ðÞ1{cos w zcos w
+y
+
+uy uzðÞ1{cos w zux sin w
+
+
+2.1 Rotation matrix in space
+
+Rotation about an arbitrary axis u shown in Fig. 2
+can be represented by the matrix operation
+
+
+Note that the rotation matrix does not depend on the
+definition of rotation angle (i.e. the choice between
+the Euler angle and Bryant angle).
+
+
+1⁄2~DR 1⁄2D5 1⁄2D4 1⁄2D3 1⁄2D2 1⁄2D1
+
+2 32
+cos a 0 sin a 10
+
+6 76
+~46 01 05476 0 cos b
+
+{sin a 0 cos a 0 {sin b
+
+2 32
+cos w {sin w 0 10
+
+6 76
+|46 sin w cos w 0 5476 0 cos b
+
+00 10sin b
+
+2 3
+cos a 0 {sin a
+
+6 7
+|46 01 057
+
+sin a 0 cos a
+
+
+3
+0
+
+7
+
+sin b 57
+
+cos b
+
+3
+0
+
+7
+
+{sin b 57
+
+cos b
+
+
+ð1Þ
+
+
+where
+
+
+[D1] 52a rotation around the y axis
+[D2] 5 b rotation around the x axis
+
+
+Fig. 3
+
+
+General displacement of a rigid body in space
+
+
+JAUTO1004 F IMechE 2009
+
+
+Proc. IMechE Vol. 223 Part D: J. Automobile Engineering
+
+
+Downloaded from pid.sagepub.com at PENNSYLVANIA STATE UNIV on August 10, 2014
+
+
+522
+
+
+J-H Heo, U-K Lee, and S-H Lee
+
+
+2.2 General displacement matrix in space
+
+The general spatial displacement shown in Fig. 3 can
+
+be expressed by the serial matrix operation
+
+ 
+
+Dij ~ DjT 1⁄2DR 1⁄2DiT
+
+2 32
+
+10 0xj a11 a12
+
+6 76
+
+66 01 0yj 7766 a21 a22
+
+~6 76
+
+46 00 1zj 5746 a31 a32
+
+00 0 100
+
+2 3
+100 {xi
+
+6 7
+
+66 010 {yi 77
+
+|6 7
+
+46 001 {zi 57
+
+000 1
+
+2 3
+a11 a12 a13 xj{ðÞa11xiza12yiza13zi
+
+6 7
+
+66 a21 a22 a23 yj{ðÞa21xiza22yiza23zi 77
+
+~6 7
+
+46 a31 a32 a33 zj{ðÞa31xiza32yiza33zi 57
+
+00 0 1
+
+
+As shown in Fig. 4, the displacement of the body
+can be expressed by translation and rotation along
+the screw axis.
+
+The screw axis u can be computed from the
+equations [5]
+
+
+w~cos{1 a11za22za33{1
+
+2
+
+
+3
+a13 0
+
+7
+
+a23 0 77
+
+7
+
+a33 0 57
+
+0 1
+
+
+ux~ a232sin{aw23
+
+uy ~ a213sin{aw31
+uz~ a2s21{inwa12
+
+
+ð5bÞ
+
+
+Finite screw axis method based on suspension
+
+parameter data
+
+As can be seen from equations (1) and (4), the
+displacement matrix of an object in space is defined
+by two points and three rotation angles during the
+displacement from position i to j according to
+
+ 
+Dij ~fpi,pj,a,b,c
+
+
+2.3
+
+
+ð4Þ
+
+
+where
+
+
+ð6Þ
+
+
+[DiT] 5 translation from the position i to the origin
+
+[DR] 5 rotation about the axis u, defined in
+equation (3)
+
+[DjT] 5 translation from the origin to position j
+
+
+If those parameters of the front wheel during
+steering motion can be measured, the displacement
+matrix of the front suspension mechanism can be
+computed.
+
+Wheel centre coordinates can be used for pi and
+pj, but the rotation angles a, b, and c cannot be
+directly measured by the SPMD. However, the toe,
+camber and side view angles are three independent
+rotation angles, which can be measured by the
+SPMD. Therefore, in order to form the finite dis-
+placement matrix of the wheel, those three angles
+need to be transformed into the rotation angles a, b,
+and c according to
+
+ 
+fpi,pj,h,v,Q ?gpi,pj,a,b,c
+
+
+Then displacement of all the points p in the rigid
+
+body can be given by
+
+
+pj,all~ Dij pi,all
+
+
+ð5aÞ
+
+
+ð7Þ
+
+
+where
+
+
+h 5 suspension toe angle
+v 5 camber angle
+Q 5 side view angle
+a, b, c 5 2–1–3 rotation angles respectively
+
+In order to define the toe, camber, and side view
+
+angles for the transform, auxiliary points q and s are
+
+introduced; q and s are offset points from the wheel
+
+centre p in the y and x directions respectively.
+
+
+Fig. 4
+
+
+General displacement of a rigid body in space
+by the screw axis u
+
+
+Proc. IMechE Vol. 223 Part D: J. Automobile Engineering
+
+
+JAUTO1004 F IMechE 2009
+
+
+Downloaded from pid.sagepub.com at PENNSYLVANIA STATE UNIV on August 10, 2014
+
+
+Method to compute the kingpin axis using screw axis theory
+
+
+523
+
+
+Figure 5 shows the initial arrangement of p, q, and s
+and the definition of the toe, camber, and side view
+angles using p, q, and s. Then transformation in
+equation (7) can be expressed as the non-linear
+simultaneous equations
+
+
+
+
+tan{1 qjx{pjx {h~0
+qjy {pjy
+
+cos{1ðÞuc,z {v~0
+
+
+
+tan{1 sjz{pjz {Q~0
+sjx{pjx
+
+
+ð8Þ
+
+
+where
+
+
+pj 5 [Dij] pi
+qj 5 [Dij] qi
+sj 5 [Dij] si
+uc 5 unit direction vector from qj to pj
+
+
+By solving equation (8) for a, b, and c, the dis-
+placement matrix in equation (4) can be found, and
+therefore the finite screw axis u(ux, uy, uz) can be cal-
+culated from equation (5b).
+
+If wi is a point on the screw axis u, and a
+translation s along the screw axis is introduced, w
+j
+
+can be expressed as
+
+
+wj~wizs:u
+
+
+ð9Þ
+
+
+Substituting equation (9) into equation (4), the dis-
+placement matrix becomes
+
+
+Fig. 5
+
+
+Definitions of the toe, camber and spin angles
+using points p, q, and s
+
+
+
+
+Dij ~
+
+2 3
+ux2ðÞ1{cosw zcos w ux uy ðÞ1{cosw {uz sin w uxuz ðÞ1{cosw zuy sin w sux zwxi{ a11wxi za12wyiza13wzi
+
+6 7
+
+66 ux uy ðÞ1{cosw zuz sin w uy2ðÞ1{cos w zcos w uy uz ðÞ1{cosw {ux sin w suy zwyi { a21wxiza22wyiza23wzi 77
+
+466 ux uz ðÞ1{cos w {uy sin w uy uz ðÞ1{cos w zux sin w uz2ðÞ1{cos w zcos w suz zwzi {a31wxiza32wyiza33wzi 577
+
+00 0
+
+
+1
+
+
+(10ð10Þ)
+
+
+JAUTO1004 F IMechE 2009
+
+
+Proc. IMechE Vol. 223 Part D: J. Automobile Engineering
+
+
+Downloaded from pid.sagepub.com at PENNSYLVANIA STATE UNIV on August 10, 2014
+
+
+524
+
+
+J-H Heo, U-K Lee, and S-H Lee
+
+
+Noting that
+
+rffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffi
+uz~ 1{ ux2zuy2
+
+
+Since the relationship
+
+
+pj~ Dij pi
+
+
+ð11Þ
+
+
+ð13Þ
+
+
+exists between pi and pj
+
+
+pjx~ ux2ðÞ1{cos w zcos w pix
+
+
+z uxuy ðÞ1{cos w {uz sin w piy
+
+
+z uxuzðÞ1{cos w zuy sin w piz
+
+
+zwxizsux{ ux2ðÞ1{cos w zcos w wxi
+
+
+z uxuy ðÞ1{cos w {uz sin w wyi
+
+
+z uxuzðÞ1{cos w zuy sin w wzi
+
+
+pjy ~ uxuy ðÞ1{cos w zuz sin w pix
+
+hi
+
+z uy2ðÞ1{cos w zcos w piy
+
+
+z uy uzðÞ1{cos w {ux sin w piz
+
+
+zwyizsuy { uxuy ðÞ1{cos w zuz sin w x1
+
+hi
+
+z uy2ðÞ1{cos w zcos w wyi
+
+
+z uy uzðÞ1{cos w {ux sin w wzi
+
+
+pjz~ uxuzðÞ1{cos w {uy sin w pix
+
+
+z uy uzðÞ1{cos w zux sin w piy
+
+
+z uz2ðÞ1{cos w zcos w pizzwzizsuz
+
+
+{ uxuzðÞ1{cos w {uy sin w wxi
+
+
+z uy uzðÞ1{cos w zux sin w wyi
+
+
+z uz2ðÞ1{cos w zcos w wzi
+
+
+and by choosing wzi as the wheel centre z coordi-
+nate, equation (12) can be solved for s, wix, and wiy,
+which can be used to compute the suspension
+characteristics parameters such as the kingpin offset
+and wheel centre trail [6].
+
+
+3
+
+
+VALIDATION OF THE FSAM
+
+
+Based on the FSAM, a FORTRAN code is developed
+to analyse kingpin geometry of suspensions. The
+Newton–Raphson method is applied to solve equa-
+tion (8). The toe, camber, and side view angles, and
+the wheel centre displacement, which are computed
+by CAC and ADAMS/Car, are used as input data
+for the FSAM. Validation for the FSAM is carried out
+by comparing computed kingpin parameters with
+the results of CAC and ADAMS/Car. The kingpin
+calculation methods of each program are summar-
+ized in Table 1. The kingpin parameters and the
+validation process are illustrated in Figs 6 and 7
+respectively.
+
+The front suspension model of a five-link type of
+multi-link is used for the verification. Suspension
+characteristic data during the steering motion are
+shown in Fig. 7.
+
+As can be seen in Fig. 8, there is not a large dif-
+ference between CAC and ADAMS/Car results. How-
+ever, the wheel centre longitudinal displacement
+shows some difference owing to the compliance
+effect. The difference in the wheel centre vertical
+
+
+ð12Þ
+
+
+Fig. 6
+
+
+Kingpin parameters of the front suspension
+
+
+Proc. IMechE Vol. 223 Part D: J. Automobile Engineering
+
+
+JAUTO1004 F IMechE 2009
+
+
+Downloaded from pid.sagepub.com at PENNSYLVANIA STATE UNIV on August 10, 2014
+
+
+Method to compute the kingpin axis using screw axis theory
+
+
+525
+
+
+in the y direction, while the vertical velocity of the
+wheel is assumed to be zero. Finally, CAC computes
+the instantaneous virtual kingpin axis from the
+velocity matrix [1].
+
+If the kingpin parameters from the FSAM agree to
+the results of CAC, the transform described in
+equation (8) is proven to be proper.
+
+The validation results are shown in Fig. 9, which
+shows that the kingpin parameters obtained by both
+the FSAM and CAC are almost identical with each
+other; thus the transform is proper.
+
+
+Validation of the FSAM by compliance
+
+analysis data (ADAMS/Car)
+
+In the same way, the FSAM is validated by compar-
+ing the computed kingpin parameters with the
+ADAMS/Car analysis results. First, ADAMS/Car
+calculates the steered wheel position maintaining a
+constant contact patch height. Second, in each
+steered position, it applies small forces and torques
+in the x, y, and z directions to generate the com-
+pliance matrix while the deflection of springs are
+maintained at zero. Finally, it computes the finite
+rotation axis using the compliance matrix, where the
+rotation of wheel becomes zero [4].
+
+Thevalidationresultsare showninFig. 8.Theking-
+pin parameters obtained by the FSAM and ADAMS/
+Caragree verywell; thereforeitcanbeconcluded that
+the FSAM is able to compute the kingpin axis and
+corresponding parameters successfully.
+
+Owing to the compliance effects in the ADAMS/
+Car analysis results and the different calculation
+methods, the kingpin parameters obtained by CAC
+and ADAMS/Car show a small difference.
+
+
+3.2
+
+
+Fig. 7
+
+
+Verification process of the FSAM
+
+
+displacement existsbecause ofdifferentanalysiscon-
+ditions; CAC analyses the kinematic characteristics
+of suspensions maintaining a constant wheel centre
+height, while ADAMS/Car fixesthetyrecontactpatch
+height during suspension compliance analysis.
+
+
+3.1
+
+
+Validation of the FSAM by kinematic analysis
+data (CAC)
+
+
+In order to validate the method proposed, the king-
+pin parameters obtained by the FSAM are compared
+with the results of CAC.
+
+First, CAC computes the steered position of the
+wheel by applying a steering rack displacement
+maintaining a constant wheel centre height. Then
+it carries out a velocity analysis at each steered
+position by applying a certain velocity to the tie rod
+
+
+4
+
+
+KINGPIN GEOMETRY ANALYSIS USING THE
+FSAM WITH SPMD DATA
+
+
+In this section, a kingpin geometry analysis is carried
+out on the basis of the SPMD data. Five-link and
+
+
+Table 1 Kingpin axis calculation method of analysis programs used for verification
+
+Kingpin axis calculation method
+
+Vertical displacement of the wheel centre is fixed
+Uses instantaneous screw axis of the suspension mechanism
+(by analysing the velocity matrix of the suspension during the steering motion)
+
+Vertical displacement of the tyre contact patch is fixed
+Uses the rotation axis of suspension under unit forces and torques in the x, y, and z directions
+(by analysing the compliance matrix of the suspension during the steering motion)
+
+Uses suspension parameter data to compute the displacement matrix of the wheel
+Uses the finite screw axis of the suspension mechanism
+(by analysing the displacement matrix of the suspension during the steering motion)
+
+
+Program
+
+CAC
+
+
+ADAMS/Car
+
+
+FSAM
+
+
+JAUTO1004 F IMechE 2009
+
+
+Proc. IMechE Vol. 223 Part D: J. Automobile Engineering
+
+
+Downloaded from pid.sagepub.com at PENNSYLVANIA STATE UNIV on August 10, 2014
+
+
+526
+
+
+J-H Heo, U-K Lee, and S-H Lee
+
+
+Fig. 8 Suspension parameters used for verifications
+
+
+four-link multi-link suspension data are used to
+calculate the kingpin parameters. Schematic dia-
+grams of the suspension kinematic mechanism are
+shown in Fig. 10. Fifth-order polynomial curve
+fitting is carried out for SPMD data to eliminate
+the hysterisis in the data. The average R2 value is
+over 0.99 and P , 0.001. The fitted data are shown in
+Fig. 11, and the kingpin parameters calculated by the
+FSAM are shown in Fig. 12. The results show that the
+spindle offset and wheel centre trail of the five-link
+
+
+suspension can be maintained smaller than those of
+the four-link suspension at the neutral steer posi-
+tion, because the five-link suspension allows more
+degrees of freedom in the kingpin geometry design
+than the four-link suspension does. By maintaining
+small offsets at the neutral steer point, robust
+straightforward stability of vehicles can be achieved.
+
+Figure 13 shows the resultant kingpin surfaces
+which are ruled by the kingpin axes over the steering
+motion. The shapes of surfaces reflect the kinematic
+
+
+Proc. IMechE Vol. 223 Part D: J. Automobile Engineering
+
+
+JAUTO1004 F IMechE 2009
+
+
+Downloaded from pid.sagepub.com at PENNSYLVANIA STATE UNIV on August 10, 2014

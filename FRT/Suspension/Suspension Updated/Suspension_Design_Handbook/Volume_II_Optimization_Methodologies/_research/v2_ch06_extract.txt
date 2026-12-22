@@ -1,0 +1,4538 @@
+
+=================================================================
+SOURCE: Guiggiani_2014_Ch8_5_8_6_ModalNodes | PDF PAGES: [322 323 324 325 326 327 328 329 330 331 332 333 334 335 336 337 338 339 340 341 342]
+=================================================================
+
+--- [PDF p.322] ---
+10.5
+
+
+Wheel with Pure Translational Slip (σ = 0, φ = 0)
+
+
+313
+
+
+Fig. 10.9 Lines separating
+the adhesion region (top)and
+the sliding region (bottom)for
+σ = (0.01,0.05,0.10,0.15,0.20,
+0.266) and φ = 0. Pressure
+distribution as in (10.17)
+
+
+Therefore, the governing equation (10.46)intheadhesion region becomes
+
+
+e = σ = const
+a
+
+
+(10.81)
+
+
+whose solution, which is a linear function of xˆ, is readily obtained as a special case
+of (10.48)
+
+
+   
+ea (x,ˆ y)ˆ =−σ xˆ0(y)ˆ −ˆx =−σ s xˆ0(y)ˆ −ˆx
+
+All vectors ea have the same constant direction s = σ /σ , with σ =|σ |.
+
+Like in (10.50), the adhesion state is maintained up to xˆs =ˆxs (σ, y)ˆ, which marks
+
+the point where the friction limit is reached
+
+   
+kea (xˆs , y)ˆ = κσ xˆ0(y)ˆ −ˆxs = μ0p(xˆs , y)ˆ
+
+
+(10.82)
+
+
+(10.83)
+
+
+For the parabolic pressure distribution (10.12) we obtain
+ 
+
+xˆs (σ, y)ˆ =ˆx0(y)ˆ μκ0xˆp00(y)ˆ(y)ˆ σ − 1
+
+
+(10.84)
+
+
+It is worth noting that, if φ = 0, the line separating the adhesion and the sliding
+regions depends solely on the magnitude σ of the slip. It is not affected by the
+direction s of σ . Figure 10.9 shows, for an elliptical contact patch, the lines between
+adhesion and sliding for a sequence of growing values of σ.
+
+At xˆs the friction coefficient switches to its kinetic value μ1 and the sliding state
+starts according to (10.51), that is with
+
+
+kes (xˆs , y)ˆ =−μ1p(xˆs , y)ˆs
+
+
+(10.85)
+
+
+The really important aspect is that sliding begins with the bristle deflection ea
+
+that has already the same constant direction s as ε = σ . Therefore, also e is directed
+s
+
+
+314
+
+
+10
+
+
+Tire Models
+
+
+Fig.10.10 Typical patternof
+the tangential stress in the
+adhesion region (left)and in
+the sliding region (right)
+
+
+like s, and the governing equation (10.47)(or 10.52()) for the sliding region becomes
+simply
+
+
+kes (x,ˆ y)ˆ =−μ1p(x,ˆ y)ˆs (10.86)
+
+which is no longer a differential equation. Actually this is already the definition of
+
+es in the sliding region.
+
+Equations (10.82) and (10.86) provide the complete solution for this case. There-
+
+fore, the tangential stress t at each point of the contact patch P is given by
+
+
+t(x,ˆ y)ˆ = ta =−ta s =−σk(xˆ0(y)ˆ −ˆx)s,
+
+ts =−ts s =−μ1p(x,ˆ y)ˆs,
+
+
+(adhesion)
+(sliding)
+
+
+(10.87)
+
+
+where s = σ /σ , ta =|ta | and ts =|ts |. Actually, as in Fig. 10.10, we have assumed
+that, for any y, a single adhesion region (xˆs (σ, y)ˆ ≤ˆx ≤ˆx0(y)ˆ)isfollowedbya
+single sliding region (−ˆx0(y)ˆ ≤ˆx< xˆs (σ, y)ˆ), as it is normally the case. However,
+as shown in Fig. 10.6 for a fairly unrealistic pressure distribution, it is possible, at
+least in principle,to havemultipleregions.
+Summingup, wehavethe followingfeatures(Fig. 10.10):
+
+• the tangential stress t is directed like σ, with opposite sign;
+• ta grows linearly in the adhesion region;
+• ts follows the μ1p pattern in the sliding region;
+• both ta and ts are not affected by the direction of σ ;
+• the higher σ , the steeper the growth of ta and hence the closer the transition point
+xˆs to the leading edge xˆ0.
+
+All these features can be appreciated in Figs. 10.11 and 10.12, which show the tan-
+gential stress pattern, as predicted by the brush model, in rectangular and elliptical
+contact patches under pure translational slip σ.
+The global tangential force Ft = Fx i + Fy j that the road applies to the tire model
+is given by the integral of t on the contact patch, like in (10.62). Of course, here the
+analysis will provide Ft (σ , 0). Since all tangential stresses t have the same direction
+−s, the computation simply amounts to integrating |t| (shaded area in Fig. 10.10)
+
+    
+b xˆ0(y)ˆ b xˆs(σ,y)ˆ
+
+Ft =−sFt (σ ) =−s dyˆ ta (σ, x,ˆ y)ˆdxˆ + dyˆ ts (x,ˆ y)ˆdxˆ
+−b xˆs(σ,y)ˆ −b −ˆx0(y)ˆ
+
+(10.88)
+
+
+10.5
+
+
+Wheel with Pure Translational Slip (σ = 0, φ = 0)
+
+
+315
+
+
+Fig. 10.11 Examples of tangential stress distributions in rectangular contact patches under pure
+translational slip σ . Also shown is the line separating the adhesion region (top) and the sliding
+region (bottom)
+
+
+where Ft =|Ft |. The two components, that is the longitudinal force Fx and the
+lateral force Fy ,are givenby
+
+Fx = Fx (σx ,σy ) =− σσx Ft (σ ),
+
+
+Fy = Fy (σx ,σy ) =− σσy Ft (σ )
+
+
+(10.89)
+
+
+316
+
+
+10
+
+
+Tire Models
+
+
+Fig. 10.12 Examples of tangential stress distributions in elliptical contact patches under pure
+translational slip σ . Also shown is the line separating the adhesion region (top) and the sliding
+region (bottom)
+
+
+10.5
+
+
+Wheel with Pure Translational Slip (σ = 0, φ = 0)
+
+
+317
+
+
+which imply σx /Fx = σy /Fy .
+Summing up, in the brush model with φ =√0, the magnitude Ft (σ ) of the tangen-
+
+tial force Ft depends on the magnitude σ = σx2 + σy2 of the translational slip. The
+vectors Ft and σ have the same direction, but opposite signs.
+Partial derivatives can be readily obtained from (10.89)
+
+− ∂F∂σxx = ∂σ∂ x  σσx Ft (σ ) =  σσx 2Ft − Fσt  + Fσt ,
+    
+
+− ∂F∂σyx = ∂σ∂ y σσx Ft (σ ) = σσx σ2y Ft − Fσt
+
+Those of Fy simply need interchanging x and y.
+Equation (10.64) provides the vertical moment MD with respect to point D.
+z
+
+However, it can be considerably simplified in the case of φ = 0. As a matter of
+fact, we see from (10.87) that t(x,ˆ y)ˆ = t(x,ˆ −ˆy)9 and hence
+
+    
+
+MzD (σx ,σy ) =− σσy −bb dyˆ xˆsxˆ(σ0(y)ˆ,y)ˆ xtˆa (σ, x,ˆ y)ˆdxˆ + −bb dyˆ −ˆxxˆs0(σ(y)ˆ,y)ˆ xtˆs (x,ˆ y)ˆdxˆ
+
+(10.91)
+
+
+(10.90)
+
+
+It may be convenientto recast this equation in the following form
+
+MzD (σx ,σy ) = σσy Ft (σ )tc(σ ) =−Fy (σx ,σy )tc(σ )
+
+which is, indeed, the definition of the pneumatic trail tc, that is the (signed) distance
+from the contact center D of the line of action of the lateral force Fy j. A positive tc
+stands for a lateral force behind D, which is the standard case.
+
+
+(10.92)
+
+
+10.5.1 Rectangular ContactPatch
+
+
+Assuming a rectangular shape (Fig. 10.2) essentially means setting xˆ0(y)ˆ = a as the
+equation of the leading edge. Therefore, any dependence on yˆ disappears and the
+problem becomes one-dimensional, that is ea = ea (x)ˆ and es = es (x)ˆ.
+As shown inFig.10.11, in this case the linebetweenthe adhesionandthe sliding
+regionsis simplyastraightlinedirectedlike j
+
+   
+κa σ
+xˆs (σ ) = a μ0p0 σ − 1 = a 2 σs − 1
+
+
+(10.93)
+
+
+where
+
+
+σs = 2μka0p0 = 3μC0σFz = μk0 p(a)
+
+
+(10.94)
+
+
+9If, as usual, also xˆ0(x,ˆ y)ˆ =ˆx0(x,ˆ −ˆy) and p(x,ˆ y)ˆ = p(x,ˆ −ˆy).
+
+
+318
+
+
+10
+
+
+Tire Models
+
+
+Fig.10.13 Tangential stress
+if σ = σs (total sliding)
+
+
+If σ ≥ σs , regardless of the direction of σ , there is sliding on the whole rectangu-
+lar contact patch, that is xˆs = a. For instance, with the numerical values of (10.43)at
+p. 302,wehaveσs = 0.27, that is a fairly low value. At first, it may be surprising to
+have full sliding without wheel locking (i.e., σ =∞). The phenomenon is explained
+in Fig. 10.13: to have total sliding it suffices that the straight line to be tangent to
+the upper parabola at the leading edge. The value (10.94)ofσs predicted by the
+brush model is therefore quite “weak”, in the sense that it is very much affected
+by the assumed pressure distribution. However, the existence of full sliding without
+(necessarily) wheellockingis an importantresult.
+Application of (10.88) with xˆ0 = a and xˆs (σ ) as in (10.93) (and hence 0 ≤
+σ ≤ σs ), provides the expression of the magnitude Ft of the tangential force
+
+ σ  1 + 2χ   σ 2 1 + 3χ 
+Ft = Ft (σ ) = Cσ σ 1 − σs 1 + χ + σs 3(1 + χ)
+
+
+(10.95)
+
+
+where μ0 = (1+χ)μ1 as in (10.21). In this model and under these specific operating
+conditions, Ft (σ ) is a polynomial function of σ , whose typical behavior is shown in
+Fig. 10.14, along with its linear approximation (“good” only up to σ ≈ 0.03). From
+Fig. 10.15 we can also appreciate how the adhesion and sliding regions contribute
+separately to build up the total tangential force.
+
+The derivative of Ft (σ ) is
+
+Ft(σ ) = dFdσt = Cσ 1 − 2 σσs  11++2χχ  +  σσs 2 11++3χχ 
+
+
+(10.96)
+
+
+which, among other things, clearly provides the important result
+
+
+
+dFdσt  = Cσ
+σ =0
+
+Asexpected,theforce withtotal slidingis
+
+
+(10.97)
+
+
+Ft (σs ) = μ1Fz
+
+
+(10.98)
+
+
+10.5
+
+
+Wheel with Pure Translational Slip (σ = 0, φ = 0)
+
+
+319
+
+
+Fig. 10.14 Magnitude Ft of
+the tangential force as a
+function of σ,and
+corresponding linear
+approximation
+
+
+Fig. 10.15 Contributionsto
+Ft (solid line) of the adhesion
+region (long-dashed line)and
+of the sliding region
+(short-dashed line)
+
+
+sincealltangentialstresses t havethesamedirection.
+The peak value of Ft is
+
+   
+
+Ftmax = Ft (σp) = μ0 [34−−2(μ3(μ11/μ/μ00)]) 2 Fz = μ1 1 + (3χ4χ+31)2 Fz = μpFz
+
+(10.99)
+
+
+and it is achieved at σ = σp (Fig. 10.14)
+
+1+χ
+
+σp = 1 + 3χ σs
+
+Typically, as in Fig. 10.14, good tires have low values of σp. In this model, the
+
+global friction coefficient μp is given by (cf. (2.76) and (2.78))
+
+ 
+F max 4χ3
+
+μp = Ft z = μ1 1 + (3χ + 1)2
+
+which means that, as expected
+
+
+(10.100)
+
+
+(10.101)
+
+
+μ1 <μp  μ0
+
+
+(10.102)
+
+
+For instance, if μ0 = 1.2μ1,wehaveFtmax = 0.84μ0Fz = 1.013μ1Fz, that is a value
+only marginally higher than Ft (σs ). Indeed, as shown in Fig. 10.16, the mechanics
+of the tire makes it very difficult to have tangential stresses close to μ0p. In practical
+terms, attempts at increasing μ1 are more worthwhile than those at increasing μ0.
+
+
+320
+
+
+10
+
+
+Tire Models
+
+
+Fig.10.16 Tangential stress
+if σ = σp (maximum
+tangential force)
+
+
+Fig.10.17 Brush model
+curve (solid line)and the
+corresponding classicalfitting
+by theMagic Formula
+(dashed line)
+
+
+It may be interesting to fit the curve of Ft (σ ) showninFi10.14g. by means of
+the Magic Formula y(x) given in (2.79). According to Sect. 2.10, the four unknown
+coefficients can be obtained by matching the peak value ym = Ft (σp) = 2.84 kN,
+the asymptotic value ya = Ft (σs ) = 2.80 kN, the slope at the origin y(0) = Cσ =
+37.8kN/rad and the abscissa of the peak value xm = σp = 0.2. The resulting coef-
+ficients are B = 12.1, C = 1.10, D = 2.835 kN and E =−3.63. The comparison
+is showninF10.17ig.. The agreement between the two curves is quite poor. Par-
+ticularly unacceptable is the initial increase of the slope, which is never found in
+experimental curves (cf. Figs. 2.15 and 2.17). Indeed, E< −(1 + C2/2) and hence
+y(0)> 0.
+
+A better agreement is shown in Fig. 10.18, where the asymptotic value was arbi-
+trarily lowered to ya = 0.7Ft (σs ), thus obtaining B = 8.81, C = 1.51, D = 2.84 kN
+and E = 0.1. The lesson to be learnt is, perhaps, that the Magic Formula may occa-
+sionallyprovideunexpectedresults and, therefore, should be usedwith care.
+
+Going back to the brush model, the explicit expressions of Fx (σx ,σy ) and
+Fy (σx ,σy ), that is of the longitudinal and lateral components, can be obtained by
+inserting (10.95)into(10.89). Figure 10.19 illustrates the combined effect of σx
+and σy . Quite remarkable is the effect on the slope at the origin, that is on the gen-
+eralized slip stiffness Cσ .From(10.90) and (10.95) it follows that
+
+Cσ (σy ) =− ∂F∂σxx σx =0 = Cσ 1 − |σσys | 11++2χχ +  σσys 2 3(11 ++3χχ) 
+
+
+(10.103)
+
+
+10.5
+
+
+Wheel with Pure Translational Slip (σ = 0, φ = 0)
+
+
+321
+
+
+Fig.10.18 Brush model
+curve (solid line) and another
+possible fitting by the Magic
+Formula (dot-dashed line)
+
+
+Fig. 10.19 Fy and Fx as
+functions of σy ,for
+σx = (0, 0.05, 0.1, 0.2)
+
+
+and,interchanging x and y
+
+Cσ (σx ) =− ∂F∂σyy σy =0 = Cσ 1 − |σσxs | 11++2χχ +  σσxs 2 3(11 ++3χχ) 
+
+
+(10.104)
+
+
+Of course Cσ (0) = Cσ . This stiffness reduction has strong practical implications on
+the handlingbehaviorof vehicles.
+It should be observed that the generalized cornering stiffness Cα (σx ) is no longer
+equal to Cσ (σx ) (cf. (10.68))
+
+Cα (σx ) = (1 + σx )Cσ (σx )
+
+
+(10.105)
+
+
+whereas Cκx (σy ) = Cσ (σy ).
+
+Another useful plot is the one shown in Fig. 10.20. For any combination of
+(σx ,σy ), a point in the plane (Fx ,Fy ) is obtained such that σx /σy = Fx /Fy .All
+these points fall within a circle of radius F max, usually called the friction circle.
+t
+
+Lines with constant σy are also drawn in Fig. 10.20. Because of the symmetry of
+this tire model, lines with constant σx are identical, but rotated of 90 degrees around
+the origin.
+
+More often, the plot employed is the one in Fig. 10.21, where lines with constant
+slip angle α are drawn. Since α is a function of σx and σy (Eq. (2.69)), the two plots
+contain exactly the same information. While the lines in Fig. 10.20 are symmetric
+
+
+322
+
+
+10
+
+
+Tire Models
+
+
+Fig. 10.20 Frictioncircle
+with lines at constant σy
+
+
+Fig. 10.21 Frictioncircleof
+Fig. 10.20,but withlinesat
+constant α
+
+
+Fig.10.22 Sameslipangle α
+with (a) σx = 0, (b) σx < 0
+(driving), (c) σx > 0 (braking)
+
+
+with respect to the vertical axis, lines in Fig. 10.21 are not. The asymmetry arises
+simply because the slip angle is not the parameter to be used for a neat description
+of the tire mechanics.Indeed, as schematicallyshown in Fig. 10.22, the bristles may
+havedifferent lateraldeformationsunder the same slip angle.
+
+Asalreadymentionedatp. 31,tireshavetobebuiltinsucha waytoprovidethe
+maximum tangential force Ft in any direction with small slip angles α,asshown
+in Fig. 10.23. This is a fundamental requirement for a wheel with tire to behave
+almost like a wheel, that is to have a directional capability. In other words, while Ft
+can have any direction, the speed of travel Vc must undergo just small deviations α.
+According to (2.69), this condition will be fulfilled if and only if the tire exhibits the
+peak value of Ft for small values of the theoretical slip σp , typically below 0.2. On
+
+
+10.5
+
+
+Wheel with Pure Translational Slip (σ = 0, φ = 0)
+
+
+323
+
+
+Fig. 10.23 Typical relationships between the tangential force Ft and the speed of travel Vc for a
+tire rolling with theoretical slip 0 <σ <σp
+
+
+the contrary, in a locked wheel the two vectors Ft and Vc always point in opposite
+
+directions.
+
+Equation (10.91), with xˆ0 = a and xˆs as in (10.93), provides the vertical moment
+
+MD with respect to the center D of the rectangular contact patch
+z
+
+a  σ 1 + 2χ  σ 2 1 + 3χ  σ 3 1 + 4χ 
+
+MzD (σx ,σy ) = σy Cσ 3 1 − 3 σs 1 + χ + 3 σs 1 + χ − σs 1 + χ
+
+
+= σσy Ft (σ )tc(σ ) =−Fy (σx ,σy )tc(σ )
+
+
+(10.106)
+
+
+where tc is the pneumatic trail. The typical behavior of MzD is shown in Fig. 10.24.
+However, under combined slip conditions, to obtain Mz with respect to point O
+it is necessary to take into account the carcass compliance, according to (10.65).
+
+
+324
+
+
+10
+
+
+Tire Models
+
+
+Fig. 10.24 Verticalmoment
+MzD versus σy , at constant σx
+
+
+Fig. 10.25 Verticalmoment
+Mz versus σy , at constant σx
+and γ =0
+
+
+The typical behavior of Mz(σx ,σy ) is showninF10.25ig..The difference with
+Fig. 10.24 isquiterelevant.
+Also of practical interest may be the plots of Mz vs Fx (Fig. 10.26) and of Fy vs
+−Mz (Fig. 10.27), this one being often called Gough plot if σx = 0.
+The three functions Fx (σx ,σy ), Fy (σx ,σy ) and Mz(σx ,σy ) can be seen as the
+parametric equations of a three-dimensional surface that fully describes, at con-
+stant vertical load Fz, the tire mechanical behavior. Such surface is shown in
+Fig. 10.28(a), along with its three projections, which are precisely like Figs. 10.19,
+10.26 and 10.27, respectively. The surface in Fig. 10.28(a) is called here the tire
+action surface.
+As alreadymentioned,a wheelwith tire canbe calleda wheelbecause:
+
+(1) thetireactionsurface isregular,inthesense thatitdoesnotfoldontoitself,for
+a limited set of values (σx ,σy ). It has therefore a limited contour and, hence,
+the slip angle α is always quite low, according to (2.69). The goal of ABS [10]
+is to avoid wheel locking and also to keep |α| very low, thus maintaining the
+directionalcapability of thewheels;
+(2) the vertical moment Mz is always moderate. A wheel must provide forces ap-
+pliednot far from the centerofthe contactpatch.
+
+
+10.5
+
+
+Wheel with Pure Translational Slip (σ = 0, φ = 0)
+
+
+325
+
+
+Fig. 10.26 Verticalmoment
+Mz versus longitudinal
+force Fx , with lines at
+constant σy (solid)and
+constant σx (dashed: ±0.01,
+±0.05, ±0.1, ±0.2)
+
+
+Fig. 10.27 Lateral force Fy
+versus vertical moment Mz,
+with lines at constant σx
+(solid) and constant σy
+(dashed: −0.01, −0.02,
+−0.04, −0.08, −0.16)
+
+
+10.5.2 EllipticalContact Patch
+
+
+Assuming an elliptical shape (Fig. 10.2) essentially means setting xˆ0(y)ˆ according to
+(10.2). As showninF10.9igsand. 10.12, in this case the line betweenthe adhesion
+and the sliding regions is curved. Its explicit equation is obtained inserting (10.2)
+into (10.84). To have sliding on the whole elliptical contact patch, a very high value
+of σ is necessary(Fig. 10.9).
+Application of (10.88) with suitable xˆ0(y)ˆ and xˆs (σ, y)ˆ provides the expression
+of the magnitude Ft of the tangential force
+
+ 18π σ  1 + 2χ  12  σ 2 1 + 3χ 
+
+Ft = Ft (σ ) = Cσ σ 1 − 64 σs 1 + χ + 45 σs 1 + χ
+
+
+(10.107)
+
+
+326
+
+
+10
+
+
+Tire Models
+
+
+Fig. 10.28 Tire action surface for σ<σ p, and its three projections (forces in kN and moments
+in Nm)
+
+
+where Cσ was obtained in (10.79) and σs is as in (10.94), although it has no special
+meaning in this case. Again, Ft (σ ) is a polynomial function of σ , whose typical
+behaviorismuchlikeinFig. 10.14, butwithalessevidentpeak.
+
+
+10.6 Wheel with Pure Spin Slip (σ = 0, φ = 0)
+
+
+The investigation of the behavior of the brush model becomes much more involved
+if there is spin slip φ.Evenif σ = 0, the problem in the sliding region has to be
+solved in full generality according to the governing equations (10.53). Therefore,
+numericalsolutions have to be sought.
+
+
+10.6
+
+
+Wheel with Pure Spin Slip (σ = 0, φ = 0)
+
+
+327
+
+
+Fig.10.29 Relationship
+betweenthecamber angle γ
+and the spin slip φ,ifωz = 0,
+εr = 0andrr = 0.25 m
+
+
+Fig.10.30 Normalized
+lateral force versus spin slip
+(solid line). Also shown is the
+contributionof the adhesion
+zone (short-dashed line)and
+of the slidingzone
+(long-dashed line)
+
+
+Fig. 10.31 Verticalmoment
+versus spin slip (solid line).
+Also shown is the
+contributionof the adhesion
+zone (short-dashed line)and
+of the slidingzone
+(long-dashed line)
+
+
+The definition of φ was given in (2.57) and is repeated here
+
+
+φ =− ωz + ωc sin γ(1 − εr )
+
+ωcrr
+
+It involves ωz,sinγ , εr , ωc and rr . However, in most applications spin slip means
+camber angle γ , since ωz/ωc ≈ 0. Figure 10.29 reports an example of the relation-
+ship between γ and φ,ifεr = 0 (motorcycle tire), rr = 0.25 m and ωz = 0.
+
+Large values of φ are attained only in motorcycles.10 Therefore, in this section
+theanalysisis restrictedto elliptical contactpatches.Figure 10.30 showsthealmost
+linear growth of the (normalized) lateral force Fyn(0,φ)= Fyn(φ) = Fy /Fz,evenfor
+very large values of the spin slip. A similar pattern can be observed in Fig. 10.31
+for the vertical moment MzD = Mz. In both cases, the main contribution comes from
+the adhesionregions.
+
+
+(2.57)
+
+
+10More generally, in tilting vehicles, which may have three wheels, like MP3 by Piaggio,oreven
+four.
+
+
+328
+
+
+10
+
+
+Tire Models
+
+
+Thelateral forceplo10.30tteisdipreciselynFig.what is usually called the
+camber force, that is the force exerted by the road on a tire under pure spin slip.
+
+Some examples of tangential stress distributions are shown in Fig. 10.32.They
+are quite informative. There is adhesion along the entire central line, and the stress
+has a parabolic pattern. The value of φ does not affect the direction of the arrows
+in the adhesion region, but only their magnitude. Even at φ = 3.33 m−1,i.e.avery
+high value, the two symmetric sliding regions have spread only on less than half the
+contact patch.
+
+Another important observation is that there are longitudinal components of the
+tangential stress, although the longitudinal force Fx = 0. In some sense, these com-
+ponents are wasted, and keeping them as low as possible is a goal in the design of
+real tires.
+
+The comparison of Figs. 10.32(d) and 10.33 gives an idea of the effect of the
+shape of the contact patch. In the second case the lengths of the axes have been
+inverted, while all other parameters are unchanged. Nevertheless, the normalized
+lateralforce is muchlower(0.36 vs 0.61).
+
+In the brush model developed here, the lateral force and the vertical moment de-
+pend on φ, but not directly on γ . Therefore, there is no distinction between operating
+conditions with the same spin slip φ, but different camber angle γ as in Fig. 2.14.
+Thisis alimitationof themodelwithrespecttowhatstatedatp. 32.
+
+It should be appreciatedthat a camberedwheelunderpure spin slip cannotbe in
+free rolling conditions. According to (2.11), there must be a torque T = Mz sin γ jc =
+T jc with respect to the wheel axis. Conversely, T = 0 requires a longitudinal force
+Fx and hence a longitudinal slip σx .
+
+
+10.7 Wheel withBothTranslational and Spin Slips
+
+
+From the tire point of view, there are fundamentally two kinds of vehicles: cars,
+trucks and the like, whose tires may operate at relatively large values of transla-
+tional slip and small values of spin slip, and motorcycles, bicycles and other tilting
+vehicles, whose tires typically operate with high camber angles and small transla-
+tionalslips.Inbothcases,theinteractionbetweenσ andφ inthemechanicsofforce
+generationis of greatpracticalrelevance.The tuningof avehicleoftenrelies on the
+right balancebetween these kinematicalquantities.
+
+
+10.7.1 Rectangular ContactPatch
+
+
+Rectangularcontactpatchesmimicthose of cartires. Therefore, we willaddress the
+
+effect of just a bit of spin slip on the lateral force of a wheel mainly subjected to
+
+lateral slips. The goal is to achieve the highest possible value of F n. Unfortunately,
+y
+
+it is not possible to obtain analytical results and a numerical approach has to be
+
+pursued.
+
+
+10.7
+
+
+Wheel with Both Translational and Spin Slips
+
+
+329
+
+
+Fig.10.32 Examplesoftangentialstressdistributionsinellipticalcontactpatchesunder purespin
+slip φ. Also shown is the line separating the adhesion region (top) and the two sliding regions
+(bottom). Values of φ are in m−1
+
+
+330
+
+
+10
+
+
+Tire Models
+
+
+Fig. 10.33 Ellipticalcontact
+
+patch with inverted
+
+proportions.
+
+(σx ,σy ,φ)= (0, 0, 3.33),
+
+(F n,F n) = (0, 0.36)
+x y
+
+
+Fig.10.34 Rectangular
+contactpatch under purespin
+slip (arrows magnified by a
+factor 5 with respect to the
+other figures).
+(σx ,σy ,φ)= (0, 0, 0.21),
+(F n,F n) = (0, 0.06)
+x y
+
+
+A rectangularcontact patchunderpure spin slip (arrows magnifiedby a factor 5)
+is showninF10.34ig..The global effect is a small lateral force, usually called
+camber force.
+Indeed,asshowninFig.10.35,theeffectofasmallamountofspinslip φ is,ba-
+sically, to translate horizontally the curve of the lateral force versus σy .11 However,
+the peak value is also affected, as more clearly shown in Fig. 10.36. By means of a
+trial-and-error procedure it has been found, in the case at hand, that φ = 0.21 m−1
+does indeed provide the highest positive value of F n. In general, car tires need just a
+y
+
+few degrees of camber to provide the highest lateral force as a function of the lateral
+slip σy (Fig. 10.37).
+Such small values of spin slip have very little influence on longitudinal force
+generation.
+
+
+11Of course, the effect cannot be to “add” the camber force, that is to translate the curve vertically.
+
+
+10.7
+
+
+Wheel with Both Translational and Spin Slips
+
+
+331
+
+
+Fig.10.35 Normalized
+lateral force Fyn versus σy ,for
+φ = 0(solid line),
+φ =−0.21 m−1 (dashed
+line), φ = 0.21 m−1
+(dot-dashed line). σx = 0in
+all cases
+
+
+Fig. 10.36 Detailof
+Fig. 10.35showing different
+peak values
+
+
+Fig.10.37 Rectangular
+contact patch under lateral
+andspinsli(σps.x ,σy ,φ)=
+(0, −0.185, 0.21),
+(F n,F n) = (0, 0.84)
+x y
+
+
+10.7.2 EllipticalContact Patch
+
+
+Ellipticalcontactpatches mimicthose of motorcycletires. Therefore, in this case we
+
+will study the effect of just a bit of lateral slip σy on the lateral force of a cambered
+
+wheel. Again, the goal is to achieve the highest possible value of F n.
+y
+
+The large effect of even a small amount of σy on the normalized lateral force Fyn
+
+as a function of φ is showninF10.38ig.. However, this is quite an expected result
+
+
+332
+
+
+10
+
+
+Tire Models
+
+
+Fig.10.38 Normalized
+lateral force vs spin slip, at
+different values of lateral slip
+
+
+Fig. 10.39 Verticalmoment
+vs spinslip, atdifferent
+values of lateralslip
+
+
+after (10.79). Consistently, also the vertical moment MD changes a lot under the
+z
+
+influence of small variations of σy (Fig. 10.39).
+Figure 10.40 provides a pictorial representation of the tangential stress in two
+relevant cases, that is those that yield the highest lateral force. Quite remarkably, a
+10 % higher value of Fn is achieved in case (b) with respect to case (a). In gen-
+y
+
+eral, a little σy has a great influence on the stress distribution in the contact patch.
+Conversely, the same lateral force can be obtained by infinitelymany combinations
+(σy ,φ). This is something most riders know intuitively. Obviously, Fx = 0in all
+cases of Fig. 10.40.
+Under these operating conditions, according to (2.69), the slip angle α never
+exceedstwo degrees.Therefore, the wheelhas excellentdirectionalcapability.
+It should be observed that the larger value of F n of case (b) in Fig. 10.40 is as-
+y
+
+sociated with a smaller value of MD. Basically, it means that the tangential stress
+z
+
+distribution in the contact patch is better organized to yield the lateral force, with-
+out wasting much in the vertical moment (mainly due to useless longitudinal stress
+components).ThecomparisonshowninFig. 10.40(c)confirmsthisconclusion.
+Alateralslipinthe“wrong”direction,likeinFig. 10.40(d), yieldsareductionof
+the lateral force and an increase of the vertical moment.
+As reported in Figs. 10.38 and 10.39, there are particular combinations of (σy ,φ)
+which provide either F n = 0orMD = 0. The stress distributions in such two cases
+y z
+
+are shown in Fig.10.41.
+The interaction of longitudinal slip σx and spin slip φ yields the effects reported
+in Fig. 10.42 on the longitudinal and lateral forces. A fairly high value σx =−0.15
+hasbeenemployed.Examplesofstress distributionsare giveninFig. 10.43.
+
+
+10.7
+
+
+Wheel with Both Translational and Spin Slips
+
+
+333
+
+
+Fig. 10.40 Comparison between contact patches under (a) large spin slip only and (b) still quite
+large spin slip with the addition of a little of lateral slip. Case (d) shown for completeness. Values
+of φ are in m−1
+
+=================================================================
+SOURCE: Dixon_1996_Ch4_8_4_9_Springs_BumpStops | PDF PAGES: [218 219 220 221 222 223 224 225 226]
+=================================================================
+
+--- [PDF p.218] ---
+Suspension Components 203
+
+
+Leaf springs are capable of providing location in both directions perpendicu-
+
+lar to the direction of maximum compliance. The use of leaf springs has been
+
+reducing over the years on passenger vehicles, although the Hotchkiss drive (live
+
+rear axle plus two leaf springs) has been persistent and is still popular on com-
+
+mercial vehicles. New materials such as glass-reinforced plastics for the leaf
+
+springs may give it a new lease on life. Two example applications will be con-
+
+sidered here: first a cantilever ("quarter elliptic"), and second a typical rear-axle
+
+location by a beam spring ("half elliptic") on each side. The term "elliptic" stems
+
+from stagecoach days when curved back-to-back beam springs were indeed
+
+roughly elliptical. Terms such as semi-elliptic and quarter-elliptic are really mis-
+
+leading because in practice there may be little or no curvature visible.
+
+The cantilever type is exemplified by the front transverse multi-leaf beam
+clamped rigidly at the center, since this acts as two independent cantilevers. It
+was also adopted by Bugatti for rear-axle location as a leading arm, presumably
+for reduced unsprung mass. Since the leaf spring is designed, approximately at
+least, for uniform surface stress, the radius of curvature under load is roughly
+constant along its length, while the length itself is hardly changed at all. The geo-
+metrically equivalent radius arm length is approximately 0.75l. The cantilever
+form finds little application today; it has been superseded by separate geometric
+location, with a coil spring.
+
+The leaf spring has survived longer at the rear as a complete beam (Figure
+4.7.2(a)), in this case often initially curved and with a shackle (short radius arm)
+at the rear to permit effective length changes. Equivalent linkages can be con-
+structed usually based again on a constant radius model, typically as Figure
+4.7.2(b), where the center link remains horizontal. Evidently the equivalent link-
+age is highly dependent on the particular application. If the leaf is very rigid in
+front of the axle (a common modification in sedan car racing), then the equiva-
+lent linkage is effectively a simple trailing arm with a spring applied at the rear.
+
+
+Figure 4.7.2. Full leaf spring and equivalent linkage.
+
+
+204 Tires, Suspension and Handling
+
+
+4.8 Spring Types
+
+Springs are components designed to have a relatively low stiffness compared
+with normal rigid members, thus making it possible to exert a force that varies in
+a controlled way with the length of the member. Springs are generally classified
+according to the material used and the way that the forces and corresponding
+stresses occur. As far as vehicle handling is concerned, it is the apparent proper-
+ties of the "spring unit" that matter, i.e., force, stiffness, inertia, friction, etc., as
+felt at the wheel, rather than the precise way in which those results are achieved.
+Therefore the choice of a springing medium, such as nitrogen, rubber or steel,
+does not in principle pre-empt the achievement of any particular handling quali-
+ties. The wide range of systems in practical use today shows that no overwhelm-
+ing advantage has been demonstrated for any particular type of spring.
+
+The most obvious first decision is that of the state of the springing medium:
+solid, liquid or gas. A gas is of course highly compliant, and therefore little mass
+is required for a given energy storage. Even when the necessary associated con-
+tainers are included, it is competitive. Typically, nitrogen is used at about 2.5
+MPa. Of course, most vehicles are already fitted with four air springs: the tires.
+Among liquids, oil is relatively compressible and is used in aircraft oleo legs, but
+is not favored for normal ground transport. Water and water–alcohol mixtures
+have a relatively small compressibility and are therefore not used as the actual
+spring medium, although they are commonly used as the working hydraulic fluid
+for force transfer to a rubber spring, e.g., hydrolastic, or to a gas spring, e.g.,
+hydragas.
+
+Among solids, rubber is pre-eminent in offering a high natural compliance.
+Indeed, new synthetic materials with high compliance are usually described as
+rubber, so this is perhaps better seen as a definition of the term "rubber." In order
+to achieve the extreme fatigue life necessary, rubber is best used in a combination
+of shear and compression.
+
+For metal, the stiffness in direct compression and tension is very great, so
+bending or torsion is used. The beam spring (i.e., in bending – the leaf spring)
+has a rectangular-section bending stiffness of ab3E/12 where b is the dimension
+perpendicular to the bending axis, and E is the material normal stress modulus
+(Young's modulus) – about 205 GPa for steel. Figure 4.8.1 is the bending-
+moment diagram of a typical leaf spring and shows that the strength requirement
+varies considerably along the beam. Since it is desirable to use a thin beam (small
+b rather than small a) to give the required compliance, the best shape is a dia-
+mond, i.e., one that has a width in proportion to the bending moment, but of con-
+stant section depth. This also has excellent rigidity against side forces, i.e.,
+
+
+Suspension Components 205
+
+
+bending about the other axis. Because of the likely inconvenience of the great
+width at the center, it is usual to "slice up" the diamond shape and to place the
+slices on top of one another. The bending stiffness in the normal load direction
+is the same. It is reduced for transverse loads, but still higher by a factor (a/b)2.
+The bending stress distribution means that the material near the centerline of
+each leaf is hardly stressed; the leaf is, in practice, too thin to take advantage of
+the I-section shape prevalent among deeper structural beams. All of the above
+comments also apply to the cantilever spring, which can be considered to be one-
+half of a beam spring.
+
+
+Figure 4.8.1. Bending-moment diagram of beam (leaf spring).
+
+
+A more efficient utilization of material is achieved by a torsion bar, because
+with the circular section the bulk of the material is nearer the edge, and is oper-
+ated nearer to the highest stress. A hollow section may be used, eliminating the
+relatively understressed core. Controlled overloading and yielding can modify
+the working stress distribution usefully for solid bars. This reduces the surface
+stress and hence improves the fatigue life. The angular displacement under a load
+torque is
+
+
+where G is the shear modulus (80 GPa for steel) and J is the polar second moment
+of area,
+
+
+for a concentric tube. For a solid rod, ri is zero, and the torsional stiffness varies
+as the fourth power of diameter.
+
+The coil spring is essentially a coiled torsion bar, as may be seen by observing
+the loading on a cross-section of the spring wire. As a complete unit it is gener-
+
+
+206 Tires, Suspension and Handling
+
+
+ally loaded in compression for suspension applications. For a load of this kind,
+the deflection is given approximately by
+
+
+where F is the force magnitude, D is the coil diameter between centers, N is the
+number of working turns, G is the shear modulus and d is the wire diameter. The
+stiffness is
+
+
+Thus the stiffness depends on the fourth power of the wire diameter, and varies
+inversely with the cube of the spring diameter and inversely with the number of
+working coils.
+
+The coil spring generally has rather little stiffness laterally and in bending,
+although these may cause some increase of the effective stiffness for suspension
+geometries that give large angular changes at the spring seats. The performance
+of the spring is sometimes varied by designing it with varying coil spacing, vary-
+ing coil radius or varying wire diameter, so that the spring progressively closes,
+reducing the number of working turns and increasing the stiffness.
+
+The modern high-quality coil spring is produced on complex automatic
+machinery. The leaf spring, in contrast, is relatively easily manufactured without
+special facilities, and this, coupled with the fact that it also provides fore and aft,
+lateral and pitch angle axle location very cheaply, was the reason for its very
+widespread use in the early days of motoring. Although the steel leaf spring is
+generally regarded as rather heavy and inferior to a link and coil system, the use
+of glass-reinforced plastic leaf springs offers possible weight savings and has
+resulted in a new interest in this old design. Transverse glass-reinforced plastic
+(GRP) beam springs with link location have recently been used on a production
+sports car.
+
+
+4.9 Spring Linkage Geometry
+
+The spring can be brought to bear on any moving part of the suspension. For
+the wishbone and trunnion suspension, it is natural to place a coil spring around
+the trunnion unit, as for example on the Macpherson strut, although the spring is
+sometimes placed elsewhere. For the double wishbone, common at the front, the
+
+
+Suspension Components 207
+
+
+spring usually operates on the lower arm since this is more compact overall.
+
+When this space is occupied by a driveshaft, the spring can act on top of the upper
+
+arm. For many years purpose-designed racing cars usually had the spring unit
+
+attached diagonally, acting at the outer end of the lower wishbone. The era of
+
+ground-effect aerodynamics called for a reduction in drag and turbulence from
+
+the front, so rocker arms, pullrods and pushrods, combined with internal springs,
+
+became more popular. For a rigid arm, such as a typical rear trailing arm, the
+
+spring unit may operate down on the arm, or is sometimes placed horizontally,
+
+acting on a tongue.
+
+In general the spring compression or extension is different from the wheel dis-
+placement, and their ratio is not constant. The force at the spring is generally
+greater than that at the wheel, but because the required range of motion is corre-
+spondingly reduced, the energy storage and hence the material requirements of
+the spring are not dependent on the ratio. The wheel motion ratio may be
+expressed either as the motion at the spring divided by that at the wheel, or as the
+motion of the wheel divided by that at the spring. The former will be used here.
+To achieve a given effective suspension stiffness at the wheel, the spring stiffness
+required depends on the motion ratio squared. In practice, the motion ratio may
+be far from constant, and this may be done deliberately to give a rising rate sus-
+pension, i.e., an effective stiffness that increases as the wheel rises.
+
+Neglecting detailed arrangements which may have some secondary influence,
+for example through rubber bush distortion, the important parameters for han-
+dling analysis are the force at the wheel and the stiffness at the wheel, which is
+usually called the wheel rate. It is sometimes considered desirable for the wheel
+rate to increase as the wheel rises, i.e., for the force to increase nonlinearly, so
+that when heavily loaded the vehicle has increased wheel rates. This may be
+achieved by the characteristics of the spring unit. Gas and rubber springs have
+this kind of behavior due to the material itself. Steel coil springs can do so if the
+coils are unevenly spaced, or if the wire diameter is tapered, so that they close up
+progressively. Leaf springs do so if initially curved so as to be separate. Alterna-
+tively, it may be achieved through a variable motion ratio of the linkage by hav-
+ing an increasing moment arm for the spring as the wheel deflects. The latter
+method is more amenable to adjustment and control, and can also give progres-
+sive damping.
+
+The use of torsion bars for basic springing requires that space be found for the
+long bars. This length can be reduced by using a compound rod, i.e., a rod in a
+tube, fixed together at one end. Alternatively several thin rods in parallel can be
+used. The rod may be mounted anywhere and connected to the geometric links
+
+
+208 Tires, Suspension and Handling
+
+
+by a "drop-link" – a short radius rod. In practice there are two typical installa-
+tions. First, a bottom wishbone (front suspension) will be splined directly to the
+torsion bar which lies parallel to the vehicle centerline. Second, the rod is trans-
+verse, and splined to a trailing arm (rear) or a wishbone with transverse axis
+(front).
+
+Whatever the means of providing springing, to find the effective force at the
+wheel generally requires some analysis. For coil spring or equivalent units, the
+extent of spring compression must be found from a series of position diagrams.
+The effective spring rate at the wheel for any particular position is related to the
+actual spring force by the mechanical advantage. If friction is neglected, or dealt
+with separately, then the mechanical advantage and the motion ratio are recipro-
+cal and may alternatively be found by constructing a velocity diagram. This pro-
+cess can be computerized, of course. This is reasonably easy in two dimensions,
+but a considerable task in three dimensions if general designs are to be handled.
+The analysis requires not only the solution of intersecting spheres and circles,
+and so on, but some logical process to select between alternative solutions to qua-
+dratic equations.
+
+There may be some secondary contributions to stiffness. The distortion of
+rubber bushes is one, adding perhaps 10% to the wheel rate. This can be calcu-
+lated for some cases, such as simple cylindrical bushes in rotation. Another
+source of force is the pressurized gas-filled damper. The typical pressure of 2.5
+MPa, acting on the piston-rod cross-sectional area, may exert a force of about
+200 N which will raise the suspension a few millimetres. This pressure is, how-
+ever, not highly dependent on position, so the effect on suspension stiffness is
+small.
+
+Inevitably there are limitations on the possible movement of any suspension.
+If no explicit provision has been made, then eventually there will be metal-to-
+metal contact between suspension arms and body, or the wheel will strike the
+body, or the spring will become coil-bound. In view of the harshness of such
+occurrences to both passengers and vehicle, it is normal to provide bump and
+droop stops which soften the final blow. These are usually in the form of a
+molded rubber block which is squeezed between a suspension arm and the body
+at an appropriate point.
+
+It is sometimes not possible to provide such a stop, for example for an axle in
+droop. In such a case the dampers are sometimes allowed to define the limit, or
+straps may be used.
+
+
+Suspension Components 209
+
+
+4.10 Roll and Pitch Springing
+
+The provision of stiffness has so far been examined in the context of a single
+
+wheel. However, the position of the body in relation to the road, as far as suspen-
+
+sion location is concerned, should also be considered. It is essentially one of
+
+heave, roll and pitch.
+
+Body roll is geometrically equivalent to the raising of one wheel and lowering
+of the other one, while heave is equivalent to equal motion of the two wheels in
+the same direction. Thus, for conventional suspension, springing at each wheel
+will contribute to both body heave and body roll stiffnesses. However, the result-
+ing values may not be as required; it may be desired to have more roll stiffness
+without increasing the heave stiffness, or sometimes vice versa. This can be
+achieved by appropriate spring design and coupling.
+
+A zero roll-stiffness suspension may be produced by arranging for roll to have
+no effect on the springs. Figure 4.10.1 shows one example; the spring is con-
+nected only to the two parts of the axle, not to the body. The transverse leaf spring
+can be given this characteristic if provided with a central pivot. The illustration
+shows a swing-axle type suspension, but equivalent systems for more advanced
+independent systems or for true axles are easily devised. The use of a swing-axle
+illustration is in fact appropriate, because they do generally benefit from the use
+of only a small roll stiffness to reduce load transfer which causes problems for
+this type of axle. Another possibility is the Z-bar (Figure 4.10.2). Provided that
+the two lever arms are equal and the suspensions are symmetrical, there is no roll
+stiffness. The positioning of the body pivots for the Z-bar is not critical but they
+should be well spaced and symmetrically disposed about the vehicle centerline.
+Its operation is best imagined by considering the Z-bar rotating – one wheel rises,
+the other falls; this is equivalent to body roll. Body heave causes opposed
+motions of the end levers, putting the center section into torsion. Hence the Z-bar
+gives heave stiffness with no roll stiffness. In practice a zero roll stiffness system
+is likely to be combined with conventional springing to give the desired overall
+combination of properties.
+
+It is also possible to devise elements that provide stiffness in roll only, with
+no heave stiffness. In practice, one particular type is used more-or-less exclu-
+sively – the anti-roll bar (Figure 4.10.3). It is a direct corollary to the Z-bar;
+although shaped as a U it is rarely called a U-bar. The end levers must be of equal
+length with symmetrical suspension, or a heave stiffness results. Again, in prac-
+tice the anti-roll bar is combined with conventional springs to give the desired
+overall properties.
+
+
+210 Tires, Suspension and Handling
+
+
+Figure 4.10.1. Zero roll-stiffness suspension (rear view).
+
+
+Figure 4.10.2. Z-bar of no roll stiffness (plan view).
+
+
+Figure 4.10.3. Anti-roll bar with pure roll stiffness (plan view).
+
+
+A combination of Z-bar and anti-roll bar can provide any required combina-
+tion of heave and roll stiffness. In principle either one of them, using unequal
+lever arms, could provide a required combination, although this is not done. In
+practice, the usual requirement is for the roll stiffness to exceed that obtained
+from the springing selected for heave stiffness, so the use of anti-roll bars is com-
+mon, combined with conventional springs. The opposite case, a requirement for
+particularly low roll stiffness, seems to be restricted to the virtually defunct
+swing-axle suspension, and that is where the Z-bar finds its primary evolutionary
+niche.
+
+Because of their torsion and stiffness, longitudinal leaf springs have an anti-
+roll effect which can contribute typically 40% to the total body roll stiffness. If
+
+
+Suspension Components 211
+
+
+there is extra lateral location, for example a Panhard rod at a different height from
+the leaf springs, then the consequent lateral bending of the leaf springs can give
+considerable additional roll stiffness.
+
+As will be discussed in more detail later, the distribution of roll stiffness
+between front and rear axles is used for adjustment of handling qualities. To con-
+trol the limit handling balance, it is quite common on racing cars to have the roll
+stiffness at one axle adjustable by the driver without stopping. This is typically
+done by using an anti-roll bar with one lever arm of thin wide section that can be
+rotated to change its effective bending stiffness.
+
+In contrast to roll, in pitch the basic springing tends to give rather a high stiff-
+ness for comfort, especially for small vehicles. Thus some fore-and-aft intercon-
+nection may be used in the furtherance of ride quality if not handling. The front-
+to-rear Z-bar has been used to provide basic heave springing, coupled with tor-
+sion-bar support for pitch springing, plus front and rear anti-roll bars. The trans-
+verse anti-roll bars have no effect on pitch or heave at all. Front-to-rear
+interconnection to reduce pitch stiffness is perhaps more easily achieved with
+hydraulic suspension systems.
+
+Front-to-rear connection to increase pitch stiffness, for example by longitudi-
+nal U-bars, is not used on passenger vehicles. It has, however, been suggested for
+racing vehicles to reduce the pitching and associated wheel camber changes that
+are detrimental to braking with modern wide tires, and even more importantly to
+avoid shift of aerodynamic downforce, which is very pitch-sensitive on many
+racing cars.
+
+
+4.11 Damper Types
+
+The damper is commonly known as the shock absorber, although the implica-
+tion that shocks are absorbed is misleading. Arguably, the shocks are "absorbed"
+by the deflection of the tires and springs. The purpose of dampers is to dissipate
+any energy in the vertical motion of body or wheels, such motion having arisen
+from control inputs or from disturbance by rough roads or winds. As an agglom-
+eration of masses and springs, the car with its wheels constitutes a vibrating sys-
+tem that needs dampers to optimize control behavior by preventing response
+overshoots, and to minimize the influence of some unavoidable resonances. The
+mathematical theory of vibrating systems largely uses the concept of a linear
+damper – with force proportional to extension speed – mainly because it gives
+equations for which the solutions are well understood and documented, and usu-
+ally tolerably realistic. There is no obligation on a damper to exhibit such a char-
+acteristic; nevertheless the typical modern hydraulic damper does so
+
+=================================================================
+SOURCE: OptimumG_2015a_NonLinearSuspension | PDF PAGES: [62 63 64 65 66 67 68]
+=================================================================
+
+--- [PDF p.62] ---
+      
+
+
+Designing a Non-Linear Suspension 
+
+
+If you are familiar with OptimumKinematics then you should have no issues with designing or 
+importing a 3D geometric suspension design. For those unfamiliar with the process the 
+following sections describe in additional detail what is required. 
+
+
+ Additional Information 
+
+
+Creating a suspension 
+
+After a non-linear suspension has been added to the project you will be presented with the 
+following screen that is used to define the particular suspension type that is being created. 
+
+
+ 
+
+
+ABOVE - Creating a Suspension 
+
+
+ 
+
+
+OptimumKinematics has many premade front and rear suspension setups to choose from. 
+Within the suspension setups you maintain the ability to modify any of the existing setups or 
+create a suspension setup from scratch. The following options are available to specify the 
+suspension type and combination when made from scratch. 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+62  
+
+
+      
+
+
+Input Name 
+Axle 
+
+Geometry 
+ 
+
+
+Description  
+
+Is the suspension design for the front or rear of the vehicle? 
+
+The type of suspension geometry, including 
+ Double A-Arm  Live Axle, 2 A-Arms [Rear Only] 
+ MacPherson  Five Links [Rear Only] 
+ MacPherson Pivot Arm [Front Only] 
+ Live Axle, 2 Trailing Arms with Panhard Bar [Rear Only] 
+ Live Axle, 4 Trailing Arms with Watts Linkage [Rear Only] 
+
+The type of steering system [Front Only] 
+ Rack and Pinion  Recirculating Ball 
+
+The type of actuation system including: 
+ Direct CoilOver  MonoShock Rotational 
+
+ Separate Springs/Dampers  MonoShock Slider 
+ Push/Pull  Push/Pull w/ 3rd Spring 
+ Torsion Bar  
+
+Select the number of coilovers (Usually this is just 1) 
+
+The attachment point for the actuation system 
+
+
+ 
+ 
+ 
+
+Steering 
+ 
+
+Actuation 
+ 
+
+
+Number of Coilovers 
+
+Actuation 
+Attachment 
+ 
+
+
+ Upright 
+ Lower A-Arm 
+ Upper A-Arm 
+
+Select the type of ARB 
+ U-Bar. 
+ U-Bar Rocker. 
+
+
+ Chassis [Rear Only] 
+ Axle [Rear Only] 
+ 
+
+ 
+ T-Bar. 
+ T-Bar w/ 3rd Spring 
+
+ Designing a Non-Linear Suspension 
+
+
+Anti-Roll Bar 
+ 
+
+
+Input Data 
+
+After a suspension has been created, additional suspension parameters can be entered in the 
+Suspension Input Data pane. This pane defines all of the input parameters for a given 
+suspension, including the location of the end points for all suspension members, steering 
+geometry properties, wheel and rim information and any non-suspension reference points of 
+your choice, such as center of gravity or lowest bodywork points. 
+
+
+The following figure shows how points are highlighted in ‘red’ in the 3D Visualization when you 
+select a point in the Input Data window. 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+63  
+
+
+      
+
+
+ 
+
+
+ABOVE - Highlighting points in the visualization window 
+
+
+The location of each point can either be given as a list of semicolon (;) separated x, y, z points (IE 
+– x,y,z) or the input item may be expanded and each x, y, z point entered individually. The values 
+for all points should reflect their location when the car is at static. 
+
+
+NOTE - If you hold down the ‘CTRL’ key and click and hold on a point you are able to drag it in 
+the 3D visualization window. While dragging the point you can also notice that the coordinates 
+in the Input Window will be instantaneously changing with your mouse movement. 
+
+
+Alternatively, a suspension point may be 
+double clicked upon in the 3d visualization 
+window – allowing the x, y, z coordinates to 
+be adjusted directly from the visualization 
+pane. The following figure shows this pane. 
+
+
+ LEFT – The 3D 
+View Point 
+
+ Editor 
+
+  
+
+
+ 
+
+
+ 
+
+
+ Designing a Non-Linear Suspension 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+64  
+
+
+      
+
+
+Output Data 
+
+After the information on the input tab has been completed, the corresponding information 
+regarding the newly create suspension is available under the output tab. 
+
+
+Output channels can be quickly sorted through, via the quick search box. Search results will be 
+displayed if a channel contains the search string anywhere inside the channel name. 
+
+
+ 
+
+
+Figure 1 Output Data (Quick Search) 
+
+
+Output items of interest may be ‘pinned’ to the top of the list, ensuring that they are easier to 
+find at all times. 
+
+
+ 
+
+
+Figure 2 Output Data (Pinned) 
+
+
+ Designing a Non-Linear Suspension 
+
+
+ 
+
+
+ 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+65  
+
+
+      
+
+
+Modify Suspension 
+
+Modifying suspension geometry allows you to ensure that the geometry created matches that of 
+your car.  
+
+
+ 
+
+
+Figure 3 Modifying a Suspension 
+
+
+ Additional Information 
+
+
+ 
+
+
+ 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+66  
+
+
+      
+
+
+3D Visualization (3D View) 
+
+At multiple points during the design, simulation and analysis process a 3D visualization is 
+possible. This is possible for the following: 
+
+
+ Design - Tire Stiffness 
+ Design - Tires 
+ Design - Chassis 
+ Design - Springs 
+ Design - Bump Stops 
+ Design - Coilovers 
+
+
+ Design - Suspensions 
+ Design - Brakes 
+ Design - Drivetrain 
+ Simulation - Vehicle Setup 
+ Results – Result Files 
+
+
+ 
+
+
+ 
+
+
+ABOVE – The 3D View is selectable in the bottom left of the graphic display area 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+67  
+
+
+      
+
+
+The 3D view is selectable in the document manager and will enable the display of a 3D 
+visualization of the object. The following shortcuts are possible for navigating the object. 
+
+
+Shortcut Key 
+Left Click + Drag 
+Middle Click + Drag 
+Mouse Wheel 
+Right Click + Drag 
+Right Click 
+
+ 
+
+
+Description 
+Rotates the view 
+Zooms the view 
+Zooms the view 
+Pans the view 
+Opens the shortcut men u
+
+
+ 
+
+
+ 
+
+
+The following visualization options are accessible from the mi-toniolbar at the top of the 
+visualization window or from the 3D view shortcut menu (click the right mouse button in the 
+window)
+
+
+Input Name 
+Background Color 
+
+Projection 
+
+Predefined Views 
+ 
+
+
+Description   
+Select a background color for the 3D vie w
+You can change between parallel and perspective projecti on
+You can switch to a predefined viewing position: 
+ Isomet ric Left  Top 
+ Front  Right  Bott om
+ Bac k   
+You can specify between point fill, wireframe or solid  fill
+Copies an image of the visualization area to the clipboard 
+Fits the suspension zoom level to fill the visualization window 
+
+ Designing a Non-Linear Suspension 
+
+
+Fill Mode 
+Copy To Clipboard 
+Fit To Window 
+
+
+Importing and Exporting 
+
+Suspension configurations can be imported and exported from the Ribbon Control Bar. Both 
+OptimumKinematics projects and Excel files can be imported – allowing OptimumK v1 files to be 
+imported into OptimumKinematics through excel file exports from v1. 
+
+
+ Designing a Non-Linear Suspension 
+
+
+Creating a Vehicle Setup 
+
+Once you have the suspension setup of your choice the next step is to create a vehicle setup. 
+With Setup highlighted within the Design Tree you are able to Create a new vehicle setup. 
+
+
+  Designing a Non-Linear Suspension 
+
+
+ 
+
+
+ 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+68  
+
+=================================================================
+SOURCE: Rajamani_2006_Ch10_9 (TOC + TARGET)
+=================================================================
+
+--- [TOC PDF p.10] ---
+As a research advisor to graduate students working on automotive 
+projects, I have frequently felt the need for a textbook that summarizes 
+common vehicle control systems and the dynamic models used in the 
+
+development of these control systems. While a few different textbooks on 
+ground vehicle dynamics are already available in the market, they do not 
+satisfy all the needs of a control systems engineer. A controls engineer 
+needs models that are both simple enough to use for control system design 
+but at the same time rich enough to capture all the essential features of the 
+dynamics. This book attempts to present such models and actual automotive 
+control systems from literature developed using these models. 
+
+The control system topics covered in the book include cruise control, 
+
+adaptive cruise control, anti-lock brake systems, automated lane keeping, 
+automated highway systems, yaw stability control, engine control, passive, 
+active and semi-active suspensions, tire models and tire-road friction 
+estimation. A special effort has been made to explain the several different 
+
+tire models commonly used in literature and to interpret them physically. 
+
+As the worldwide use of automobiles increases rapidly, it has become 
+ever more important to develop vehicles that optimize the use of highway 
+and fuel resources, provide safe and comfortable transportation and at the 
+same time have minimal impact on the environment. To meet these diverse 
+and often conflicting requirements, automobiles are increasingly relying on 
+
+electromechanical systems that employ sensors, actuators and feedback 
+control. It is hoped that this textbook will serve as a useful resource to 
+researchers who work on the development of such control systems, both in 
+
+
+x
+
+
+the automotive industry and at universities. The book can also serve as a 
+
+textbook for a graduate level course on Vehicle Dynamics and Control. 
+
+An up-to-date errata for typographic and other errors found in the book 
+
+after it has been published will be maintained at the following web-site: 
+
+http://www.menet.umn.edu/-raiamani/vdc.html 
+I will be grateful for reports of such errors from readers. 
+
+
+Rajesh Rajamani 
+Minneapolis, Minnesota 
+May 2005 
+
+
+Contents 
+
+
+... 
+
+v111 
+
+xix ix
+
+xxvxxi 
+
+1 
+
+
+Dedication 
+
+
+Preface 
+
+
+Acknowledgments 
+
+
+1. INTRODUCTION 
+
+
+2 
+
+
+1.1 Driver Assistance Systems 
+
+
+2 
+
+
+1.2 Active Stability Control Systems 
+
+
+4 
+
+
+1.3 Ride Quality 
+
+
+5 
+
+
+1.4 Technologies for Addressing Traffic Congestion 
+
+
+6 
+
+
+1.4.1 Automated highway systems 
+
+
+6 
+
+
+1.4.2 Traffic friendly adaptive cruise control 
+
+
+7 
+
+
+1.4.3 Narrow tilt-controlled comuuter vehicles 
+
+
+9 
+
+
+1.5 Emissions and Fuel Economy 
+
+
+10 
+
+
+1.5.1 Hybrid electric vehicles 
+
+
+11 
+
+
+1 .5.2 Fuel cell vehicles 
+
+
+xii
+
+
+VEHICLE DYNAMICS AND CONTROL 
+
+
+References 
+
+
+11 
+
+
+2. LATERAL VEHICLE DYNAMICS 
+
+
+15 
+
+
+2.1 Lateral Systems Under Commercial Development 
+
+
+15 
+
+
+2.1.1 Lane departure warning 
+
+
+16 
+
+
+2.1.2 Lane keeping systems 
+
+
+17 
+
+
+2.1.3 Yaw stability control systems 
+
+
+18 
+
+
+2.2 Kinematic Model of Lateral Vehicle Motion 
+
+
+20 
+
+
+2.3 Bicycle Model of Lateral Vehicle Dynamics 
+
+
+27 
+
+
+3 3 
+
+
+2.4 Motion of Particle Relative to a rotating Frame 
+
+
+2.5 Dynamic Model in Terms of Error with Respect to Road 
+
+
+3 5 
+
+
+2.6 Dynamic Model in Terms of Yaw Rate and Slip Angle 
+
+
+3 9 
+
+
+4 1 
+
+
+2.7 From Body-Fixed to Global Coordinates 
+
+
+2.8 Road Model 
+
+
+43 
+
+
+2.9 Chapter Summary 
+
+
+46 
+
+
+Nomenclature 
+
+
+47 
+
+
+References 
+
+
+48 
+
+
+3. STEERING CONTROL FOR AUTOMATED LANE KEEPING 
+
+
+5 1 
+
+
+3.1 State Feedback 
+
+
+5 1 
+
+
+5 5 
+
+
+3.2 Steady State Error from Dynamic Equations 
+
+
+3.3 Understanding Steady State Cornering 
+
+
+5 9 
+
+
+5 9 
+
+
+3.3.1 Steering angle for steady state cornering 
+
+
+64 
+
+
+3.3.2 Can the yaw angle error be zero? 
+
+
+xiii
+
+
+Contents 
+
+
+3.3.3 Is non-zero yaw error a concern? 
+
+
+3.4 Consideration of Varying Longitudinal Velocity 
+
+
+3.5 Output Feedback 
+
+
+3.6 Unity feedback Loop System 
+
+
+3.7 Loop Analysis with a Proportional Controller 
+
+
+3.8 Loop Analysis with a Lead Compensator 
+
+
+3.9 Simulation of Performance with Lead Compensator 
+
+
+3.10 Analysis if Closed-Loop Performance 
+
+
+3.10.1 Performance variation with vehicle speed 
+
+
+86 
+
+
+3.10.2 Performance variation with sensor location 
+
+
+3.1 1 Compensator Design with Look-Ahead Sensor Measurement 88 
+
+
+3.12 Chapter Summary 
+
+
+90 
+
+
+Nomenclature 
+
+
+90 
+
+
+References 
+
+
+92 
+
+
+4. LONGITUDINAL VEHICLE DYNAMICS 
+
+
+95 
+
+
+4.1 Longitudinal Vehicle Dynamics 
+
+
+95 
+
+
+4.1.1 Aerodynamic drag force 
+
+
+97 
+
+
+4.1.2 Longitudinal tire force 
+
+
+99 
+
+
+4.1.3 Why does longitudinal tire force depend on slip? 
+
+
+101 
+
+
+4.1.4 Rolling resistance 
+
+
+104 
+
+
+106 
+
+
+4.1.5 Calculation of normal tire forces 
+
+
+108 
+
+
+4.1.6 Calculation of effective tire radius 
+
+
+xiv
+
+
+VEHICLE DYNAMICS AND CONTROL 
+
+
+4.2 Driveline Dynamics 
+
+
+111 
+
+
+4.2.1 Torque converter 
+
+
+112 
+
+
+4.2.2 Transmission dynamics 
+
+
+114 
+
+
+4.2.3 Engine dynamics 
+
+
+116 
+
+
+4.2.4 Wheel dynamics 
+
+
+118 
+
+
+4.3 Chapter Summary 
+
+
+120 
+
+
+Nomenclature 
+
+
+120 
+
+
+References 
+
+
+122 
+
+
+5. INTRODUCTION TO LONGITUDINAL CONTROL 
+
+
+123 
+
+
+5.1 Introduction 
+
+
+123 
+
+
+5.1.1 Adaptive cruise control 
+
+
+124 
+
+
+5.1.2 Collision avoidance 
+
+
+125 
+
+
+5.1.3 Automated highway systems 
+
+
+125 
+
+
+126 
+
+
+5.2 Benefits of Longitudinal Automation 
+
+
+5.3 Cruise Control 
+
+
+128 
+
+
+130 
+
+
+5.4 Upper Level Controller for Cruise Control 
+
+
+5.5 Lower Level for Cruise Control 
+
+
+133 
+
+
+134 
+
+
+5.5.1 Engine torque calculation for desired acceleration 
+
+
+5.5.2 Engine control 
+
+
+137 
+
+
+5.6 Anti-Lock Brake Systems 
+
+
+137 
+
+
+5.6.1 Motivation 
+
+
+137 
+
+
+5.6.2 ABS functions 
+
+
+141 
+
+
+Contents 
+
+
+xv
+
+
+142 
+
+
+5.6.3 Deceleration threshold based algorithms 
+
+
+146 
+
+
+5.6.4 Other logic based ABS control systems 
+
+
+148 
+
+
+5.6.5 Recent research publications on ABS 
+
+
+5.7 Chapter Summary 
+
+
+148 
+
+
+Nomenclature 
+
+
+149 
+
+
+References 
+
+
+150 
+
+
+6. ADAPTIVE CRUISE CONTROL 
+
+
+153 
+
+
+6.1 Introduction 
+
+
+153 
+
+
+6.2 Vehicle Following Specifications 
+
+
+155 
+
+
+6.3 Control Architecture 
+
+
+156 
+
+
+6.4 String Stability 
+
+
+158 
+
+
+159 
+
+
+6.5 Autonomous Control with Constant Spacing 
+
+
+6.6 Autonomous Control with the Constant Time-Gap Policy 
+
+
+162 
+
+
+164 
+
+
+6.6.1 String stability of the CTG spacing policy 
+
+
+6.6.2 Typical delay values 
+
+
+167 
+
+
+6.7 Transitional Trajectories 
+
+
+169 
+
+
+169 
+
+
+6.7.1 The need for a transitional controller 
+
+
+6.7.2 Transitional controller design through R - R diagrams 172 
+
+
+6.8 Lower Level Controller 
+
+
+178 
+
+
+6.9 Chapter Summary 
+
+
+180 
+
+
+Nomenclature 
+
+
+180 
+
+
+References 
+
+
+18 1 
+
+
+VEHICLE DYNAMICS AND CONTROL 
+
+
+xvi
+
+
+Appendix 6.A 
+
+
+183 
+
+
+7. LONGITUDINAL CONTROL FOR VEHICLE PLATOONS 
+
+
+187 
+
+
+7.1 Automated Highway Systems 
+
+
+187 
+
+
+7.2 Vehicle Control on Automated Highway Systems 
+
+
+188 
+
+
+7.3 Longitudinal Control Architecture 
+
+
+189 
+
+
+7.4 Vehicle Following Specifications 
+
+
+191 
+
+
+7.5 Background on Norms of Signals and Systems 
+
+
+193 
+
+
+7.5.1 Norms of signals 
+
+
+193 
+
+
+7.5.2 System norms 
+
+
+194 
+
+
+7.5.3 Use of system norms to study signal amplification 
+
+
+195 
+
+
+7.6 Design Approach for Ensuring String Stability 
+
+
+198 
+
+
+200 
+
+
+7.7 Constant Spacing with Autonomous Control 
+
+
+7.8 Constant Spacing with Wireless Communication 
+
+
+203 
+
+
+7.9 Experimental Results 
+
+
+206 
+
+
+7.10 Lower Level Controller 
+
+
+208 
+
+
+7.1 1 Adaptive Controller for Unknown Vehicle Parameters 
+
+
+209 
+
+
+7.1 1.1 Redefined notation 
+
+
+209 
+
+
+21 1 
+
+
+7.1 1.2 Adaptive controller 
+
+
+7.12 Chapter Summary 
+
+
+214 
+
+
+Nomenclature 
+
+
+215 
+
+
+References 
+
+
+216 
+
+
+Appendix 7.A 
+
+
+218 
+
+
+xvii
+
+
+xi 
+
+
+Contents 
+
+
+8. ELECTRONIC STABILITY CONTROL 
+
+
+22 1 
+
+
+8.1 Introduction 
+
+
+22 1 
+
+
+22 1 
+
+
+8.1.1 The functioning of a stability control system 
+
+
+8.1.2 Systems developed by automotive manufacturers 
+
+
+223 
+
+
+8.1.3 Types of stability control systems 
+
+
+223 
+
+
+8.2 Differential Braking Systems 
+
+
+224 
+
+
+8.2.1 Vehicle model 
+
+
+224 
+
+
+8.2.2 Control architecture 
+
+
+229 
+
+
+8.2.3 Desired yaw rate 
+
+
+230 
+
+
+8.2.4 Desired side-slip angle 
+
+
+23 1 
+
+
+8.2.5 Upper bounded values of target yaw rate and slip angle 233 
+
+
+8.2.6 Upper controller design 
+
+
+235 
+
+
+23 8 
+
+
+8.2.7 Lower Controller design 
+
+
+8.3 Steer-By-Wire Systems 
+
+
+240 
+
+
+8.3.1 Introduction 
+
+
+240 
+
+
+24 1 
+
+
+8.3.2 Choice of output for decoupling 
+
+
+8.3.3 Controller design 
+
+
+244 
+
+
+247 
+
+
+8.4 Independent All Wheel Drive Torque Distribution 
+
+
+247 
+
+
+8.4.1 Traditional four wheel drive systems 
+
+
+248 
+
+
+8.4.2 Torque transfer between left and right wheels 
+
+
+8.4.3 Active control of torque transfer to all wheels 
+
+
+249 
+
+
+8.5 Chapter Summary 
+
+
+25 1 
+
+
+xviii
+
+
+VEHICLE DYNAMICS AND CONTROL 
+
+
+Nomeclature 
+
+
+252 
+
+
+References 
+
+
+255 
+
+
+9. MEAN VALUE MODELING OF SI AND DIESEL ENGINES 
+
+
+257 
+
+
+9.1 SI Engine Model Using Parametric Equations 
+
+
+25 8 
+
+
+9.1.1 Engine rotational dynamics 
+
+
+259 
+
+
+9.1.2 Indicated combustion torque 
+
+
+260 
+
+
+9.1.3 Friction and pumping losses 
+
+
+26 1 
+
+
+9.1.4 Manifold pressure equation 
+
+
+262 
+
+
+9.1.5 Outflow rate from intake manifold 
+
+
+263 
+
+
+9.1.6 Inflow rate into intake manifold 
+
+
+263 
+
+
+265 
+
+
+9.2 SI Engine Model Using Look-Up Maps 
+
+
+266 
+
+
+9.2.1 Introduction to engine maps 
+
+
+9.2.2 Second order engine model using engine maps 
+
+
+270 
+
+
+9.2.3 First order engine model using engine maps 
+
+
+27 1 
+
+
+9.3 Introduction to Turbocharged Diesel Engine Maps 
+
+
+27 3 
+
+
+9.4 Mean Value Modeling of Turbocharged Diesel Engines 
+
+
+274 
+
+
+9.4.1 Intake manifold dynamics 
+
+
+275 
+
+
+9.4.2 Exhaust manifold dynamics 
+
+
+275 
+
+
+9.4.3 Turbocharger dynamics 
+
+
+276 
+
+
+9.4.4 Engine crankshaft dynamics 
+
+
+277 
+
+
+27 8 
+
+
+9.4.5 Control system objectives 
+
+
+279 
+
+
+9.5 Lower Level Controller with SI Engines 
+
+
+xix
+
+
+Contents 
+
+
+9.6 Chapter Summary 
+
+
+Nomenclature 
+
+
+References 
+
+
+10. DESIGN AND ANALYSIS OF PASSIVE AUTOMOTIVE 
+SUSPENSIONS 
+
+
+10.1 Introduction to Automotive Suspensions 
+
+
+10.1.1 Full, half and quarter car suspension models 
+
+
+10.1.2 Suspension functions 
+
+
+10.1.3 Dependent and independent suspensions 
+
+
+10.2 Modal Decoupling 
+
+
+10.3 Performance Variables for a Quarter Car Suspension 
+
+
+10.4 Natural Frequencies and Mode Shapes for the Quarter Car 
+
+
+10.5 Approximate Transfer Functions Using Decoupling 
+
+
+10.6 Analysis of Vibrations in the Sprung Mass Mode 
+
+
+10.7 Analysis of Vibrations in the Unsprung Mass Mode 
+
+
+10.8 Verification Using the Complete Quarter Model 
+
+
+10.8.1 Verification of the influence of suspension stiffness 
+
+
+10.8.2 Verification of the influence of suspension damping 
+
+
+10.8.3 Verification of the influence of tire stiffness 
+
+
+10.9 Half-Car and Full-Car Suspension Models 
+
+
+10.10 Chapter Summary 
+
+
+Nomenclature 
+
+
+References 
+
+
+xx
+
+
+VEHICLE DYNAMICS AND CONTROL 
+
+
+1 1. ACTIVE AUTOMOTIVE SUSPENSIONS 
+
+
+325 
+
+
+11.1 Introduction 
+
+
+325 
+
+
+11.2 Active Control: Trade-offs and Limitations 
+
+
+328 
+
+
+1 1.2.1 Transfer functions of interest 
+
+
+328 
+
+
+1 1.2.2 Use of the LQR Formulation and its relation to 
+H2 Optimal Control 
+
+
+328 
+
+
+11.2.3 LQR formulation for active suspension design 
+
+
+330 
+
+
+11.2.4 Performance studies of the LQR controller 
+
+
+332 
+
+
+1 1.3 Active System Asymptotes 
+
+
+339 
+
+
+1 1.4 Invariant Points and Their Influence on the Suspension 
+
+
+Problem 
+
+
+34 1 
+
+
+1 1.5 Analysis of Trade-offs Using Invariant Points 
+
+
+343 
+
+
+1 1.5.1 Ride quality1 road holding trade-offs 
+
+
+344 
+
+
+345 
+
+
+11 S.2 Ride quality1 rattle space trade-offs 
+
+
+346 
+
+
+1 1.6 Conclusions on Achievable Active System Performance 
+
+
+11.7 Performanceof a Simple Velocity Feedback Controller 
+
+
+348 
+
+
+350 
+
+
+11.8 Hydraulic Actuators for Active Suspensions 
+
+
+1 1.9 Chapter Summary 
+
+
+352 
+
+
+Nomenclature 
+
+
+353 
+
+
+References 
+
+
+354 
+
+
+12. SEMI-ACTIVE SUSPENSIONS 
+
+
+357 
+
+
+12.1 Introduction 
+
+
+357 
+
+
+12.2 Semi-Active Suspension Model 
+
+
+359 
+
+
+xxi
+
+
+Contents 
+
+
+12.3 Theoretical Results: Optimal Semi-Active Suspensions 
+
+
+12.3.1 Problem formulation 
+
+
+12.3.2 Problem definition 
+
+
+12.3.3 Optimal solution with no constraints on damping 
+
+
+12.3.4 Optimal solution in the presence of constraints 
+
+
+12.4 Interpretation of the Optimal Semi-Active Control Law 
+
+
+12.5 Simulation Results 
+
+
+12.6 Calculation of Transfer Function Plots with Semi-Active 
+Suspensions 
+
+
+12.7 Performance of Semi-Active Suspension Systems 
+
+
+12.7.1 Moderately weighted ride quality 
+
+
+12.7.2 Sky hook damping 
+
+
+12.8 Chapter Summary 
+
+
+Nomenclature 
+
+
+References 
+
+
+13. LATERAL AND LONGITUDINAL TIRE FORCES 
+
+
+13.1 Tire Forces 
+
+
+13.2 Tire Structure 
+
+
+13.3 Longitudinal Tire Force at Small Slip Ratios 
+
+
+13.4 Lateral Tire Force at Small Slip Angles 
+
+
+13.5 Introduction to the Magic Formula Tire Model 
+
+
+13.6 Development of Lateral Tire Model for Uniform Normal 
+
+
+Force Distribution 
+
+--- [PDF p.310] ---
+Chapter 9 
+
+
+% 
+z 
+
+Y 
+
+Pa 
+
+
+turbo efficiency 
+turbo lag time constant 
+
+ratio of specific heats 
+
+pressure of ambient air 
+
+
+REFERENCES 
+
+
+Acquino, C.F., "Transient A/F Control Characteristics of the 5 Liter Central Fuel Injected 
+Engine," SAE Technical Paper Series, Paper No. 810494, 1981. 
+Amstutz, A. and Del Re, L.R., "EGO sensor based robust output control of EGR in diesel 
+engines," IEEE Transactions on Control Systems Technology, vol. 3, No. 1, 1995. 
+
+Arsie, I., Pianese, C. and Rizzo, G, "A Computer Code for S.I. Engine Control and 
+Powertrain Simulation", SAE Technical Paper Series, PaperNo. 2000-01-0938. 
+Arsie, Ivan. Pianese, Cesare. Rizzo, Gianfranco, "Models for the prediction of performance 
+and emissions in a spark ignition engine - a sequentially structured approach," Modeling of 
+SI and Diesel Engines, SAE Special Publications, Vol. 1330, SAE, Warrendale, PA, USA. 
+p 59-73 980779, February 1998. 
+Cho, D. and Hedrick, J.K. "Automotive Powertrain Modeling for Control," ASME Journal of 
+Dynamic Systems, Measurement and Control, v 1 11, No. 4, pp. 568-576, 1989. 
+Choi, S.B. and Devlin, P., "Throttle and Brake Combined Control for Intelligent Vehicle 
+Highway Systems", SAE Technical Paper Series, Paper No. 951897, 1995. 
+Coates, F.E., and Fruechte, R.D., "Dynamic Engine Models for Control Development. Part 11: 
+Application to Idle Speed Control," International Journal of Vehicle Design, SP4, 1983. 
+
+Ganguli, A. and Rajamani, R., "Tractable Model Development and System Identification for 
+Longitudinal Vehicle Dynamics," Journal of Automobile Engineering, Proceedings of the 
+Institution of Mechanical Engineers, Part D, Vol. 218, No. 10, pp. 1077-1084, October, 
+2004. 
+Guzzella, L. and Amstutz, A., "Control of diesel engines", IEEE Control Systems Magazine, 
+vol. 18, No. 5, pp. 53-71, 1998. 
+
+Hedrick, J.K., McMahon, D., Narendran, V.K. and Swaroop, D., "Longitudinal Vehicle 
+Controller Design for IVHS Systems", Proceedings of the 1991 American Control 
+
+Conference, Vol. 3, pp. 3107-3112, June 1991. 
+Hendricks, E. and Sorenson, S.C. "Mean Value Modeling of Spark Ignition Engines" SAE 
+Technical Paper Series, Paper No. 900616, 1990. 
+Hendricks, Elbert. Vesterholm, Thomas, "Analysis of mean value SI engine models," SAE 
+Technical Paper Series, Published by SAE, Warrendale, PA, USA., pp 1-19 920682, 
+1992. 
+Huang, Rong W. Velinsky, Steven A., "Spark ignition engine modeling for vehicle dynamic 
+simulation," Advanced Automotive Technologies, American Society of Mechanical 
+Engineers, Dynamic Systems and Control Division (Publication) DSC, Published by 
+
+ASME, New York, NY, USA. v 52, pp. 369-378, 1993. 
+Heywood, J.B., Internal Combustion Engine Fundamentals, Mc-Graw Hill, Inc., 1988. 
+Jankovic, M. and Kolmanovsky, I., "Robust Nonlinear Controller for Turbocharged Diesel 
+Engines," Proceedings of the 1998 American Control Conference, pp. 1389- 1394, 1998. 
+
+
+9. Mean Value Modeling of SI and Diesel Engines 
+
+
+Kao, M. and Moskwa, J.J., "Turbocharged diesel engine modeling for nonlinear engine 
+control and estimation", ASME Journal of Dynamic Systems, Measurement and Control, 
+vol. 117, pp. 21-30, March 1995. 
+Kolmanovsky, I., Moraal, P., van Nieuwstadt, M. and Stefanopoulou, A., "Issues in modelling 
+and control of intake flow in variable geometry turbocharged diesel engines", Proceedings 
+of the 18" IFIP Conference on System Modeling and Optimization, Detroit, July 1997. 
+
+Moody, J.F., "Variable geometry turbocharging with electronic control", SAE Technical 
+Paper Series, Paper No. 860107, 1986. 
+Moskwa, J.J. and Hedrick, J.K., "Modelling and Validation of Automotive Engines for 
+Control Algorithm Development", ASME J. of Dynamic Systems, Mesurement and 
+Control, Vol. 114, No. 2, Pages 278-285, June 1992. 
+Powell, B.K. and Cook, J.A., "Nonlinear Low Frequency Phenomenological Engine 
+Modelling and Analysis", Proceedings of American Controls Conference, Pages 332-340, 
+Minneapolis, MN, June 1987. 
+Rajamani, R., Tan, H.S., Law, B. and Zhang, W.B., "Demonstration of Integrated Lateral and 
+
+Longitudinal Control for the Operation of Automated Vehicles in Platoons," IEEE 
+Transactions on Control Systems Technology, Vol. 8, No. 4, pp. 695-708, July 2000. 
+Slotine, J.J.E. and Li, W., Applied Nonlinear Control, Prentice Hall, 1991. 
+Stefanopoulou, A.G., Kolmanovsky, I. And Freudenberg, J.S., "Control of variable geometry 
+turbocharged diesel engines for reduced emissions", Proceedings of the 1998 American 
+
+Control Conference, pp. 1383-1388, Philadelphia, June 1998. 
+Taylor, C.F., The Internal-Combustion Engine in Theory and Practice, Volume I, The M.I.T. 
+Press, Second Edition, 1976. 
+van Nieuwstadt, M., Moraal, P. , Kolmanovsky, I. and Stefanopoulou, A.G., "A comparison 
+of SISO and MIMO designs for EGR-VNT control of a light duty diesel engine", 
+Proceedings of the IFAC Workshop on Advances in Automotive Control, Mohican State 
+Park, Ohio, pp. 191-196, February 1998. 
+Watson, N. and Janota, M.S., Turbocharging the Internal Combustion Engine, Wilcy 
+
+Interscience, New York, 1982. 
+SI Engine Model on website: htt~://www.iau.dtu.dk/-eh/index.html 
+
+
+Chapter 10 
+
+DESIGN AND ANALYSIS OF PASSIVE 
+AUTOMOTIVE SUSPENSIONS 
+
+
+10.1 
+
+
+INTRODUCTION TO AUTOMOTIVE 
+SUSPENSIONS 
+
+
+101.1 Full, half and quarter car suspension models 
+
+
+An automotive suspension supports the vehicle body on the axles. A 
+"full car" model of a suspension with 7 rigid body degrees of freedom is 
+
+shown in Figure 10-1. The vehicle body is represented by the "sprung mass" 
+m while the mass due to the axles and tires are represented by the 
+
+c b unsprung" masses mul , mu2, mu3 and mu4. The springs and dampers 
+
+between the sprung and unsprung mass represent the vehicle suspension. 
+The vertical stiffness of each of the 4 tires are represented by the springs 
+
+ktl , kt2, kt3 and kt4. 
+
+
+The seven degrees of freedom of the full car model are the heave z , 
+pitch 8 and roll @ of the vehicle body and the vertical motions of each of 
+
+the four unsprung masses. The variables z,, , z,, , z,, and z,, are the road 
+
+profile inputs that excite the system. 
+
+
+Chapter 10 
+
+
+Figure 10-1. Full car automotive suspension model 
+
+
+A "half car" model with four degrees of freedom is shown in Figure 10- 
+
+2. In the half car model, the pitch and heave motions of the vehicle body (0 
+
+and z ) and the vertical translation of the front and rear axles ( zul and zU2 ) 
+are represented. 
+
+
+A two-degree-of-freedom "quarter-car" automotive suspension system is 
+shown in Figure 10-3. It represents the automotive system at each wheel i.e. 
+
+the motion of the axle and of the vehicle body at any one of the four wheels 
+
+of the vehicle. The suspension itself is shown to consist of a spring k, , a 
+
+damper b, and an active force actuator Fa. The active force Fa can be set 
+
+to zero in a passive suspension. The sprung mass m, represents the quarter- 
+
+car equivalent of the vehicle body mass. The unsprung mass mu represents 
+
+the equivalent mass due to the axle and tire. The vertical stiffness of the tire 
+
+is represented by the spring k, . The variables z, , zu and zr represent the 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+289 
+
+
+vertical displacements from static equilibrium of the sprung mass, unsprung 
+mass and the road respectively. 
+
+
+Figure 10-2. Half car automotive suspension model 
+
+
+10.1.2 Suspension functions 
+
+
+The automotive suspension on a vehicle typically has the following basic 
+tasks (D. Bastow, 1987) : 
+
+
+1) To isolate a car body from road disturbances in order to provide ~ood 
+ride quality 
+
+Ride quality in general can be quantified by the vertical acceleration of 
+
+the passenger locations. The presence of a well-designed suspension 
+
+provides isolation by reducing the vibratory forces transmitted from the 
+
+axle to the vehicle body. This in turns reduces vehicle body 
+
+acceleration. In the case of the quarter car suspension, sprung mass 
+
+acceleration z, can be used to quantify ride quality. 
+
+
+290 
+
+
+Chapter 10 
+
+
+Figure 10-3. Quarter-car active automotive suspension 
+
+
+To keep good road holding 
+
+The road holding performance of a vehicle can be characterized in terms 
+
+of its cornering, braking and traction abilities. Improved cornering, 
+
+braking and traction are obtained if the variations in normal tire loads 
+
+are minimized. This is because the lateral and longitudinal forces 
+
+generated by a tire depend directly on the normal tire load. Since a tire 
+
+roughly behaves like a spring in response to vertical forces, variations in 
+
+normal tire load can be directly related to vertical tire deflection 
+
+( zu - zr ) . The road holding performance of a suspension can therefore 
+be quantified in terms of the tire deflection performance. 
+
+
+) To provide good handling 
+The roll and pitch accelerations of a vehicle during cornering, braking 
+and traction are measures of good handling. Half-car and full-car 
+
+models can be used to study the pitch and roll performance of a vehicle. 
+A good suspension system should ensure that roll and pitch motion are 
+
+minimized. 
+
+
+4) To support the vehicle static weight 
+This task is performed well if the rattle space requirements in the vehicle 
+
+are kept small. In the case of the quarter car model, it can be quantified 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+in terms of the maximum suspension deflection ( z, - zu ) undergone by 
+the suspension. 
+
+
+29 1 
+
+
+The outline of the rest of this chapter is as follows. In section 10.2 of the 
+
+chapter, we will review standard results on modal decoupling. In sections 
+10.3-10.7, the use of modal decoupling and its approximation for the design 
+
+and analysis of quarter car suspension systems will be studied. Section 10.8 
+verifies the results of the decoupled approximation using the accurate 
+
+complete model. Section 10.9 of the chapter will study the decoupling of 
+half car models and the extension of the result to full car models. 
+
+
+10.1.3 Dependent and independent suspensions 
+
+
+Figure 10-4. Solid-axle leaf-spring rear suspension3 
+
+
+In the case of dependent suspensions, the vertical motions of one wheel 
+of an axle are directly linked to that of the other wheel of that axle. Some 
+
+
+Figure provided by The Suspension Bible, http:Nwww.chris-longhurst.com/carbibles/ 
+
+
+292 
+
+
+Chapter 10 
+
+
+cars are still designed and built with dependent rear suspension systems. 
+Figure 10-4 shows a solid-axle leaf-spring dependent rear suspension 
+
+system. The advantages of such a suspension are that it is simple and 
+inexpensive. The drive axle is clamped to the leaf springs. The shock 
+absorbers are also attached to the clamps. The ends of the leaf springs are 
+
+attached directly to the chassis (vehicle body), as are the shock absorbers. 
+
+Since the axle couples both the rear wheels, the vertical motion of one is 
+transferred to the other. 
+
+In the case of dependent suspensions, the axle cannot be represented by 2 
+
+independent unsprung masses. 
+
+In all of the suspension system models considered in section 10.1.1 (full, 
+half and quarter-car models), both the front and rear wheels were assumed to 
+
+have independent suspensions. 
+
+
+Figure 10-5. Double-A arm independent suspension4 
+
+
+The front wheel's suspension systems are always designed to be 
+independent (except for the presence of an antiroll bar). In an independent 
+
+
+Figure provided by The Suspension Bible, http://www.chris-longhurst.corn/carbibles/ 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+suspension, the vertical motions of the two wheels are not directly linked to 
+each other. This was the implicit assumption in the full, half and quarter-car 
+
+models introduced in section 10.1.1. 
+
+Figure 10-5 shows a double-A arm type of independent suspension. The 
+wheel spindle is supported by an upper and lower 'A' shaped arm. The A- 
+
+shaped arms constitute a basic lever system that allows the wheel spindle to 
+travel vertically up and down, independent of the other wheel. When the 
+wheel moves vertically, it will also have a slight side-to-side motion caused 
+by the arc which the levers scribe around their pivot point. This side-to-side 
+
+motion is known as scrub. Unless the links are infinitely long the scrub 
+motion is always present. The springs and shocks in this figure are in a so- 
+
+called 'coil over oil' arrangement whereby the shock absorbers sit inside the 
+springs. This type of suspension is also commonly referred to as a "double 
+wishbone" suspension as the A shaped arms resemble a wishbone. In an 
+
+unequal-length A-arm suspension, the upper control arm is often designed to 
+be shorter than the lower A-arm. This causes the upper arm to swing 
+through a shorter arc than the lower and pulls in the top of the tire as the 
+wheel travels upwards. Thus the wheel tips in and gains negative camber. 
+During cornering, as the vehicle body rolls against the wheels, the increasing 
+negative camber on the outside allows the tire to generate increased 
+cornering force. By adjusting the length of the arms and their respective 
+
+angles to the ground, the roll center height and swing arm length of the 
+vehicle can be adjusted. 
+
+
+10.2 
+
+
+MODAL DECOUPLING 
+
+
+This section contains a brief summary of modal decoupling. Modal 
+
+decoupling will be used later in this chapter to study the influence of 
+
+different suspension parameters on the properties of the automotive 
+
+suspension. 
+Consider an undamped finite degree of freedom system represented by 
+
+the matrix equation 
+
+
+where M and K are the mass and stiffness matrix respectively and F is the 
+excitation vector. - Let mi, i = 1,2,. . . , n represent the natural frequencies of 
+
+the system and Qi represent the corresponding mass-normalized mode 
+
+
+294 
+
+
+Chapter 10 
+
+
+shapes (Thompson and Dahleh, 2001). Then the natural frequencies mi are 
+given by 
+
+
+and the mode shapes & are given by 
+
+
+Since 
+
+
+3. is mass normalized, we have 
+
+
+FT~F =I 
+
+
+and 
+
+FT~F=~ 
+
+
+The following change of coordinates 
+
+
+r = FT~x 
+
+
+results in decoupled equations of motion in the new coordinates (Thompson 
+
+and Dahleh, 2001) 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+Here the matrix A is diagonal, consisting of the squares of the natural 
+frequencies q 2 as the diagonal elements. 
+
+
+PERFORMANCE VARIABLES FOR A QUARTER 
+CAR SUSPENSION 
+
+
+10.3 
+
+
+The equations of motion of the two-degree-of-freedom quarter-car 
+suspension shown in Figure 10-3 are 
+
+
+In standard second-order matrix form, the system can be represented as 
+
+
+where M = ["' K - ks the other matrices are 
+1 ]. = [ ks ] and 
+
+0 mu - k, k, +kt 
+
+as defined in equation (10.11). 
+
+
+The state space model of the quarter-car active automotive suspension 
+system can be written as (Yue, et. al., 1988) 
+
+
+x= Ax+ BF, +Li, 
+
+
+296 
+
+
+Chapter 10 
+
+
+where 
+X1 = 2, - Zu 
+
+x2 = is 
+
+X3 = zu - z, 
+
+x4 = iu 
+
+
+is the suspension deflection (rattle space) 
+
+is the absolute velocity of sprung mass 
+
+tire deflection absolute velocity of unsprung mass 1 ll:s 1 and 
+
+-llmu 
+
+
+In the case of a passive suspension, the active force Fa is set to zero. 
+
+
+The following three transfer functions are of interest and their attenuation 
+
+will be used to judge the effectiveness of the suspension system : 
+a) Acceleration transfer function 
+
+
+b) Rattle space transfer function 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+c) Tire deflection transfer function 
+
+
+Note that pitch and roll transfer functions cannot be studied using the 
+quarter car model. 
+
+
+The following values of parameters are typical for a passenger sedan: 
+
+k,= 16000, b, = 1000, m,= 250, mu= 45, kt= 160000,b, = 0. The tire 
+
+damping b, is assumed to be negligible. We will assume that the active 
+
+force FA is zero. For now, we are only analyzing a passive suspension 
+system. 
+
+
+NATURAL FREQUENCIES AND MODE SHAPES 
+FOR THE QUARTER CAR 
+
+
+10.4 
+
+
+In order to study the effects of specific suspension parameters on the 
+suspension performance, we calculate the natural frequencies and mode 
+shapes of the suspension system and then transform to a new set of 
+coordinates in which the two equations of motion are approximately 
+decoupled. 
+
+
+The two undamped natural frequencies of the quarter-car suspension 
+system wl and w2 are determined by solving 
+
+
+(10.16) 
+
+
+det(-wL~ + K) = 0 
+
+
+where the matrices M and K are as defined in equation (10.1 1). Hence 
+
+
+Chapter 10 
+
+
+For the particular case where the tire stiffness is much higher than the 
+suspension stiffness, we make the approximations 
+
+
+which then results in the natural frequencies 
+
+
+and 
+
+
+For the typical parameters discussed earlier, the approximate natural 
+frequencies turn out to be 
+
+
+The exact natural frequencies solved using Matlab (without making the 
+approximations of equation (10.18)) are found to be 1.21 Hz and 9.96 Hz. 
+
+frequencies 1 The 2~ mode + K]p2 = 0. can shapes be Let obtained the and modal (b2 matrix using corresponding be 1 q2~ = [A to + Kk 41. the two = 0 natural and 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+The mode shapes 4 and @2 can be mass-normalized so that the mass- 
+normalized modal matrix F = [q$ &] satisfies 
+
+
+The mass-normalized modal matrix for the quarter-car suspension system 
+is found to be 
+
+
+From the mode shapes in equation (10.22), one can see that the mode 
+
+corresponding to the first natural frequency predominantly consists of 
+
+sprung mass motion. This mode is therefore called the sprung-mass mode. 
+The mode corresponding to the second natural frequency is called the 
+unsprung mass-mode. 
+
+We also find 
+
+
+10.5 
+
+
+APPROXIMATE TRANSFER FUNCTIONS USING 
+DECOUPLING 
+
+
+Let 
+
+r = FT~z 
+
+
+Note that the inverse transformation matrix is 
+
+
+(FTy)-' = B 
+
+
+Chapter I0 
+
+
+300 
+
+
+The equations of motion in terms of r are then given by 
+
+
+where h = [@12 02] is diagonal. In this case the damping term 
+
+0 @2 
+
+FTcF also turns out to be diagonal. This happens because the damping 
+
+matrix C can be expressed in this case as a linear combination of the 
+
+matrices M and K. 
+
+
+In the case of the automotive suspension system 
+
+
+and FT~l = [-2:O] 
+
+
+The two new decoupled coordinates can therefore be approximated by 
+
+rl = -15.8~~ if 1 zs 1 2 1 z, I 
+
+
+(10.28) 
+
+
+and 
+
+
+r2 = -6.72, if 1 z, I 2 1 zs I 
+
+
+The two approximate decoupled equations turn out to be 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+when Iz, I>>Iz, 1 
+
+
+301 
+
+
+m,z, +b,i, +kszs =bsir +kszr 
+
+
+(10.30) 
+
+
+and 
+
+
+m,z, +b,i, +k,z, = k,zr 
+
+
+whenIz,I>>Iz,1 
+
+
+(10.31) 
+
+
+The following figures show the decoupled 1 dof approximations to the 
+quarter car suspension system: 
+
+
+Sprung mass mode approximation: 
+
+Valid when ( z, I >> I z, ( 
+
+
+Figure 10-6. Sprung mass mode 
+
+
+Unsprung mass mode ap~roximation : 
+
+Valid when I z, I >> I z, I 
+
+
+Chapter 10 
+
+
+Figure 10-7. Unsprung Mass Mode 
+
+
+The following approximate transfer functions can then be obtained: 
+
+
+From the sprung mass mode 
+
+The equation of motion of the ldof system shown in Figure 10-6 is 
+
+
+This approximation leads to the transfer function 
+
+
+From the unsprung mass mode 
+
+The equation of motion of the ldof system shown in Figure 10-7 is 
+muzu +k,(z, -zr)+bsiu +ksz, =O 
+
+
+This leads to the relations 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+and 
+
+
+To evaluate the acuracy of the approximate transfer functions of 
+
+equations (10.32) and (10.34), Figures 10-8 and 10-9 show a comparison 
+
+between the actual and approximate transfer functions. It is clear that the 
+approximate transfer function (10.32) matches the actual transfer function 
+
+HA (s) well for the frequency range w 1 2w1. Similarly the approximate 
+
+transfer function (10.34) matches the actual transfer function HTD (s) well 
+
+for the frequency range o 2 0.5~~ 
+
+
+The suspension deflection transfer function can be approximated by 
+
+
+and 
+
+
+Armed with the above knowledge on the decoupled motions of the 
+sprung and unsprung mass, one can now study the effects of specific system 
+parameters on the performance of the suspension system. 
+
+
+Chapter I0 
+
+
+frequency (Hz) 
+
+Figure 10-8. Actual and approximate HA (s) 
+
+
+Tire deflection 
+
+
+- - - original 
+I - reduced model 
+
+
+I 
+
+
+frequency (Hz) 
+
+Figure 10-9. Actual and approximate HTD (s) 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+10.6 ANALYSIS OF VIBRATIONS IN THE SPRUNG 
+MASS MODE 
+
+
+As discussed in the previous section, the approximate transfer functions 
+for vibrations in the sprung mass mode are 
+
+
+and 
+
+
+By inspection of the simple second order transfer functions in equations 
+(10.37) and (10.38) above, it is clear that changes in the suspension stiffness 
+
+k, and in the suspension damping b, will lead to the changes in the transfer 
+
+function HA (s) and H RS (s) as shown in Table 10.1. 
+
+
+From the Table, it can be seen that a softer suspension (lower k, ) leads 
+
+to an improvement in ride quality by reducing the first resonant frequency 
+
+and hence causing the roll-off in the transfer function HA(s) to start at a 
+
+lower frequency. However, a softer suspension leads to increased 
+
+suspension deflection at low frequencies, thus increasing rattle space 
+requirements. 
+
+
+Table 10-1. Influence of Suspension Parameters on Sprung Mass Vibrations 
+
+. - 
+3 06 -- 
+~uspens~un Impact on rmpacr un 
+
+Change Ride Quality Rattle Space 
+
+Decrease GOOD BAD 
+Reduced in the Improved sprung Increased suspension 
+suspension value of mass acceleration deflection at low 
+stiffness k, the first transfer function at frequencies 
+natural high frequencies 
+frequency 
+
+Wl . 
+~etter 1 GOOD ' GOOD 
+Increased damping at Reduces or Reduces or 
+suspension the first eliminates the first eliminates the first 
+damping b, natural resonant peak resonant peak in the 
+frequency resulting in highly suspension 
+a1 improved ride deflection transfer 
+quality at the first function resulting in 
+resonant frequency. improved suspension 
+
+deflection 
+performance at the 
+
+first resonant 
+frequency. 
+
+BAD BAD 
+Deteriorates ride This change has no 
+quality at high detrimental effects 
+
+frequencies by on the suspension 
+causing a slower deflection transfer 
+roll-off and function 
+
+resulting in high 
+frequency 
+"harshness" 
+
+
+Chapter 10 
+
+
+4 
+
+
+" 
+
+
+F, 
+
+
+, 
+
+
+An increase in suspension damping b, reduces or eliminates the 
+
+resonant peak corresponding to the sprung mass natural frequency. Thus 
+the ride quality transfer function HA($) will be significantly improved at 
+
+the sprung mass frequency. However, due to the impact of b, on the 
+
+
+-# 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+numerator in equation (10.37), the higher damping introduces high 
+frequency harshness in HA (s) by causing a slower roll-off . 
+
+
+The increase in suspension damping will have no detrimental effects on 
+the suspension deflection transfer function HRS(s). It reduces or 
+
+eliminates the resonant peak in HRS (s) . 
+
+
+Consider again the decoupled sprung mass mode model of Figure 10-6. 
+
+If the damping b, were placed between the sprung mass and inertial ground, 
+
+instead of being placed between the sprung mass and the road, the resonant 
+peak in the ride quality transfer function would be damped without causing 
+the slower roll off at high frequencies. Thus significant ride quality 
+improvement at the sprung mass frequency could be obtained without any 
+high frequency harshness. Such a damper placed between the sprung mass 
+and inertial ground is called a "sky-hook" damper. While the benefits of a 
+sky-hook damper are clear, it is obviously not directly realizable in a passive 
+suspension system. In the case of an active suspension system, the 
+equivalent effect of a sky-hook damper can be obtained by controlling a 
+hydraulic actuator placed between the sprung and unsprung masses 
+(Redfield and Karnopp, 1989). 
+
+
+10.7 
+
+
+ANALYSIS OF VIBRATIONS IN THE UNSPRUNG 
+MASS MODE 
+
+
+For the case where 1 z, I >> 1 z, I (in the unsprung mass mode), the 
+quarter car system can be replaced by the 1 dof system shown in Figure 10-7 
+
+earlier. As seen earlier, the tire deflection transfer function in this case can 
+
+be approximated by 
+
+
+308 
+
+
+Chapter 10 
+
+
+Influence of tire stiffnes on road holding 
+
+
+By examining the simple second order transfer function in equation 
+
+(10.39), it is clear that an increase in tire stiffness reduces tire deflection by 
+
+reducing the low frequency asymptotte of HTD(s) . Table 10.2 summarizes 
+the influence of an increase in tire stiffness. 
+
+
+Table 10-2. Influence of Suspension Parameters on Unsprung Mass Vibrations 
+
+
+GOOD 
+
+
+Increased tire Increase in the value of 
+
+stiffness k, the second natural Improves tire deflection 
+
+frequency w2. transfer function by 
+reducing its low 
+
+Reduction in the low frequency asymptote 
+
+frequency asymptote of 
+
+the tire deflection 
+
+transfer function. 
+
+
+10.8 
+
+
+VERIFICATION USING THE COMPLETE 
+QUARTER CAR MODEL 
+
+
+10.8.1 Verification of the influence of suspension stiffness 
+
+
+The effects of decreasing suspension stiffness k, are studied in Figures 
+
+10-10, 10-1 1 and 10-12 by reducing k, by a factor of 10. The suspension 
+damping is correspondingly reduced so that the damping ratio remains 0.25. 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+Sprung mass acceleration 
+
+
+frequency (Hz) 
+
+Figure 10-10. 1 HA (jW) I with reduced suspension stiffness 
+
+
+Suspension deflection 
+
+
+frequency (Hz) 
+
+Figure 10-11. I HRS (jW) I with reduced suspension stiffness 
+
+
+Chapter 10 
+
+
+As seen in Figure 10-10, the softer suspension is seen to provide better 
+vibration isolation (reduced sprung mass acceleration). However, as seen in 
+
+Figure 10-11, rattle space requirements are higher. The tire deflection 
+performance with the softer suspension is shown in Figure 10-12. Tire 
+deflection is significantly reduced at the sprung mass natural frequency. 
+
+However, it appears to have a higher peak at the unsprung mass resonant 
+frequency due to the reduced suspension damping, since the tire by itself has 
+very little damping. 
+
+
+frequency (Hz) 
+
+Figure 10-12. 1 HTD ( j~) I with reduced suspension stiffness 
+
+
+10.8.2 Verification of the influence of suspension damping 
+
+
+Next, the effects of increasing suspension damping only are studied by 
+increasing damping coefficient b, by a factor of 2. The new damping ratio 
+
+becomes 0.5 (originally the damping ratio was 0.25). 
+
+
+In Figure 10-13, the higher damping is seen to reduce the sprung mass 
+resonant peak of the acceleration transfer function but at the cost of high 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+frequency harshness ( slower roll-off in sprung mass acceleration at high 
+frequencies). Higher damping reduces both resonant peaks in the suspension 
+deflection transfer function, as seen in Figure 10-14, leading to significant 
+overall improvement in suspension deflection performance. Similarly, 
+
+higher suspension damping also lead to increased damping ratios for both 
+
+resonant peaks in the tire deflection transfer function, as seen in Figure 10- 
+15. 
+
+
+Sprung mass acceleration 
+
+
+I . ,,,,, 1 , . . l...ll . , .,,... 1 , 
+1 
+
+lo-' 1 o0 1 0' 1 02 
+
+frequency (Hz) 
+
+Figure 10-13. 1 HA (j~) I with reduced suspension stiffness 
+
+
+1 
+
+
+1 11.1. 
+. 
+
+1 o3 
+
+
+1 o-~ 
+1 o-~ 
+
+
+Chapter 10 
+
+
+Suspension deflection 
+
+.I ...... ..... ...... 
+1 
+
+
+'-1 
+
+
+'1 
+
+
+frequency (Hz) 
+
+Figure 10-14. 1 HRS ( j W) I with increased suspension damping 
+
+
+Tire deflection 
+
+
+-.-, ........ 
+
+original 
+higher damping 
+
+
+1 
+
+
+I 
+
+
+1 o-~ 
+
+
+10-I 1 oO 1 o1 
+frequency (Hz) 
+
+Figure 10-15. 1 HTD ( j W) I with increased suspension damping 
+
+
+1 02 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+10.8.3 Verification of the influence of tire stiffness 
+
+
+Next the tire stifness is increased by a factor of 10. 
+
+As seen in Figure 10-18, the resulting suspension is seen to provide 
+
+significantly reduced tire deflections and hence better road holding and 
+cornering performance. However, as seen in Figure 10-16, this is obtained 
+at the cost of increased sprung mass accelerations due to roll-off of the 
+sprung mass acceleration transfer function occuring at a higher frequency. 
+The suspension deflection performance is similarly worsened at high 
+frequencies (Figure 10-17) due to the increase in unsprung mass resonant 
+
+frequency. 
+
+
+Sprung mass . . acceleration 
+. . 7 . 
+
+
+. . 
+lo2 r 
+
+
+. 
+. 
+
+
+. 
+
+
+, 
+
+
+1 o-~ 
+
+- 
+
+. . 
+..cc..l 
+
+1 o-~ 
+
+
+. . . . 
+,.,.)' , ,,,,,,' 
+
+lo-' 1 oO 1 0' 
+
+frequency (Hz) 
+
+Figure 10-16. 1 HA (J'w) I with increased tire stiffness 
+
+
+1 02 
+
+
+1 o3 
+
+
+Chapter 10 
+
+
+Suspension deflection 
+
+
+frequency (Hz) 
+
+Figure 10-1 7. 1 HRS ( j 69) I with increased tire stiffness 
+
+
+frequency (Hz) 
+Figure 10-18. ( HTD (jW) I with increased tire stiffness 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+3 15 
+
+
+Let us briefly consider the case where the tire stiffness is kept the same, 
+but significant tire damping is introduced. The increased tire damping will 
+
+reduce the resonant peak of the sprung mass acceleration transfer function at 
+the unsprung mass resonant frequency. The suspension deflection and tire 
+deflection transfer functions will also be improved at the unsprung mass 
+
+resonant frequency. While these are all desirable, increasing the tire 
+damping is non-trivial. Hence these beneficial effects cannot be physically 
+realized. 
+
+
+10.9 
+
+
+HALF-CAR AND FULL-CAR SUSPENSION 
+MODELS 
+
+
+Consider a two degree of freedom half-car model of an automotive 
+suspension system, as shown in Figure 10-19 below. The two degrees of 
+
+freedom are the pitch 8 and the heave (vertical translation) z . 
+
+
+Figure 10-19. Two-degree of freedom half car model 
+
+
+The displacements of the car body at the two suspension locations are 
+related to z and @ by 
+
+
+Chapter 10 
+
+
+(10.40) 
+
+
+z1 =z+tfq 
+
+
+and 
+
+z2 = z-!,q 
+
+
+Using Newton's laws, we have 
+
+
+mz+kl(zl -zrl)+k2(z2 
+
+
+-zr2)=0 
+
+
+and 
+
+
+I4+k1(zl -z,,)!~ +k2(z2 -zr2)tr =O 
+
+
+Substituting for zl and z, from equations (10.40) and (10.41), the 
+equations of motion turn out to be: 
+
+
+The standard procedure for decoupling the equations of motion can be 
+followed by calculating the natural frequencies and mode shapes. 
+First consider the special case where the moment of inertia is given by 
+
+
+In this special case, the natural frequencies (obtained by using 
+det(-wi2~ + K) = 0 ) turn out to be 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+cq2 = 
+
+
+k1 e, 
+
+
+and mz2 = 
+
+
+k2 
+!, 
+
+
+The mass-normalized mode shapes are 
+
+
+[:] 
+The decoupled coordinates are found using = FTM[~] to be 
+
+
+Thus, the decoupled coordinates turn out to be the vertical motion of the 
+points 1 and 2 i.e, of the front and rear of the suspension respectively. In 
+this special case the front and rear suspensions can be designed 
+independently ! 
+
+
+Let us interpret this special case I = m! l, . Consider two masses m 
+and m, on a link of length L + !, , as shown in Figure 10-20 below. 
+
+
+If the system shown in Figure 10-20 were to represent the coupled two- 
+dof system shown in Figure 10-19, then the two masses mf and m, must 
+
+satisfy 
+
+
+Chapter 10 
+
+
+Figure 10-20. Decoupled front and rear suspension systems 
+
+
+Equation (10.49) states that the total sum of the masses must be m 
+while equation (10.50) states that the two masses must be located at 
+
+distances of l and lr respectively from the c.g. 
+
+
+Solving equations (10.49) and (10.50) for m and mr , we obtain 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+Using the above defintions of m and m, , the moment of inertia can 
+be calculated as 
+
+
+Thus, the special case I = m& !, corresponds to a system where the 
+coupled 2-dof system of Figure 10-19 can be exactly represented by the 
+
+decoupled masses at the front and rear of the system. In this case the front 
+
+and rear suspensions can be designed independently. 
+
+
+It turns out that for a typical passenger sedan, the relationship 
+I = me,&, is approximately satisfied. Some typical values of parameters 
+
+for a passenger sedan are 
+
+
+m = 1460 
+
+& = 1.4 meters 
+
+& , = 1.4 meters 
+I, = 2460 kg m2 
+
+mef&,. =2862 kgm 2 
+ERROR: Index exceeds the number of array elements. Index must not exceed 1.

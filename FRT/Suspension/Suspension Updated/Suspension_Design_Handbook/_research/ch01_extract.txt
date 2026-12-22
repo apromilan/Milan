@@ -1,0 +1,5754 @@
+
+=================================================================
+SOURCE: Szucs_Diplomaterv_Ch3_Ch4_Wheelbase_Track_CG_Inertia | FILE: Diplomaterv_Szűcs Gergely - Formula versenyautó futóműparamétereinek meghatározása.pdf | PDF PAGES: 34..61
+=================================================================
+
+--- [PDF p.34] ---
+ illetve 10”-os felnik közül két gumi típus mérési adatai álltak rendelkezésünkre.  
+
+- Hoosier LC0 (6 ill. 7rim felniméret) 
+
+- Hoosier R25B (6 ill. 7rim felniméret) 
+
+Mivel idén a BME FRT csapata a felniméretet illetően13” -ról 10”-ra vált, ezért a két 10”-os 
+
+gumitípust hasonlítottuk össze. Ennek oka, főként a kerékagymotor miatt megnövekedett rugó-
+
+zatlan tömeg, melyet a felniméret csökkentésével tudtunk kompenzálni a leghatékonyabban. 
+
+Az elmúlt években a csapat a Hoosier cég 13”-os abroncsait használta, így van tapasztalata, 
+
+valamint a TTC-től az adatokat is ehhez a márkához kaptuk, így nem volt kérdés, hogy idén is 
+
+a Hoosier által gyártott gumit választjuk. Viszont adódott a kérdés, hogy melyiket a kettő közül, 
+
+illetve mekkora legyen a felni szélessége. A két gumitípust a TTC adatokból a fentebb említett 
+
+szempontok alapján hasonlítottuk össze. 
+
+Mivel az autó tömegét pilótával 280 kg-ra becsültem, ezért a vizsgálatot 280/4 ∙9,81 ≈
+
+687 ￿ normálerő körülvé geztem. Az összehasonlítás során a Pacejka Magic Formula [5]  ￿￿￿ 
+
+és ￿￿￿ skálázási együtthatóit úgy alakítottam, hogy a tapadási és súrlódási együtthatók gumin-
+
+ként azonosak legyenek. 
+
+
+ Hoosier 6/18-10 LC0 6rim vs  Hoosier 18x6-10 R25B 6rim 
+
+
+ 
+
+
+19. ábra: Hoosier LC0 vs. Hoosier R25B (Fy, Fx) 
+
+
+Az R25B nagyobb oldalerőt visz át a kiks úszási szög tartományban, valamint a kanyarodási 
+
+merevsége is nagyobb, viszont az LC0 nagyobb slip ratio tartományban nagyobb hajtóerőt ké-
+
+pes produkálni. 
+
+
+18 
+
+
+ 
+
+
+ 
+
+
+20. ábra: Hoosier LC0 vs. Hoosier R25B (Fy-Fz diagram) 
+
+
+LC0 rendkívül degresszív, ami átterhelődéssz empontjából nagy hátrány. Mindent össze-
+
+vetve, főként az utolsó szempont miatt az R25B típust választottuk, ám felni szélessége to-
+
+vábbra is kérdéses volt. 
+
+
+ Hoosier 18x6-10 R25B 6rim vs  Hoosier 18x6-10 R25B 7rim 
+
+
+ 
+
+
+21. ábra: Hoosier R25B 6rim vs. Hoosier R25B 7rim (Fy, Fx) 
+
+
+Nagyobb oldal-, illetve hosszanti erőt visz át a rim7, emellett a kanyarodási merevsége is 
+
+nagyobb, bár néhol nagyobb slip tartományban a rim6 visz át nagyobb hosszanti erő, dte ez a 
+
+„probléma” egy jó slipkontrollal (SR = 0.055 körüli értéknél, azaz a görbe csúcs közelében) 
+
+megoldható. 
+
+
+19 
+
+
+ 
+
+
+22. ábra: Hoosier R25B 6rim vs. Hoosier R25B 7rim (Fy-Fz diagram) 
+
+
+A rim6 rendkívül degresszív a rim7-hez képest, ez átterhelődés esetén nagy hátrán My.indent 
+
+összevetve választásunk Hoosier 18x6-10 R25B 7rim típusú gumiabroncsra esett, annak elle-
+
+nére is, hogy az LC0 típusú gumi majdnem 1 kg-mal könnyebb. 
+
+
+20 
+
+
+ 
+
+3. ALAPVETŐ PARAMÉTEREK  HATÁSA A KÖRIDŐRE 
+
+
+Az autó legegyszerűbb vizsgálatára alkalmas modell, egy pályán végigvezetett tömegpont. Az 
+
+OptimumLap nevű szoftverben egy tömegpontot vezethetünk végig különböző pályákon, kü-
+
+lönböző paraméterek melle.t tA tömegpontra normálirányban a gravitációs erő és a sebesség-
+
+függő leszorítóerő, hosszanti irányban a hajtóerő, valamint a gördülési ellenállásból és légel-
+
+lenállásból származó menetellenállás, valamint oldalirányban, az Fz normálerőre lineáris gumi-
+
+modell által oldalerő hat.  
+
+
+ 
+
+
+23. ábra: Az OptimumLap egyszerűsített modellje [1 3]
+
+
+A program a pályákat körívekből és egyenesekből rakja össze, így a számítás során 3 szeg-
+
+mensre tagolódik a numerikus számítás: Fékezés, kanyarodás, gyorsítás. Ennek megfelelően az 
+
+egyes szegmensekben nagyon leegyszerűsítve történik a számítás, mely az alábbi ábrán megte-
+
+kinthető. 
+
+
+ 
+
+
+24. ábra: Az OptimumLap szegmensei [13] 
+
+
+A program, mint látható, rendkívül egyszerű, nem tartalmaz gumimodellt, nincs az autónak 
+
+súlypontja, tengelytávja...stb., mégis számtalan paraméter optimalizálható vele (pl. a boly-
+
+gómű -áttétel, mivel a motorkarakterisztika ismert), valamint az egyes paraméterek hatása meg-
+
+figyelhető. Például, hogy a tömeget érdemes-e csökkenteni, vagy inkább egy jó aero csomagot 
+
+fejlesszünk, esetleg a négykerék-meghajtásra fektessük az energiaforrásaink. 
+
+
+21 
+
+
+3.1. A modell felépítése 
+
+
+A járműmodell tömegét, bolyóműátt-ételt, leszorítóerő tényezőjét, ellenálténlásy-ezőjét, és szá-
+
+mos egyéb paraméterét becslés, illetve régebbi autók adatai alapján határoztam meg. A motor-
+
+karakterisztikák ismertek voltak számunkra (AMK katalógusból). A szabályzat szerint az össz-
+
+teljesítmény nem haladhatja meg a 80 kW-ot, így a jelleggörbét ennek megfelelően módosítot-
+
+tam, melyet a fizikai valóságban a motorvezérlő szabályo z.
+
+
+ 
+
+
+ 
+
+
+25. ábra: Az autó paraméterei és a négy motor együttes jelleggörbéje 
+
+
+A pályák modellje az OptimumG honlapjáról letölthetők, illetve körökből és egyenesekből 
+
+megalkothatók. Mivel az OptimumG honlapján a német (FSG) és osztrák (FSA) pálya is meg-
+
+található, így ez elégnek bizonyult a vizsgálataimhoz. 
+
+
+22 
+
+
+ 
+
+
+ 
+
+
+26. ábra: Az osztrák, illetve a német Formula Student pálya 
+
+
+3.2. A szimuláció eredményei 
+
+
+A szimulációk során a tömeg, az oldalirányú-, illetve hosszirányú tapadás és a leszorítóerő, 
+
+valamint a menetellenállás tényező hatására voltam kíváncsi. A köridők alakulása az egyes pa-
+
+raméterekre, a következő ábrákon láthat ó.
+
+
+ 
+
+
+27. ábra: A tömeg hatása a köridőre (baloldal FSG, jobboldal FS A)
+
+
+ 
+
+
+28. ábra: Az oldalirányú tapadás hatása a köridőre (baloldal FSG, jobboldal FSA )
+
+
+ 
+
+
+23 
+
+
+ 
+
+
+29. ábra: A hosszirányú tapadás hatása a köridőre (baloldal FSG, jobboldal FS A)
+
+
+ 
+
+
+30. ábra: A leszorítóerő-tényező  hatása a köridőre (baloldal FSG, jobboldal FSA)  
+
+
+ 
+
+
+31. ábra: A légellenállás tényező hatása a köridőre (baloldal FSG, jobboldal FSA )
+
+
+Az ábrákon megfigyelhető, hogy a köridő alakulása az összes paraméter eset éba 25en. ábrán 
+
+látható értékek környezetében kvázi lineáris. Az egyes paraméterek összehasonlíthatósága ér-
+
+dekében így kiszámítható, hogy mekkora mértékben kell javítanunk (vagy rontanunk) az adott 
+
+paramétert ahhoz, hogy 1 másodpercet gyorsuljunk körönként. Ezeket táblázatosan foglaltam 
+
+össze: 
+
+ 
+
+
+ 
+
+
+24 
+
+
+ 
+
+
+Lap time 
+
+min max 
+
+FSG 78.059 78.98 
+
+FSA 49.828 50.48 
+
+FSG 75.189 82.31 
+
+FSA 47.566 53.24 
+
+FSG 77.766 80.07 
+
+FSA 49.858 50.8 
+
+Downforce FSG 77.939 79.16 
+
+Coeff. FSA 49.629 50.79 
+
+FSG 78.429 78.56 
+
+FSA 50.116 50.17 
+
+
+Parameter Improve Lap Time 1s with Average 
+
+min max value unit value unit 
+
+250 320 76.3 kg/s 
+
+250 320 108.2 kg/s 
+
+1.3 1.7 0.056 1/s 
+
+1.3 1.7 0.071 1/s 
+
+1.2 1.5 0.130 1/s 
+
+1.2 1.5 0.317 1/s 
+
+0.8 1.5 0.574 1/s 
+
+0.8 1.5 0.602 1/s 
+
+0.7 1.2 3.91 1/s 
+
+0.7 1.2 8.77 1/s 
+
+
+ 
+
+
+Mass 
+
+
+92.2 kg/s 
+
+
+Lateral 
+friction 
+
+
+0.063 1/s 
+
+
+Long. 
+friction 
+
+
+0.224 1/s 
+
+
+0.588 1/s 
+
+
+Drag 
+Coeff. 
+
+
+6.34 
+
+
+1/s 
+
+
+1. táblázat: A paraméterek hatása a köridő re
+
+
+A táblázatból látható, hogy pl. átlagosan 92 kilógrammnyi tömegcsökkentéssel nyerünk 1 
+
+másodpercet a köridőn. A szimulációk alapján az is kitűnik, hogy az oldalirányú tapadás kb. 
+
+3.5-szer fontosabb a hosszirányú tapadásnál. Ez azt jelenti, hogy gumiválasztás esetén az Fy - 
+
+SA görbéket nagyobb súllyal kell figyelembe venni, mint az Fx - SR görbéket. Aerodinamikai 
+
+szempontból pedig az esetleges szárnyak tervezésénél a légellenállás tényező növekedése nem 
+
+okoz jelentős problémát, hiszen a leszorítóerő tényező növekedésével többet nyerünk. 
+
+Az OptimumLap-ban azt is megtudhatjuk, hogy kb. mennyit számít, ha az autó két- (2WD), 
+
+vagy négykerék-meghajatású (4WD). Ez alapján belátható, hogy megéri a 4kerékmeghajtású 
+
+autót építeni. 
+
+
+Lap time [s] 
+
+4WD 2WD delta time 
+
+78.402 84.492 -6.09 
+50.134 52.512 -2.378 
+
+
+  
+
+
+FSG 
+FSA 
+
+
+2. táblázat: A négykerék-meghajtású autó előnye 
+
+
+Mivel az AMK motorok közel 20 000 fordulatszámmal forognak percenként, így a kerék-
+
+agymotor és kerékagy közé valamilyen áttételt kell tervezni. Mivel cél az volt, hogy a szerkezet 
+
+minél kisebb helyet foglaljon, ezért a bolygóműre esett a választás. A bolygóműáttét-el megha-
+
+tározásához az OptimumLap-ban végzett szimulációk is hozzájárultak. A köridők alakulása a 
+
+bolygóműátté-tel függvényében az alábbi ábrákon látható. 
+
+
+25 
+
+
+ 
+
+
+32. ábra: A köridők alakulása a bolygóműát-tétel függvényében 
+
+
+A bolygómű áttétel végül a hajtáscsoport által végzett egyéb szimulációk és számítások alap-
+
+ján 15.625 lett. 
+
+ 
+
+ 
+
+
+26 
+
+
+ 
+
+4. TENGELYTÁV, NYOMTÁV 
+
+
+Az autó tengelytávja, illetve nyomtávja határoz meg számos olyan paramétert, mely elsődlege-
+
+sen határozza meg az autó alapvető menettulajdonságait. Ilyen paraméter többek között a súly-
+
+pont, és a legyező inercia (yaw inertia). 
+
+
+4.1. Szabályzat 
+
+
+A szabályzatban 3 kitételnek kell megfelelni, ezek táblázatosan összefoglalva: 
+
+
+Rule ID 
+T2.3  
+
+
+Rule details 
+
+The car must have a wheelbase of at least 1525 mm (60 inches). The 
+wheelbase is measured from the center of ground contact of the front 
+and rear tires with the wheels pointed straight ahead. 
+
+The smaller track of the vehicle (front or rear) must be no less than 
+
+75% of the larger track. 
+
+
+T2.4  
+
+
+Rollover stability will be evaluated on a tilt table using a pass/fail test. The 
+vehicle must not roll when tilted at an angle of sixty degrees (60°) to the 
+horizontal in either direction, corresponding to 1.7 G’s. The tilt test will be 
+conducted with the tallest driver in the normal driving position.  
+
+3. táblázat: Az FS szabályzat egy részlete [1] 
+
+
+ 
+T6.7.2  
+
+ 
+
+
+ 
+
+
+33. ábra: A tilt test (Rule T6.7.2) 
+
+
+4.2. Más csapatok adatai (FSG 2011-2014) 
+
+
+A Formula Student Germany (FSG) verseny elektromos autó kategóriájában néztem meg a 
+
+tengely-, illetve nyomtáv adatokat. Az átlagos értékeket és szórásukat a következő táblázat mu-
+
+tatja: 
+
+ 
+
+
+27 
+
+
+AVERAGE 
+Track Front Track Rear 
+(TF) (TR) 
+
+[mm] [mm] 
+
+1231 1186 
+
+1221 1186 
+
+1202 1163 
+
+1199 1169 
+
+DISPERSION 
+Wheelbase Track Front Track Rear Track Avr W / T 
+ (W) (TF) (TR) (T) ratio 
+
+ [mm] [mm] [mm] [mm] [-] 
+
+FSG11 43 50 45 46 0.051 
+
+FSG12 36 65 67 65 0.072 
+
+FSG13 29 45 50 46 0.048 
+
+FSG14 58 36 42 37 0.06 
+
+4. táblázat: Az átlagos nyomtáv és tengely ktáülvföldi csapatok esetében (201-20114) 
+
+
+Wheelbase 
+(W) 
+
+[mm] 
+
+1604 
+
+1581 
+
+1555 
+
+1552 
+
+
+Track Avr 
+(T) 
+
+[mm] 
+
+1208 
+
+1203 
+
+1183 
+
+1184 
+
+
+W / T 
+ratio 
+
+[-] 
+
+1.327 
+
+1.314 
+
+1.315 
+
+1.311 
+
+
+  
+
+  
+
+FSG11 
+
+FSG12 
+
+FSG13 
+
+FSG14 
+
+
+TR / TF 
+
+[%] 
+
+96 
+
+97 
+
+97 
+
+97 
+
+
+TR / TF 
+
+[%] 
+
+2 
+
+2 
+
+2 
+
+2 
+
+
+A 4. táblázatból jól kivehető, hogy a csapatok többsége az 1.3-as tengelytáv : nyomtáv arány 
+
+szerint építette meg az autóját, valamint az is, hogy a hátsó nyomtáv keskenyebb, mint elől (96-
+
+97%-a). Ennek oka a kanyarodási sugár különbsége elől, illetve hátul. Keskenyebb hátsó nyom-
+
+táv esetén kisebb valószínűséggel viszi el az autó hátulja a kanyar apexén található bóját.  
+
+Természetesen statisztikai úton megvizsgáltam, hogy e két paraméternek milyen hatása lehet 
+
+a Formula Student versenyszámaira. 
+
+
+4.3. Tengelytáv, nyomtáv méretének hatása az autó menettulajdonságaira 
+
+
+o Nagyobb tengelytáv: 
+
+• Előny:  
+
+ nagyobb stabilitás stacioner mozgás (kanyarodás) során [4] 
+
+ hosszanti átterhelődés kisebb  fékezéskor nagyobb az össz fék-
+
+erő 
+
+ jobb aerodinamikai hatás  Hosszabb autó alatt a szívóhatás na-
+
+gyobb [4] 
+
+ alacsonyabb súlypont lehetséges, nagyobb szabadság az autó 
+
+részegységeinek minél lentebbi elhelyezésére  
+
+ 
+
+ 
+
+ 
+
+
+28 
+
+
+ 
+
+
+• Hátrány: 
+
+ nagyobb (Yaw) inercia  az autó kevésbé manőverezhető 
+
+ szűk kanyarokban, sikánokban megtörik a lendület a kis ideális 
+
+ívnek köszönhetően, kis hely a manőverezésre. 
+
+o Kisebb tengelytáv 
+
+• Előny:  
+
+ kisebb (Yaw) inercia  az autó manőverezhető 
+
+ szűk kanyarokban, sikánokban jobban reagál a kormánymozdu-
+
+latokra, nagyobb tér van a manőverezésre.  
+
+• Hátrány: 
+
+ hosszanti átterhelődés nagyobb  fékezéskor kisebb az össz fék-
+
+erő 
+
+ kisebb leszorító erő  rövidebb autó alatt a szívóhatás kisebb 
+
+ instabilitás, megpördülés lehetséges stacioner mozgás (kanyaro-
+
+dás) során [4] 
+
+ magasabb súlypont szükséges, kisebb hely áll rendelkezésre az 
+
+autó részegységeinek minél lentebbi elhelyezésére  
+
+o Szélesebb nyomtáv: 
+
+• Előny:  
+
+ Kisebb átterhelődés  tengelyenként nagyobb oldalerő 
+
+ A súlypont kerülhet alacsonyabbra. 
+
+• Hátrány: 
+
+ Szűkebb visszafordítókban lassabb az autó, nagyobb méreténél 
+
+fogva relatíve kisebb a hely a manőverezéshez. (kis ebb sebesség 
+
+vihető át a kanyarokon) 
+
+ nagyobb (Yaw) inercia  az autó kevésbé manőverezhe tő
+
+o Keskenyebb nyomtáv: 
+
+• Előny:  
+
+ Szűkebb visszafordítókban gyorsabb az autó, kis méreténél fogva 
+
+relatíve nagyobb a hely a manőverezéshez. (nagyobb sebesség 
+
+vihető át a kanyarokon) 
+
+ kisebb (Yaw) inercia  az autó könnyebben manőverezhető 
+
+29 
+
+
+• Hátrány: 
+
+ Nagyobb mértékű átterhelődés  tengelyenként kisebb oldalerő 
+
+ A súlypont magasabbra kerül, mivel kevés hely van az alkatré-
+
+szek alacsony elhelyezésére 
+
+
+4.4. Tengelytávot befolyásoló tényezők 
+
+
+4.4.1. STABILITÁS 
+
+
+A [4] szakirodalom 5. fejezetében taglaltak szerint az autó stabilitását állandósult mozgás 
+
+esetén a (5) egyenletben definiált stabilitási faktorral jellemezhetjük. 
+
+ ￿=￿∙ ￿ ￿−￿ ￿￿ ￿  
+￿￿ ￿ ￿(￿+￿ ￿−￿ (￿ ￿−￿ ￿)￿) ￿ ￿ ￿
+
+
+(5) 
+
+
+ 
+
+ 
+
+
+ahol: 
+
+
+￿−stabilitási faktor 
+
+￿−az autó tömege 
+
+￿ − az autó tengelytávja 
+
+a − súlypont távolsága az első tengelytől 
+
+￿− súlypont távolsága a hátsó tengelytől 
+
+￿￿− az első gumik kanyarodási merevsége 
+
+￿− a￿  hátsó gumik kanyarodási merevsége 
+
+Ha ez a K érték pozitív, akkor az autó a sebesség növekedésére csökkenti a szögsebességét, 
+
+illetve növeli a haladási ív sugarát, azaz alulkormányzott az autó. Ellenkező esetben, ha aK  
+
+érték negatív, az autó a sebesség növekedésére úgy viselkedik, hogy a kanyarív csökken, azaz 
+
+túlkormányzott viselkedést mutat. Tehát a stabilitási faktor a megpördüléssel szembeni stabili-
+
+tást mutatja. Első ránézésre láthatjuk, hogy a stabilitási faktor fordítottan arányos az autó ten-
+
+gelytávjával. Tovább vizsgálva látható, hogy a súlypont hossztengelyén való elhelyezkedése, 
+
+valamint az első és hátsó gumik merevsége is befolyásolja. 
+
+
+30 
+
+
+ 
+
+
+ 
+
+
+34. ábra: A stabilitást befolyásoló paraméterek a biciklimodellen [4]  
+
+
+Az első és hátsó gumik merevségét közel azonosnak tekinthetjük. ezek értékeeir a TTC ada-
+
+tok alapján -40 000 N/rad értéket vettem alapul. 
+
+
+ 
+
+
+35. ábra: A használt gumiabroncs kanyarodási merevsége (CF = CR = -40 000 N/rad) 
+
+
+Az a, illetve a b paramétert az ￿ tengelytávolság függvényében írtam fel egy ￿ paraméter 
+
+segítségével,mely megadja, hogy a tömeg hány százaléka jut az első tengelyre, vagy másképp 
+
+megfogalmazva, mennyire van közel a hátsó tengelyhez. 
+
+￿=￿∙￿        ￿￿￿￿￿       ￿￿  a= ￿∙(1 −￿) 
+
+Az autó tömegét előzetesen pilótával együtt 280 [kg]-ra becsültem. 
+
+ 
+
+
+31 
+
+
+Az előző évek FSG adatai alapján átlagosan az első tengelyt 4-050%-a terheli a teljes autó-
+
+nak. A minimális érték 35%, illetve a maximális érték 54% volt. Tehát a K stabilitási faktort a 
+
+0.35 < ￿<0.65 
+
+
+közti tartományon néztem meg. 
+
+
+ 
+
+
+36. ábra: A stabilitási faktor a tengelytáv függvényében 
+
+
+Az 36. ábrán megfigyelhető, hogy ha a súlypontot éppen az első és hátsó tengely közésszü tek 
+
+(50%-os első tengelyterhelés), akkor a stabilitási faktor a tengelytávtól függetlenül éppen zérus, 
+
+azaz az autó se nem túlkormányzott, se nem alulkormányzott. Mivel az FREC-005 négykerék-
+
+meghajtással rendelkezik, ezért célszerű ezt az 50-os% súlyelosztást alkalmazni, tehát esetünk-
+
+ben a stabilitási faktor nem számottevő, de a gyártási hibák során a súlypont nem biztos, hogy 
+
+tökéletesen középre kerül. 
+
+Az ábrán jól megfigyelhető, hogy a szabályzatban megszabott minimális 1525 mm-es ten-
+
+gelytávminimum felett a stabilitás mértéke mind pozitív, mind negatív irányban elég csekély, 
+
+ez az érték tekinthető a diagram alapján a „vízválasztó” értéknek. Ez alatti tengelytáv esetén az 
+
+autók könnyen túlzottan instabillá válhatnak. 
+
+
+32 
+
+
+ 
+
+4.4.2. HOSSZANTI ÁTTERHELŐDÉS  
+
+
+Az OptimumLap1 program segítségével szimulációt futtattam az FSG pályáján. A kapott 
+
+gyorsulás adatokból, a becsült tömegből, súlypontmagasságból, illetve tengelytávból a gyorsí-
+
+tások, illetve fékezések során az átterhelődéseksre zámolhatunk kezdetleges értékeket a 37. ábra 
+
+alapján. 
+
+
+ 
+
+
+37. ábra: A hosszanti átterhelődés számítása a tranziens állapot ut án
+
+
+∆￿￿,￿￿￿￿= h￿￿￿∙￿ ￿￿￿￿￿ 
+
+
+ 
+
+
+(6) 
+
+
+ahol: 
+
+
+∆￿￿,￿￿￿￿− a teljes hosszanti átterhelődés 
+
+h≅280 ￿￿ [￿￿− be] csült súlypontmagasság 
+
+￿−tengelytáv 
+
+￿≅280 [￿￿−autó tömeg] e 
+
+￿￿￿￿￿− a szimuláció során a hosszanti gyorsulásérték 
+
+
+                                                 
+
+1 Egy program az OptimumG cégtől, mely során egy tömegpontot végigvezethetünk egy választott pályán, 
+eredményként gyorsulásértékeket kapunk, ami alapján tehetünk becsléseket. 
+
+33 
+
+
+A kapott értékeket egy kör megtétele során a következő diagramon ábrázoltam. 
+
+
+ 
+
+
+38. ábra: FSG-n 1 kör megtétele során a hosszanti átterhelődések különböző tengelytáv es etén
+
+
+A 38. ábrán látható, hogy fékezés esetén az 1650 mm-es tengelytáv esetén az átterhelődés 
+
+750 N, míg például az 1525 mm-es tengelytáv esetén ez az érték eléri a 810 N értéket is. Táb-
+
+lázatban összefoglalva a csúcsértékeket: 
+
+
+Max. Longitudinal 
+Weight Transfer  
+[N] 
+
+
+Wheelbase 
+[mm] 
+
+
+1650 748.2 
+1625 759.7 
+1600 771.6 
+1575 783.8 
+1550 796.5 
+
+1525 809.5 
+
+5. táblázat: Hosszanti átterhelődések egy erőteljes fékezés s oa rteánngelytáv függvényében 
+
+
+Ezután megnéztem, hogy ez az átterhelődés mekkora hatással van egy erőtelfékjes ezés so-
+
+rán. A számítás menetét az 1600 mm-es tengelytávra mutatom be. 
+
+A kerekeken a normálerők álló helyzetben, feltételezve, hogy a súlypont középevan n az autó 
+
+felülnézetében: 
+
+ 
+
+
+￿￿280 ∙9.81
+￿=￿0 4 = 4 = 686.7 [N] 
+
+Az átterhelődés az egyik első kerékre  a5z. táblázatban összefoglalt érték fele, így az első, 
+
+illetve hátsó kerekeken: 
+
+ 
+
+
+(7) 
+
+
+￿￿,￿￿￿￿￿￿0= ￿+ ∆￿￿,￿￿￿￿2 = 686.7 + 7712 .6 = 1072.5 [N] 
+
+￿￿,￿￿￿￿0￿= ￿−∆￿￿,￿￿￿￿2 = 686.7 F7712 .6 = 300.9[N] 
+
+A gumimodellünk alapján adott vertikális terheléshez tartozó fékerők (konstans hosszanti 
+
+slip, SR = -0.04 esetén – itt van maximális fékerő az Fx-SR diagramon): 
+
+
+(8.1) 
+
+(8.2) 
+
+
+34 
+
+
+ 
+
+
+ 
+
+
+39. ábra: A Hoosier gumi |Fx|-Fz diagramja (SR = -0.04) 
+
+
+￿￿=1￿0.572= 1579.4 [￿] 
+￿,￿￿￿￿￿
+
+￿￿=3￿.509= 474.57 [￿] 
+￿,￿￿￿￿
+
+Átterhelődés nélkül a fékerő: 
+
+￿￿0=￿6.786= 1073.54 [￿] 
+
+￿,0
+
+Ezáltal az átterhelődés során a teljes fékerő veszteség: 
+
+ 
+
+
+￿￿h￿￿￿￿￿=1￿6￿00= 4 ￿￿0=￿6.786−2 �￿￿=1￿0.57￿2=3￿.509+ ￿ �= 
+￿,￿￿￿￿ ￿,0 ￿,￿￿￿￿￿￿,￿￿￿￿
+
+                   = 4 ∙1073.54 −2∙1579( .4 + 474.57 ) = 186.22 [N] 
+
+A többi pontra is elvégezve a számítást, az eredményeket táblázatba fogla lva:
+
+
+(9) 
+
+
+Long. 
+Wheelbase Weight 
+Transfer 
+
+[mm] [N] [N] [N] [N] [N] [N] [N] 
+1650 748.2 1060.8 312.6 1566.0 493.3 4118.6 175.6 
+1625 759.7 1066.6 306.9 1572.6 484.2 4113.5 180.6 
+1600 771.6 1072.5 300.9 1579.4 474.6 4107.9 186.2 
+1575 783.8 1078.6 294.8 1586.3 464.8 4102.3 191.9 
+1550 796.5 1085.0 288.5 1593.5 454.8 4096.5 197.7 
+1525 809.5 1091.5 282.0 1600.8 444.4 4090.2 203.9 
+6. táblázat: A teljes fékerő veszteség az átterhelődés során különböző tengelytáv eset én
+
+A 6. táblázat alapján azt mondhatjuk, hogy a vizsgált tartományon a tengelytáv mérete nem 
+
+hat számottevően a hosszanti átterhelődésből származó fékerő veszteségre.  
+
+
+Fz,Front 
+
+
+Fz,Rear 
+
+
+Fx,Front 
+
+
+Fx,Rear 
+
+
+Fx,total 
+
+
+Fx,loss 
+
+
+35 
+
+
+4.4.3. HELYKIHASZNÁLÁS A PÁLYÁN 
+
+
+A szabályzat szerint a legszűkebb kanyar 4.5 m külső sugarú és 3.5 m széles. Egy kanyar 
+
+során néztem meg geometriai úton az autó haladási sugarát és ezáltal a lehetséges kanyaron 
+
+átvihető sebesség et.
+
+
+ 
+
+
+40. ábra: A geometriai vizsgálat vázlata 
+
+
+A súlypont sugarának alakulását a tengelytáv függvényében geometriai úton határoztam meg. 
+
+Ezután a kanyarsebességet a maximálisan elérhető oldalgyorsulás (becsült súrlódási tényező g 
+
+= 9.81-szerese) értékébőszáml oltam, állandó nyomtáv mellett, melyet 1180 [mm]-re vettem. A 
+
+súrlódási tényezőt 1.65re- becsültem. 
+
+
+ 
+
+
+41. ábra: A súlypont haladási sugara, illetve a maximális kanyarsebesség 
+
+
+A tengelytáv az 1525 – 1650 [mm]-es tartományon nemigen befolyásolja az autó haladási 
+
+ívét, illetve sebességét, így ennek tekintetében nem jelentős a kisebb tengelytáv előnye. 
+
+
+36 
+
+
+ 
+
+4.5. Nyomtávot befolyásoló tényezők 
+
+
+4.5.1. TILT TEST 
+
+
+A sikeres tilt test érdekében az autónak nem szabad felborulnia a 60 fokos lejtőn. Ez kb. 
+
+megegyezik 1.7 G oldalirányú erőhatásnak.  A 33. ábra alapján: 
+
+ ￿> 2 h￿￿ 
+tan 30°
+
+A súlypont magasságát (mely tavaly 280mm volt) idén lejjebb tervezzük, így a 300 mm-es 
+
+magasságot tűztükik  felső határnak. Ehhez a 300 mm-es súlypontmagassághoz tartozó mini-
+
+mális nyomtáv érték 1040 mm. 
+
+
+(10) 
+
+
+ 
+
+
+42. ábra: Minimális nyomtáv a súlypontmagasság függvényében a tilt test alapján 
+
+
+4.5.2. OLDALIRÁNYÚ ÁTTERHELŐ DÉS 
+
+
+Az OptimumLap program segítségével szimulációt futtattam az FSG pályáján. A kapott ol-
+
+dalgyorsulás adatokból, a becsült tömegből, súlypontmagasságból, illetve nyomtávból az egyes 
+
+kanyarok során az átterhelődésekre kaptam kezdetleges értékeket. 
+
+
+37 
+
+
+ 
+
+
+43. ábra: Az oldalirányú átterhelődés számítása 
+
+
+∆￿￿,￿￿￿= h￿￿￿∙￿ ￿ ￿￿￿
+
+
+ 
+
+
+(11) 
+
+
+ 
+
+ahol: 
+
+
+∆￿￿,￿￿￿− ￿ ￿￿￿￿ ￿￿￿￿￿￿á￿￿￿ú ￿á￿￿h￿￿￿￿￿￿ é￿ő
+
+h≅280 ￿￿ [￿￿− ￿￿￿ü￿￿ ￿ú￿￿￿￿￿] ￿￿￿￿ ￿￿￿￿￿á
+
+￿−￿￿￿á￿￿￿ 
+
+￿≅280 [￿￿−￿￿￿ó ￿￿￿ö]  ￿￿
+
+￿− ￿ ￿￿￿￿á￿￿￿ ￿￿ó ￿￿￿á￿￿ ￿ ￿￿￿￿￿￿￿￿￿￿￿￿￿á￿ ￿
+
+A kapott értékeket a 44. ábra mutatja különböző nyomtáv esténe. 
+
+
+ 
+
+
+44. ábra: Egy kör során az átterhelődés alakulá,s külaönböző nyomtávok esetén 
+
+
+A fenti két ábrán jól látható, hogy kanyarodás során az 1350 mm-es nyomtáv esetén az átter-
+
+helődés 854 N, míg például az 1100 mm-es nyomtáv esetén ez az érték eléri az 1048 N értéket 
+
+is. Táblázatban összefoglalva a csúcsértékeket: 
+
+ 
+
+ 
+
+ 
+
+
+38 
+
+
+ 
+
+
+Max. Lateral 
+Weight Transfer 
+[N] 
+
+1350 854 
+
+1300 887 
+
+1250 922 
+
+1200 961 
+
+1150 1002 
+
+1100 1048 
+
+7. táblázat: Oldalirányú átterhelődések a nyomtáv függvényében 
+
+
+Track [mm] 
+
+
+Ezután megnéztem, hogy ez az átterhelődés mekkora hatással van a teljes oldalerőre. A szá-
+
+mítás menete az 1200 mm-es nyomtávra: 
+
+A kerekeken a normálerők álló helyzetben, feltételezve, hogy a súlypont középen van az autó 
+
+felülnézetében: 
+
+ 
+
+
+￿ ￿280 ∙9.81
+￿=￿0 4 = 4 = 686.7 [N] 
+
+Az átterhelődés a kanyarkülsőgu mira a táblázatban összefoglalt értékek fele, így a külső, 
+
+illetve belső keréke:n 
+
+ 
+
+
+(12) 
+
+
+￿￿,￿￿￿￿0￿￿= ￿+ ∆￿2￿,￿￿￿= 686.7 + 9612 = 1167.2 [N] 
+
+￿￿,￿￿￿￿￿0￿= ￿−∆￿2￿,￿￿￿= 686.7 F9612 = 206.2 [N] 
+
+A gumimodellünk alapján adott vertikális terheléshez tartozó oldalerők( konstans kúszási 
+
+szög esetén): 
+
+
+(13.1) 
+
+(13.2) 
+
+
+ 
+
+
+45. ábra: A Hoosier gumi Fy-Fz diagramja adott kúszási szög esetén 
+
+
+39 
+
+
+￿￿=1￿167= 1695 [￿] 
+￿,￿￿￿￿￿
+
+￿￿=2￿06= 377 [￿] 
+￿,￿￿￿￿￿
+
+Átterhelődés nélkül az oldalerő :
+
+￿￿0=￿6.786= 1231 [￿ ]
+￿,0
+
+Ezáltal az átterhelődés során a teljesol dalerő veszteség :
+
+ ￿￿￿￿=1￿￿200= 4 ￿￿0=￿6.786−2 �￿￿=1￿167+ ￿￿=2￿06�= 
+￿,￿￿￿￿ ￿,0 ￿,￿￿￿￿,￿￿￿￿￿￿￿
+
+                        = 4 ∙1231 −2∙1695( + 377) = 780 [N] 
+
+A többi nyomtáv esetében is elvégezve a számítást, az eredményeket táblázatfoba glaltam: 
+
+Lat. 
+Weight 
+Transfer 
+
+[N] [N] [N] [N] [N] [N] 
+854 259.7 1113.7 476 1674 4300 
+887 243.2 1130.2 445 1681 4252 
+922 225.7 1147.7 412 1688 4200 
+961 206.2 1167.2 377 1695 4144 
+1002 185.7 1187.7 341 1701 4084 
+
+1048 162.7 1210.7 299 1706 4010 
+
+8. táblázat: Az oldalerő veszteség a nyomtáv függvényébe n
+
+
+(14) 
+
+
+Track 
+
+
+Fz,inner 
+
+
+Fz,outer 
+
+
+Fy,inner 
+
+
+Fy,outer 
+
+
+Fy,total 
+
+
+Fy,loss 
+
+
+[mm] 
+1350 
+1300 
+1250 
+1200 
+1150 
+
+1100 
+
+
+[N] 
+624 
+672 
+724 
+780 
+840 
+
+914 
+
+
+Mint látható az 8. táblázatban, elég nagy befolyása van a nyomtávnak az átterhelődésekre, 
+
+így a gumikon átvihető oldalerő nagyságára .
+
+
+4.5.3. HELYKIHASZNÁLÁS A PÁLYÁN 
+
+
+A 4.4.3 bekezdésben bemutatott modell alapján, az autó súlypontjának fordulási sugarát, il-
+
+letve a maximális oldalgyorsulásból számított kanyarsebességet határoztam meg a nyomtáv 
+
+függvényében, adott tengelytáv mellett. A súlypont kanyarodási sugara, illetve a kanyarsebes-
+
+ség alakulása a nyomtáv függvényében 46. ábrán látható, állandó tengelytáv mellett, melyet 
+
+1570 mm-re vettem. 
+
+
+40 
+
+
+ 
+
+
+ 
+
+
+46. ábra: A súlypont haladási sugara, illetve a maximális kanyarsebesség a nyomtáv függvényében 
+
+
+A nyomtáv az 1100 – 1400 mm-es tartományon nemigen befolyásolja az autó kanyarsebes-
+
+ségét, így ennek tekintetében nem jelentős a kisebb tengelytáv előnye. 
+
+
+4.6. Súlypontmagasság és inercia hatása 
+
+
+Az alacsony súlypontmagasság járműdinamikai szempontból az átterhelődések  mfontiatost té-
+
+nyező, míg a kis legyező inercia az autó mozgékonyságára van hatásAsa nal. gyobb nyomtáv, 
+
+illetve tengelytáv esetén, az alkatrészeket minél jobban szétterítve alacsonyan tartható a súly-
+
+pont, viszont ekkor a legyező inercia nagyobb lesz. A keskenyebb nyomtáv és rövidebb ten-
+
+gelytáv esetében, ennek ellenkezője érhető el, így azvol t a célom, hogy megállapítsam, me-
+
+lyiknek van nagyobb befolyása az autó menetdinamikájára.  
+
+
+4.6.1. SÚLYPONTMAGASSÁG 
+
+
+A súlypontmagasság hatása a Skidpad versenyszámban a legjelentősebb, ezért a tavalyi autó 
+
+paramétereivel szimulációkat futtattam különböző súlypontmagasságok mellet ADAMtS/Car 
+
+környezetben. Az átterhelődés mértéke ebben a számban jelentős, hiszen ekkor kapja az autó a 
+
+legnagyobb oldalterhelést, a leghosszabb időintervallumon. Ebben a pontban megvizsgáltam, 
+
+hogy a súlypont magasságának csökkentésére (vagyis az átterhelődést csökkentve - lásd (11) 
+
+egyenlet) a köridő hogyan változik, tehát érdemes-e az autó tervezésénél a súlypontot minél 
+
+alacsonyabbra szorítani. Ezt az autó korlátainak letapogatásával tudjuk megfigyelni.  
+
+A Skidpad szimulációnál csak egyik, illetve csak másik irányba végeztem el a szimulációt, 
+
+az irányváltást a két kör között elhanyagoltam. A számítás során bemenetként kezdősebességet 
+
+
+41 
+
+
+(40 km/h) adtam a járműnek, amit a program folytonosan növet az láltalam ugyancsak megadott 
+
+végső éékrt ig. Ezzel a módszerrel el lehet jutni az autó határáig, ugyanis ha az autó eléri a 
+
+tapadási határt, az lecsúszik az ívről (lásd 47. ábra és 48. ábra). A lecsúszás pillanatában, az 
+
+autó által elért maximális sebességéből és a kör sugarából visszatudt am számítani az ideális 
+
+körülmények között teljesíthető köridőt. 
+
+
+ 
+
+
+47. ábra: Az autó gyorsulása, sebessége és kanyarodási sugara 
+
+
+ 
+
+
+48. ábra: A pálya (fehér) és a mozgás trajektóriája (fekete vonal) 
+
+
+Az ideális köridő úgy jöhet össze, hogy az autót folyamatosan a tapadás határán tartjuk. A 
+
+számításhoz a megcsúszás előtti pillanatban a sebességet vesszük alapul (lásd47 . ábra), mely 
+
+40.68 km/h. 
+
+
+￿￿￿￿￿= 9 [￿ ]
+
+￿￿ ￿
+
+￿=40.68 ��=11.3 �� 
+h ￿
+
+
+Egy kör teljesítése során megtett út: 
+
+ ￿=2 ∙￿￿￿￿￿∙￿=56.55 [m] 
+
+ 
+
+
+(15) 
+
+
+42 
+
+
+ 
+
+Ha azt vesszük alapul, hogy az autó képes tartani mindvégig a 40.68 km/h-ás sebességet, 
+
+akkor a köridő: 
+
+ 
+
+
+￿
+￿=￿￿￿ ￿= 5.004 [s] 
+
+Ennek alapján különböző súlypontmagasságok melletlte futtattam a szimulációt. A végse-
+
+bességeket a megcsúszás előtt49 a . ábra mutatja. 
+
+
+(16) 
+
+
+ 
+
+
+49. ábra: A súlypont magasság hatása a sebességek alakulására 
+
+
+ A diagramról leolvashatóak a sebességek a megcsúszás pillanata előtt, melyből az ideális 
+
+köridő számítható a fentebb részletezett módon. Az ideális köridőket 9a. t áblázat foglalja össze. 
+
+CG height [mm] 170 220 250 280 300 330 
+
+Speed [km/h] 41.695 41.405 41.214 41.008 40.775 40.699 
+Lap time [s] 4.883 4.917 4.939 4.964 4.993 5.002 
+
+9. táblázaStki: dpad köridők a súlypontmagasság függvényében 
+
+
+Skidpad
+
+
+5,020
+5,000
+4,980
+4,960
+4,940
+4,920
+4,900
+4,880
+4,860
+
+160
+
+
+210
+
+
+260
+CG Height [mm]
+
+
+310
+
+
+ 
+
+
+50. ábra: Skidpad köridők a súlypontmagasság függvényébe n
+
+43 
+
+
+Lap Time [s]
+
+
+Az eredményeket megfigyelve megállapítható, hogy a súlypont minél alacsonyabb elhelye-
+
+zése rendkívül fontos, hiszen egyetlen kanyarban is már elég nagy hatása van az idő tekinteté-
+
+ben, hiszen 1 cm már 1 század másodpercet jelent, mely egy több kanyarból álló pályán a ti-
+
+zedmásodperces nagyságrendet is eléri. 
+
+
+4.6.2. LEGYEZŐ I NERCIA – YAW INERTIA 
+
+
+A minél alacsonyabb legyezőin ercia az irányváltások során fontos, amikor az autó mozgás-
+
+állapota megváltozik. Ennél fogva ennek hatását nem a Skidpad versenyszámban szimuláltam, 
+
+mivel az stacioner állapot. Minél nagyobb a legyező inercia, annál kevésbé változik meg az 
+
+autó sebességvektora, tehát az irányváltásokra lassabban reagál az autó. Ez a dinamika alapté-
+
+teléből er ed(a pörgettyűhatást elhanyagolva) : 
+
+ ￿=￿ ∑￿￿￿,￿￿￿_ ￿￿ 
+
+A számszerűsítés érdekében Mathematica programbanké szítettem egy modellt, mely az 
+
+alábbi ábrán látható: 
+
+
+(17) 
+
+
+ 
+
+
+51. ábra: Az inercia hatásának számszerűsítésére használt mod ell
+
+
+A modell egyenleteit a másodfajú Lagrange egyenlet segítségével írtam fel. A kerekek és a 
+
+kasztni dőlési merevségét (kereekt helyettesítő csavarrugó és torziós rugó) a tavalyi adatok 
+
+alapján adtam meg. Ennek oka, hogy a modell az átterhelődés hatását is figyelembe vegye (bár 
+
+nem ez az elsődleges cél). Gumimodellként is a tavalyi adatokat használtam. Ezek nem befo-
+
+lyásolták nagymértékben az eredményeket, mivel, a különböző eseteket egymáshoz viszonyítva 
+
+figyeltem meg. 
+
+
+44 
+
+
+ 
+
+A gyors irányváltások főként az Autocross versenyszámban fontosak, azon belül is a pálya 
+
+szlalom részén. A szabályzat [1] szerint a bóják minimálisan 7.2 [m] távolságra tehetők le egy-
+
+más után, így egy ilyen pályán vezettem végig a modellt. A szimulációt 3 s ideig futtattam, 8.5-
+
+9 m/s kezdősebességet megadva és azt mindvégig tartva. Ez az iterációk során kapott érték, 
+
+amikoris az autó határait letapogattam, így ez a 8.5-9 m/s sebesség, kvázi a lehető legmagasabb 
+
+sebességérték ezekhez a gumikhoz, a szlalom során. Az inercia becsléséhez egy Excel fájlt 
+
+hoztunk létre, mely a főbb alkatrészek tömegét és helykoordinátáját tartalmazza, így abból szá-
+
+mítható egy közelítő legyező inercia érték: 
+
+ ￿
+￿￿,￿￿ ≈�￿∙￿+￿( ￿2 ￿ ￿2)
+￿=1
+
+
+(18) 
+
+
+ahol: 
+
+
+￿− az i￿ −edik alkatrész becsült tömege 
+
+￿,￿￿￿− az i −edik alkatrész becsült ￿ és ￿ koordinátája 
+
+￿− a főbb alkatrészek száma 
+
+Az FSAE fórumokat olvasva megtalálható, hogy ezzel a becsléssel körülbelül 5%-os hibával 
+
+számolunk a mérési adatokhoz viszonyítva. 
+
+Az Excel alapján az inercia érték körülbelül 110 kgm2-re adódott. Modellünket a szlalom 
+
+pályán különböző inercia értékekkevl ezettem át, a már említett 3 s ideig, és kiszámítattam a 
+
+megtett utat. A következő ábra az eredményeket hasonlítja össze .
+
+
+ 
+
+
+52. ábra: A szlalom pályán 3s alatt megtett út különböző inerciák esetén  
+
+45 
+
+=================================================================
+SOURCE: Rouelle_2015_FS_Kinematics_Slides1_10 | FILE: ilide.info-claude-fss-1-w-methodology-for-formula-student-suspension-kinematics-design-pr_1a5e789ca7c974926834466ef7a92a93.pdf | PDF PAGES: 1..10
+=================================================================
+
+--- [PDF p.1] ---
+Kinematics Modeling 
+For Formula Student Car Design  
+
+
+FS Symposium Gyor, HU    31 March 2015                                                                  
+FS Symposium Gyor, HU 31 March 2015                                                                  Kinematics Modeling   1 
+
+
+ 
+Step by Step Suspension Kinematics Design 
+ 
+• Guidelines to determine: 
+1. Wheelbase and Tracks 
+2. Scrub Radius and Mechanical Trail 
+3. Caster angle and KPI Angle 
+4. Outboard pickup points 
+5. Front view VSAL, front view IC height, roll center height  
+6. Side view VSAL, side view IC height, pitch center height 
+7. Inboard wishbone pickup points   
+8. Steering Rack position, inboard and outboard toe link position  
+ 
+
+
+FS Symposium Gyor, HU 31 March 2015                                                                  Kinematics Modeling   2 
+
+
+Kinematics Modeling 
+1. wheelbase and Front and Rear Track 
+
+
+Things to consider: 
+1.  Inertia 
+2. Circuit 
+3. Driver Skills 
+4. Tire Characteristics 
+5. Rules 
+6. Weight Target 
+7. Roll over 
+
+
+FS Symposium Gyor, HU 31 March 2015                                                                  Kinematics Modeling   3 
+
+
+Chassis Measurements 
+Double A-Arm – Inertia of Dampers 
+
+
+￿￿￿￿￿￿=4×3￿×1.3 [] 2 2
+
+=20.3 [￿.] 2
+
+
+FS Symposium Gyor, HU 31 March 2015                                                                  Kinematics Modeling   4 
+
+
+Chassis Measurements 
+McPherson- Inertia of Dampers 
+
+
+￿￿￿￿￿￿=4×3[￿]×1.612 2[] 2
+
+=31.2 [￿.] 2
+
+54% more inertia! 
+
+
+In this example, we assumed the damper’s weight to be 
+the same for a pushrod or McPherson actuation. The 
+McPherson damper are generally heavier! 
+
+FS Symposium Gyor, HU 31 March 2015                                                                  Kinematics Modeling   5 
+
+
+NSM and Engine Contribution to Yaw MOI 
+b=732mm a=793mm 
+
+
+FS Example 
+
+
+Engine 
+
+
+CG 
+
+
+δeng
+. - CG 
+
+
+Wheelbase=1525mm 
+
+δeng. -200 CG.0 mm
+NSM 9.0 kg
+Engine Mass 50.0 kg
+Distance To Front NSM 1.0 m
+Distance To Rear NSM 0.9 m
+
+
+Contri buti on to the  Yaw Ine rti a of  1 Front NSM
+Contri buti on to the  Yaw Ine rti a of  1 Re ar NSM
+Contri buti on to the  Yaw Ine rti a of  ALL 4 NSMs
+Contri buti on to the  Yaw Ine rti a of  the  Engi ne
+
+
+8.4
+7.1
+
+30.9
+2.0
+
+
+kg*m^2
+kg*m^2
+kg*m^2
+kg*m^2
+
+
+FS Symposium Gyor, HU 31 March 2015                                                                  Kinematics Modeling   6 
+
+
+Track Rear = 1000mm 
+
+
+Track Front = 1100mm 
+
+
+Kinematics Modeling 
+2. Caster Trail and Scrub Radius 
+
+
+Inclination/KPI 
+
+Angle 
+
+
+Caster 
+Angle 
+
+Vertical Axis 
+
+
+• Goals: 
+
+– Front 
+
+• Want at most 10 
+Nm of torque at 
+steering wheel. 
+
+• Do NOT want 
+0Nm 
+
+– Rear 
+
+• Want rear caster 
+trail and scrub 
+radius to be 0 
+
+
+Steering 
+
+Axis 
+
+
+Caster / 
+Mechanical Trail 
+
+
+ 
+
+
+Scrub Radius / KPI 
+
+Trail 
+
+
+FS Symposium Gyor, HU 31 March 2015                                                                  Kinematics Modeling   7 
+
+
+Inclination Angle [deg]
+
+Caster Angle [deg]
+
+Steering Angle [deg]
+
+-20.00
+-18.00
+-16.00
+-14.00
+-12.00
+-10.00
+-8.00
+-6.00
+-4.00
+-2.00
+
+0.00
+
+2.00
+
+4.00
+
+6.00
+
+8.00
+  Camber Variation [deg] in Steering 
+
+Camber var. in steering = KPI Angle x (1-cos(Steering angle))- Caster angle x Sin (steeri10.00ng angle) 
+
+Positive Steering Angle 
+
+12.00
+14.00
+16.00
+18.00
+20.00
+
+
+6.00
+
+
+9.00
+
+
+12.00
+
+
+6.00
+
+
+8.00
+
+
+10.00
+
+
+12.00
+
+
+14.00
+
+
+6.00
+
+
+8.00
+
+
+10.00
+
+
+12.00
+
+
+14.00
+
+
+6.00
+
+
+8.00
+
+
+10.00
+
+
+12.00
+
+
+14.00
+
+
+2.41
+2.15
+1.89
+1.63
+1.38
+1.13
+0.89
+0.66
+0.43
+0.21
+
+0.00
+
+-0.21
+-0.40
+-0.59
+-0.78
+-0.95
+-1.12
+-1.27
+-1.42
+-1.56
+-1.69
+
+
+3.10
+2.77
+2.44
+2.11
+1.79
+1.48
+1.17
+0.87
+0.57
+0.28
+
+0.00
+
+-0.28
+-0.54
+-0.80
+-1.05
+-1.30
+-1.53
+-1.76
+-1.97
+-2.18
+-2.37
+
+
+3.78
+3.38
+2.99
+2.60
+2.21
+1.83
+1.45
+1.08
+0.71
+0.35
+
+0.00
+
+-0.35
+-0.68
+-1.01
+-1.33
+-1.65
+-1.95
+-2.24
+-2.52
+-2.80
+-3.06
+
+
+4.47
+4.00
+3.54
+3.08
+2.63
+2.17
+1.73
+1.29
+0.85
+0.42
+
+0.00
+
+-0.42
+-0.82
+-1.22
+-1.61
+-1.99
+-2.36
+-2.72
+-3.08
+-3.41
+-3.74
+
+
+5.15
+4.62
+4.09
+3.57
+3.04
+2.52
+2.01
+1.50
+0.99
+0.49
+
+0.00
+
+-0.48
+-0.96
+-1.43
+-1.89
+-2.34
+-2.78
+-3.21
+-3.63
+-4.03
+-4.43
+
+
+2.59
+2.29
+2.00
+1.72
+1.44
+1.18
+0.92
+0.68
+0.44
+0.21
+
+0.00
+
+-0.20
+-0.40
+-0.58
+-0.75
+-0.91
+-1.05
+-1.18
+-1.31
+-1.41
+-1.51
+
+
+3.28
+2.91
+2.55
+2.20
+1.86
+1.53
+1.20
+0.89
+0.58
+0.28
+
+0.00
+
+-0.27
+-0.54
+-0.79
+-1.03
+-1.25
+-1.47
+-1.67
+-1.86
+-2.03
+-2.19
+
+
+3.96
+3.53
+3.11
+2.69
+2.28
+1.87
+1.48
+1.09
+0.72
+0.35
+
+0.00
+
+-0.34
+-0.68
+-1.00
+-1.30
+-1.60
+-1.88
+-2.15
+-2.41
+-2.65
+-2.88
+
+
+4.65
+4.15
+3.66
+3.17
+2.69
+2.22
+1.76
+1.30
+0.86
+0.42
+
+0.00
+
+-0.41
+-0.82
+-1.21
+-1.58
+-1.95
+-2.30
+-2.64
+-2.96
+-3.27
+-3.56
+
+
+5.33
+4.77
+4.21
+3.65
+3.11
+2.57
+2.04
+1.51
+1.00
+0.49
+
+0.00
+
+-0.48
+-0.95
+-1.41
+-1.86
+-2.29
+-2.71
+-3.12
+-3.51
+-3.89
+-4.25
+
+
+2.78
+2.44
+2.12
+1.81
+1.51
+1.22
+0.95
+0.69
+0.45
+0.22
+
+0.00
+
+-0.20
+-0.39
+-0.56
+-0.72
+-0.86
+-0.99
+-1.10
+-1.19
+-1.27
+-1.33
+
+
+3.46
+3.06
+2.67
+2.29
+1.93
+1.57
+1.23
+0.90
+0.59
+0.29
+
+0.00
+
+-0.27
+-0.53
+-0.77
+-1.00
+-1.21
+-1.40
+-1.58
+-1.74
+-1.88
+-2.01
+
+
+4.14
+3.68
+3.22
+2.78
+2.34
+1.92
+1.51
+1.11
+0.73
+0.36
+
+0.00
+
+-0.34
+-0.67
+-0.98
+-1.27
+-1.55
+-1.82
+-2.06
+-2.29
+-2.50
+-2.70
+
+
+4.83
+4.30
+3.77
+3.26
+2.76
+2.27
+1.79
+1.32
+0.87
+0.43
+
+0.00
+
+-0.41
+-0.81
+-1.19
+-1.55
+-1.90
+-2.23
+-2.55
+-2.84
+-3.12
+-3.38
+
+
+5.51
+4.91
+4.32
+3.74
+3.17
+2.61
+2.07
+1.53
+1.01
+0.50
+
+0.00
+
+-0.48
+-0.95
+-1.40
+-1.83
+-2.25
+-2.65
+-3.03
+-3.39
+-3.74
+-4.06
+
+
+FS Symposium Gyor, HU 31 March 2015                                                                  Kinematics Modeling   8 
+
+
+Outside
+
+
+Inside
+
+
+Kinematics Modeling 
+3. Suspension Design. Caster and KPI Angle influence on 
+
+Camber variation in Steering 
+
+
+FS Symposium Gyor, HU 31 March 2015                                                                  Kinematics Modeling   9 
+
+
+Kinematics Modeling 
+Mechanical Trail/Caster Trail 
+
+
+Small camber variation Large camber variation 
+because of small caster angle  because of large caster angle  
+
+
+Large camber variation 
+because of large caster 
+angle  
+
+
+Large Mechanical Trail 
+
+
+Small Mechanical Trail 
+
+
+Small Mechanical Trail 
+
+
+FS Symposium Gyor, HU 31 March 2015                                                                  Kinematics Modeling   10 
+
+=================================================================
+SOURCE: Dixon_1996_Ch1_6_1_7_Inertia_DynamicIndex | FILE: pdfcoffee.com_tires-suspension-and-handling-1-56091-831-4-pdf-free.pdf | PDF PAGES: 32..48
+=================================================================
+
+--- [PDF p.32] ---
+Introduction 17
+
+
+1.6 Body Inertia
+The inertia properties of a vehicle are usually represented by:
+
+(1) The mass, m
+
+(2) The position of the center of mass, G
+
+(3) The second moment of mass about each axis
+
+(4) The cross products of inertia
+
+In practice, because of near symmetry, the cross products of inertia I  and I
+xy yz
+
+are usually taken as zero; I  is also small but sometimes considered. This is
+xz
+
+equivalent to saying that the principal inertia axes are close to the xyz axes,
+although the longitudinal principal axis is often slightly inclined, usually down
+at the front.
+
+The inertia properties depend on the loading condition, which can best be
+dealt with by establishing values for the unloaded vehicle, and then incorporating
+any particular loading condition as required. In general the vehicle is treated as a
+rigid body, but in some cases it is desirable to include load shifting effects, for
+example for large fluid loads.
+
+The mass and center of mass may be found theoretically if the masses and
+positions of the centers of mass of the component parts are known. In view of the
+large number of parts this may be inconvenient, even if computerized, but is the
+only way available at the design stage. In this method a coordinate system is
+defined, typically measuring x back from the front suspension plane, y laterally
+from the center plane, and z vertically upward from ground level. The total mass
+moment for each axis may then be calculated by summing the contributions, e.g.,
+Σx m  where m  is the mass of the kth component. The centerofmass position
+k k k
+
+is then
+
+
+where m is the total mass. The second moment of mass can then be found for axes
+through the center of mass. Considering now the standard bodyfixed axes xyz,
+using the parallel axes theorem gives, for example,
+
+
+18 Tires, Suspension and Handling
+
+
+where mk is the mass of each component and Ik is the second moment of mass of
+the component about an axis through its own center of mass parallel to, in this
+case, the x-axis. The second moment of mass of a uniform rectangular solid of
+dimensions a by b by c about an axis through its center of mass perpendicular to
+the side a by b is
+
+
+The products of inertia can also be found, and then the principal axes and
+principal moments of inertia follow from the usual transformation equations
+(e.g., McLean & Nelson, 1962). This can all be rather laborious unless
+computerized. However, steady-state handling problems depend only on the total
+mass and the position of the center of mass.
+
+If the vehicle already exists, the mass and center of mass are perhaps most
+easily found by weighing. Each wheel vertical reaction can be measured, for
+example the front-left reaction denoted by FVfL. The front axle reaction is then
+
+
+Figure 1.6.1 shows the weight and axle reactions. For ground vehicles the center
+
+of gravity (the point at which the weight force acts) and the center of mass (the
+
+mean position of the mass elements) can be taken as coincident, although this is
+
+not always an adequate approximation, for some space satellites for example.
+
+This effectively common point will be denoted G.
+
+From the free body of Figure 1.6.1, which is in equilibrium, it follows that W
+= Nf + Nr. Of course, this is with zero vertical aerodynamic force. In the Interna-
+tional System of Units (S.I.), the reaction forces should be expressed in newtons,
+giving a weight force in newtons. The mass is then m = W/g where g, although
+varying slightly over the Earth at ground level, is often standardized as 9.81 m/s2,
+and m is in kilograms. In the most commonly used version of the Imperial sys-
+tem, the forces are in pounds force (lbf, equals the weight of one pound mass in
+the standard gravitational field), the mass is in slugs (1 slug equals 32.2 pounds
+mass), and the standard gravitation is 32.2 ft/s2. Commercial spring-balance type
+weighing devices may be calibrated in kg, intended to indicate mass directly, a
+liberty that is allowable because they are used in a gravitational field that is close
+to constant. Really they indicate forces in units of kilograms force (kiloponds),
+the weight of one kilogram in the standard gravity, so in a scientific context the
+force value in newtons should be found by multiplying by 9.81 N/kg.
+
+
+Introduction 19
+
+
+Figure 1.6.1. Side view static freebody diagram.
+
+
+As a matter of interest, Figure 1.6.1 is, strictly, incomplete because it neglects
+the atmospheric buoyancy force which acts vertically upward at approximately
+the center of volume. If we include this, taking it to act at approximately the cen
+ter of mass, we then see that the sum of the measured reaction forces is actually
+
+
+Thus the weight is really slightly greater than N + N . The buoyancy force is B
+f r
+
+= ρ Vg where ρ is the air density and V is the volume. Considering the enclosed
+air to be part of the vehicle, the total enclosed volume for a large car is about 8
+m3, giving B 100 N. Thus the mass calculated in the ordinary way from the
+apparent weight N + N  is too small by about 10 kg. This is under 1%, although
+f r
+
+up to 3% in the case of some light vehicles with abnormally large enclosed
+volume. Normally this is neglected.
+
+Returning to the simplified Figure 1.6.1, the longitudinal position of G fol
+lows by taking moments, for example about the front wheel contacts, neglecting
+tire rolling resistance moment, the total moment being
+
+
+20 Tires, Suspension and Handling
+
+
+The lateral position of G follows similarly from the left and right totals of the
+
+vertical tire forces on an endview free body.
+
+In determination of the vertical forces it is not essential, although it is conve
+nient, to have four load cells. One pair, adjustable for the track, is suitable; a sin
+gle cell is possible, but less convenient. At the time of measurement, all wheels
+must be acting against a flat plane, i.e., the load cell must be recessed into the
+effective floor plane, or the suspension and tire stiffnesses will combine with the
+wheel deflection to distort the results. The vehicle must be in its standard loading
+condition, for example dry or fueled, with or without passengers, as appropriate.
+
+Determination of the height of G is more difficult. One method is to hoist one
+end of the vehicle, for example as in Figure 1.6.2, with a force F at point P, to an
+angle θ. The vehicle may be rested on its rear wheels on columns mounted on
+groundlevel load cells, as an alternative to a hoist with a load cell. Because the
+suspension forces change from their values in the horizontal position, the suspen
+sion should be locked in its normal standing position before hoisting, for example
+by pinnedthrough dampers or screwed rods replacing the normal dampers.
+Applying moment equilibrium to the free body of Figure 1.6.2 gives
+
+
+Thus dimension c, from the front wheel center to the line of action of W, may
+be determined, depending on the actual parameters measured. In conjunction
+with the angle θ the line of W is determined, and in conjunction with the already
+known value of a the height of G may be found using the geometric relationship
+
+
+where R  is the loaded wheel radius, and H is the normal height of the center of
+L
+
+mass above the ground plane. This gives
+
+
+so in this test the forward load transfer really indicates the height of G above the
+wheel center. Hence, for some racing cars the load transfer in this test will be
+small, or even negative.
+
+The accuracy of this method depends on achieving an adequate value of θ,
+preferably about 30°. Great care is required to achieve reasonable accuracy in H.
+
+
+Introduction 21
+
+
+Figure 1.6.2. Determination of height of the center of mass.
+
+
+Because of the difficulty of doing this, particularly with large trucks, other meth
+ods are sometimes adopted. In some cases (e.g., trucks without their rear bodies)
+it is feasible to rest the vehicle on knife edges at a point directly above G by an
+unknown amount (Figure 1.6.3), the dimension a already being known, at which
+point the vehicle hangs level. The addition of a known load m  at the front or rear
+e
+
+will cause a measurable pitch angle position change θ, from which the distance
+of the vertical center of mass position below the pivot is easily found by
+
+
+Alternatively, if the knife edges are below the center of mass, for example
+under the chassis rails, then in a pitched position there is a destabilizing moment
+from W, which can be resisted by a load cell or balanced at the other end by a
+weight. Alternatively, with appropriate precautions, using sharpedged solid disc
+wheels it is possible to incline the vehicle laterally until it is balanced on the
+wheels of one side. In all of these methods, caution must be exercised in locking
+the suspension, and in preventing or making allowance for fluid load shifting.
+
+The part of the vehicle on the road side of the suspension is called the
+unsprung mass, discussed in more detail in Section 4.14. It is usually summarized
+as front and rear total unsprung masses designated m  and m , basically found
+Uf Ur
+
+by weighing with proportions of the partly moving elements, for example links.
+
+
+22 Tires, Suspension and Handling
+
+
+Figure 1.6.3. Alternative measurement of vertical C.G. height.
+
+
+The unsprung masses may be a significant proportion of the total mass, espe-
+cially for solid axles, so they are generally treated separately. The basic measured
+data are total mass at height H positioned a distance a behind the front axle and
+b in front of the rear axle on wheelbase
+
+
+and also the unsprung masses mUf and mUr at heights HUf and HUr often taken as
+equal to the wheel radius. From these may be deduced the total front and rear
+end-masses:
+
+
+The total unsprung mass is
+
+
+The sprung mass is
+
+
+Introduction 23
+
+
+The front and rear sprung end-masses are
+
+
+and, of course, the total sprung mass is
+
+
+The distance of the sprung center of mass behind the front axle is aS, for which
+
+
+It is sometimes convenient to think of the front and rear unsprung masses
+combined as one unit. Then
+
+
+The wheelbase is of course,
+
+
+The sprung center of mass height HS follows by mass moments from ground
+level, giving
+
+
+24 Tires, Suspension and Handling
+
+
+The measurement of second moment of mass must be done by investigating the
+inertia directly rather than by weighing. The vehicle is put into oscillation about
+a fixed axis, with a restoring moment due to the weight force or a spring, and the
+natural frequency is measured. Knowing the restoring stiffness, the second
+moment of mass about the fixed axis may be deduced, and from that the second
+moment of mass about an axis through G parallel to the fixed axis can be
+calculated using the parallel axes theorem. Appropriate fixed axes are therefore
+chosen to investigate the inertia in yaw, pitch and roll oscillations.
+
+For yaw, using the standard trifilar pendulum (Figure 1.6.4), the vehicle is
+supported on a platform suspended by three equally spaced pendulum wires of
+length L . The vehicle G must be directly over the platform G, which must be
+P
+
+centrally positioned. Each wire has a tension W/3, where W is the total weight,
+so when the platform is rotated by θ there is a restoring moment, because of wire
+inclination, of
+
+
+so the torsional stiffness is
+
+
+It is usually acceptable to neglect the wine torsional stiffness in this method,
+although a correction is easily added if desired. The natural frequency of
+torsional vibration is therefore
+
+
+Introduction 25
+
+
+Figure 1.6.4. Trifilar pendulum.
+
+
+By observing the natural frequency, first for the platform alone, then for the
+vehicle plus platform, I may be found for each case, and hence deduced for the
+vehicle, using
+
+
+The final result for the vehicle yaw inertia is
+
+
+The advantage of the trifilar pendulum over the quadrifilar pendulum is that the
+individual tensions are statically determinate. However, it may be more
+convenient to use a quadrifilar pendulum. For this case, or for a trifilar pendulum
+with non-centralized load,
+
+
+where Tk is the tension of the wire at radius Rk from the vertical line of the center
+of mass. For a quadrifilar pendulum with lateral symmetry
+
+
+26 Tires, Suspension and Handling
+
+
+If the vehicle is centralized so that all the radii are the same, then the indeter
+minacy does not matter, i.e., it is not necessary to know each tension individu
+ally. One practical advantage of the quadrifilar pendulum is that each wire can
+be attached directly to each end of an axle; the effect of the center of mass posi
+tion on the various R values and tensions must then be allowed for. The quadrifi
+lar pendulum's natural frequency may be found from the general formula
+
+
+Pendulum methods require a strong and rigid overhead structure, which may be
+problematic for very large or massive vehicles. An alternative method is to
+support the vehicle from below on a spherical air bearing, a hydrostatic oil
+bearing, or a small steel ball of say 20 mm diameter. By placing this support a
+small distance d behind the vertical line of G, a small supporting reaction is
+required at the front wheels, met by a plate resting on balls or an air bearing. Thus
+the vehicle is constrained to rotate about a vertical axis just behind G. A
+horizontal spring with moment arm R and stiffness K provides a restoring
+moment at deflection θ of
+
+
+The natural frequency is therefore
+
+
+where I  is the second moment of mass about the fixed axis, which by the parallel
+0
+
+axes theorem is
+
+
+Introduction 27
+
+
+where x is the distance of the axis from G, allowing I  to be deduced. A
+Z
+
+correction may be made for the inertia contribution of the plates under the front
+
+wheels.
+
+Experimental determination of the pitch or roll second moments of mass is
+
+usually performed by holding the vehicle in a cradle to form a pendulum, shown
+
+for pitch in Figure 1.6.5. The restoring moment at deflection θ is
+
+
+where W is the total weight and Z is the distance from the axis to the total center
+of mass. By the parallel axes theorem the observed second moment of mass is
+
+
+where I  is the desired vehicle pitch inertia, I  is the cradle inertia about the
+P C
+
+pivot, and Z  is the pendulum length to the vehicle center of mass. The natural
+V
+
+frequency of pendulum motion is
+
+
+Figure 1.6.5. Conventional pendulum
+
+
+The cradle inertia is found by testing the cradle alone; then , and
+
+hence I  may be deduced. It may be easier to pivot the cradle on knife edges
+P
+
+lower down nearer to the center of mass, in which case additional restoring
+
+
+28 Tires, Suspension and Handling
+
+
+stiffness may be provided by a suitable spring. This may also be more accurate,
+because the term is much smaller.
+As a matter of interest, by finding the pitch frequency for two pendulum
+lengths, in principle both I  and the height of G may be deduced. However, this
+P
+
+requires great precision, and it is necessary to allow for inertia of the vehicle's
+added mass arising from external air motion, for the internal air mass, and for
+buoyancy forces. It is therefore not a practical method.
+Because of approximate lateral symmetry, the only product of inertia that is
+significant is I . This may be measured in the following way. The vehicle is
+xz
+
+again tested for yaw inertia, but this time with the xaxis inclined upward at the
+angle θ, say 30°, giving a result I . Then
+r
+
+
+The inclination of the principal axes from the xz axes is θ  where
+p
+
+
+Denoting the second moment of mass about a vertical axis through G, i.e., the
+
+yaw inertia, as I , the radius of gyration for yaw is
+Y
+
+
+and has a typical value of about 1.4 m. Similar radii of gyration are defined for
+the other axes.
+
+In analysis of transient dynamics, it is found that the significance of the yaw
+radius of gyration depends on how it compares with the distance of the axles
+from the center of mass. Specifically, where a is the distance from the front axle
+to the vertical line of G, and b is the distance of the rear axle (Figure 1.6.1), the
+ratio
+
+
+Introduction 29
+
+
+is called the yaw dynamic index, or just the dynamic index. The value is around
+1.0 for a passenger car, but as low as 0.6 for a formula racing car.
+The corresponding pitch dynamic index is
+
+
+where kP is the pitch radius of gyration.
+The roll dynamic index may be defined as
+
+
+where kR is the roll radius of gyration and T is the mean track. Here 1⁄2T has been
+preferred to T for the reference length so that the numerical values of iR can be
+related better to those of iY and iP.
+
+The influence of yaw dynamic index will be discussed in Chapter 7 on
+unsteady-state handling, but briefly a high dynamic index, which tends to be
+associated with large cars because of their proportionally greater front and rear
+overhang, tends to lengthen the time constants of the response.
+
+In rolling and pitching it is often the angular inertia of the sprung mass alone
+that is of interest, which may be deduced by standard techniques found in
+mechanics textbooks, mainly involving transformation to new axes and the addi-
+tion or deletion of components. In yaw, the inertia of the whole vehicle is appro-
+priate.
+
+
+1.7 Loads
+
+For a normal passenger car, addition of the driver, passengers and luggage
+will have a substantial effect on the total mass, on the position of the center of
+mass, and on the second moments of mass.
+
+The process of finding the loaded properties is the same for all axes. The mass
+is simply the sum of the masses, of course. The new center of mass is the point
+about which the first moment of mass of the vehicle plus load is zero. The second
+moment of mass about axes through the new center of mass is the sum of contri-
+butions from the vehicle and the load, each found by the parallel axes theorem,
+
+
+30 Tires, Suspension and Handling
+
+
+The second moment of mass of a uniform rectangular load, a by b, about its own
+center of mass, is m(a2 + b2) / 12.
+
+For a typical sedan (saloon) the driver and front passenger arc near the longi-
+tudinal center of mass and so have relatively little effect on the longitudinal prop-
+erties. Two rear seat passengers have a total first moment of mass about the
+center of mass of about 140 kg m, moving the center of mass back about 100 mm.
+A full fuel tank may move G by 70 mm. A loaded trunk (boot) may move G by
+100 mm rearward. The total movement of 250–300 mm is about 10% of the
+wheelbase, and of considerable significance in influencing behavior.
+
+Loading of a small or large commercial vehicle may have an even greater
+
+effect on the inertia properties. Because of the large effect, each case must be
+
+considered individually. The usual effect of adding load is to move G backward
+
+and slightly upward.
+
+The repositioning of even supposedly minor components may be significant.
+Moving a battery from the engine bay to the trunk may move the center of mass
+by 30 mm, changing the front–rear load distribution by 1%. On front-drive vehi-
+cles, which are very light at the rear, this may be a useful improvement. Alterna-
+tively, for rear-engine vehicles, which arc often light at the front, a useful
+improvement may be achieved by moving components forward, or even by add-
+ing dead load as trim as far forward as possible, for example lead in the front
+fenders in one well-known case.
+
+The influence of fuel load may be a considerable problem on certain special-
+ized vehicles. For example, the standard layout of racing cars before 1959 was a
+front engine, followed by the driver, with the fuel tank placed over and behind
+the rear axle. Because of the small total mass and the large fuel mass, there was
+a marked change of center of mass position during a race. One Indianapolis racer
+of the early 1950s carried 380 kg (115 gallons) of fuel, moving the center of mass
+by almost 20% of the wheelbase. In an attempt to overcome this problem, one
+European manufacturer put the fuel in outboard tanks filling the longitudinal
+space between the wheels, also reducing wheel drag. This placed the fuel load
+close to the longitudinal position of G, but the method proved inferior to the stan-
+dard layout of the period, apparently because it greatly increased the roll inertia,
+which reduced the roll natural frequency and spoiled the transient dynamics.
+
+With the change to rear engines in racing in 1959, the fuel was placed in var-
+ious tanks including at the sides, but this time close in to the flanks. With the
+ground-effect aerodynamics revolution of 1978, it became essential to minimize
+the width of the true body in order to maximize the width of the ground-effect
+tunnels on each side. For this reason the fuel was placed in a single central tank
+
+
+Introduction 31
+
+
+between the driver and the rear engine. This was also ideal for minimizing the
+
+shift of center of mass, especially with the large fuel loads, up to 200 kg of fuel
+
+with a dry vehicle mass of 600 kg or less.
+
+The lateral position of the center of mass is usually taken in the longitudinal
+plane of symmetry, because usually the vehicle itself has only minor asymme
+tries when unloaded and dry. However, loading may offset G significantly. Often
+the fuel tank is on one side, and this may offset the center of mass by 30 mm,
+2.5% of the track. Each driver or passenger may cause an offset of 20 kg m, giv
+ing 20 mm offset (1.5% of the track). On some vehicles the tank and driver are
+on the same side, so an offset of 50 mm may commonly arise. A worst case
+would be with one passenger on the same side in the rear, giving 70 mm offset,
+5% of the track.
+
+The center of mass is considered to be a fixed point in the sprung body in most
+cases, for a given loading condition, and usually on the center plane, and the total
+mass is treated as constant. The constant total mass approximation is a good one
+because the mass rate of change is small, e.g., fuel consumption. The constant
+position approximation is less accurate because of the possibility of shifting of
+the load or passengers, i.e., there are inaccuracies in the rigidbody model,
+although again these are usually small. For example, the leaning of four passen
+gers in severe cornering moves their center of mass typically 15 mm, giving a
+total center of mass movement of about 3 mm. Shifting of fuel in the tank of a
+typical sedan may also give a center of mass movement of about 3 mm, so when
+combined with the passengers the total movement is about 6 mm or 0.5% of the
+track, and normally negligible.
+
+For some specialized vehicles the shiftable load may be a much larger propor
+tion of the total mass, tankers for liquids providing an obvious extreme example,
+and in such cases special precautions are required, for example, baffling of the
+tank. Load shifting is at its worst for a range of part loads around 50%, depending
+on the tank shape and the lateral acceleration. In all cases of fluid load shifting,
+in steadystate cornering the fluid surface is at an angle to the horizontal of θ =
+tan 1 (A /g), where A  is the lateral acceleration, which in the vehiclefixed axes
+y y
+
+we may explain as the consequence of centrifugal force on the liquid. Such vehi
+cles are also characterized by a high ratio of centerofmass height to track, and
+when tire and suspension compliance are included, the steadystate rollover lat
+eral acceleration is as low as 4 m/s2 (0.4g). When dynamic response of the liquid
+and the behavior of trailer units is included, the limit may be only 2 m/s2 (0.2g).
+Hence it is understandable that rollovers are a significant contributor to accidents
+for such vehicles.
+
+
+32 Tires, Suspension and Handling
+
+
+1.8 Engine and Brakes
+
+The engine and brakes are the means by which tire longitudinal forces are
+controlled, the longitudinal force being the force in the direction in which the tire
+points. Because of the steering on frontdrive vehicles, and because of the vehicle
+attitude on reardrive vehicles, in general the longitudinal tire forces have com
+ponents contributing to, or detracting from, the vehicle centripetal acceleration;
+but primarily the engine and brakes control the acceleration tangential to the
+path.
+
+In steadystate cornering on a level surface, the engine must provide the net
+power to overcome the aerodynamic drag and tire drag forces. Also the longitu
+dinal forces on the driven tires influence the lateral forces at a given slip angle
+because of the tire characteristics, and hence the longitudinal forces have an
+effect on the handling.
+
+Approximate values for the cornering thrust and power requirements can be
+found by considering the vehicle to be concentrated at a single tire with a mean
+slip angle. Figure 1.8.1 shows an unpowered tire with slip angle α, and with the
+forces exerted on the tire by the road. These are the lateral force F , and the roll
+Y
+
+ing resistance force  F , where F  is the tire vertical force. To provide the
+R V V
+
+vehicle centripetal acceleration, and neglecting aerodynamic forces, at path
+radius R,
+
+
+Figure 1.8.1. Plan view of unpowered cornering tire.
+
+
+Introduction 33
+
+
+Because   is small (  < 0.02 typically)
+R R
+
+
+The tire drag is the sum of cornering drag and rolling resistance
+
+
+Because α is reasonably small,
+
+
+Substituting for F ,
+Y
+
+
+The power dissipation at the tire is
+
+
+The aerodynamic drag (Chapter 3) is given by
+
+
+where A  is the drag area, typically 0.6 m2 for a small to medium sedan, and
+D
+
+actually influenced somewhat by the attitude angle.
+
+The aerodynamic power dissipation is
+
+=================================================================
+SOURCE: Adams_1993_Ch2_WeightDist | FILE: Chassis Engineering  Конструирование шасси (Adams H.) (Z-Library).pdf | PDF PAGES: 12..24
+=================================================================
+
+--- [PDF p.12] ---
+the need to recognize the weight of the object. For 
+instance, a 3000-lb. cornering force acting on a 3000­
+lb. car would be a 1.0g load. The same 3000-lb. force 
+on a 4000-lb. car would be a .75 g load. By describ­
+ing cornering forces in g's, various cars can be com­
+pared equally, regardless of their individual weights . 
+
+-+------L---I+--l------fI RADIUS SKIDPAD TESTING 
+
+Many magazine road tests include a measure of a 
+car's cornering power, or lateral acceleration. It is 
+
+-, measured on a skid pad and expressed in g's. A skid­
+pad is a flat area of pavement with a painted circle, 
+usually 200 to 300 feet in diameter . The car is driven 
+around the circle as fast as possible without spin­
+ning out, the time is measured, and the lateral accel­
+eration is calculated from the time and size of the 
+
+circle. A typical late-model stock Corvette can cor­
+ner at .84 g's, a very respectable figure. A road-rac­
+ing sedan, however, does considerably better. Our 
+Trans-Am race car produced 1.15 g in skidpad 
+testing. 
+
+A simplified formula for determining a car's cor­
+nering power on a skidpad is: 
+
+
+Figure 1-4. A car 's lateral acceleration can be measured on a skid­
+pad, which is a flat area of pavement usually 200 to 300 feet in 
+
+diameter. The car is driven around the circle as fast as possible, 
+
+the time is measured, and the lateral acceleration , expressed in 
+
+g's, is calculated from the tim e and size of the circle . 
+
+
+Braking Effects---The effects of braking are similar 
+
+but opposite. We know that locking the front tires 
+
+will make the front-end go straight regardless of the 
+steering angle of the front wheels. When the front 
+
+tires are locked up, all of their available traction is 
+
+being used to absorb the braking forces , so there is 
+
+none left to provide the cornering power needed to 
+
+make the car turn. 
+
+On a moving car, the distribution of acceleration, 
+cornering and braking forces is constantly changing. 
+
+If the driver and the chassis tuner are aware of how 
+these changes affect the balance of the car, they will 
+better understand what is needed to tune the chas­
+
+sis for maximum performance under all of these 
+driving conditions. 
+
+
+1.225 x R 
+
+T2 
+
+
+g= 
+
+
+R = Radius of the turn in feet 
+
+T =Time in seconds required to 
+
+complete a 360-degree turn 
+
+
+Plugging in some "real world" numbers shows how 
+
+the formula works . For example , if a car takes 12 
+seconds per lap on a 100-foot radius skidpad, the 
+
+computation is as follows: 
+
+
+1.225 x 100 
+
+12 x 12 
+
+122.5 
+
+144 
+
+.85 
+
+
+g= 
+
+
+g-FORCES 
+
+Tire and handling performance is described in 
+
+terms of g-force. One g is simply the force equal to 
+gravity here on Earth. If an object is said to weigh 
+
+100 pounds, the force of gravity on it equals 100 
+
+pounds. If this object is subjected to a second force 
+
+of 80 pounds, we would say it has an .8 g-force acting 
+
+on it. This system of describing forces affecting 
+
+common objects-like automobiles-is more conve­
+
+nient than using pounds of force, since it eliminates 
+
+
+g= 
+
+
+g= 
+
+
+This means that the car is cornering at a force 
+equal to 85/100 of the force of gravity. Now, let's take 
+all of this information, and apply it to a discussion 
+on weight distribution and dynamics . • 
+
+
+5 
+
+
+WEIGHT DISTRIBUTION 
+& DYNAMICS 
+
+
+Itraction n Chapter available 1, we discussed from a tire how is related the amount to how of 
+
+much vertical load, or weight is on it. By using 
+
+the tire performance curve (Figure 1-1) shown in 
+
+Chapter 1, page 2, it is possible to determine how 
+
+much traction is available at each individual tire. If 
+
+you know how much vertical load there is, and how 
+
+much traction is available, you can determine how 
+
+much total cornering power the car has available. 
+Knowing the individual tire traction limits can also 
+
+tell you some of the handling characteristics such as 
+understeer and oversteer. 
+
+Understeer & Oversteer- These are terms that 
+
+describe how a car goes around a corner. If a car 
+
+goes around a corner with the front of the car point­
+ed toward the outside of the turn, it is said to under-
+
+
+steer , or push through the turn. If a car goes around 
+a corner with the rear of the car sliding toward the 
+
+outside of the turn, it is said to oversteer and it is 
+
+loose. For an illustrated example, see Figure 2-1. 
+
+WEIGHT DISTRIBUTION 
+
+A car's weight distribution is determined by how 
+
+much weight is on each tire . These weights change 
+
+due to load transfer. The changes in loading are the 
+
+result of forces acting on the car. The following 
+
+examples illustrate how some of these forces can 
+
+change the individual vertical loads on each tire of a 
+
+car. 
+
+Using this type of analysis is helpful in under­
+standing how the static and dynamic weight distri­
+
+bution of a car can affect its handling characteris­
+tics. This example shows how the weights and 
+
+therefore the traction available can change as a car 
+
+
+Weight distribution is how 
+much weight, or load, each tire 
+has on it at rest. However, when 
+the car goes around a turn, 
+weight will be transferred from 
+the inside tires to the outside 
+tires, which is known as lateral 
+weight transfer. The more 
+weight on a tire, the less trac­
+tion it will have. With this 
+knowledge , you can control the 
+amount of weight transfer so 
+your outside tires will have the 
+maximum traction available. 
+Understanding this relationship 
+is a fundamental key to good 
+handling. Photo by Michael 
+Lutty. 
+
+
+------ - -------- t  
+6 
+
+
+UNDERSTEER AND OVERSTEER 
+
+
+B 
+
+
+Figure 2-1. Understeer is the condition where a car needs more than normal front-wheel steering angle to go around a corner; the front-end 
+of the vehicl e tends to break loose and slide, or push toward the outside of a tum. Oversteer is when a car needs less than normal front­
+
+wheel steering angle to go around a corner; the rear end of the vehicle tends to break loose and slide outward. 
+
+
+moves. But the important concept to understand is 
+
+that the traction available from a tire is dependent 
+on its vertical load. The confusing aspect is that the 
+
+percentage of traction improvement goes down as 
+
+the load goes up. As we look at the following exam­
+
+ples , keep in mind that the traction available values 
+
+in the charts were taken from our tire performance 
+curve , Figure 1-1, page 2. 
+
+Example One 
+Assume we have a car with the following weight 
+
+distribution: 
+
+Car Weight: 
+
+Front End Weight: 
+
+Left Side Weight Bias: 
+
+Load Transfer From 
+
+Cornering: 
+
+
+This theoretical car has 750 Ibs. on each wheel. 
+Using the tire performance curve in Figure l-Lon 
+page 2, you can see that you would have 850 Ibs. of 
+
+traction available at each wheel. The total traction 
+would be 3400 Ibs. and the cornering force would be 
+1.13 g's. See Chart 2-1. To find the total cornering 
+force in g's, you would divide the total traction by 
+the total weight , from Chart 2-1, or: 
+
+
+Traction 
+
+Weight 
+
+
+Total Cornering Force = 
+
+
+3400 
+
+3000 
+
+
+30001bs. 
+
+50% 
+o 
+
+o 
+
+
+=1.13g's 
+
+
+Total Cornering Force = 
+
+
+Chart 2-1 
+Static Weight 
+
+On Tire 
+
+
+Tire 
+
+Location 
+
+
+Traction 
+
+Available 
+
+
+Left Front 
+
+Right Front 
+
+Left Rear 
+
+Right Rear 
+
+
+7501bs. 
+
+750 
+
+750 
+
+750 
+
+
+8501bs. 
+
+850 
+
+850 
+
+850 
+
+
+Scales such as the ones pictured here can be used to determine the 
+
+static weight on each tire of a car. Once you kno w the weight, you 
+
+can take this inform ation and compare it to the tire performance 
+
+curve of your tires (such the one shown in Figure I-I , p. 2) to deter­
+min e the traction available . Of course, once the car is moving , 
+
+these weights change continually and affect the traction available, 
+
+so yo u need to understand the forces that control these changes. 
+
+Photos by Mi chael LUfO'. 
+
+
+Totals 
+
+
+30001bs. 
+
+
+34001bs. 
+
+
+7 
+
+
+Chart 2-2 
+
+Lateral Weight 
+Transfer 
+
+
+Weight On Tire 
+During Cornering 
+
+
+Tire 
+Location 
+
+
+Static Weight 
+On Tire 
+
+
+Traction 
+Available 
+
+
+450 
+1130 
+450 
+1130 
+
+
+Left Front 
+
+Right Front 
+
+Left Rear 
+
+Right Rear 
+
+
+750 
+750 
+
+750 
+
+750 
+
+
+250 
+1250 
+
+250 
+
+1250 
+
+
+-500 
++500 
+-500 
++500 
+
+
+3160 
+
+
+Totals 
+
+
+3000 
+
+
+3000 
+
+
+change in loading is dependent on the cornering 
+force (g's), the car track width (T), the height of the 
+
+center of gravity (H) and the overall weight of the 
+
+car 0N). See Figure 2-3. Expressed as a formula: 
+
+
+This sounds pretty good until you realize that the 
+weight will transfer from the inside tires to the out­
+side tires as the car develops cornering force going 
+around a corner. 
+
+Example Two 
+
+As soon as a car starts to go around a corner, its 
+
+vertical tire loadings will change. Because of the 
+cornering force, weight will be transferred from the 
+inside tires to the outside tires (Figure 2-2). This 
+
+
+Wxg'sxH 
+
+
+Lateral Weight Transfer = 
+
+
+Gravity x T 
+
+
+You can reduce the equation by factoring in a 1.0g 
+cornering force, the amount equal to the force of 
+gravity, and then the formula would be: 
+
+WH 
+
+
+LATERAL WEIGHT TRANSFER DURING CORNER 
+
+
+Lateral Weight Transfer = 
+
+
+T 
+
+For our example, let's say our car has a center of 
+gravity height of 20 inches. With a track of 60 inches, 
+
+AMOUNT OF LATERAL WEIGHT rCORNERIN~ TRANSFER 
+
+FORCE , 
+
+c--­
+
+WEIGHT
+
+
+s«<f;.'?>
+"\'?>t>-~ 
+
+~<f;.\0\\"\ 
+
+
+c--­
+
+1 
+H 
+
+1 
+
+
+CORNERING FORCE (jJ -: 
+CORNERING PATH 
+
+
+T 
+
+
+Figure 2-2. When a car goes around a corner, some of its weight 
+transfers from the inside tires to the outside tires. This causes the 
+
+weight on the outside tires to increase while the weight on the 
+
+inside tires decreases. 
+
+
+Figure 2-3. The amount of lateral weight transfer is dependent on 
+
+the weight of the car, the magnitude of the cornering force, the 
+height of the center ofgravity (H), and the track width (T). 
+
+
+8 
+
+
+, 
+
+
+Chart 2-3 
+
+
+Tire 
+
+Location 
+
+
+Static Weight 
+
+On Tire 
+
+
+Lateral Weight 
+
+Transfer 
+
+
+Weight On Tire 
+
+During Cornering 
+
+
+Traction
+
+Available 
+
+
+Left Front 
+
+Right Front 
+
+Left Rear 
+
+Right Rear 
+
+
+730 
+970 
+730 
+
+970 
+
+
+1050 
+450 
+1050 
+
+450 . 
+
+
+550 
+950 
+550 
+
+950 
+
+
+-500 
++500 
+-500 
++500 
+
+
+Totals 
+
+
+3400 
+
+
+3000 
+
+
+3000 
+
+
+only turn left. In this case, assume the car has the 
+following specifications: 
+
+Front End Weight: 50% 
+
+Left Side Weight Bias: 6001bs. 
+
+Load Transfer From Cornering: 10001bs. 
+
+
+the weight transfer for a 3000-lb. car at 1.00 g cor­
+nering force would be: 
+
+
+3000 x 20 
+Lateral Weight Transfer = 
+
+
+= 1000 Ibs. 
+
+
+60 
+
+This means 1000 lbs. of load will be transferred 
+
+from the inside tires to the outside tires during cor­
+nering. On a car with equal front-to-rear weight dis­
+tribution, this lateral weight transfer would be split 
+evenly to 500 lbs . on each axle. If the car turns left, 
+the left-side tires will lose 500 lbs. each and the right­
+side tire will gain 500 lbs. At these tire loadings, the 
+traction available would be 3160 lbs. To see where 
+
+we got that total, look at Chart 2-2. 
+
+Again, the traction available was calculated by 
+using the tire performance chart , Figure l-l on page 
+2, as it will be for all of the charts in the following 
+examples . Now, to find the cornering force, take the 
+total traction available in Chart 2-2 and divide it by 
+the total weight on the tire when cornering, or: 
+
+3160 
+
+
+Under these conditions, the tire loadings and trac­
+
+tion values would be as shown in Chart 2-3. Again, to 
+
+find the total cornering force , plug the total traction 
+available and total weight into the formula: 
+
+3400 
+Total Cornering Force = -- = 1.13 g's 
+3000 
+
+This shows how increasing the weight on the left 
+side (preloading) is effective in equalizing tire load­
+
+ings during cornering, so that all the tires equally 
+share the load and produce the maximum in corner­
+
+ing force. 
+
+Example Four 
+
+To see the effect of having a front-heavy car, let's 
+see what happens when we make the front-end 
+weight 60%with no left-side weight bias and our nor­
+mal 1000-lb. weight transfer from cornering. With 
+the same 3000-lb. car, there would be 1800 lbs. on 
+
+the front tires and 1200 lbs. on the rear tires. The 
+static weights, cornering weights and traction avail­
+able would be as shown in Chart 2-4. Plugged into 
+
+the formula , it would look like: 
+
+3130 
+Total Cornering Force = -- =1.04 g's 
+
+3000 
+
+Note that this is the average cornering force. 
+
+
+Total Cornering Force =
+
+
+= 1.05 g's 
+
+
+3000 
+
+As can be seen , cornering power was decreased 
+(from 1.13 to 1.05 g's) because of the lateral weight 
+transfer due to the cornering loads. 
+
+
+Example Three 
+
+One way to help equalize the weight on the tires 
+during cornering is to preload the inside tires . This 
+is done by moving some of the weight from the right 
+side of the car to the left side of the car. This will 
+obviously only work on a circle track, where the cars 
+
+
+9 
+
+
+·  
+
+
+Chart 2-4 
+
+
+Tire 
+Location 
+
+
+Static Weight 
+
+On Tire 
+
+
+Weight On Tire 
+During Cornering 
+
+
+Traction  
+Available  
+
+
+lateral Weight 
+
+Transfer 
+
+
+Left Front 
+
+Right Front 
+
+Left Rear 
+
+Right Rear 
+
+
+500 
+
+1250 
+
+380 
+
+1000 
+
+
+-600 
+
++600 
+
+-400 
+
++400 
+
+
+900 
+
+900 
+
+600 
+
+600 
+
+
+300 
+
+1500 
+
+200 
+
+1000 
+
+
+Totals 
+
+
+31301bs. 
+
+
+30001bs. 
+
+
+3000 Ibs. 
+
+
+This analysis shows that the car in this example 
+
+will not only corner slower than one with equal 
+
+front-to-rear weight distribution, but it will also 
+
+underste er in the corners. If the front traction is not 
+
+able to pull the front weight as well as the rear trac­
+
+tion can pull the rear weight, the front-end won't 
+
+stick as well as the rear-end . This causes the car to 
+
+underst eer in the corners and to wear the right front 
+
+tire faster than normal. 
+
+Even more important is to note that although the 
+total traction will permit the car to corner at 1.04g's, 
+
+the front-end won't corner at over .97 g's. This 
+
+means that because of understeer, the car can only 
+
+corner at .97 g's. This is considerably less than the 
+1.13 g's shown in Example Three. 
+
+Example Five 
+
+This example is a combination for Examples 2, 3 
+
+and 4. Our interest with this combination is to see if 
+
+the use of left-side weight bias will improve the cor­
+nering power of-a front-heavy car and if it will solve 
+the understeer problem. The static and cornering 
+weights as compared to traction forces are listed in 
+Chart 2-5. Plugged into the formula . th e values are : 
+
+
+This total is misleading, because if you look at just 
+the front-end weights and traction forces in Chart 2­
+
+4, you see that there is 1750 Ibs. of traction for 
+
+pulling the front-end weight of 1800 Ibs. around cor­
+
+ners. The front-end cornering force would then be: 
+
+
+1750 
+Front Cornering Force 
+
+1800 
+
+At the rear, as shown in Chart 2-4, th ere is 1380 Ibs. 
+
+of traction to pull 1200 Ibs. of weight around cor­
+
+ners. This means the rear cornering forc e will be: 
+
+1380 
+
+=1.15g's 
+
+1200 
+
+
+= .97 g's 
+
+
+Rear Cornering Force = 
+
+
+3370 
+
+Total Corneri ng Force = -- = .12 g's 
+3000 
+
+
+This shows that the tota l cornering ior ce is almost 
+
+as good as in Example Three. but n t quite as good. 
+Also, if we look at the front- ( r r distribution of 
+
+cornering forces separ ately. , . ~ e e that the car 
+
+will still und ersteer . To do : xe the front and 
+
+
+One method to equaliz e the weight on tires durin g cornering on 
+
+oval tracks, where the car only turns left, is to prel oad the inside 
+
+ti res. Weight is moved from the right side of the car to the left side 
+
+of the car, so that when weight is transferred, the loading on the 
+outside tires will be less. See Exampl e Three. 
+
+
+10 
+
+
+Chart 2-5 
+
+
+Tire 
+
+Location 
+
+
+Static Weight 
+
+On Tire 
+
+
+Traction  
+
+Available  
+
+
+Lateral Weight 
+
+Transfer 
+
+
+Weight On Tire 
+
+During Cornering 
+
+
+Left Front 
+
+Right Front 
+
+Left Rear 
+
+Right Rear 
+
+
+1200 
+
+600 
+
+900 
+
+300 · 
+
+
+750  
+
+1100  
+
+700  
+
+820 
+
+
+-600 
+
++600 
+
+-400 
+
++400 
+
+
+600 
+
+1200 
+
+500 
+
+700 
+
+
+-
+
+
+I
+
+
+Totals 
+
+
+30001bs. 
+
+
+33701bs. 
+
+
+30001bs. 
+
+
+rear totals from Chart 2-5 and work them into the 
+equation separately: 
+
+
+adding 200 Ibs. of weight to the right rear tire . Using 
+
+a chassis wedge is a common method used to cure 
+
+understeer . Wedging is accomplished by preloading 
+
+the left front or right rear spring. When 200 Ibs. of 
+wedge is added to the right rear, the weight on the 
+
+left front will also increase about 200 Ibs., with a 
+
+reduction in the weight on the right front and left 
+
+rear of a similar 200 lbs. Assume our car has th e fol­
+lowing specifications: 
+
+Wedge Weight: 200 lbs, 
+
+Front End Weight: 60% 
+
+Left Side Weight Bias: 600 lbs. 
+
+Load Transfer from Cornering: 1000 lbs. 
+
+Taking this data and putting it into Chart 2-6 
+reveals that there is 3220 lbs. of traction available. 
+Once again , take the data from Chart 2-6 and work it 
+
+
+1850 
+
+1800 
+
+1520 
+
+1200 
+
+
+Front Cornering Force 
+
+
+1.03 g's 
+
+
+Rear Cornering Force = 
+
+
+= 1.27 g's 
+
+
+As was the case in Example Four, the car will only 
+
+be able to corner at 1.03 g's because this is all the 
+front-end traction the car has available. This value 
+
+is still considerably lower than the 1.13g's shown in 
+Example Three. 
+
+
+Example Six 
+
+The parameters for this exercise are the same as 
+Example Five, except the chassis is wedged by 
+
+
+A car that is front-heavy will have less traction available from the front tires to pull the front-end weight around the corner, while increas­
+ing the amount available at the rear to pull the rear-end weight around the corner. If the front traction is not abl e to pull the front-end 
+
+weight as well as the rear traction pulls the rear-end weight, the front-end of the car won 't "stick " as well, and understeer as a result. See 
+Exampl e Four. Photo by Michael Lutfy. 
+
+
+11 
+
+
+This example shows that the car will still under­
+
+steer in the turns, but it will do it less, and the car 
+
+will go around corners faster . The front traction is 
+
+still weak, but wedging the chassis increased the 
+car's front cornering force from the value shown in 
+
+Example Five, 1.03g's to 1.06 g's. This is a significant 
+improvem ent , but it is still far less than the total 1.13 
+g's we showed in Example Three. 
+
+
+1500 LBS 
+
+
+1000 LBS 
+
+
+1000 LBS 
+
+
+SUMMARY 
+
+The numbers shown above should only be used to 
+
+study the concepts . Each tire has its own perfor­
+
+mance curve, so you can't use these numbers to set 
+
+up your car. However, analysis of these numbers 
+
+does demonstrate some important guidelines : 
+
+1. The best cornering power is available when 
+
+front-to-rear weight distribution is equal, 
+
+assuming the tire size is equal both at the 
+
+front and rear. 
+
+2.  Left-side weight bias increases cornering 
+
+power for oval track cars. 
+
+3. Cars that have front-end weight bias (heav­
+
+ier in front) will tend to understeer while 
+
+cornering. 
+
+4. Wedging the chassis can reduce understeer 
+
+in th e turns and produce faster cornering . 
+
+5. In general, the best cornering power will 
+
+result when all four tires are equally loaded 
+
+during cornering . 
+
+6. Chassis tricks like left-side weight bars and 
+
+wedging will only work on cars that turn 
+
+left, like circle track cars .• 
+
+
+A "WEDGED" CAR 
+
+
+c 
+
+
+Figure 2-4. Using a chassis wedge is a common method used to 
+cure understeer on circle track cars. Wedging is accomplish ed by 
+
+preloading the left front or right rear spring. When 200 lbs. of 
+
+wedge is added to the right rear, the weight on the left front will 
+
+also increase about 200 lbs., with a reduction in the weight on the 
+
+right front and left rear of a simil ar 200 lbs. 
+
+
+into the formula. Work the formula for the total cor­
+nering force , then just for the front and rear, as in 
+
+Example Five. 
+
+
+3350 
+= 1.12 g's (average) 
+
+3000 
+
+
+Total Cornering Force 
+
+
+1900 
+=1.06g's 
+1800 
+
+
+Front Cornering Force 
+
+
+1450 
+=1.21g's 
+
+1200 
+
+
+Rear Cornering Force 
+
+
+Chart 2-6 
+
+
+Tire 
+
+Location 
+
+
+Static Weight 
+
+On Tire 
+
+
+Lateral Weight 
+
+Transfer 
+
+
+Weight On Tire 
+
+During Cornering 
+
+
+Traction  
+
+Available  
+
+
+Left Front 
+
+Right Front 
+
+Left Rear 
+
+Right Rear 
+
+
+1400 
+
+400 
+700 
+500 
+
+
+-600 
+
++600 
+
+-400 
++400 
+
+
+800 
+
+" 1000 
+
+300 
+
+900 
+
+
+900 
+1000 
+
+500 
+950 
+
+
+Totals 
+
+
+3000  
+
+
+3000 
+
+
+3350 
+
+
+12 
+
+
+ROLL ANGLE & ROLL  
+FORCE DISTRIBUTION  
+Whroll en towards a car goes I the around outside a corner of the it turnwill , results results in in less less positive cornering camberpower. , so a Less car will roll corner angle 
+
+which adversely affects handling. faster if the roll angle is kept small. 
+This is called body roll, and the Different suspension geometry factors such as roll 
+amount that it rolls is called the roll angle. Various center height, swing arm length, the height of the 
+means are available to control the amount of roll knuckle, the length of the control arms and the posi­
+
+angle and to minimize its negative effects on han­ tions of the control arms all contribute to the 
+dling. amount of camber change that is realized for a given 
+Resistance to body roll can be achieved at the amount of roll angle . (All of these relationships will 
+front of the car, at the rear of the car, or at both the be discussed in future chapters .) As a practical mat­
+front and the rear. By deciding how much of the roll ter, however, it is difficult to get a front-end geome­
+resistance is on the front and on the rear, you can try to work correctly when the negative camber gain 
+
+control the understeer and oversteer characteris­ is over about 3/4 degree per degree of body roll. 
+tics of your car. This means that if the car rolls at a 4-degree angle, 
+the outside tire will decamber 3 degrees , so the out­
+side tire will lose 1 degree of camber in relation to 
+the track . 
+
+
+ROLL ANGLE 
+
+When a car rolls, the tires change their camber 
+angle to the track surface (Figure 3-1). Since a tire 
+
+develops its maximum traction when it runs perpen­
+
+dicular to the track, this positive camber angle 
+
+
+Negative Camber 
+
+You can compensate for this loss of camber by 
+
+setting the car up with static negative camber, which 
+
+
+If a car has a large roll angle, the tires 
+will not be perpendicular to the 
+
+ground, so they will not prov ide the 
+
+maximum cornering power. 
+
+
+13 
+
+
+CAMBER CHANGE IN CORNERING DUE TO BODY ROLL ANGLE 
+
+~ -. .: .....---= -
+CAR AT REST 
+
+• NO POSITIVE CAMBER CHAN GE 
+
+
+ROLL ANGLE 
+
+
+CAR CORNERING 
+• POSITIVE CAMBER CHANGE 
+
+
+Figure 3-1. When a car rolls due to the cornering force, the tires usually roll with the car and develop a positive camber angle to the ground. 
+
+
+is the amount of negative camber with the car at 
+rest. By doing this, you help to keep the outside 
+front tire perpendicular to the track, even if there is 
+excessive body roll. 
+
+Using excessive static negative camber can lead to 
+problems , however. For most street applications, 
+the maximum is about 1.0 degrees, or else the 
+insides of the tires will wear. For competition , static 
+negative camber settings of 2 or 3 degrees are often 
+used. Tire temperatures can be used to optimize the 
+amount of negative camber for most applications 
+(see Chapter 16). 
+
+
+changing the height of the center of gravity is not  
+
+always an available means of controlling the roll  
+
+angle on a given car.  
+
+Roll Center Height-As can be seen in Figure 3-2,  
+
+raising the suspension roll center will reduce the roll 
+angle. Since the roll center height is an integral ele­
+
+ment of the total suspension geometry picture, we 
+will discuss its effects in Chapter 7. 
+
+Track Width-Because the lateral spring base is 
+
+proportional to the track width, a wider track dimen­
+
+sion will reduce the roll angle. As was the case with 
+center of gravity height however , most cars already 
+
+have as wide a track as practical. This means that 
+for any given car, we can not expect to cause much 
+of a reduction in the roll angle by increasing the 
+
+track dimension. 
+
+Cornering Force Amount-As can be seen from the 
+GTO in the photo on page 13, more cornering force 
+
+will result in more roll angle. If you want to go 
+around corners as fast as possible , you will have 
+ever-increasing cornering forces , and therefore ever­
+increasing roll angles. For example , if a street-driven 
+
+
+Solutions 
+
+Because there are limits to the amount of negative 
+
+camber that can be used, it is important to control 
+
+the amount of roll angle. The roll angle can be con­
+trolled to varying degrees with the following ele­
+
+ments of chassis des ign and setup . 
+Center of Gravity Height-It is easy to see why a 
+lower center of gravity will result in less roll angle . 
+
+Most cars are already as low as is practical , so 
+
+
+ROLL CENTER HEIGHT VS. CENTER OF GRAVITY HEIGHT 
+
+~ GRA~Y 
+CENTER OF 
+
+ROLL CENTER HEIGHT 
+
+r--­
+
+I-o---l~ --
+
+Figure 3-2. A car 's roll angle is dependent on the distance between the height of the center of gravity and the height of the front and rear 
+
+roll centers. The greater this distance, the greater the roll angle for any giv en cornering force. 
+
+
+-r 
+0 
+
+
+I 
+
+
+~ 
+
+
+, 
+
+
+1 
+T 
+
+
+14 
+
+
+-
+
+
+......... 
+-
+
+
+B 
+
+
+B .,-­
+
+BODY ROLL 
+
+
+BODY ROLL 
+
+
+FRAME 
+
+
+Figure 3-3. The left draw ing shows how an anti-roll bar is twisted when the body rolls in a tum . This creates forces at the four points where 
+the bar is attached to the vehicle. The forces are shown in the right drawing. Forces A on the suspension increase weight transfer to the 
+outside tire . Forces B on the frame resist body roll. The effect is a reduction of body roll and an increase in weight transfer at the end of 
+
+the chassis which has the anti-roll bar. Because the total weight transfer due to centrifugal force is not changed, the opposite end of the 
+chassis has reduced weight transfer. 
+
+
+car with street tires could corner at .75 g's, it might 
+
+have a roll angle of 3 degrees. This same car on race 
+tires might corner at 1.00g's. If it did, the roll angle 
+
+would increase to 4 degrees. This means that cars 
+
+that corner faster will need more roll stiffness to 
+
+control the roll angle. 
+
+
+motion to twist the bar (Figure 3-3). The stiffer the 
+bar, the more resistance to body roll it can provide . 
+Since the forces that cause the car to roll are being 
+absorbed by the stabilizer bar. and these forces are 
+fed into each lower control arm, the outside tire 
+
+loadings will increase as the stabilizer bar twists. 
+The stiffness of a stabilizer bar increases very quick­
+ly as its diameter is increased. The stiffness is a 
+function of the diameter to the 4th power, or: 
+
+Stiffness =D4 
+
+
+Roll Stiffness 
+
+The best way to control camber changes caused 
+by body roll is to limit the roll angle by changing the 
+
+roll stiffness of the suspension . The two most com­
+mon means of controlling the roll stiffness on any 
+
+given car are via the springs and the stabilizer bars. 
+Spring Rates-Increasing the spring rates will 
+reduce roll angle. Unfortunately , raising the spring 
+rates can also change other aspects of the car's han­
+dling. As an example . if a car had a front spring rate 
+
+of 700lbs.-inch and a roll angle of 2 degrees , and you 
+
+wanted to reduce the roll angle to 1 degree, you'd 
+need to install 1400 lbs-in. front springs. This would 
+double the roll resistance. But increasing the spring 
+rates this much would also upset the ride motions 
+and cause the car to understeer. Springs are dis­
+cussed in greater detail in Chapter 5. 
+
+Stabilizer Bars---The best way to increase roll stiff­
+ness is to increase the size or effectiveness of the 
+
+stabilizer bars, which are sometimes called anti-roll 
+bars. If a car is to roll, one wheel will be up in com­
+pression and one wheel will be in drooping down. 
+Stabilizer bars limit the roll angle of a car by using 
+their torsional stiffness to resist the movement of 
+one wheel up and one wheel down. Connecting both 
+wheels to each end of a stabilizer bar causes this 
+
+
+f 
+<» 6.00" 
+
+
+1 
+
+12.00" 
+
+~ 
+
+
+Figure 3-4. The effecti veness of a stabili zer bar is dependent on the 
+length of the swing-arm as well as its diameter. The longer the 
+
+swing-arm length, the less force the bar can provide with the same 
+
+amount of movement at its end. For example , a stabilizer bar with 
+
+a swing-arm length of 6 inches will produce twic e the amount of 
+
+roll stiffness as a bar with a 12-inch swing-arm length. 
+
+
+15 
+
+
+Chart 3-1 
+
+
+Lateral Weight 
+
+Transfer w/Front 
+
+Stabilizer Bar 
+
+
+Tire 
+
+Location 
+
+LF 
+
+
+Traction 
+
+Available 
+
+
+Static 
+
+Weight 
+
+
+Lateral Weight 
+
+Transfer 
+
+
+Weight wI 
+
+Front Bar 
+
+
+Weight wI 
+
+Cornering Load 
+
+
+1050 
+
+
+150 
+
+
+320 
+
+
+-500 
+
+
+-400 
+
+
+550 
+
+
+RF 
+
+
+450 
+.­
+
+
++400 
+
+
+1350 
+
+
+1200 
+
+
++500 
+
+
+950 
+
+
+LR 
+
+
+1050 
+
+
+550 
+
+
+730 
+
+
+-500 
+
+
+550 
+
+
+000 
+
+
+RR 
+
+
+970 
+
+
+450 
+
+
++500 
+
+
+950 
+
+
+950 
+
+
+000 
+
+
+Totals 
+
+
+3000 
+
+
+3000 
+
+
+3220 
+
+
+3000 
+
+
+arms will produce twice as much roll stiffness as 
+12.00-inch long arms (Figure 3-4). Also, the total roll 
+stiffness of a given stabilizer bar is dependent on the 
+stiffness of the frame mounting , the stiffness of the 
+arms, the stiffness of the drop links, and where the 
+drop links connect to the lower control arms . 
+
+
+This means that a 1 l/4-inch diameter stabilizer 
+bar is 2.44 times as stiff as a l.Ou-tnch diameter sta­
+bilizer bar. But, the stiffness of the bar must be 
+properly transmitted into the chassis to do any 
+good. The length of the arms that feed the stabilizer 
+bar loads into the chassis have a dramatic effect on 
+how much roll stiffness a given bar can produce on 
+the chassis. The longer the bar, the less effective it 
+will be. For example , 6.00-inch long stabilizer bar 
+
+
+ROLL FORCE DISTRIBUTION 
+
+By varying the size and effectiveness of the front 
+stabilizer bar vs. the size and effectiveness of the 
+rear stabilizer bar, it is possible to change the under­
+
+steer/oversteer characteristics of a car. Since the 
+
+forces resisting the roll of the car are fed to the out­
+side tires, it is poss ible to decide whether the front 
+outside tire or the rear outside tire will absorb most 
+of these forces. If a car has understeer, too much 
+load is on the front outside tire. By increasing the 
+effectiveness of the rear stabilizer bar, some of this 
+load can be transferred during cornering to the out­
+side rear tire . Doing this will eliminate the under­
+
+steer, because the front and rear outside tires will be 
+more equally loaded. 
+
+The following examples show how transferring 
+some of the forces resisting body roll can be fed into 
+the rear tires to eliminate understeer . These exam­
+ples use the same tire curve as shown in Figure 1-1 
+
+
+The effectiveness of a stabiliz er bar is also dependent on how well 
+the bar is mounted to the fram e and to the control arms. Any lost 
+
+motion at these connections will result in a loss of bar effective­
+ness. Mak e sure you use high-quality , rigid materials for the con­
+struction of link s and brackets. 
+
+
+16 
+
+
+Chart 3-2 
+
+
+Weight Transfer 
+
+w IFront & Rear 
+
+Stabilizer Bars 
+
+
+Weight wI 
+
+Front & 
+
+Rear Bars 
+
+
+Tire 
+
+Location 
+
+LF 
+RF 
+
+LR 
+RR 
+
+
+Static 
+
+Weight 
+
+
+Weight 
+
+Transfer 
+
+
+Weight with 
+
+Cornering Load 
+
+
+Traction 
+
+Available 
+
+
+1050 
+450 
+1050 
+450 
+
+
+-500 
+
++500 
+tf 
+
+-500 
+
++500 
+
+
+550 
+950 
+
+550 
+950 
+
+
+-200 
++200 
+
+-200 
++200 
+
+
+350 
+
+1150 
+
+350 
+1150 
+
+
+550 
+
+1100 
+
+550 
+1100 
+
+
+Totals 
+
+
+3000 
+
+
+3000 
+
+
+3000 
+
+
+3300 
+
+
+(Chapter 1 page 2) and use the same procedures as 
+explained in Chapter 2. These examples are for a cir­
+cle track car that only turns left. On cars that turn 
+left and right, the sample principles apply, but in 
+
+opposite directions. 
+
+
+To find the front cornering force only, take the 
+totals of both front tires only from Chart 3-1 and plug 
+into the formula : 
+
+
+1520 
+
+Front Cornering Force =-- = 1.01 g's 
+1500 
+
+And for the rear cornering force: 
+
+
+Example One 
+For the figures in Chart 3-1 on p. 16, we assumed 
+
+we had a car with the following specifications : 
+
+
+1700 
+Rear Cornering Force = -- = 1.13 g's 
+
+1500 
+
+These figures indicate understeer, because there 
+
+is more cornering power available at the rear than at 
+the front. This is what happens when you apply roll 
+stiffness at the front only. Let's see what happens 
+when you equalize the roll stiffness . 
+
+
+Car Weight: 3000 lbs. 
+
+
+Front End Weight: 50% 
+
+
+Cornering Load Transfer: 1000 lbs. 
+
+
+Example Two 
+
+For this example, the car specifications are the 
+same as Example 1, except that instead of having 
+400-lbs. roll stiffness on the front only, we've split 
+the roll stiffness to 200 lbs . on the front and 200 lbs. 
+on the rear by using both a front and rear stabilizer 
+bar. 
+
+Again, the load transfer and traction available in 
+
+Chart 3-2, is taken and plugged into the formula for 
+cornering force to get the force in g's, or: 
+
+
+Left-Side Weight Bias: 600 lbs. 
+
+
+Roll Stiffness (Front Only): 400 lbs. 
+
+Now, using the information in Chart 3-1, plug it 
+into the formula for total cornering force, which was 
+covered in Chapter 2. 
+
+
+Traction 
+
+Total Cornering Force = 
+Weight 
+
+
+3220 
+= 1.07 g's (average) 
+
+3000 
+
+
+3300 
+
+Total Cornering Force = -- =1.10 g's. 
+3000 
+
+And now, to find out how the cornering force bal­
+
+ances out with equal front and rear stabilizer bars, 
+
+
+otal Cornering Force =
+
+
+17 
+
+=================================================================
+SOURCE: Szucs_2024_FS_VD_Intro_Sensitivity | FILE: Szücsi - Járműdinamika - FormulaStudent.pdf | PDF PAGES: 1..35
+=================================================================
+
+--- [PDF p.1] ---
+Járműdinamika
+
+
+     Szűcs Gergely
+     2024.10.27.
+
+
+1
+
+
+Bemutatkozás
+
+
+BME FRT
+BME Motorsport
+
+
+2013 - 2021
+2021 - 202?
+
+
+2
+
+
+Bemutatkozás
+
+
+Zengő
+M1RA
+Zengő
+Szabadúszó
+
+
+2017
+2018 - 2019
+2020 - 2022
+2023 - 2024
+
+
+ETCC / WTCC
+TCR Europe
+WTCR / ETCR
+F4, GT open, TCR Italy, TCR Spain...
+
+
+3
+
+
+Áttekintés
+
+
+Ma: 
+
+
+Inkább bevezető jellegű előadás
+
+
+1. Szemléletmód - FS vs F1
+2. Versenyautó fizika alapok
+3. Tömegpont modell
+4. Átterhelődések
+5. Gumiabroncs fizika
+6. Autó egyensúly - balance, setup
+
+
+   6. oldal
+ 54. oldal
+ 98. oldal
+144. oldal
+182. oldal
+252. oldal
+
+
+4
+
+
+Áttekintés
+
+
+További tervezett előadások a jövőben:
+
+
+- Gumiabroncs fizika 2
+- Balance 2 (biciklimodell)
+- Futóműtervezés:
+- Kerékoldali bekötési pontok - Utánfutás, Kerékdőlés...
+- Váz felőli bekötési pontok - Roll Center, Dőlésváltozás
+- Rugók, Lengéscsillapítók, Stabilizátorok
+- Átterhelődések 2
+- MRA method - Tapadás, Egyensúly, Stabilitás vizsgálata
+
+
+- Fékezés és hajtás
+- Csapatműködés, szervezettség, bevált processzek, Tesztek
+
+
+5
+
+
+Szemléletmód
+
+
+6
+
+
+Mi mennyit számít?
+
+
+Kezdjük F1-el... SZERINTETEK...
+
+
+1.
+
+
+Melyik a “rossz” autó?
+
+
+       RedBull                    Mercedes                   McLaren                  Ferrari                   Aston Martin    
+
+
+        Alpine                     Alpha Tauri                   Haas                     Williams                 Alfa Romeo
+
+
+2.
+
+
+Mennyit számít 1% javulás az élet bármely területén, ez sok vagy kevés? 
+
+
+3.
+
+
+Hány másodpercet számít az 1% javulás a Forma1-ben? Ez hány pozíciót jelent?
+
+
+7
+
+
+Mennyit számít 1%?
+
+
+8
+
+
+Mennyit számít 1%?
+
+
+9
+
+
+Mennyit számít 1%?
+
+
+1 % javulással 7-8 pozíció 
+
+nyerhető
+
+
+Középmezőnyből az élre 
+
+lehet kerülni!
+
+
+10
+
+
+Mennyit számít 1%?
+
+
+1 % javulással 7-8 pozíció 
+
+nyerhető
+
+
+Középmezőnyből az élre 
+
+lehet kerülni!
+
+
+Tehát az 1%-os javulás NEM 
+kevés !!!
+
+
+11
+
+
+Mennyit számít 1%?
+
+
++0.072 s
+
+
++0.072 s
+(0.004s kanyaronként)
+
+
+5.3 m
+
+
+12
+
+
+Mennyit számít 1%?
+
+
+Most tényleg 
+5mm miatt 
+
+sz*punk?
+
+
+Azt’ ettől jut be a 
+
+Q3-ba?
+
+
+Tényleg ez a 
+2 tized dőlés 
+
+számít?
+
+
+13
+
+
+Mennyit számít 1%?
+
+
+Most tényleg 
+
+NEM FEL5mm miatt sz*punk?DE SOKATÉTLEN, T SEGÍT!Azt’ ettől jut be a Q3-ba?
+Tényleg ez a 
+2 tized dőlés 
+számít?
+
+
+14
+
+
+
+
+
+Mennyit számít 1%?
+
+
+Csak 1 példa a sok közül... de talán a legemlékezetesebb:
+Forma 1 - 1997 évadzáró Jerez
+
+
+15
+
+
+Mennyit számít 1%?
+
+
+Csak 1 példa a sok közül... de talán a legemlékezetesebb:
+Forma 1 - 1997 évadzáró Jerez
+
+
+Ha csak 0.01 barral kisebb/nagyobb az 
+
+egyik gumi nyomása...
+
+Akkor is Villeneuve pole lett volna?
+
+
+16
+
+
+Mit csinált a McLaren?
+
+
+McLaren fejlesztések
+
+
+17
+
+
+PÉLDA - Érezhető setup módosítások
+
+
+1.
+
+
+Hátsó széttartás:
+0 mm      →     2 mm szét       →       Drasztikus lépés túlkormányzottság irányába
+
+
+2.
+
+
+Első hasmagasság: Főleg forma autóknál az aero hatékonyság miatt.
+20 mm   →      15 mm      →       Drasztikus lépés leszorítóerőben és túlkormányzottabb lesz az autó
+
+
+3.
+
+
+Guminyomás:
+1.5 bar    →      1.3 bar             →        Az adott tengely tapadása nagymértékben változhat
+
+
+4.
+
+
+Kerékdőlés:
+4 fok      →      4.5 fok             →        Az adott tengely tapadása nagymértékben változhat
+
+
+Néhány mm és néhány tized fok már 
+nagyonis számít
+
+
+18
+
+
+Formula Student
+
+
+Szerintetek FS-ben mennyit számít 1%?
+
+
+19
+
+
+Formula Student
+
+
+EV
+
+
+CV
+
+
+20
+
+
+Formula Student vs Forma 1
+
+
+21
+
+
+Mérleg - Mivel hány pont nyerhető?
+
+
+Leadom a doksikat 
+
+időben és nincs 
+
+büntipont
+
+
+5%-kal jobb 
+aeroért CFD-zek 
+még 3 hónapig
+
+
+22
+
+
+Mérleg - Mivel hány pont nyerhető?
+
+
+Leadom a doksikat 
+
+időben és nincs 
+
+büntipont
+
+
+5%-kal jobb 
+aeroért CFD-zek 
+még 3 hónapig
+
+
+Pilótáknak csinálok 
+gyorsított videót 
+AutoX-ra a pályáról
+
+
+Futóműkinematikát 
+optimalizálok még 3 
+
+hónapig
+
+
+23
+
+
+Hatékonyság
+
+
+Hatékonyság
+Autó Teljesítménye
+
+
+Idő
+
+
+24
+
+
+Hatékonyság
+
+
+Hatékonyság
+Autó Teljesítménye
+
+
+Idő
+
+
+Concept
+
+
+Design
+
+
+Fingreszelés
+
+
+25
+
+
+Hatékonyság
+
+
+Hatékonyság
+Autó Teljesítménye
+
+
+Mechanikai kialakítások
+Szárnyprofil
+Milyen kondenzátor kell ide?
+Mi hol legyen az autóban?
+Aero concept?
+Hybrid vs nem?
+Rendszerterv
+
+
+“ÚÚÚ.. még ezt ki CFD-zem, 
+meg ezt kivemelem”
+
+
+“ÚÚÚ... faragtam az 
+uprightból 50g-ot.”
+
+
+Idő
+
+
+Concept
+
+
+Design
+
+
+Fingreszelés
+
+
+26
+
+
+Hatékonyság
+
+
+Hatékonyság
+Autó Teljesítménye
+
+
+Mechanikai kialakítások
+Szárnyprofil
+Milyen kondenzátor kell ide?
+Mi hol legyen az autóban?
+Aero concept?
+Hybrid vs nem?
+Rendszerterv
+
+
+“ÚÚÚ.. még ezt ki CFD-zem, 
+meg ezt kivemelem”
+
+
+“ÚÚÚ... faragtam az 
+uprightból 50g-ot.”
+
+
+De már gyártásba 
+kellett volna küldeni 
+!!!!!!!
+
+
+IDŐTERV !!!
+
+
+Idő
+
+
+Concept
+
+
+Design
+
+
+Fingreszelés
+
+
+27
+
+
+Hatékonyság
+
+
+“Ahhoz, hogy nyerj, előbb célba kell érned!”
+
+
+Az autóban lévő potenciál és amit kihoztál belőle
+
+
+Tervezés
+Gyártás, szerelés
+Tesztek
+
+
+szept - február
+március - május
+június
+
+
+1 hónap teszt = gyerekbetegségek előjönnek
+
+
+Tervezés
+Gyártás, szerelés
+Tesztek
+
+
+szept - január
+február - április
+május - június
+
+
+Az autóban lévő potenciál és amit kihoztál belőle
+
+
+2 hónap teszt = gyerekbetegségek ki vannak 
+javítva, megbízhatóság nőtt
+
+
+Az autóban lévő potenciál és amit kihoztál belőle
+
+
+Tervezés
+Gyártás, szerelés
+Tesztek
+
+
+szept - november
+január - március
+április - június
+
+
+3 hónap teszt = megbízható autó, jut idő 
+performance tesztekre is
+
+
+28
+
+
+Hatékonyság
+
+
+“Ahhoz, hogy nyerj, előbb célba kell érned!”
+
+
+Az autóban lévő potenciál és amit kihoztál belőle
+
+
+Tervezés
+Gyártás, szerelés
+Tesztek
+
+
+szept - február
+március - május
+június
+
+
+1 hónap teszt = gyerekbetegségek előjönnek
+
+
+Tervezés
+Gyártás, szerelés
+Tesztek
+
+
+szept - január      (-1 hónap)
+február - április
+május - június     (+1 hónap)
+
+
+Az autóban lévő potenciál és amit kihoztál belőle
+
+
+2 hónap teszt = gyerekbetegségek ki vannak 
+javítva, megbízhatóság nőtt
+
+
+Az autóban lévő potenciál és amit kihoztál belőle
+
+
+Tervezés
+Gyártás, szerelés
+Tesztek
+
+
+szept - november
+január - március
+április - június
+
+
+3 hónap teszt = megbízható autó, jut idő 
+performance tesztekre is
+
+
+29
+
+
+Hatékonyság
+
+
+“Ahhoz, hogy nyerj, előbb célba kell érned!”
+
+
+Az autóban lévő potenciál és amit kihoztál belőle
+
+
+Tervezés
+Gyártás, szerelés
+Tesztek
+
+
+szept - február
+március - május
+június
+
+
+1 hónap teszt = gyerekbetegségek előjönnek
+
+
+Tervezés
+Gyártás, szerelés
+Tesztek
+
+
+szept - január      (-1 hónap)
+február - április
+május - június     (+1 hónap)
+
+
+Az autóban lévő potenciál és amit kihoztál belőle
+
+
+2 hónap teszt = gyerekbetegségek ki vannak 
+javítva, megbízhatóság nőtt
+
+
+Az autóban lévő potenciál és amit kihoztál belőle
+
+
+Tervezés
+Gyártás, szerelés
+Tesztek
+
+
+szept - november    (-2 hónap)
+január - március
+április - június          (+2 hónap)
+
+
+3 hónap teszt = megbízható autó, jut idő 
+performance tesztekre is
+
+
+30
+
+
+Megbízhatóság
+
+
+“Ahhoz, hogy nyerj, előbb célba kell érned!”
+
+
+425/1000   !!!!
+
+
+MENJ VÉGIG 
+ENDURANCE-ON!!!!!
+
+
+31
+
+
+Megbízhatóság
+
+
+FS East
+
+2023
+Endun 
+
+végigmentek
+
+
+CV
+
+
+EV
+
+
+Endun NEM 
+végigmentek
+
+
+32
+
+
+Megbízhatóság
+
+
+FSN EV
+2023
+
+
+33
+
+
+Megbízhatóság
+
+
+FSA CV 2023
+
+
+FSA EV 2023
+
+
+34
+
+
+Megbízhatóság
+
+
+FSG EV
+2023
+
+
+FSA EV 2022
+
+
+35

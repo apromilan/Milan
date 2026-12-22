@@ -1,0 +1,1020 @@
+=== PEIXOTO 2.5-2.7 (PDF 61..69) ===
+
+--- PDF p.61 ---
+2.5 Suspension Movement Control Mechanisms
+
+
+27
+
+
+A high warp stiffness means that an uneven surface lifts one wheel of a diagonal, which
+removes its share of the grip and transfers load to the remaining three. The mode can be
+softened by connecting the front and rear anti-roll bars through a mechanism such as the
+T-bar of Figure 2.19, but such a connection also alters the heave and pitch stiffness, and
+the space it requires and the mass it adds mean that it is seldom used [7].
+
+
+Figure 2.19: T-bar mechanism for warp control [13]
+
+
+The complete separation of the four modes is obtained with interconnected hydraulic
+systems, which allow each mode to be set on its own, for example a high roll stiffness
+together with zero warp stiffness. Their complexity, cost, and mass restrict them to the
+categories of motorsport in which those penalties can be accepted [6, 7]. The mechanisms
+used to control these modes in the absence of such systems are the subject of the following
+section.
+
+
+2.5
+
+
+Suspension Movement Control Mechanisms
+
+
+2.5.1
+
+
+Anti-Features
+
+
+Braking and acceleration transfer load between the axles, as shown in Section 2.2.11.
+Because that load is reacted by the springs, the ones at one end of the vehicle compress
+while the ones at the other extend, and the body pitches: the nose dives under braking and
+the rear squats under acceleration. Part of the transfer can be carried by the suspension
+links instead, and this is obtained by inclining their pivots on the chassis in the side view.
+The geometries that result are called anti-dive, anti-lift and anti-squat, or collectively
+anti-features [6, 7].
+
+Which of them is available at each axle depends on where a longitudinal force exists.
+Under braking a force acts at both contact patches, so both axles can be given a com-
+pensating geometry: the front one is called anti-dive and the rear one anti-lift. Under
+acceleration the driving force reaches the rear wheels, and the corresponding geometry at
+that axle is called anti-squat, while the front axle of a rear-wheel-drive vehicle carries no
+longitudinal force and its lift cannot be reduced geometrically [6].
+
+
+28
+
+
+Literature Review
+
+
+The geometry is constructed in the side view. Lines drawn through the upper and
+lower bearings of the upright, parallel to the inclined pivot axes on the chassis, intersect
+at the side-view instant centre, which defines a side-view swing axle. Under braking with
+outboard brakes the braking force acts at the contact patch and produces a moment
+about that instant centre which opposes the moment that causes the dive, so the degree
+of compensation follows from the position of the instant centre,
+
+
+% anti-dive = FF % L tan θ1 × 100,
+
+hCG
+
+where FF % is the fraction of the total brake force at the front axle, L the wheelbase, hCG
+the height of the centre of mass, and θ1 the slope of the line from the contact patch to the
+side-view instant centre [6]. When the resultant force passes through the instant centre
+the two moments cancel, which corresponds to 100% compensation: the front axle does
+not compress and the rear axle does not extend under braking [6, 7].
+
+Under acceleration the driving torque is reacted by the chassis rather than by the
+wheel carrier, so the force enters the linkage at the wheel centre and not at the contact
+patch. The compensation is then
+
+
+(2.13)
+
+
+% anti-squat = L tan θ3 × 100,
+hCG
+
+where θ3 is the slope of the line from the wheel centre to the side-view instant centre [6].
+Figure 2.20 shows the three geometries at full compensation.
+
+These geometries keep the attitude of the body stable, but they do so by routing
+the inertial reaction through the suspension links instead of the springs, and that has
+consequences. A high degree of compensation requires an instant centre that is high
+and close to the wheel, which produces large caster variation through the travel. The
+forces carried by the links increase the friction at the joints and reduce the ability of the
+suspension to follow the road, and under the braking forces of a vehicle with high downforce
+the suspension can become effectively locked. Compensation above about 50% increases
+the fluctuation of the wheel loads on uneven braking zones, which promotes locking of
+the front tyres and understeer when braking into a corner, and an excessive anti-squat
+produces the equivalent effect at the rear, with loss of traction. For these reasons, and
+because drivers use the pitch motion of the body to judge the deceleration of the vehicle,
+race cars use up to about 30% of brake pitch compensation, formula cars and sports
+prototypes use practically none, and the anti-squat is limited by the power-to-weight ratio
+of the vehicle and seldom exceeds 20% in circuit racing [5–7].
+
+
+(2.14)
+
+
+2.5.2
+
+
+Conventional Suspension System
+
+
+In a conventional racing suspension the heave, pitch, and roll modes are reacted by in-
+dependent corner spring and damper assemblies, with an anti-roll bar (ARB) added at
+
+
+2.5 Suspension Movement Control Mechanisms
+
+
+29
+
+
+(a) 100% anti-dive, front axle in braking
+
+
+(b) 100% anti-lift, rear axle in braking
+
+
+(c) 100% anti-squat, rear axle in acceleration
+
+
+Figure 2.20: Side-view geometries corresponding to full compensation [7]. Reprinted with
+permission from D. Seward, Race Car Design, 2014, Palgrave Macmillan. © 2014.
+
+
+each axle, as in the example of Figure 2.21. In roll the corner springs and the ARB act in
+parallel, so their stiffnesses add to give the roll stiffness of the axle [6, 7].
+
+
+The consequence is that heave and roll are coupled. The corner springs have to support
+the sprung mass and control the heave displacement, and the rate chosen for that purpose
+already fixes a lower bound for the roll stiffness of the axle. The ARB can raise the
+roll stiffness without changing the heave rate, but the converse does not hold: the heave
+stiffness cannot be changed without also changing the roll stiffness and, with it, the lateral
+load transfer distribution [6, 7].
+
+
+30
+
+
+Literature Review
+
+
+Figure 2.21: Conventional suspension of a Formula Student vehicle. ©Formula Student
+Germany.
+
+
+2.5.3
+
+
+Roll-Heave Decoupling Mechanism
+
+
+The coupling described above is removed by routing the wheel motions through the bell-
+cranks and linkage so that the symmetric travel of the two wheels of an axle acts on one
+elastic element and the antisymmetric travel acts on another. The first is the heave ele-
+ment, which also reacts pitch, and the second is the roll element, which takes the place of
+the anti-roll bar. The heave stiffness can then be set from the ride-height and platform
+requirements and the roll stiffness from the cornering balance, without either constraining
+the other [1, 2].
+
+The architecture does not remove the compromises of the design, it moves them. The
+motion ratios of the two paths, the packaging of the assembly, the friction of the additional
+joints, the stiffness of the mechanism, and the number of parts to be maintained all have
+to be defined, and they interact. Connecting the two wheels of an axle through the same
+mechanism makes the assembly compact in plan view but more demanding in the vertical
+direction, particularly when the dampers can no longer be placed longitudinally, so the
+choice of architecture reaches the packaging of the chassis and the volume available inside
+it [3, 14].
+
+The principle is not new to motorsport. The heave elements described in Section 2.4.1
+are the same idea applied to the symmetric mode alone, and a well-known road application
+is the suspension of the Mercedes-AMG One, shown in Figure 2.22.
+
+
+2.6
+
+
+Roll-Heave Decoupled Suspensions in Formula Student
+
+
+The concept has been taken up by several Formula Student teams, and three student works
+document it in enough detail to be compared. They differ in scope: one reports a system
+that was built and raced [14], one designs and verifies a front axle without building it [2],
+and one develops the kinematics and the mechanical design with the support of numerical
+optimisation [1].
+
+
+2.6 Roll-Heave Decoupled Suspensions in Formula Student
+
+
+31
+
+
+Figure 2.22: Mercedes-AMG One suspension [15]
+
+
+Urban [14] documents the transition of TU Brno Racing from the layout of Dragon 8,
+in which each axle carried the two corner units, a separate heave spring and damper, and
+an anti-roll bar, to the fully decoupled layout of Dragon 9, in which each axle carries one
+unit acting only in roll and one acting in heave and pitch. Each axle therefore loses one
+spring and damper unit, one bellcrank, and the anti-roll bar, whose function is taken over
+by the roll element, and the mass of the two suspension systems together fell from 9.70 kg
+to 6.20 kg. The penalty is equally concrete and lies in the packaging. Connecting the
+two wheels of an axle through the same mechanism makes the assembly taller, because
+the dampers can no longer be placed longitudinally, and at the front axle this forced the
+lower wall of the monocoque upwards and, through the cross-section template rule, the
+upper wall with it. Reducing the size of the assembly, in order to recover that monocoque
+volume, became one of the objectives of the following car.
+
+Díaz de Rábago [2] addresses the front axle alone and works from the required response
+backwards. A one-degree-of-freedom model is used for roll, since the quantity of interest
+is the roll angle at a given steady lateral acceleration, and a two-degree-of-freedom model
+for heave, so that the wheel-hop mode is represented. The targets adopted are a sprung
+mass frequency of 3.91 Hz and a roll gradient of 1 deg/g, which lead to a heave spring
+of 43.8 N/mm and a roll spring of 10.0 N/mm. The mechanism uses two asymmetric
+bellcranks, with the heave element between them and parallel to the ground and the roll
+element crossing diagonally, and the motion ratios obtained are 1.2 in heave and 0.8 in roll.
+Because the roll element has to be loaded in both directions of roll, a anti-tension device
+was designed so that it is compressed in both strokes. The parts were verified by finite
+element analysis, with a minimum safety factor of 1.3. The design was not manufactured.
+
+Ventura Lecha [1] covers the widest scope of the three. The wishbone and bellcrank
+kinematicsaredefinedwithaderivative-freeoptimisationalgorithm, DEFT-Funnel, chosen
+because the objective and constraint functions are evaluated by solving sets of equations
+numerically and by consulting a tyre model, so no analytical derivatives are available. The
+wishbone points are optimised to maximise the mean lateral force the tyres can produce
+over an autocross lap, evaluated on logged damper, steering and accelerometer data from
+a previous car, with the force averaged over a range of slip angle about its peak so that
+
+
+32
+
+
+Literature Review
+
+
+geometries with a sharp maximum are penalised; at the rear, bump steer is minimised in a
+separate run. The bellcrank points are then optimised for decoupling itself, the objective
+being the sum of the parasitic displacements: that of the heave spring under a roll of ±1.5°
+and that of the roll spring under +15 and −20 mm of heave. The dynamic requirements
+are established with analytical calculations, a seven-degree-of-freedom full-vehicle model,
+and vehicle data. Damper settings are examined for their effect on the load distribution
+during cornering, the compliance of the wishbones is used to size the tube diameters, and
+the loads at the bellcrank are derived as the basis for a topology optimisation left to future
+work.
+
+
+(a) BCN eMotorsport
+
+
+(b) Running Snail Racing Team
+
+
+(c) Lions Racing Team
+
+
+(d) municHMotorsport e.V.
+
+
+(e) Formula Student Team Lausanne
+
+
+Figure 2.23: Mode-decoupled inboard suspension layouts in Formula Student vehicles. ©
+Formula Student Germany.
+
+
+2.7 Formula Student Relevant Rules
+
+
+33
+
+
+Read together, the three works agree on what the architecture gives and on what it
+costs. All three treat the motion ratio as a separate quantity for each mode rather than
+as a single installation ratio, and two of them arrive at asymmetric bellcranks in order
+to obtain different ratios in heave and in roll. All three identify the vertical dimension
+of the assembly as the binding packaging constraint. They differ in how far the design
+was taken: only the Brno system was manufactured and raced, and it is also the only
+one that reports the consequences of the architecture on the chassis itself. None of the
+three reports the damping behaviour of the two paths as a design constraint, and none
+derives the stiffness that the chassis attachments must provide for the intended rates to
+be reached at the wheel.
+
+Beyond these academic works, several Formula Student teams have adopted mode-
+decoupled inboard layouts, as shown in Figures 2.23.
+
+
+2.7
+
+
+Formula Student Relevant Rules
+
+
+In this section, the Formula Student Rules that most impact the suspension design are
+presented. These rules define hard boundaries for the admissible geometry, minimum wheel
+travel, rollover stability, and joint design philosophy. As a result, they directly influence
+the feasible track width, ride height, suspension travel budget, and attachment strategy
+of the proposed concept. The clauses reproduced below are therefore a selected subset of
+the official Formula Student Rules 2026, Version: 1.1 [16]; the original rule numbering is
+preserved for traceability, and the omitted intermediate rules are not considered directly
+relevant to the present suspension design.
+
+
+T2.2
+
+
+Ground Clearance
+
+
+T2.2.1 The minimum static ground clearance of any portion of the vehicle, other than
+the tyres, including a driver, must be 30 mm. If an active suspension system is
+installed, the static ground clearance is measured in the lowest adjustable position.
+
+
+T2.5
+
+
+Suspension
+
+
+T2.5.1 The vehicle must be equipped with fully operational front and rear suspension
+systems including shock absorbers and a usable wheel travel of at least 50 mm and
+a minimum jounce of 25 mm with driver seated.
+
+
+T2.9
+
+
+Wheelbase, Track and Rollover Stability
+
+
+T2.9.1 The vehicle must have a wheelbase of at least 1525 mm.
+
+
+T2.9.2 The smaller track of the vehicle (front or rear) must be no less than 75% of the
+larger track.
+
+
+34
+
+
+Literature Review
+
+
+T2.9.3 The track and centre of gravity of the vehicle must combine to provide adequate
+rollover stability. This is tested by the Tilt Test IN7.
+
+
+T3.4
+
+
+Alternative Materials and Manufacturing
+
+
+T3.4.4 Parts of the steering, brake and suspension system must not be manufactured us-
+ing additive processes that produce anisotropic strength properties (e.g. consumer-
+grade Fused Deposition Modeling (FDM)). Additively manufactured parts are per-
+mitted only if proven to have equivalent strength in all load directions.
+
+
+T 10 FASTENERS
+T10.1 Critical Fasteners
+
+
+T10.1.1 Critical fasteners are defined as bolts, nuts, and other fasteners utilised in the
+primary structure, the (autonomous) steering, (autonomous) brake, driver’s har-
+ness, suspension systems and those specifically designated as critical fasteners in the
+respective rule.
+
+
+T10.1.2 All threaded critical fasteners must be steel, at least 4 mm metric grade 8.8
+(unmodified Original Equipment Manufacturer (OEM) parts 3 mm metric grade
+8.8), equivalent size or of that specified in the referencing rule, whichever is larger.
+The strength classification of critical fasteners must be identifiable.
+
+
+T10.1.3 All threaded critical fasteners must be of the type hexagon bolts (International
+Organization for Standardization (ISO) 4017, ISO 4014 or an equivalent standard.)
+or socket head cap screws (ISO 4762, Deutsches Institut für Normung (DIN) 7984,
+ISO 7379 or an equivalent standard.) including their fine-pitch thread versions.
+
+
+T10.1.4 Any bolted joint in the primary structure and mounting of the Tractive System
+Accumulator Container (TSAC) to the chassis using either tabs or brackets, must
+have an edge distance ratio “e/D” of 1.5 or greater. “D” equals the hole diameter
+and “e” equals the distance from the hole centreline to the nearest free edge of the
+tab or bracket. Any tabs attaching suspension members to the primary structure
+are not required to meet this rule.
+
+
+T10.1.5 For steering and suspension systems, alternative fasteners are allowed if equiva-
+lency to T10.1.2 and T10.1.3 can be shown.
+
+
+T10.2
+
+
+Securing Fasteners
+
+
+T10.2.1 All critical fasteners must be secured from unintentional loosening by the use of
+positive locking mechanisms.
+
+
+T10.2.2 The following methods are accepted as positive locking mechanisms:
+
+
+2.8 Multibody Simulation in Suspension Design
+
+
+35
+
+
+• Correctly installed safety wiring.
+
+• Cotter pins.
+
+• Nylon lock nuts (ISO 7040, ISO 10512, European Standard (EN) 1663 or an
+equivalent standard) for locations where no temperature rating above 80◦C is
+required.
+
+• Prevailing torque lock nuts (DIN 980, ISO 7042 or an equivalent standard, and
+jet nuts or K-nuts).
+
+• Locking plates.
+
+• Tab washers.
+
+
+Any locking mechanism based on pre-tensioning or an adhesive is not considered a
+positive locking mechanism.
+
+
+T10.2.3 Snap or retaining rings according to DIN 471, DIN 472, or equivalent standard
+are allowed in unmodified OEM applications or for securing bearings or springs
+or brake disc floaters given that they do not bear any loads under normal driving
+conditions. The groove must be in pristine condition and manufactured according
+to the standard of the snap or retaining ring.
+
+
+T10.2.4 A minimum of two full threads must project from any lock nut.
+
+
+T10.2.5 All spherical rod ends and spherical bearings on the steering or suspension system
+must be in double shear or captured by having a screw/bolt head or washer with an
+outer diameter that is larger than the spherical bearing housing inner diameter.
+
+
+T10.2.6 Adjustable tie-rod ends must be constrained with a jam nut to prevent loosening.
+
+
+IN7.1.3 The vehicle will be placed upon the tilt table and to an angle of 60◦. There must
+be no fluid leaks and all wheels must remain in contact with the tilt table surface.
+
+
+2.8
+
+
+Multibody Simulation in Suspension Design
+
+
+The geometric quantities introduced in Section 2.2 — camber gain, roll centre migration,
+motion ratio, bump steer — are all consequences of the same spatial linkage, and none of
+them is constant along the suspension travel. Closed-form expressions exist only for planar
+idealisations, so the evaluation of a three-dimensional suspension over its working range
+is carried out numerically. The established tool for that purpose is multibody systems
+analysis.
+
+
+2.8.1
+
+
+Formulation
+
+
+A multibody model represents the mechanism as a set of rigid bodies whose relative motion
+is restricted by kinematic constraints. Each body has six degrees of freedom and each joint
+
+=== PEIXOTO 4.10 (PDF 121..126) ===
+
+--- PDF p.121 ---
+4.10 The Case for the Decoupled Architecture
+
+
+87
+
+
+Table 4.19: Elastic and damping definition outputs for the multibody model of Chapter 5.
+
+
+Parameter
+
+Front ride rate (target)
+Rear ride rate (target)
+Front wheel rate
+Rear wheel rate
+Heave motion ratio
+Roll motion ratio
+Front heave spring stiffness
+Rear heave spring stiffness
+Roll spring stiffness, both axles
+Front anti-dive (implemented)
+Rear anti-lift (derived, lower bound)
+Rear anti-squat (geometric by-product)
+Heave natural frequency
+Pitch natural frequency
+Roll natural frequency
+Front heave damping (per wheel)
+Rear heave damping (per wheel)
+Front axle roll damping
+Rear axle roll damping
+Heave damping ratio
+Pitch damping ratio
+Roll damping ratio
+
+
+Symbol
+
+RRF
+RRR
+WRF
+WRR
+
+MR
+
+MRr
+
+KF
+
+KR
+
+Kr
+
+AD
+
+AL
+
+AS
+
+fn,h
+
+fn,p
+
+fn,φ
+
+ch,F
+
+ch,R
+
+cφ,F
+
+cφ,R
+
+ξh
+
+ξp
+
+ξφ
+
+
+Value
+
+26.83 N/mm
+31.11 N/mm
+34.14 N/mm
+41.38 N/mm
+
+2.2
+
+2.08
+83 N/mm
+100 N/mm
+50 N/mm
+
+32.78 %
+
+4.57 %
+
+−0.64 %
+
+3.57 Hz
+
+3.40 Hz
+
+5.51 Hz
+1.80 kNs/m
+2.09 kNs/m
+499 Nms/rad
+499 Nms/rad
+
+0.46
+
+0.43
+
+0.46
+
+
+4.10
+
+
+The Case for the Decoupled Architecture
+
+
+The stiffness and damping values above were each obtained from independent require-
+ments, and nothing so far establishes that a conventional four-corner layout could not
+have satisfied all of them. This section examines that question and separates the parts of
+the answer that depend on the particular targets adopted here from the parts that do not.
+
+
+4.10.1
+
+
+The Two Architectures Share One Set of Equations
+
+
+Writing the corner deflections of a four-corner layout in the coordinates of Equation 4.32
+gives dF L = zw,F + 2t φw,F and dF R = zw,F − 2t φw,F , so the strain energy of the two corner
+springs is
+
+
+ 
+
+V = 1 2k z2 + 1 k t2 φ2 .
+2 w,F 2 w,F
+
+
+(4.41)
+
+
+This is the same quadratic form the decoupled architecture produces, with WR → k
+and Kφ → 12 kt2. The two layouts are therefore not different models but the same model
+under different constraints, and the question reduces to which combinations of stiffness
+and damping each one can reach.
+
+
+88
+
+
+Elastic and Damping Definition
+
+
+4.10.2
+
+
+Stiffness: a Constraint that Depends on the Targets
+
+
+Eliminating the corner rate between the heave and roll expressions,
+
+
+Kφ = 14 Kh t2 + KARB,
+
+
+KARB ≥ 0,
+
+
+(4.42)
+
+
+with Kh = 2k the axle heave rate. Once the corner springs are sized for the heave require-
+ment the roll stiffness they produce is already determined, and an anti-roll bar can only
+add to it. The four-corner architecture is thus confined to the region above a straight line
+through the origin whose slope, t2/4 = 0.36 m2, depends only on the track, whereas the
+decoupled architecture reaches the whole quadrant.
+
+
+700
+
+
+reachableFour-cornerwith aboundary,four-cornerKlayoutφ = 41 Kht2
+(anti-rollDecoupledbar addsdesignstiffnesspoint,only)front and rear
+
+
+600
+
+
+500
+
+
+−230 Nm/deg
+
+
+400
+
+
+−139
+
+
+300
+
+
+200
+
+
+reachable only by
+decoupling the two paths
+
+
+100
+
+
+0
+
+0
+
+
+20
+
+
+40 60
+Axle heave rate, Kh [N/mm]
+
+
+80
+
+
+100
+
+
+Figure 4.7: Combinations of axle heave rate and mechanical axle roll stiffness reachable
+by each architecture. The four-corner layout is confined to the shaded region.
+
+
+For the present vehicle the requirements lie outside that region, as Table 4.20 shows:
+the corner springs demanded by the heave sizing over-deliver roll stiffness by 48 % at the
+front and 79 % at the rear, and the anti-roll bar stiffness needed to reach the target is
+negative on both axles. No passive anti-roll element can remove stiffness that the main
+springs have already introduced, so within a four-corner layout the only remedies would
+be to soften the springs, abandoning the ride-height tolerance the aeromap imposes, or to
+accept a roll gradient below the target. Dual-rate corner springs are a partial exception,
+and they escape the bound of Equation 4.42 only because that bound assumes a linear
+corner rate; the two rates still act on both paths at once, so the coupling itself remains.
+
+This outcome is specific to the targets adopted and should be read as a verification, not
+as a property of the architecture. Solving the same relations of Section 4.5.5 for the roll
+gradient at which therequired mechanical axlestiffness equals the 429.0and 520.0 Nm/deg
+
+
+Axle roll stiffness, Kmec [Nm/deg]
+φ
+
+
+4.10 The Case for the Decoupled Architecture
+
+
+89
+
+
+Table 4.20: Roll stiffness delivered by the corner springs alone, against the target of
+Section 4.5.3.
+
+
+Axle
+
+Front
+Rear
+
+
+Kh [N/mm]
+
+68.3
+
+82.8
+
+
+Corner springs alone [Nm/deg]
+
+429.0
+520.0
+
+
+Anti-roll bar required [Nm/deg]
+
+−139.1
+−230.1
+
+
+the corner springs deliver, the boundary is crossed at approximately 0.67 deg/g at the front
+and 0.58 deg/g at the rear: had the roll target been tightened past those values the corner
+springs would fall short instead, and an anti-roll bar would close the difference. The
+reference decoupled designs surveyed in Chapter 2 sit on that side of the boundary, so the
+stiffness result reported here is a feature of this vehicle’s combination of a stiff aerodynamic
+platform requirement with a moderate roll gradient, not a general demonstration.
+
+
+4.10.3
+
+
+Damping: a Constraint with no Corrective Device
+
+
+The damping side admits no such escape. Applying the same coordinate transformation
+to the corner dampers gives
+
+
+cφ = 21 ch t2,
+
+
+(4.43)
+
+
+an equality and not an inequality, with ch the per-wheel coefficient. The anti-roll bar has
+no counterpart in damping: no passive element in common use adds roll damping without
+adding heave damping. A four-corner layout therefore has a single free parameter per
+axle and traces a curve in the plane of the two damping ratios, whereas the decoupled
+architecture reaches an area. No choice of target, no aerodynamic package and no tyre
+can relax this, because it follows from the kinematics of the layout alone.
+
+The consequence for this vehicle is severe. Rebuilding the seven-DOF model with the
+corner-spring roll stiffness of Table 4.20 and the corner-damper roll damping of Equa-
+tion 4.43, at the same heave coefficients, gives a roll mode at 6.64 Hz with a damping ratio
+of 0.17, against the 0.46 the decoupled layout provides at identical heave and pitch ratios.
+In the same configuration one wheel-hop mode reaches ξ = 1.74 and is overdamped, the
+condition the selection criterion of Section 4.7.2 exists to avoid. The conventional layout
+therefore fails on both counts at once: the roll mode is substantially underdamped while
+a wheel mode is overdamped, and neither can be corrected without disturbing the heave
+damping the platform control depends on.
+
+To place the comparison on a response metric instead of on the coefficients, in Figure
+4.8 the two damping ratios were swept independently and two figures of merit evaluated
+at each point: the root-mean-square front ride-height variation, which is the quantity the
+aerodynamic platform requirement acts on, and the root-mean-square dynamic tyre load,
+which stands for grip. Both follow from integrating the squared transfer function against
+a road displacement spectrum falling as the inverse square of frequency, with the left and
+right tracks taken as statistically independent. That last assumption matters: a road
+
+
+90
+
+
+Elastic and Damping Definition
+
+
+Decoupled: reachable area
+Four-corner: reachable locus
+Four-corner: a wheel mode overdamped
+Adopted operating point
+
+
+1.2
+
+
+critically damped
+
+
+1
+
+
+four-corner layout would
+deliver ξφ = 0.17 here,
+with ξhop = 1.74
+
+
+0.8
+
+
+0.6
+
+
+first wheel mode
+critically damped
+
+
+0.4
+
+
+0.2
+
+
+0
+
+0
+
+
+0.1
+
+
+0.2 0.3 0.4
+
+Heave damping ratio, ξh [–]
+
+
+0.5
+
+
+0.6
+
+
+Figure 4.8: Combinations of heave and roll damping ratio reachable by each architecture.
+The four-corner layout is confined to a curve; the decoupled layout reaches the whole area.
+
+
+input applied equally to all four wheels excites only the symmetric modes, and a sweep
+built on it would be insensitive to the roll damping altogether.
+
+The two metrics prefer different points. The lowest ride-height variation occurs at
+ξh = 0.41 with ξφ = 0.92, and the lowest tyre-load variation at ξh = 0.24 with ξφ = 0.37;
+relative to the adopted operating point the improvements are 0.6 % and 9.2 %. Neither is
+reachable with a four-corner layout: at the heave damping the ride-height metric prefers,
+Equation 4.43 fixes ξφ = 0.16 against the 0.92 the metric calls for, and it cannot be made
+up, because raising it would require stiffening the corner dampers and with them the heave
+damping the platform control depends on. The improvements in the response metrics are
+modest, at around one and nine per cent, but they are unreachable, and the roll damping
+of the conventional layout would be deficient whether or not those points were sought.
+
+
+4.10.4
+
+
+Independence of Adjustment
+
+
+A third consequence follows from the block structure of K and C, and is independent of
+whether either set of targets happens to be reachable. In the decoupled architecture the
+heave coefficients populate the z and θ coordinates and the roll coefficients populate φ,
+with no overlap, so a change to one path leaves the other untouched.
+
+In a four-corner layout every coefficient enters every coordinate. Changing a corner
+spring moves the heave and the roll stiffness together, and the anti-roll bar recovers only
+the roll component afterwards; changing a corner damper moves all three damping ratios
+at once. Two of the design freedoms exploited in this chapter have no equivalent there:
+the roll damping level of Section 4.7.2, and its front-to-rear distribution of Section 4.7.5,
+
+
+Roll damping ratio, ξφ [–]
+
+
+4.11 Chapter Conclusions
+
+
+91
+
+
+which governs the balance during corner entry without disturbing the steady balance or
+any damping ratio.
+
+The case for the architecture therefore rests on the independence of the two paths and
+not on the numerical values of any one target: the stiffness requirements of this vehicle
+could have been met conventionally, the damping requirements could not, and the freedom
+to tune either path in isolation exists only in the decoupled layout.
+
+
+4.11
+
+
+Chapter Conclusions
+
+
+This chapter defined the elastic and damping characteristics of the decoupled suspension
+from an aerodynamic-driven sizing approach. The ride rates follow directly from the
+chassis displacement the aerodynamic package tolerates, and every other elastic quantity
+follows from them or from another physical limit: the wheel rates through the tyre series
+relation, the motion-ratio lower bound from the wheel travel that must fit within the
+spring stroke, the heave spring rates from the summing relation, and the roll springs from
+a roll gradient target read off the skidpad aeromap. The anti-features were derived from
+binding displacement constraints instead of assumed, the front from the clearance limit in
+braking and the rear from the requirement that the heave spring stay in compression in
+rebound.
+
+One result of the elastic sizing is worth isolating. The anti-dive requirement is sensitive
+to the aerodynamic load at the sizing instant to the extent of seven percentage points
+for five per cent of downforce, so the implemented 32.8 % sits comfortably inside the
+uncertainty of the requirement it is checked against, at a cost of half a millimetre of
+clearance.
+
+On the damping side the conventional target of ξ = 0.70 was shown to be unattainable
+for any choice of damper. With the tyre carried as a separate degree of freedom the
+sprung ratios reach a ceiling of 0.52 in heave and 0.49 in pitch, a consequence of the
+limited separation between the sprung and wheel-hop frequencies that the aerodynamic-
+driven ride rates impose. An explicit criterion was therefore adopted, the highest sprung
+damping for which no wheel mode reaches the critically damped condition; the wheel
+modes supply the bound at 1.89 kNs/m referred to the wheel, and the operating point
+was placed one adjuster position inside it.
+
+Three results follow from the architecture itself and not from the numerical values.
+The roll path is the sole source of damping for the roll mode and for both antisymmet-
+ric wheel modes, so the warp-like mode is governed by cφ alone and must be rechecked
+whenever the roll coefficients change. The concentration of two wheels’ damping duty into
+a single central element doubles the force demand on the hardware and moves the heave
+requirement into the hard valve setting of the selected damper. And the front-to-rear
+distribution of the roll damping, which leaves every damping ratio unchanged, governs
+
+
+92
+
+
+Elastic and Damping Definition
+
+
+the balance during the build-up of lateral acceleration, the 50/50 split being the unique
+setting for which the transient distribution equals the steady one.
+
+The comparison against a four-corner layout closes the case for the architecture. On
+the stiffness side the conventional layout fails on this vehicle but would not on a vehicle
+with a tighter roll target, so that result is a verification and not a demonstration. On the
+damping side the relation between roll and heave damping is an equality with no corrective
+device available, and at the heave damping adopted here a conventional layout leaves the
+roll mode at a damping ratio of 0.17 while overdamping a wheel mode. No aerodynamic
+package, target or tyre can relax that constraint, and it is the substance of the case for
+the decoupled architecture on this vehicle.
+
+The values collected in Table 4.19 are the elastic and damping inputs for the multibody
+model of Chapter 5.

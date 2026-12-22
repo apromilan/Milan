@@ -1,0 +1,1947 @@
+
+=================================================================
+SOURCE: Szucs_2015_Ch3_LTS_Sensitivity_Ch5_MMM | PDF PAGES: [35 36 37 38 39 40 41 71 72 73 74]
+=================================================================
+
+--- [PDF p.35] ---
+ 
+
+
+ 
+
+
+20. ábra: Hoosier LC0 vs. Hoosier R25B (Fy-Fz diagram) 
+
+
+LC0 rendkívül degresszív, ami átterhelődéssz empontjából nagy hátrány. Mindent össze-
+
+vetve, főként az utolsó szempont miatt az R25B típust választottuk, ám felni szélessége to-
+
+vábbra is kérdéses volt. 
+
+
+ Hoosier 18x6-10 R25B 6rim vs  Hoosier 18x6-10 R25B 7rim 
+
+
+ 
+
+
+21. ábra: Hoosier R25B 6rim vs. Hoosier R25B 7rim (Fy, Fx) 
+
+
+Nagyobb oldal-, illetve hosszanti erőt visz át a rim7, emellett a kanyarodási merevsége is 
+
+nagyobb, bár néhol nagyobb slip tartományban a rim6 visz át nagyobb hosszanti erő, dte ez a 
+
+„probléma” egy jó slipkontrollal (SR = 0.055 körüli értéknél, azaz a görbe csúcs közelében) 
+
+megoldható. 
+
+
+19 
+
+
+ 
+
+
+22. ábra: Hoosier R25B 6rim vs. Hoosier R25B 7rim (Fy-Fz diagram) 
+
+
+A rim6 rendkívül degresszív a rim7-hez képest, ez átterhelődés esetén nagy hátrán My.indent 
+
+összevetve választásunk Hoosier 18x6-10 R25B 7rim típusú gumiabroncsra esett, annak elle-
+
+nére is, hogy az LC0 típusú gumi majdnem 1 kg-mal könnyebb. 
+
+
+20 
+
+
+ 
+
+3. ALAPVETŐ PARAMÉTEREK  HATÁSA A KÖRIDŐRE 
+
+
+Az autó legegyszerűbb vizsgálatára alkalmas modell, egy pályán végigvezetett tömegpont. Az 
+
+OptimumLap nevű szoftverben egy tömegpontot vezethetünk végig különböző pályákon, kü-
+
+lönböző paraméterek melle.t tA tömegpontra normálirányban a gravitációs erő és a sebesség-
+
+függő leszorítóerő, hosszanti irányban a hajtóerő, valamint a gördülési ellenállásból és légel-
+
+lenállásból származó menetellenállás, valamint oldalirányban, az Fz normálerőre lineáris gumi-
+
+modell által oldalerő hat.  
+
+
+ 
+
+
+23. ábra: Az OptimumLap egyszerűsített modellje [1 3]
+
+
+A program a pályákat körívekből és egyenesekből rakja össze, így a számítás során 3 szeg-
+
+mensre tagolódik a numerikus számítás: Fékezés, kanyarodás, gyorsítás. Ennek megfelelően az 
+
+egyes szegmensekben nagyon leegyszerűsítve történik a számítás, mely az alábbi ábrán megte-
+
+kinthető. 
+
+
+ 
+
+
+24. ábra: Az OptimumLap szegmensei [13] 
+
+
+A program, mint látható, rendkívül egyszerű, nem tartalmaz gumimodellt, nincs az autónak 
+
+súlypontja, tengelytávja...stb., mégis számtalan paraméter optimalizálható vele (pl. a boly-
+
+gómű -áttétel, mivel a motorkarakterisztika ismert), valamint az egyes paraméterek hatása meg-
+
+figyelhető. Például, hogy a tömeget érdemes-e csökkenteni, vagy inkább egy jó aero csomagot 
+
+fejlesszünk, esetleg a négykerék-meghajtásra fektessük az energiaforrásaink. 
+
+
+21 
+
+
+3.1. A modell felépítése 
+
+
+A járműmodell tömegét, bolyóműátt-ételt, leszorítóerő tényezőjét, ellenálténlásy-ezőjét, és szá-
+
+mos egyéb paraméterét becslés, illetve régebbi autók adatai alapján határoztam meg. A motor-
+
+karakterisztikák ismertek voltak számunkra (AMK katalógusból). A szabályzat szerint az össz-
+
+teljesítmény nem haladhatja meg a 80 kW-ot, így a jelleggörbét ennek megfelelően módosítot-
+
+tam, melyet a fizikai valóságban a motorvezérlő szabályo z.
+
+
+ 
+
+
+ 
+
+
+25. ábra: Az autó paraméterei és a négy motor együttes jelleggörbéje 
+
+
+A pályák modellje az OptimumG honlapjáról letölthetők, illetve körökből és egyenesekből 
+
+megalkothatók. Mivel az OptimumG honlapján a német (FSG) és osztrák (FSA) pálya is meg-
+
+található, így ez elégnek bizonyult a vizsgálataimhoz. 
+
+
+22 
+
+
+ 
+
+
+ 
+
+
+26. ábra: Az osztrák, illetve a német Formula Student pálya 
+
+
+3.2. A szimuláció eredményei 
+
+
+A szimulációk során a tömeg, az oldalirányú-, illetve hosszirányú tapadás és a leszorítóerő, 
+
+valamint a menetellenállás tényező hatására voltam kíváncsi. A köridők alakulása az egyes pa-
+
+raméterekre, a következő ábrákon láthat ó.
+
+
+ 
+
+
+27. ábra: A tömeg hatása a köridőre (baloldal FSG, jobboldal FS A)
+
+
+ 
+
+
+28. ábra: Az oldalirányú tapadás hatása a köridőre (baloldal FSG, jobboldal FSA )
+
+
+ 
+
+
+23 
+
+
+ 
+
+
+29. ábra: A hosszirányú tapadás hatása a köridőre (baloldal FSG, jobboldal FS A)
+
+
+ 
+
+
+30. ábra: A leszorítóerő-tényező  hatása a köridőre (baloldal FSG, jobboldal FSA)  
+
+
+ 
+
+
+31. ábra: A légellenállás tényező hatása a köridőre (baloldal FSG, jobboldal FSA )
+
+
+Az ábrákon megfigyelhető, hogy a köridő alakulása az összes paraméter eset éba 25en. ábrán 
+
+látható értékek környezetében kvázi lineáris. Az egyes paraméterek összehasonlíthatósága ér-
+
+dekében így kiszámítható, hogy mekkora mértékben kell javítanunk (vagy rontanunk) az adott 
+
+paramétert ahhoz, hogy 1 másodpercet gyorsuljunk körönként. Ezeket táblázatosan foglaltam 
+
+össze: 
+
+ 
+
+
+ 
+
+
+24 
+
+
+ 
+
+
+Lap time 
+
+min max 
+
+FSG 78.059 78.98 
+
+FSA 49.828 50.48 
+
+FSG 75.189 82.31 
+
+FSA 47.566 53.24 
+
+FSG 77.766 80.07 
+
+FSA 49.858 50.8 
+
+Downforce FSG 77.939 79.16 
+
+Coeff. FSA 49.629 50.79 
+
+FSG 78.429 78.56 
+
+FSA 50.116 50.17 
+
+
+Parameter Improve Lap Time 1s with Average 
+
+min max value unit value unit 
+
+250 320 76.3 kg/s 
+
+250 320 108.2 kg/s 
+
+1.3 1.7 0.056 1/s 
+
+1.3 1.7 0.071 1/s 
+
+1.2 1.5 0.130 1/s 
+
+1.2 1.5 0.317 1/s 
+
+0.8 1.5 0.574 1/s 
+
+0.8 1.5 0.602 1/s 
+
+0.7 1.2 3.91 1/s 
+
+0.7 1.2 8.77 1/s 
+
+
+ 
+
+
+Mass 
+
+
+92.2 kg/s 
+
+
+Lateral 
+friction 
+
+
+0.063 1/s 
+
+
+Long. 
+friction 
+
+
+0.224 1/s 
+
+
+0.588 1/s 
+
+
+Drag 
+Coeff. 
+
+
+6.34 
+
+
+1/s 
+
+
+1. táblázat: A paraméterek hatása a köridő re
+
+
+A táblázatból látható, hogy pl. átlagosan 92 kilógrammnyi tömegcsökkentéssel nyerünk 1 
+
+másodpercet a köridőn. A szimulációk alapján az is kitűnik, hogy az oldalirányú tapadás kb. 
+
+3.5-szer fontosabb a hosszirányú tapadásnál. Ez azt jelenti, hogy gumiválasztás esetén az Fy - 
+
+SA görbéket nagyobb súllyal kell figyelembe venni, mint az Fx - SR görbéket. Aerodinamikai 
+
+szempontból pedig az esetleges szárnyak tervezésénél a légellenállás tényező növekedése nem 
+
+okoz jelentős problémát, hiszen a leszorítóerő tényező növekedésével többet nyerünk. 
+
+Az OptimumLap-ban azt is megtudhatjuk, hogy kb. mennyit számít, ha az autó két- (2WD), 
+
+vagy négykerék-meghajatású (4WD). Ez alapján belátható, hogy megéri a 4kerékmeghajtású 
+
+autót építeni. 
+
+
+Lap time [s] 
+
+4WD 2WD delta time 
+
+78.402 84.492 -6.09 
+50.134 52.512 -2.378 
+
+
+  
+
+
+FSG 
+FSA 
+
+
+2. táblázat: A négykerék-meghajtású autó előnye 
+
+
+Mivel az AMK motorok közel 20 000 fordulatszámmal forognak percenként, így a kerék-
+
+agymotor és kerékagy közé valamilyen áttételt kell tervezni. Mivel cél az volt, hogy a szerkezet 
+
+minél kisebb helyet foglaljon, ezért a bolygóműre esett a választás. A bolygóműáttét-el megha-
+
+tározásához az OptimumLap-ban végzett szimulációk is hozzájárultak. A köridők alakulása a 
+
+bolygóműátté-tel függvényében az alábbi ábrákon látható. 
+
+
+25 
+
+
+ 
+
+ 
+
+
+1
+
+￿=￿ +ñõ 
+Ñ× =
+Û fRßâáÚRßÔç++2H ×¿6 ×¿ j; 
+
+0
+1
+
+￿=￿ +ñõ 
+Ñ× =
+Ü fRßâáÚRßÔçFFH ×2Ë6 ×Ë j; 
+
+0
+1
+
+￿=￿ +ñõ 
+Ñ× =
+Ý fRßâáÚRßÔç+FH ×2Ë6 ×Ë j; 
+
+0
+
+
+(26.3) 
+
+
+ 
+
+
+(26.4) 
+
+
+ 
+
+
+(26.5) 
+
+
+ 
+
+
+59. ábra: A kúszási szögek és sebességek 
+
+
+Ezzel a kúszási szögek az 59. ábra szerint: 
+
+ 
+
+
+￿￿=1 ArcTan HRR5,ì5,ëIFÜ5= FÜ5+ ArcTan NRßâáÚRßÔçF+21H ×¿6 ×¿ O; 
+
+
+(27.1) 
+
+
+ 
+
+
+￿￿=2 ArcTan HRR6,ì6,ëIFÜ6= FÜ6+ ArcTan NRßâáÚRßÔç++21H ×¿6 ×¿ O; 
+
+
+(27.2) 
+
+
+ 
+
+
+￿￿=3 ArcTan HRR7,ì7,ëIFÜ7= FÜ7+ ArcTan NRßâáÚRßÔçFFH ×21Ë6 ×Ë O; 
+
+
+(27.3) 
+
+
+55 
+
+
+ 
+
+
+￿￿=4 ArcTan HRR8,ì8,ëIFÜ8= FÜ8+ ArcTan NRßâáÚRßÔç+FH ×21Ë6 ×Ë O; 
+
+Ezeket behelyettesítve a gumimodellbe az Fyi oldalerők felírhatók. 
+
+
+(27.4) 
+
+
+5.1.3. AZ OLDALGYORSULÁS ÉS SZÖGGYORSULÁS FELÍRÁSA 
+
+
+Az eddig leírtakban szereplő ismeretlenekδ akor  mányszög, a vlat oldalirányú sebesség, az Ω 
+
+szögsebesség és az RCG sugár, amin az autó súlypontja halad. Ezek közül az oldalirányú sebes-
+
+ség, illetve a szögsebesség kifejezhető az autSAó CG oldalkúszási szögével, vagyis két ismeret-
+
+len változóból egy lett. 
+
+ 
+
+
+￿=￿￿￿Tan[￿￿￿￿￿￿￿￿] ∙￿  
+
+
+(28.1) 
+
+
+ 
+
+
+￿= �￿￿￿￿￿￿￿￿2 + ￿2= �￿￿￿￿￿2∙1( + Tan6[5#1⁄4À]) 
+
+￿￿￿ 41⁄4À
+
+Az oldalgyorsulás és szöggyorsulás Newton 2. axiómája alapján felírható, felhasználva a (21) 
+
+és (22) egyenletben definiált vektorokat: 
+
+ 
+
+
+(28.2) 
+
+
+￿￿￿ ￿￿￿￿￿￿￿￿￿￿￿￿￿=∑￿=14￿(￿)￿￿￿ ￿
+￿
+
+￿ ￿￿￿￿￿￿￿￿￿￿￿=∑Ü@58￿(￿×￿￿ô)Üí￿ 
+
+à1⁄4À
+
+
+(29.1) 
+
+(29.2) 
+
+
+5.1.4. A SZÁMÍTÁS NUMERIKUS ÚTON 
+
+
+Az oldalgyorsulás és szöggyorsulás a modellben három paramétertől függ: 
+
+- δ kormányszög, 
+
+- SACG oldalkúszási szög és 
+
+- RCG kanyarodási sugár, amin az autó súlypontja halad. 
+
+Ezek közül a δkor mányszöget és az SACG oldalkúszási szög értékeket megadva számíthatjuk 
+
+ki az oldal- és szöggyorsulás értékeket. Az RCG kanyarodási sugarat pedig kezdő lépésként a 
+
+felvett kormányszög és oldalkúszás segítségével kiszámítattam. Az elv, hogy a (29.1) egyen-
+
+letben definiált oldalgyorsulás meg kell egyezzen a (23) egyenletben definiált alat oldalgyorsu-
+
+lás értékével. A gumimodell és az egyenletek bonyolultsága miatt ez csak numerikus úton si-
+
+került, így egy ciklust írtam, ahol a kormányszöget és oldalkúszási szöget léptetve kiszámítja a 
+
+
+56 
+
+
+ 
+
+program az adott pontokhoz tartozó kanyarodási sugár, oldalgyorsulás, és szöggyorsulás érté-
+
+keket, melyek ábrázolhatóak diagramon. 
+
+
+5.2. A különböző paraméterek összehasonlítása MMM diagram segítségével 
+
+
+Az MRA vizsgálat eredményeképp, számos paraméter hatását vizsgálhatjuk. Mely paraméter 
+
+befolyásolja a maximális tapadást, illetve mely paraméterek okoznak alul-, illetve túlkormány-
+
+zottságot. 
+
+
+ 
+
+
+60. ábra: Az autó tömegének hatása 
+
+
+Az autó tömegének csökkentésével a maximálisan elérhetőolda lgyorsulás növekszik. Ennek 
+
+oka, hogy az oldalerő a normálerő függvényében degresszív, ami azt jelenti, hogy kisebb nor-
+
+málerő esetén (a kisebb tömeg miatt) kevésbé csökken az oldalerő nagysága. Másrészt a tömeg 
+
+fordítottan arányos a gyorsulással, tehát azt mondhatjuk, hogy a (29.1) egyenletben definiált 
+
+oldalgyorsulás számlálója kisebb mértékben csökken, mint a nevezője. Ennél fogva ez azt ered-
+
+ményezi, hogy a kisebb tömegű autó nagyobb oldalgyorsulásra képes. 
+
+
+57 
+
+
+ 
+
+
+61. ábra: A súlyelosztás hatása a túl-, illetve alulkormányzottságra, valamint példa a túlkormányzott autóra 
+
+
+A súlyelosztás nincs hatással az autó maximális oldalgyorsulására illetve fordulékonyságára, 
+
+viszont annak módját nagymértékben megváltoztatja. Mint az megfigyelhető, ettől a paramé-
+
+tertől főként az alul- illetve túlkormányzottság függ. Elől 40%-os súlyelosztás esetében például 
+
+a nagyobb súly a hátsó tengelyen nagyobb normálerőt eredményez, mely folytán  aozldalerő 
+
+szintén nő. Viszont az autóra ható nyomaték erőkarja hátul kisebb lesz. A nyomaték az oldalerő 
+
+és az erőkar szorzata, de mivel az oldaler-ő a g umi normálerőre való degresszivitása miat–t  
+
+kevésbé nő, mint amennyire az erőkar csökken, így az első tengelyen ébredő oldalerőből szár-
+
+mazó nyomaték nagyobb lesz, mint hátul (lásd 61. ábra jobboldala). Ennek folytán az autó túl-
+
+kormányzott lesz. 
+
+
+ 
+
+
+62. ábra: Súlypontmagasság hatása 
+
+
+Mint azt a 3. fejezetben az átterhelődés jelenségénél írtam, a súlypont minél alacsonyabban 
+
+való tartása javítja az autó menetdinamikai tulajdonságait, mivel az átterhelődés alacsonyabb 
+
+súlypontmagasság esetén kisebb mértékű. Ez figyelhető meg a62z . ábrán. Az alacsony súly-
+
+ponttal nagyobb oldalgyorsulás érhető el .
+
+
+58 
+
+=================================================================
+SOURCE: Guiggiani_2014_MAP_Envelope | PDF PAGES: [173 174 175 176 239 240 241 242]
+=================================================================
+
+--- [PDF p.173] ---
+6.10
+
+
+Map of Achievable Performance (MAP)—A New Global Approach
+
+
+163
+
+
+Fig. 6.21 ρ–δ MAP for a
+vehicle with too much
+understeer
+
+
+Fig. 6.22 Constantlateral
+acceleration lines on the ρ–δ
+MAP for a too little
+understeer vehicle
+
+
+We see that the driver must act on both u and δ to control the vehicle, that is to
+drive it on a curve with curvature ρ and lateral acceleration a ̃y . But, the key feature is
+that it can be done fairly easily because the lines at constant speed are “well shaped”,
+that is quite far apart from each other and neither too flat, nor too steep (Fig. 6.18).
+
+In Fig. 6.20, all lines at constant speed intersect all lines at constant lateral accel-
+eration. This is typical of all vehicle without significant aerodynamic vertical loads.
+This is another piece of information that is provided by this kind of maps on the
+achievable region.
+
+An example of a not-so-nice achievable region is shown in Fig. 6.21. A vehicle
+with a map like in Fig. 6.21 shows too much understeer: the lines at high speed are
+too flat, showing that the driver can increase δ without getting a significant increase
+of ρ. Not a desirable behavior.
+
+Another example of undesirable behavior, but for opposite reasons, is shown
+in Fig. 6.22. This is a vehiclewith too little understeer.It has a very narrow achiev-
+able region, which means that the driver has a very heavy task in controlling the
+vehicle: the lines at zero and maximum lateral acceleration are very close together.
+
+
+164
+
+
+6
+
+
+Handlingof Road Cars
+
+
+Fig.6.23 Apparent
+achievable region on the ρ–δ
+MAP for an oversteer vehicle
+
+
+Fig. 6.24 Constantspeed
+lines and trulyachievable
+region on the ρ–δ MAP for
+an oversteervehicle
+
+
+An oversteer vehicle (whose corresponding slip functions and handling diagram
+are shown in Figs. 6.13 and 6.15, respectively) has an achievable region as in
+Fig. 6.23. The lines at constant a ̃y , shown in Fig. 6.24, are quite far apart like in
+Fig. 6.18, but the lines at constant speed u are very badly shaped. At high speed
+they are too steep, meaning that a small variation of δ drastically changes ρ and a ̃y .
+
+Moreover, the vehicle becomes unstable when the u-lines have vertical slope. Ac-
+cordingly,thetruly achievableregionbecomessmaller,asshownin Fig. 6.24, where
+the trulyachievableregionisboundedby the stabilityboundary(long-dashedline).
+
+All these examples show how the map curvature vs steer angle provides a very
+clear and global picture of the vehiclehandlingbehavior. It makes clear why a well
+tuned vehicle must be moderately understeer. Too much or too little understeer are
+not desirable because the vehicle becomes much more difficult to be driven (for
+opposite reasons).
+
+
+6.10
+
+
+Map of Achievable Performance (MAP)—A New Global Approach
+
+
+165
+
+
+Fig. 6.25 Achievableregion
+for an understeer vehicle in
+the plane (ρ, β)
+
+
+The difference between understeer and oversteer is laid bare (Figs. 6.20
+and 6.23). Both have far apart a ̃y -lines, but covering achievable regions on opposite
+sides. In fact, the u-lines are totally different.
+The more one observes these handling maps on the corresponding achievable
+regions, themore the globalhandlingbehaviorbecomesclear.
+
+
+6.10.2 MAP: VehicleSlipAngle β vsCurvature ρ
+
+
+Other very useful handling maps can be drawn in the plane (ρ, β), that is maps
+which show the relationship between the curvature ρ and the vehicle slip angle β.
+Again, it is possible at a glance to appreciate the difference between different vehi-
+cles.
+
+The achievable region for an understeer vehicle is shown in Fig. 6.25.Itis
+boundedby four lines, eachwith a precise physicalmeaning:
+
+(1) upperline:zerolateralaccelerationandforward speed;
+(2) lowerline:maximumlateral acceleration;
+(3) left line: maximum forward speed;
+(4) rightline:maximumsteer angle.
+
+But more interesting are the MAPs (Map of Achievable Performance) that can
+be drawninsidethe achievableregion.
+
+Curves at constant speed u and also lines at constant steer angle δ are shown in
+Fig. 6.26 for an understeer vehicle (the same of Fig. 6.20). As expected, moving
+top to bottom along the lines at constant steer angles, that is with increasing speed,
+brings smaller values of the curvature ρ. Also interesting is to observe that at low
+speed the slip angle β grows with δ, whereas at high speed it is the other way around.
+Atintermediatespeeds, β initiallygrowsandthendecreases.
+
+
+166
+
+
+6
+
+
+Handlingof Road Cars
+
+
+Fig.6.26 Understeer
+vehicle: β–ρ MAP with
+curvesat constantspeed u
+and linesatconstant steer
+angle δ
+
+
+Fig.6.27 Understeer
+vehicle: β–ρ MAP with
+curvesat constant lateral
+acceleration a ̃y and lines at
+constantsteer angle δ
+
+
+Lines at constant lateral acceleration a ̃y along, again, with lines at constant δ,
+are shown in Fig. 6.27 for the same understeer vehicle. As expected, the vehicle
+slip angle β grows steadily if the steer angle δ is increased with constant lateral
+acceleration a ̃y .
+
+Combining Figs. 6.26 and 6.27 we obtain Fig. 6.28: quite an informative picture
+to grasp the global vehicle behavior. We can appreciate the interplay between a lot
+of relevant handling quantities. Again, in Fig. 6.28, all lines at constant speed inter-
+sect all lines at constant lateral acceleration. This is typical of all vehicles without
+significant aerodynamic vertical loads.
+
+The achievable region in the plane (ρ, β), that is the β–ρ MAP, for an oversteer
+vehicle (the same of Figs. 6.24 and 6.23) is shown in Fig. 6.29, along with curves
+at constant speed u and lines at constant steer angle δ. As expected, moving top to
+bottom along the lines at constant steer angles, that is with increasing speed, brings
+bigger values of the curvature ρ.
+
+Very instructive is the comparison between Figs. 6.26 and 6.29, that is between
+an understeer and an oversteer vehicle. The two achievable regions have different
+
+
+7.6 Handling ofFormulaCars
+
+
+229
+
+
+Fig. 7.39 β–ρ MAP or a
+Formula1 car withopen
+differential. Curves at
+constantspeed u and curves
+atconstant steerangle δ
+
+
+Fig. 7.40 β–ρ MAP for a
+Formula1 car withopen
+differential. Superimposition
+ofFigs.7.38 and 7.39
+
+
+From Fig.7.42 we see thatthe newaerodynamicbalancedoesnot affect thelines
+at constant δ in a uniform way. This may help understand which set-up is faster for
+a givencircuit.
+
+
+230
+
+
+7 Handling of RaceCars
+
+
+Fig. 7.41 Comparisonof
+curveat constant lateral
+acceleration for two set-ups
+with different aerodynamic
+balance
+
+
+Fig. 7.42 Comparisonof
+curveat constantsteer angle
+for two set-ups with different
+aerodynamic balance
+
+
+7.6.2.4 Power-off andPower-on
+
+
+So far we have considered steady-state conditions. However, a Formula car is almost
+always under transient conditions, with the driver acting on the gas and/or brake
+pedals. The MAP’s can be useful to monitor what is going on also during these
+more general working conditions. The trick is to do, e.g., constant speed, variable
+
+
+7.7 Summary
+
+
+231
+
+
+Fig.7.43 Lines atconstant
+speed in the ρ–δ MAP for a
+Formula1 car during
+power-off (dashed lines)and
+power-on (solid lines)
+
+
+steer simulations as if the car were constantly going uphill or downhill. This way, we
+have, strictly speaking, steady-state conditions, but the loads on the tires are pretty
+muchlike if the car were acceleratingor slowingdown withthe engine(no braking),
+thatis duringpower-on andpower-off conditions.
+
+During power-off and power-on, the differential of a Formula 1 car is locked.
+Therefore, all figures in this section are for locked differential.
+
+A few figures are providedto show how the MAP’s can be used to have a global
+view of the vehicle behavior even under pseudo-transient conditions. Figure 7.43
+shows the ρ–δ map with lines at constant speed during power-off (dashed lines) and
+power-on (solid lines). Speeds below 30 m/s have been omitted. The two cases are
+for a longitudinal acceleration of ±0.5m/s2.InFig.7.44 there is the comparison of
+power-off (dashed lines) and power-on (solid lines) in the plane β–ρ. At high steer
+angles and relatively low speeds there are, as expected, very big differences.
+
+During power-on, the locked differential generates a yawing moment that can
+have either the same sign as the yaw rate (Fig. 7.45) or opposite sign (Fig. 7.46),
+dependingon the operatingconditionsof the vehicle.
+
+
+7.7 Summary
+
+
+Limited slip differential and wings are typical of race cars. Both greatly impact on
+the vehiclehandling(otherwisethey would not be used). Therefore, the first part of
+
+
+232
+
+
+7 Handling of RaceCars
+
+
+Fig.7.44 Lines atconstant u
+and constant δ in the β–ρ
+MAP for a Formula 1 car
+during power-off (dashed
+lines) and power-on (solid
+lines)
+
+
+Fig. 7.45 Power-on with
+locked differential: forces
+received from the road at
+u = 40 m/sandδ = 7◦
+
+
+Fig. 7.46 Power-on with
+locked differential: forces
+received from the road at
+u = 40 m/sandδ = 5◦
+
+
+this chapterhas been devotedto theformulationof a suitablevehiclemodel, which,
+in this case, cannot be single track. As a matter of fact, there is a strong interaction
+betweenlateral and longitudinalforces.
+
+=================================================================
+SOURCE: Lamers_2008_AppB_PatternSearch | PDF PAGES: [91 92 93 94]
+=================================================================
+
+--- [PDF p.91] ---
+CHAPTER A. Two track roll axis model equations
+
+
+model outputs the longitudinal tyre force (F x ), the lateral tyre force (F y) and the self aligning moment
+(M z), see:
+
+
+[F x1 F y1 M z1] = MF
+
+
+[ F z 1 κ 1 α 1 γ 1 φ t1 V x ]
+
+
+(A.10)
+
+
+The forcesand momentsof thefour tyresare usedto calculate theresulting forceson thechassis (eq:
+(A.11) till (A.15)).
+
+
+F x1 chassis
+
+
+= F x 1 ·cos (δ1 )
+
+
+F y 1 ·sin (δ1 )
+
+
+(A.11)
+
+
+F y1 chassis
+
+
+= F x 1 ·sin (δ1 ) + F y 1 ·cos (δ1 )
+
+
+(A.12)
+
+
+F x total = F x1 chassis
+
+
++ F x2 chassis
+
+
++ F x3 chassis
+
+
++ F x4 chassis
+
+
+(A.13)
+
+
+F y total = F y1 chassis
+
+
++ F y2 chassis
+
+
++ F y3 chassis
+
+
++ F y4 chassis
+
+
+(A.14)
+
+
+M ztotal = F x 1 chassis
++ F x2 chassis
+F x3 chassis
++ F x4 chassis
+
+
+·s1 + F y1 chassis
+·s2 + F y2 chassis
+·s3 F y3 chassis
+·s4 F y4 chassis
+
+
+·a1 + M z1
+·a2 + M z2
+·a3 + M z3
+·a4 + M z4
+
+
+(A.15)
+
+
+These forces and moments are then needed to calculate load transfer in the lateral and longitudinal
+direction according to (A.16) and (A.17).
+
+
+= ((F y1 chassis
+
+
++ F y 2 chassis ) ·h 1 + cφ 1 ·φ )
+
+2 ·s1
+
+
+(A.16)
+
+
+∆ F z roll front
+
+
+h
+= 2l ·F x total
+
+
+(A.17)
+
+
+∆ F z brake/drive
+
+
+The normalloadsofthetyresarecalculated according to:
+
+
+F z 1 = a22l ·m ·g + ∆ F z roll f ront
+
+
+∆ F z brake/drive
+
+
+(A.18)
+
+
+86
+
+
+Appendix B
+
+
+Optimization algorithm
+
+
+Thegeneralizedpattern searchalgorithmispartof the’GeneticAlgorithmandDirect SearchToolbox’
+of MATLAB [15]. The next discussion is based on the documentation which comes with MATLAB .
+
+
+Direct search is a method for solving optimization problems that does not require any information
+about the gradient of the objective function. Unlike more traditional optimization methods that use
+information about the gradient or higher derivatives to search for an optimal point, a direct search
+algorithmsearches aset ofpoints aroundthe currentpoint, looking forone wherethevalue ofthe ob-
+jective function is lower than the value at the current point. The direct search algorithm can be used
+tosolveproblemsforwhichtheobjectivefunctionisnotdifferentiable, stochastic, orevencontinuous.
+TheGeneticAlgorithmandDirectSearch Toolbox implements two direct search algorithms called the
+generalized pattern search (GPS) algorithm and the mesh adaptive search (MADS) algorithm. Both
+are pattern search algorithms that compute a sequence of points that get closer and closer to an opti-
+malpoint. Ateachstep, thealgorithmsearchesasetofpoints,calledamesh,aroundthecurrentpoint
+the point computed at the previous step of the algorithm. The mesh is formed by adding the current
+point to a scalar multiple of a set of vectors called a pattern. If the pattern search algorithm finds a
+point in the mesh that improves the objective function at the current point, the new point becomes
+the current point at the next step of the algorithm. The MADS algorithm is a modification of the
+GPS algorithm. The algorithms differ in how the set of points forming the mesh is computed. The
+GPS algorithm uses fixed direction vectors, whereas the MADS algorithm uses a random selection of
+vectors to define the mesh.
+
+
+Example
+
+
+The pattern search begins at the initial point x 0 that is provided by the user. In this example, x 0 =
+2.1 1.7 .
+
+
+Iteration 1: At the first iteration, the mesh size is 1 and the GPS algorithm adds the pattern vectors to
+the initial point x0 = 2.1 1 .7 ]to compute the following mesh points:
+
+
+   
+1 0 + x0 = 3.1 1.7
+
+   
+0 1 + x0 = 2.1 2.7
+
+   
+1 0 + x0 = 1.1 1.7
+
+   
+0 1 + x0 = 2.1 0.7
+
+
+87
+
+
+CHAPTER B. Optimization algorithm
+
+
+The algorithm computes the objective function at the mesh points in the order shown above. The
+followingfigure showsthevalueof anexampleobjective functionatthe initialpointand meshpoints.
+
+
+Objective function values at initial points and mesh points
+
+
+3
+
+
+5.6347
+
+
+2.5
+
+
+2
+
+
+4.5146
+
+
+4.6347
+
+
+4.782
+
+
+1.5
+
+
+1
+
+
+3.6347
+
+
+0.5
+1
+
+
+1.5
+
+
+2 2.5
+optimization variable 1
+
+
+3
+
+
+3.5
+
+
+Figure B.1: Initial points and mesh points
+
+
+The algorithm polls the mesh points by computing their objective function values until it finds one
+whose value is smaller than 4.6347, the value at x 0 . In this case, the first such point it finds is
+1.1 1 .7 , at which the value of the objective function is 4.5146, so the poll at iteration 1 is successful.
+
+The algorithm sets the next point in the sequence equal to x1 = 1.1 1.7 . By default, the GPS
+pattern search algorithm stops the current iteration as soon as it finds a mesh point whose objective
+function value is smaller than that of the current point. Consequently, the algorithm might not poll
+all the meshpoints. Itispossibletoadjust the algorithm settings to do a complete poll.
+
+
+After the first successful poll, the algorithm multiplies the current mesh size by 2. Because the initial
+meshsizeis1, attheseconditerationthemeshsizeis2. Themeshatiteration2containsthefollowing
+points:
+
+
+   
+2 ∗ 1 0  + x 1 = 3.1 1 .7
+
+2 ∗ 0 1 + x1 = 1.1 3.7
+
+   
+2 ∗ 1 0 + x1 = 0.9 1.7
+
+   
+2 ∗ 0 1 + x1 = 1.1 0.3
+
+
+The following figure shows the point x1 and the mesh points, together with the corresponding values
+of the exampleobjectivefunction.
+
+
+The algorithm polls the mesh points until it finds one whose value is smaller than 4.5146, the value at
+x1. The first such point it finds is 0.9 1.7 , at which the value of the objective function is 3.25, so
+the poll at iteration 2 is again successful. The algorithm sets the second point in the sequence equal
+
+
+88
+
+
+optimization variable 2
+
+
+CHAPTER B. Optimization algorithm
+
+
+Objective function values at x  and mesh points
+1
+
+
+4
+
+
+6.5416
+
+
+3.5
+
+
+3
+
+
+2.5
+
+
+2
+
+
+3.25
+
+
+4.5146
+
+
+4.7282
+
+
+1.5
+
+
+1
+
+
+0.5
+
+
+0
+
+
+3.1146
+
+
+−0.5
+−1.5
+
+
+−1
+
+
+−0.5
+
+
+0
+
+
+0.5 1 1.5 2
+
+optimization variable 1
+
+
+2.5
+
+
+3
+
+
+3.5
+
+
+4
+
+
+Figure B.2: Second mesh points
+
+
+ 
+to: x2 = 0.9 1.7 . Becausethepollissuccessfulagain,thealgorithmmultipliesthecurrentmesh
+
+size by 2togetameshsizeof4atthethird iteration.
+
+ 
+By the fourth iteration, the current point is x3 = 4.9 1.7 and the mesh size is 8, so the mesh
+
+consists of the points:
+
+
+   
+8 ∗ 1 0 + x3 = 3.1 1.7
+
+   
+8 ∗ 0 1 + x3 = 4.9 9.7
+
+   
+8 ∗ 1 0 + x3 = 12.9 1.7
+
+   
+8 ∗ 0 1 + x3 = 4.9 1.3
+
+
+The followingfigureshowsthemeshpoints and their objective function values.
+
+
+89
+
+
+optimization variable 2
+
+=================================================================
+SOURCE: Crahan_1994_SAE942505_Methodology | PDF PAGES: [181 182 183 184 185]
+=================================================================
+
+--- [PDF p.181] ---
+166
+
+
+Ref. Figure 2-12 
+
+
+Roll Simulation Indy Car IMSAGTSCar Optimized Formula Ford #1 Non-Optimized Formula Ford#2 
+
+Roll Center Vs. Roll Angle The very small lateral The front & rear roll center lateral The narrow lateral displacement of The unusually low front roll center 
+displacements during roll is a displacements are quite large. the roll centers during roll generates large rollover 
+
+result of both small roll angles This compromise was made to results in greater camber change moments relative to the rear, and 
+
+under large lateral accelerations, limit camber change in a vehicle in bump/droop. therefore requires a large front 
+
+and a design optimized for this biased toward acceleration The front and rear roll centers also roll resistance bias. 
+characteristic. The parallel performance move vertically away from each The front and rear roll centers also 
+
+relationship between the front The lower front roll center other during roll. This change in move vertically away from each 
+
+and rear curves shows that the produces similar slopes for the roll axis during cornering other during roll. This change in 
+
+car maintains a constant roll axis mass & roll axes. slightly reduces stability. roll axis during cornering causes 
+Ref. Figure 2-7 slope when cornering. instability: 
+
+Wheel Camber Vs. Roll Angle The rate of camber change is The one degree of camber change This design actually produces two Front and rear camber curves 
+
+relatively large so that the per degree of roll angle might be deg. of camber at l.OG when change too quickly in roll. 
+
+required camber angles are excessive for a GTS car that uses combined with a one deg. Rear suspension generates positive 
+
+generated when cornering under wide tire & rim combinations. negative static camber. This is camber for the unladen tire, 
+such small roll angles. excessive for a car biased reducing the contact patch. 
+
+Ref. Figure 2-8 towards cornering performance. 
+
+Total Lateral Load Transfer Vs. The greater front load transfer The linear rear biased lateral load The slight linear rear bias of Load is laterally transferred more 
+
+Lateral Accel. under lateral acceleration is due transfer allows the car to be lateral load transfer will allow quickly in the rear. This leads to 
+to the higher front roll stiffness. easily steered through sharp throttle steer but will not cause oversteer. 
+
+This produces the desired mild corners using oversteer. stability problems due to the The rate of divergence increases 
+
+understeer under high speed This characteristic is not dramatic larger rear tire contact patch. after+/- 0.6G. This generates a 
+cornering. enough at the limit to cause a ' diagonal load transfer in high 
+
+Ref. Figure 2-9 handling balance problem. speed medium G comers. 
+
+Lateral Load Transfer Due to The front suspension carries 67% The stiffer rear wheel rate is While the front bar & spring pair The unusually large front rollover-
+
+Springs & Anti-Roll Bars Vs. of the total roll resistance in this needed to control pitch during transfer more load than the rear moment requires a stiff front bar, 
+Lateral Acceleration design. The rear has no anti-roll bump/droop and maintain the pair, the rear non-rollover reducing independence. 
+
+bar and relies on its stiff springs proper airflow to the rear wing. moment contribution is large The large rear non-rollover 
+
+to provide the necessary rear roll The rear anti-roll bar stiffness is enough to overwhelm this bias moment also overwhelms the 
+
+stiffness. Stiff rear springs are therefore reduced to produce a and produce an oversteering car. front roll resistance bias to 
+required to maintain pitch angle roll resistance which is biased produce an oversteering car. 
+
+Ref. Figure 2-10 with large aero. load 52% to the rear. 
+
+Tire Load V s. Roll Angle The large tire forces result from The large difference between the The understeer/oversteer The divergence of the tire load 
+
+both lateral load transfer and the front and rear tire forces is due relationship will be maintained curves during lateral 
+
+constant additional tire load due to the extreme rearward location throughout the operational acceleration produces more 
+
+to aerodynamic downforce. of the center of aerodynamic envelope. This improves driver oversteer as the lateral 
+
+The slow convergence of the pressure. The nearly parallel confidence when cornering. acceleration increases. 
+curves in roll show the larger relationship shows that the The slight non-linearity of the The non-linearity of the unladen 
+
+front load transfer and the understeer/oversteer relationship unladen front is due to the front is due to the position of the 
+
+tendency for mild understeer as should be constant from comer position of the front roll center front roll center well below 
+Ref. Figure 2-11 the lateral acceleration increases entry to comer exit. below ground. ground. 
+
+Roll Angle Vs. Lateral Accel. The high total roll resistance limits A roll angle of0.60 degrees per The higher front roll center (WRT Roll angles greater than 1 deg/lG 
+
+roll to a very small 0.21 degrees 1. 0 G of lateral acceleration is F. Ford #2) reduces the front are generated even with a great 
+
+at a lateral1.5 G. acceptabl~~-- rollover moment and roll angle. front to rear roll resistance bias. 
+
+
+----
+
+
+I 
+! 
+
+
+167
+
+
+Ref. Figure 2-14 
+
+
+Braking/Accel. Simulation Indy Car IMSAGTSCar 
+
+Longitudinal Load Transfer Vs. The effect of the 300 lb The high e.g. and the large mass 
+
+Longitudinal Accel. longitudinal load transfer is combine to produce large 
+reduced because of the high tire longitudinal load transfers. 
+
+forces generated by the These large transfers are offset 
+Ref. Figure 2-13 aerodynamics at high speed. by the rear aero. down-forces 
+
+Chassis Pitch Angle V s. Pitch angle under braking is The wheel rates were chosen to 
+
+Longitudinal Accel. minimal due to the already large control pitch during 
+aerodynamic down-forces bump/droop. While they 
+present at high speed. eliminate pitch change in bump, 
+
+they allow for 0.5 degree of 
+pitch change in a 1.5 G braking 
+maneuver. 
+'-
+
+
+-
+
+
+' 
+
+
+--
+
+
+------
+
+
+---
+
+
+-- --
+
+
+The larger change in pitch angle 
+
+shows the relatively soft wheel 
+
+rates in ride and therefore the 
+
+increased responsibility carried 
+
+by the anti-roll bars to reduce 
+
+roll. 
+
+
+Optimized Formula Ford #1 
+
+Longitudinal load transfer is a 
+
+function of e.g. height and 
+
+wheelbase. It is independent of 
+
+suspension kinematics. 
+
+
+-
+
+
+-
+
+
+--
+
+
+-------
+
+
+Non-Optimized Formula Ford#2 
+
+Identical longitudinal load transfer 
+
+curves are shown for both 
+
+Formula Ford designs because of 
+
+the identical e.g. & wheelbase 
+
+parameters. 
+
+The severe pitch change shows a 
+
+lack of wheel rates especially at 
+
+the rear. 
+
+
+---
+
+
+SAE Vehicle Dynamics Committee. Vehicle Dynamics 
+Terminology. SAE J670e. Warrendale, PA: Society 
+of Automotive Engineers, Inc. 1978 
+
+
+REFERENCES 
+
+
+Bastow, Donald. Car Suspension and Handling. London, 
+England: Pentech Press Limited. 1990. 
+
+
+Smith, Carroll. Prepare To Win. Fallbrook, CA: Aero 
+Publishers, Inc, 1975. 
+
+
+Campbell, Colin. New Directions in Suspension Design. 
+Cambridge, MA: Robert Bently, Inc. 1986. 
+
+
+Smith, Carroll. Tune To Win. Fallbrook, CA: Aero 
+Publishers, Inc, 1978. 
+
+
+Cole, D. Elementary Vehicle Dynamics: course notes in 
+Mechanical Engineering. Ann Arbor, MI: University 
+
+of Michigan. 1972 
+
+
+Staniforth, Allan. Competition Car Suspension: Design. 
+Construction. Tuning. Somerset, England: Haynes 
+
+Publishing Group. 1988 
+
+
+Costin, Michael, and David Phipps. Racing and Sports Car 
+Chassis Design. Cambridge, MA: Robert Bently, Inc. 
+1965. 
+
+
+Terry, Len, and Alan Baker. Racing Car Design and 
+Development. Cambridge, MA: Robert Bently, Inc. 
+1973. 
+
+
+Craban, Thomas. Modeling Steady-state Suspension 
+Kinematics & Vehicle Dynamics ill Road Racing 
+Cars: Part t Theory & Methodology (SAE Paper 
+#942505). Warrendale, PA: Society of Automotive 
+Engineers, Inc. 1994. 
+
+
+VanValkenburgh, Paul. Race Car Engineering&. Mechanics 
+2nd. Ed. Seal Beach, CA: Van Valkenburgh, Co. 
+1986. 
+
+
+ACKNOWLEDGMENTS 
+
+
+Dixon, John C. Tyres. Suspension and Handling. Cambridge, 
+England: Cambridge University Press. 1991. 
+
+
+This paper is dedicated to my wife Laura; without 
+whose unwavering support and endless patience, this work 
+
+would not have been possible. 
+
+
+Gillespie, Thomas D. Fundamentals of Vehicle Dynamics. 
+Warrendale, PA: Society of Automotive Engineers, 
+
+Inc. 1992. 
+
+
+I would like to express my sincere thanks to Alec 
+Purdy for providing these four sample designs. I would also 
+like to thank Bruce Eklund, Dean Case, Marcus Crahan III, 
+Ross Iwamoto, Matthew Bornyasz, and Alec Purdy for their 
+
+diligence in reviewing this work. 
+
+
+Howard, Geoffrey. Chassis & Suspension Engineering. 
+London, England: Osprey Publishing Limited. 1987. 
+
+
+Iacovoni, D. H. Fundamentals ill Automobile Handling 
+Analysis. Warrendale, PA: Society of Automotive 
+
+Engineers, Inc. 1969. 
+
+
+Incandela, Sal. ~ Anatomy and Development of the 
+Formula One Racing Car from 1975. Newbury Park, 
+CA: Haynes Publications, Inc. 1986. 
+
+
+Mola, Simone. Fut;tdamentals ill Vehicle Dynamics. Detroit, 
+MI: General Motors Institute. 1978. 
+
+
+Olley, Maurice. Suspension and Handling (Olley's Bible). 
+Detroit, MI: Chevrolet Engineering Center. 1937. 
+
+
+Olley, Maurice. Notes on Suspensions. Detroit, MI: 
+Chevrolet Engineering Center. 1961. 
+
+
+Olley, Maurice. Suspensions~ II. Detroit, MI: Chevrolet 
+Engineering Center. 1966. 
+
+
+Puhn, Fred. How To Make Your Car Handle. Tucson, AZ: 
+H.P. Books. 1981. 
+
+
+Purdy, Alec. Discussions with. Los Angeles, CA: Ferret Inc. 
+1993,1994 
+
+
+168
+
+
+942505 
+
+Modeling Steady-State Suspension Kinematics 
+and Vehicle Dynamics of Road Racing Cars -
+Part 1: Theory and Methodology 
+
+
+Thomas C. Crahan 
+
+
+COPYRIGHT 
+/9CZcf 
+
+SOCIETY OF AUTOMOTIVE 
+
+ENGINEERS, INC. 
+
+
+ABSTRACT 
+
+
+II) SUSPENSION BASICS 
+
+
+This paper presents basic suspension kinematics & 
+vehicle dynamics concepts along with the equations necessary 
+to model the steady-state handling behavior of road racing 
+
+cars on a personal computer. Definitions for roll center, the 
+
+roll resistance contribution of springs & anti roll bars, and 
+instantaneous motion ratios are refined. These refined 
+definitions correct several assumptions present in the classic 
+
+design methods which lead to erroneous modeling results. 
+
+These design methods and modeling equations are valid for 
+the unequal length non-parallel type passive suspensions 
+
+commonly found in competition vehicles. 
+
+
+2.10 TIRE OPERATIONAL PARAMETERS -
+While tire theory is outside the scope of this paper, a brief 
+explanation of tire operational parameters will be discussed 
+
+due to their significance on handling. 
+
+
+A principal g.,::) of ::!IIY competit:lm ~uspension is to 
+maintain a f>n>per !i . .: attitude · .. "th r~···,:·. to th!! .ground, 
+while dealing with the comple\ ~:xternal influences f!·om 
+
+chassis motion and load transfer. Another impmtant goal 
+which can dominate suspension design (depending on class 
+rules) is to optimize aerodynamic performance by maintaining 
+a constant vehicle attitude. Aerodyanamic requirements were 
+a driving force for the development of active suspensions, 
+however these suspensions will not be covered here. 
+
+
+This paper is part one in a two part series. The 
+second paper (SAE Paper #942506) includes the design 
+
+specifications and modeling results for a CART Indy car, 
+IMSA GTS car and two Formula Fords. The computer model 
+used to study the handling behavior of these cars was created 
+with the methods and equations described in part one. 
+
+
+Tires take on many non-cylindrical shapes as they are 
+deformed by external and internal loads. Suspension systems 
+are designed to compensate for these loads and deformations 
+to maximize a tire's adhesion. 
+
+
+I) INTRODUCTION 
+
+
+Tires are limited in the amount of total adhesion they 
+can develop in any one direction. The balance between the 
+longitudinal and lateral forces which they generate is 
+commonly depicted with a Coefficient of Friction Circle 
+
+(Figure 2.1 ). As Figure 2.1 shows, any adhesion used in one 
+direction of operation, is reduced in the other direction. Tires 
+are generally capable of generating more force longitudinally 
+than laterally, therefore the Coefficient of Friction Circle is 
+not truly circular, but elliptical. The radius of the ellipse 
+defines the maximum adhesion force the tire is capable of. 
+generating in any one direction. To maximize the possible 
+adhesion in both directions, it is critical that the tire operates 
+in its optimum state. The primary factors which define this 
+optimum state follow. 
+
+
+This paper provides the reader with a basic 
+
+understanding of road racing car suspension design using 
+computer modeling as a learning tool. The information gap 
+
+which currently exists between the classic texts on this 
+
+subject, and modem computational methods is addressed by 
+
+providing the reader with a step-by-step design process. This 
+includes basic suspension kinematics and vehicle dynamics 
+
+theory and the equations necessary to model the steady-state 
+
+handling behavior of a road race car on a personal computer. 
+
+
+This paper does not attempt to cover the entire 
+subject of racing car handling performance. It is rather a 
+presentation of the essential concepts, related mathematics, 
+and modeling examples which provide the engineer with a 
+baseline data set for three popular racing classes that use 
+passive suspensions. 
+
+
+169
+
+
+Deceleration 
+2.0 (g) 
+
+
+Slip Angle 
+
+
+Direction of Travel 
+(contact patch direction) 
+
+
+Directio. n of Heodin9 
+
+(wheel direction) 
+
+
+1.5 
+
+
+-
+
+
+J . .Q _______ _ 
+
+
+I. 
+
+
+0.5 
+
+
+Left 
+Cornering 
+
+
+Right 
+Cornering 
+
+
+1.0 
+
+
+2.0 (g) 
+
+
+2.0 (g) 
+
+
+1.0 
+
+
+05 
+
+
+05 
+
+
+The angular distortion 
+of the contact patch 
+
+increases from the 
+
+leading edge to the 
+
+trailing edge 
+
+
+Distortion Due 
+to Later:al Force 
+
+
+0.5 
+
+
+1.0 
+
+
+2.0 
+Acceleration 
+
+
+Comber Thrust 
+
+
+FIGURE 2-2 
+
+
+FIGURE2-l 
+
+
+TIRE SLIP ANGLE 
+
+
+COEFFICIENT OF FRICTION CIRCLE 
+
+
+2.12 Slip Ratio - Slip ratio (or% slip) is the ratio of 
+the tangential velocity of the tire contact patch in rotation, and 
+the forward velocity of the vehicle as measured in percent. 
+
+This difference in velocity produces a longitudinal distortion 
+in the contact patch. This distortion generates longitudinal 
+
+forces during acceleration and braking by the same 
+mechanisms which produce lateral forces in cornering. 
+
+
+2.11 Slip Angle - Slip angle of a tire is the angular 
+displacement between the direction in which the tire is 
+
+pointing and the direction in which the tire contact patch is 
+traveling (seen in Figure 2-2). As the tread rolls over the road 
+
+surface while undergoing steering input, the tread particles 
+become increasingly angularly distorted. These particles 
+deflect from an undisturbed direction of heading to a disturbed 
+
+direction of travel. As the tread particles become laterally 
+distorted, the tread and sidewalls generate resistive forces to 
+maintain equilibrium between the tire and the road. This 
+distortion increases until the lateral force acting on that 
+
+particle exceeds the available friction and causes the particle 
+to slip. The point of maximum lateral force potential occurs 
+just before the initiation of slip. This point is located slightly 
+behind the center of contact patch. Once the particles begin to 
+slip, they quickly return back to their undisturbed direction of 
+travel at the trailing edge of the contact patch. 
+
+
+2.13 Camber Thrust - Camber thrust is the lateral 
+force created by a tire as it rolls over a road surface while 
+vertically inclined. When the top of a tire is vertically 
+
+inclined toward the centerline of the vehicle (negative 
+camber), the inner sidewall compresses more than the outer 
+sidewall. This leads to an uneven load distribution across the 
+contact patch which generates a lateral force as the tire rolls. 
+This condition slightly increases cornering capacity, while 
+positive camber slightly decreases cornering capacity. 
+
+
+The cornering force generated by slip angle is 
+significantly larger than the force generated by camber thrust. 
+Therefore, any additional lateral force gained by increasing 
+camber angle beyond manufacturer recommendations is 
+outweighed by the dramatic loss of slip angle induced lateral 
+
+force caused by the subsequent loss of contact patch and the 
+uneven load distribution. This is one reason why most road 
+racing tires should be operated at less than 1.5 degrees of 
+dynamic camber. 
+
+
+The slip angle at which a tire generates its maximum 
+
+coefficient of friction depends on its construction. Racing 
+
+tires are designed to generate large friction coefficients at 
+small slip angles so that the driver can generate high lateral 
+
+accelerations early in the comer without waiting for the tire to 
+
+"build up" lateral forces further into the corner. After the tire 
+
+has reached its optimum slip angle, the friction coefficient 
+
+levels off to provide the driver with a safety margin, and then 
+
+decreases almost as quickly as it was generated. 
+
+
+170

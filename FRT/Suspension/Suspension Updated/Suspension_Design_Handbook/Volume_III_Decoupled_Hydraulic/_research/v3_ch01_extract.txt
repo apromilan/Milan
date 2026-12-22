@@ -1,0 +1,5006 @@
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 2.4-2.7 (Modes, Decoupled FS, Rules) | PDF Pages: 45..60
+====================================================================
+
+--- PDF p.45 ---
+2.2 Basic Vehicle Dynamics Concepts
+
+
+11
+
+
+Figure 2.5: Positive, Neutral, and Negative toe angle [9]
+
+
+are measured from the same axis: the scrub radius, which is the lateral distance between
+the steering axis and the centreline of the wheel at ground level, and the spindle length,
+or wheel centre offset, which is the horizontal distance between the steering axis and the
+wheel centre plane at axle height. The three are shown in Figure 2.6 [5–7].
+
+
+The three parameters are set as a compromise between the space required for the
+brake caliper and disc inside the rim and the effects they produce in the behaviour of the
+vehicle. When the wheels are steered, the KPI inclines both of them towards positive
+camber, which reduces the lateral force the tyres can produce, so a low value is preferable.
+For a steering axis inclined by θk and no caster, the camber change at a steering angle δ
+is [7]
+
+
+∆γ = θk + cos−1 (sin θk cos δ) − 90 ◦.
+
+
+(2.1)
+
+
+The KPI combined with a positive spindle length also raises the front of the vehicle
+when the wheels are steered away from the centre, so the weight of the vehicle helps to
+return the steering to the straight-ahead position. At higher speeds this effect is small
+compared with the one produced by the mechanical trail [5–7].
+
+
+The scrub radius and the spindle length also act as lever arms that transmit distur-
+bances to the steering. The spindle length applies the longitudinal forces at the wheel
+centre, which vary on an uneven surface as the rolling radius changes, and the resulting
+kickback in the steering is proportional to its length. The scrub radius applies the dif-
+ference between the driving or braking forces at the two contact patches, and produces a
+steering torque that the driver feels. A zero scrub radius, known as centrepoint steering,
+removes this lever arm, but the space available inside the rim rarely allows it. A negative
+scrub radius is instead used as a stabilising measure: if the longitudinal forces at the two
+wheels are unequal, the compliance of the steering system steers the wheels in the direction
+that opposes the resulting yaw moment, which helps to keep the vehicle in a straight line.
+The magnitude of the scrub radius is normally kept below 40 mm [5–7].
+
+
+12
+
+
+Literature Review
+
+
+Figure 2.6: Kingpin Inclination, Scrub Radius and Spindle Length Illustration [6].
+Reprinted with permission from W.F. Milliken and D.L. Milliken, Race Car Vehicle Dy-
+namics, 1995, SAE International. © 1995 SAE International. Further distribution of this
+material is not permitted without prior permission from SAE.
+
+
+2.2.5
+
+
+Caster Angle and Mechanical Trail
+
+
+The caster angle is the angle between the vertical and the steering axis, measured in
+the side view. Its two main consequences are a camber change with steering and the
+mechanical trail.
+
+When thewheelsaresteered, theinclination of the steering axis in the side view rotates
+the wheel about that axis, and the outer wheel gains negative camber while the inner wheel
+gains positive camber. As described in Section 2.2.2, this is the direction that keeps the
+loaded tyre closer to the vertical and increases the lateral force it can produce [5–7]. For
+a caster angle θc and a steering angle δ, the camber change is [7]
+
+
+∆γ = cos−1 (sin θc sin δ) − 90 ◦.
+
+
+(2.2)
+
+
+Together with the KPI, the caster angle also displaces the chassis vertically when the
+wheels are steered, an effect known as jacking, which is treated in Section 2.2.12 [5–7].
+
+The mechanical trail is the longitudinal distance between the centre of the contact
+patch and the point at which the steering axis meets the ground, and it follows from
+the caster angle. It governs the self-centring torque, together with the pneumatic trail
+introduced in Section 2.2.7, and therefore the effort required at the steering wheel. A
+large caster angle is often combined with a steering axis offset forward of the wheel centre
+in the side view, so that the total mechanical trail, and with it the steering effort, does
+not become excessive. Both quantities are shown in Figure 2.7 [5–7].
+
+
+2.2 Basic Vehicle Dynamics Concepts
+
+
+13
+
+
+Figure 2.7: Caster Angle and Mechanical Trail [6]. Reprinted with permission from W.F.
+Milliken and D.L. Milliken, Race Car Vehicle Dynamics, 1995, SAE International. © 1995
+SAE International. Further distribution of this material is not permitted without prior
+permission from SAE.
+
+
+2.2.6
+
+
+Ackermann Steering Geometry
+
+
+When the front wheels are steered away from the straight-ahead position, the geometry
+of the steering linkage determines whether the two wheels turn through the same angle or
+whether one turns more than the other. At very low speed, where the tyres generate no
+appreciable lateral force, every wheel has to be tangent to a circular path about a common
+centre. The inner wheel follows a smaller radius than the outer one, so it has to be turned
+through a larger angle if the tyres are not to work against each other and scrub [5, 7].
+
+This is the Ackermann condition, and it relates the ideal angles at the inner and outer
+wheels, δA,i and δA,o, as [5]
+
+
+j
+cot(δA,o) = cot(δA,i) + l ,
+
+where l is the wheelbase and j is the distance between the steering axes at ground level
+(Figure 2.8). The geometry actually implemented is expressed as a percentage of this
+ideal,
+
+
+(2.3)
+
+
+∆δ
+Percent Ackermann= ·100%,
+∆δA
+
+in which ∆δ is the difference between the inner and outer steer angles produced by the
+linkage and ∆δA is the difference required by Equation 2.3 at the same steering position. A
+value of 100% corresponds to true Ackermann, 0% to parallel steering, and negative values
+to reverse Ackermann, in which the inner wheel turns through the smaller angle [5, 7].
+
+At high lateral acceleration the picture changes. The tyres have to develop a slip angle
+to produce lateral force, and the load transfer leaves the inner wheels lightly loaded. A
+
+
+(2.4)
+
+
+14
+
+
+Literature Review
+
+
+lightly loaded tyre reaches its maximum lateral force at a smaller slip angle, so a linkage
+built for the low-speed condition steers the inner wheel beyond the angle at which it
+produces its greatest force. The tyre is then dragged at an excessive slip angle, which
+raises its temperature and adds drag. Parallel steering, or a small amount of reverse
+Ackermann, brings both tyres closer to their peak at the same time, and is therefore
+the usual choice in racing vehicles. In a rear-steer layout it is obtained by moving the
+steering rack forward with respect to the line joining the outer tie-rod ball joints. The
+penalty is at low speed, where the front wheels work against each other and the vehicle
+becomes difficult to manoeuvre by hand. Since fast corners require small steering angles,
+and the difference between the two geometries is correspondingly small there, this penalty
+is generally accepted [5, 7].
+
+
+Figure 2.8: Ackermann Kinematic relationships during cornering [5]. Reprinted with
+permission from M. Trzesniowski, Suspension System, 2023, Springer Nature. © 2023.
+
+
+2.2.7
+
+
+Slip Angle
+
+
+The slip angle, α, is the angle between the direction in which a tyre is travelling and its
+longitudinal centre plane, as shown in Figure 2.9. In spite of the name, its presence does
+not mean that the tyre is sliding on the road: it describes the elastic distortion of the
+tread within the contact patch [5, 7].
+
+When a lateral force is applied, the tread deforms progressively as it enters the contact
+area, and the resulting angular deviation is the slip angle. The relation works in both
+directions: a lateral force applied to the tyre produces a slip angle, and a tyre made to run
+at a slip angle produces a lateral force. Along the contact patch this force builds from the
+leading edge, reaches a maximum, and falls as the tread leaves the road, so the resultant
+acts behind the centre of the contact patch. This offset is the pneumatic trail, and it adds
+to the mechanical trail of Section 2.2.5 to produce the self-aligning moment that returns
+the steering towards the centre [5, 7].
+
+
+2.2 Basic Vehicle Dynamics Concepts
+
+
+15
+
+
+Figure 2.9: Slip angle representation at the tyre contact patch [10]
+
+
+The lateral force increases with the slip angle up to a maximum, which for racing tyres
+occurs between 7° and 10°; beyond that the tyre begins to slide and the force falls. The
+slip angles developed at the front and rear axles, αf and αr, in steady-state cornering
+determine the behaviour of the vehicle. When the two are equal the vehicle is neutral and
+holds its trajectory without correction at the steering wheel. When the front slip angle
+is the larger one, αf > αr, the vehicle understeers: the front axle does not produce the
+lateral force the trajectory requires, and the steering angle has to be increased to prevent
+the vehicle from running wide. When the rear slip angle is the larger one, αf < αr, the
+vehicle oversteers, and the steering has to be turned in the opposite direction, which is
+known as counter-steering [5, 7].
+
+
+2.2.8
+
+
+Tyre Load Sensitivity
+
+
+The lateral force that a tyre can generate does not grow in direct proportion to the vertical
+load applied to it. When the lateral force developed at a given slip angle is divided by
+the vertical load, a lateral force coefficient, also called the lateral friction coefficient, is
+obtained. The peak value of this coefficient is higher at light loads and decreases as the
+vertical load increases; this behaviour is known as tyre load sensitivity [6]. The same effect
+can be described by expressing the friction force as a function of the wheel load rather
+than through a constant coefficient [5].
+
+The consequence becomes evident when the grip of an axle is considered as a whole.
+Since the lateral force increases less than in proportion to the vertical load, transferring
+load across an axle, so that one wheel is pushed down while the opposite wheel is unloaded
+by the same amount, reduces the combined grip of the pair below the value available when
+both wheels carry equal loads [7]. Every increase in load transfer at one end of the vehicle
+therefore reduces the total lateral force that the corresponding axle can produce.
+
+Tyre load sensitivity is the mechanism that links load transfer to handling. It explains
+why load transfer is kept as small as the rest of the design allows, why the front-to-rear
+
+
+16
+
+
+Literature Review
+
+
+distribution of the lateral load transfer governs the balance of the vehicle (Section 2.2.11),
+and why the suspension geometry is arranged to keep the loaded outer tyre working as
+close as possible to its most favourable condition.
+
+
+2.2.9
+
+
+Ride and Roll Rate
+
+
+The ride and roll rates relate a change in wheel loading to a change in the position of the
+body. The ride rate relates the change in the tyre normal force at one corner to a vertical
+displacement of the body, and is expressed in N/mm. The roll rate is the moment that
+opposes the roll of the body per degree of roll, produced by the difference between the
+tyre normal forces at the two sides of an axle. It is provided by the combination of the
+ride rates, the track width, and the anti-roll bar [6].
+
+These rates determine the distribution of the tyre normal forces and therefore the
+lateral forces available at each corner. Their selection is iterative: the rates depend on
+the wheel loads that are expected, including aerodynamic downforce, while the wheel
+loads themselves depend on the distribution of those same rates. Racing vehicles use stiff
+springs, since the motion of the body in roll and pitch has to be controlled under high
+lateral, longitudinal, and aerodynamic loads [6].
+
+The overall rate is composed of two contributions in series. The vertical force per unit
+displacement measured at the wheel centre with respect to the chassis is the wheel rate,
+WR, which is lower than the rate of the spring itself because of the motion ratio of the
+linkage. The tyre adds its own vertical stiffness, Kt, between the wheel centre and the
+ground, as represented in Figure 2.10. Combining the two as springs in series and solving
+for the wheel rate required to obtain a given ride rate, RR, gives [6]
+
+
+WR = RR Kt .
+Kt − RR
+
+Since the vertical stiffness of the tyre is finite, the ride rate of the vehicle is always
+
+lower than the wheel rate [6].
+
+
+(2.5)
+
+
+2.2.10
+
+
+Bellcrank Function, Motion Ratio and Wheel Rate
+
+
+In pushrod- and pullrod-actuated suspensions the spring and damper are not mounted at
+the wheel, but are driven through a bellcrank. The bellcrank is the kinematic interface
+between the wheel-side linkage and the inboard elastic elements: it redirects the motion
+of the wheel towards a convenient position inside the chassis and, at the same time, sets
+the mechanical advantage between the travel of the wheel and the travel of the spring and
+damper [5–7].
+
+That mechanical advantage is expressed by the motion ratio, MR, defined as the travel
+of the wheel per unit of travel of the spring, as illustrated in Figure 2.11. Neglecting
+compliance and friction, the stiffness seen at the wheel is not the stiffness of the spring,
+but
+
+
+2.2 Basic Vehicle Dynamics Concepts
+
+
+17
+
+
+Figure 2.10: Simplified representation of the suspension system [11]
+
+
+K
+WR= ,
+
+MR2
+
+where K is the spring rate. Since the relation is quadratic, small changes in the shape of
+
+the bellcrank, in the position at which the pushrod is picked up, or in the inclination of
+
+the damper produce large changes in the stiffness seen at the contact patch [5, 6].
+
+
+(2.6)
+
+
+Figure 2.11: Bellcrank displacements from which the motion ratio is obtained. ∆X denotes
+the travel at the wheel and ∆Y the corresponding travel at the spring, shown at two
+positions of the mechanism; the motion ratio at each position is MR = ∆X /∆Y [12].
+
+
+The motion ratio is not selected only to obtain a target wheel rate. It also determines
+the travel required from the spring, the velocity at which the damper operates, the volume
+occupied by the assembly, and the forces carried by the bellcrank pivots and by their
+attachments to the chassis. Since the two positions of Figure 2.11 give different values,
+the motion ratio is not constant along the travel. A nonlinear bellcrank can be used when
+
+
+18
+
+
+Literature Review
+
+
+a progressive wheel rate is wanted, but it makes the correspondence between the analytical
+models and the response of the vehicle less direct, so a smooth and nearly linear response
+is normally preferred in the early stages of the design [5–7].
+
+
+2.2.11
+
+
+Load Transfer
+
+
+Because the centre of gravity of the vehicle lies above the ground, any longitudinal or
+lateral acceleration produces an inertial reaction that, together with the tyre forces at
+road level, forms an out-of-balance couple. This couple redistributes the vertical load
+between the wheels, a phenomenon known as load transfer. In combination with the tyre
+load sensitivity described in Section 2.2.8, load transfer is one of the dominant factors
+governing the grip available at each axle and, ultimately, the balance of the car [6].
+
+
+2.2.11.1
+
+
+Longitudinal Load Transfer
+
+
+Under acceleration or braking, the inertial reaction acts horizontally through the centre
+of gravity while the traction or braking force acts at the contact patch. Taking moments
+about a wheel contact line, the resulting transfer of vertical load between the front and
+rear axles is
+
+
+∆Wx = W nLx hCG ,
+
+where W is the vehicle weight, nx the longitudinal acceleration normalised by gravity,
+nx = ax/g, and therefore dimensionless, hCG the centre-of-gravity height, and L the wheel-
+base [6, 7]. The load is removed from the front axle and added to the rear under accelera-
+tion (squat), and the sign reverses under braking (dive). This is the load that the side-view
+anti-features react geometrically rather than elastically, as discussed in Section 2.5.1.
+
+
+(2.7)
+
+
+2.2.11.2
+
+
+Lateral Load Transfer
+
+
+During steady cornering, load is transferred from the inner to the outer wheels. Taking
+moments about the line joining the outer contact patches, the total lateral load transfer
+of the vehicle is
+
+
+∆Wy = W nyt hCG ,
+
+with ny = ay/g the lateral acceleration in the same normalised form and t the track
+width [6, 7]. This total, however, does not describe the paths by which the load reaches the
+ground. As shown in Figure 2.12, it can be separated into an unsprung-mass contribution,
+a geometric contribution transmitted by the suspension links, and an elastic contribution
+transmitted by the springs, dampers, and anti-roll bar [5]:
+
+
+(2.8)
+
+
+2.2 Basic Vehicle Dynamics Concepts
+
+
+19
+
+
+∆Wy,U = mU ay htU ,
+
+
+∆Wy,geom = ms ay hRCt ,
+
+
+∆h
+∆Wy,elast = ms ay t ,
+
+
+(2.9)
+
+
+∆Wy = ∆Wy,U + ∆Wy,geom + ∆Wy,elast,
+
+
+(2.10)
+
+
+where mU and ms are the unsprung and sprung masses, hU the unsprung-mass centre-of-
+gravity height, hRC the roll-centre height, and ∆h = hCG,s − h RC the roll moment arm,
+that is, the distance between the sprung-mass centre of gravity and the roll centre [5].
+
+
+elastic
+
+
+msay
+
+
+CGs
+
+
+∆h
+
+
+CGU
+
+
+RC
+
+
+mU ay
+
+
+geometric
+
+
+hRC
+
+
+hU
+
+
++∆Wy
+
+
+−∆W y
+
+
+t
+
+
+Figure 2.12: Paths of the lateral load transfer at an axle. The unsprung mass acts through
+hU; the geometric contribution is transmitted by the links and acts through the roll centre
+at hRC; the elastic contribution results from the roll moment of the sprung mass about
+the roll centre, with arm ∆h.
+
+
+The unsprung and geometric contributions are determined at each axle by the masses
+and by the roll-centre height of that axle. The elastic contribution, in contrast, arises
+from a single roll moment applied to the sprung mass, which is reacted by the two axles
+in proportion to their roll stiffness,
+
+
+∆Wy,elast,i = Kφ,FK+φ,iKφ,R · ms atyi ∆h ,
+
+
+i ∈ {F, R},
+
+
+(2.11)
+
+
+where Kφ,i is the roll stiffness of axle i [6]. The geometric contribution is governed directly
+by the roll-centre height and acts almost instantaneously during a steering input, whereas
+the elastic contribution is transmitted through the body-supporting springs and stabilisers
+and therefore develops over the roll transient. In the quasi-steady mid-corner state the
+sum of the three contributions equals the total of Equation 2.8 [5].
+
+
+20
+
+
+Literature Review
+
+
+2.2.11.3
+
+
+Lateral Load Transfer Distribution and Balance
+
+
+At a given lateral acceleration, the total lateral load transfer of Equation 2.8 is fixed by
+the weight of the vehicle, the centre-of-gravity height and the track, none of which the
+suspension controls; its distribution between the front and rear axles, however, it does.
+The front lateral load transfer distribution is defined as
+
+
+LLTDF = ∆Wy∆W,F +y∆W,F y,R ,
+
+and is controlled by two mechanisms whose effects add: the elastic part is set by the
+front-to-rear distribution of roll stiffness, adjusted through spring rates and anti-roll bars,
+while the geometric part is set by the relative heights of the front and rear roll centres [6].
+Because of tyre load sensitivity (Section 2.2.8), the axle that receives the larger share of
+the lateral load transfer loses proportionally more grip; shifting the distribution towards
+the front therefore promotes understeer, and shifting it rearward promotes oversteer. Ad-
+justing this distribution is consequently the principal means by which the steady-state
+balance of the car is tuned [7].
+
+
+(2.12)
+
+
+2.2.12
+
+
+Jacking
+
+
+Jacking is the vertical displacement of the sprung mass produced by the lateral forces at
+the contact patches. The lateral force is transmitted to the chassis along the geometry of
+the suspension links, whose line of action in the front view passes through the roll centre;
+when the roll centre lies above the ground, that transmission has a vertical component
+that lifts the sprung mass. The effect is therefore inseparable from the roll-centre height
+and from the geometric part of the lateral load transfer of Section 2.2.11: a high roll
+centre shortens the roll moment arm and reduces the roll angle, but it also increases the
+share of the lateral force that is transmitted directly by the links, and with it the vertical
+displacement of the body and the variation of the tyre loads [6, 7].
+
+A second source of jacking acts in the side view. As described in Sections 2.2.4
+and 2.2.5, steering the wheels about an axis that is inclined both in the front view and in
+the side view raises the front of the vehicle, and the weight of the vehicle then contributes
+to returning the steering to the centre position [5, 6].
+
+The roll-centre height is consequently a compromise. It is not chosen only to limit
+the roll angle, but also to keep the vertical displacement of the body and the resulting
+variation of the tyre loads within acceptable limits, and to obtain the camber behaviour
+described in Section 2.2.2 [5, 6].
+
+
+2.2.13
+
+
+Bump Steer
+
+
+Bump steer is the variation of the toe angle produced by vertical wheel travel. It follows
+from the relative motion between the steering linkage and the suspension links, and is
+
+
+2.3 Double-Wishbone Suspension
+
+
+21
+
+
+therefore determined by the positions of the wishbone pivots, the position of the steering
+rack, the geometry of the upright, and the length of the tie rod [5, 7].
+
+The variation vanishes when the tie rod describes the same arc as the point of the
+upright to which it is attached, which requires its inner and outer ends to lie on the axis
+defined by the instant centre of the wishbones, as shown in Figure 2.13. Any departure
+from that condition produces a toe change with travel. Small values are sometimes intro-
+duced deliberately to shape the response of the vehicle, but an uncontrolled toe variation
+reduces the predictability of the response and increases tyre scrub. In a Formula Student
+vehicle the suspension travel is small, so the toe change per millimetre of travel has to be
+correspondingly small if the behaviour of the contact patch is to remain consistent under
+braking, at turn-in, and over kerbs [5, 7].
+
+
+chassis
+
+
+upright
+wheel
+
+
+upper wishb one
+
+
+tie rod
+
+
+A
+
+
+IC
+
+
+lower wishbone
+
+
+A
+
+
+Figure 2.13: Geometric condition for the absence of bump steer, in the front view. With
+the inner end of the tie rod at A, on the line joining the instant centre IC to its outer end,
+the tie rod and the upright describe the same arc and the toe does not change with travel.
+With the inner end at A, off that line, the two arcs differ and the toe varies through the
+travel.
+
+
+2.3
+
+
+Double-Wishbone Suspension
+
+
+The double-wishbone suspension locates the wheel carrier with an upper and a lower A-
+arm. Together with the steering link and the spring and damper assembly, these two
+arms define the path that the wheel follows through its travel. The camber gain, the roll
+centre, the steering axis, and the anti-features can be defined almost independently of one
+another, which is the reason why this layout is used whenever the control of the contact
+patch is more important than the space that the suspension occupies [5, 6].
+
+The behaviour of the linkage is defined by the geometry of the two arms, and in
+particular by whether they have equal or unequal length, and whether they are parallel
+or convergent in the front view. The four resulting combinations are described in the
+following sections.
+
+
+22
+
+
+Literature Review
+
+
+2.3.1
+
+
+Parallel equal-length double wishbones
+
+
+As seen in Figure 2.14, in this configuration the upper and lower arms have the same
+length and are parallel to each other, so that the arms, the chassis, and the wheel carrier
+form a parallelogram. It is the simplest case, and it is useful mainly as a reference against
+which the other three are compared [5, 7].
+
+In parallel travel the parallelogram keeps the wheel plane at a constant angle, so the
+camber does not change. The wheel does, however, move laterally, and the resulting
+displacement of the contact patch, known as scrub, drags the tyre across the road surface
+and increases wear and rolling resistance. Longer arms reduce the effect, but the width
+available in the vehicle limits how much they can be lengthened.
+
+In roll the same geometry transmits the body angle directly to the wheel: a roll angle
+of 4.0° produces 4.0° of camber at both wheels. The loaded outer wheel is therefore pushed
+towards positive camber (Section 2.2.2), which lifts the inner edge of the tyre and reduces
+the lateral force it can carry. The loss can only be compensated by limiting the roll angle
+or by adding static negative camber, and both compensations have costs of their own. For
+this reason the parallel equal-length arrangement is not used in racing vehicles [5, 7].
+
+
+Figure 2.14: Parallel equal-length double wishbones [5]. Reprinted with permission from
+M. Trzesniowski, Suspension System, 2023, Springer Nature. © 2023.
+
+
+2.3.2
+
+
+Converging equal-length double wishbones
+
+
+In this configuration the two arms still have the same length, but they are no longer
+parallel: they are inclined so that they converge towards the longitudinal centre of the
+vehicle, as illustrated in Figure 2.15. The instant centre in the front view is therefore at
+a finite distance, and the kinematic behaviour changes accordingly [7].
+
+Because the arms swing along different arcs, the wheel no longer keeps a constant
+angle in parallel travel. As the wheel moves upward, the geometry inclines the top of the
+wheel towards the vehicle, which produces negative camber gain. This is the property that
+corrects the main limitation of the parallel arrangement. In roll, the loaded outer wheel is
+
+
+2.3 Double-Wishbone Suspension
+
+
+23
+
+
+compressed, and the negative camber it gains opposes the positive camber imposed by the
+body roll. The wheel plane is therefore kept closer to the vertical, and the lateral force
+available at the outer tyre is higher than in the parallel case [7].
+
+The track width variation, however, remains. The arcs described by the equal-length
+arms still displace the wheel laterally in vertical travel, so the scrub of the parallel arrange-
+ment is not removed. Correcting the camber behaviour and the track variation at the same
+time requires arms of unequal length, which are treated in the following sections [7].
+
+
+Figure 2.15: Converging equal-length double wishbones [7]. Reprinted with permission
+from D. Seward, Race Car Design, 2014, Palgrave Macmillan. © 2014.
+
+
+2.3.3
+
+
+Parallel unequal-length double wishbones
+
+
+In this configuration the arms remain parallel at the static position, but the upper arm is
+shorter than the lower one (Figure 2.16). Since the two arms are parallel, their axes do
+not intersect and the instant centre lies at infinity, so the camber and the track do not
+vary at the design position. As soon as the wheel moves, however, the arms of different
+length rotate through different angles and cease to be parallel, and the camber therefore
+changes progressively with travel [5].
+
+The shorter upper arm inclines the top of the wheel carrier towards the vehicle as the
+wheel rises, so the camber gained in bump is negative. In roll, the loaded outer wheel
+is compressed and gains negative camber, which opposes the inclination imposed by the
+body and keeps the tyre closer to the vertical. The unloaded inner wheel is displaced in
+the opposite direction and is taken to positive camber, but it carries little load and the
+effect on the total lateral force is small. The track variation is also smaller than in the
+equal-length arrangements, and the lengths of the arms and the positions of their pivots
+can be chosen to reduce it further [5].
+
+The length of the upper arm cannot be reduced without limit. If it is too short, large
+compression can bring it close to the horizontal position in which the linkage reaches
+a dead point, and this constraint is particularly restrictive in vehicles that require long
+suspension travel [5].
+
+
+2.3.4
+
+
+Converging unequal-length double wishbones
+
+
+Figure 2.17 shows that in this configuration the upper arm is shorter than the lower one,
+often about 80% of its length, and the two arms converge towards the centre of the vehicle.
+
+
+24
+
+
+Literature Review
+
+
+Figure 2.16: Parallel unequal-length double wishbones [5]. Reprinted with permission
+from M. Trzesniowski, Suspension System, 2023, Springer Nature. © 2023.
+
+
+It is the arrangement normally understood by the term SLA, and it is the one used in
+racing vehicles [5, 7].
+
+Since the lengths of the arms and the positions of their pivots can be chosen almost
+freely, this configuration offers the widest range of kinematic behaviour of the four. The
+camber variation in roll can be made small, or the loaded outer wheel can be taken towards
+negative camber, so that the wheel plane stays close to the vertical during cornering. A
+small amount of static negative camber, of the order of −2.0°, is normally added so that
+the outer wheel does not reach positive values. The position of the roll centre and its
+migration through the travel can also be controlled, which is not possible in the equal-
+length arrangements. In the side view, inclining the axes of the arms produces the anti-dive
+and anti-squat behaviour that limits the attitude change of the body under braking and
+acceleration. The track variation can be kept small in bump, but it becomes larger in
+rebound. The parameters are also strongly coupled: lowering the upper inner pivot, for
+example, raises the roll centre, increases the camber variation in parallel travel and reduces
+it in roll, so a single change cannot be assessed in isolation [5, 7].
+
+
+2.4
+
+
+Suspension Modes
+
+
+The suspension governs the motion of the sprung mass relative to the wheels. That motion
+is decomposed into four modes: heave, roll, pitch, and warp, shown in Figure 2.18. The
+four are independent and together span every motion the four wheels can describe, so each
+is defined below by the pattern of equal displacements that isolates it, and an arbitrary set
+of wheel displacements resolves into a contribution from each. Controlling them is what
+reduces the variation of the tyre loads, and therefore preserves the mechanical grip, while
+keeping the attitude of the body within the range for which the aerodynamic package was
+designed [6].
+
+
+2.4 Suspension Modes
+
+
+25
+
+
+Figure 2.17: Converging unequal-length double wishbones [5]. Reprinted with permission
+from M. Trzesniowski, Suspension System, 2023, Springer Nature. © 2023.
+
+
+(a) heave
+
+
+(b) roll
+
+
+(d) warp
+
+
+(c) pitch
+
+
+Figure 2.18: The four suspension modes. The arrows indicate the direction of the dis-
+placement of each wheel with respect to the chassis, and the grey arrow the direction of
+travel.
+
+
+26
+
+
+Literature Review
+
+
+2.4.1
+
+
+Heave
+
+
+Heave is the equal and simultaneous vertical displacement of both wheels of an axle with
+respect to the chassis, as shown in Figure 2.18(a). It is produced by the variation of
+the aerodynamic downforce with speed and by symmetrical irregularities of the road sur-
+face [6].
+
+In a conventional layout the heave motion is reacted by the corner springs and dampers.
+In vehicles that rely on aerodynamic load, such as Formula 1 and Le Mans Prototype
+(LMP) prototypes, small changes in ride height produce large changes in downforce, so
+the control of this mode is treated separately: a dedicated element at each axle, known
+as a heave spring, together with its damper, reacts the symmetric motion, and the corner
+elements are then free to be selected for the remaining modes [7].
+
+
+2.4.2
+
+
+Roll
+
+
+Roll is the rotation of the sprung mass about its longitudinal axis, shown in Figure 2.18(b).
+It occurs when the two wheels of an axle are displaced vertically by equal amounts in
+opposite directions, and is produced by the lateral load transfer of Section 2.2.11 during
+cornering [6].
+
+The roll gradient of the vehicle follows from the roll-centre heights and from the com-
+bined stiffness of the springs and of the anti-roll bars (Anti-Roll Bar (ARB)). The distri-
+bution of the roll stiffness between the front and the rear axle is the principal means of
+setting the steady-state balance of the vehicle, as described in Section 2.2.11 [6, 7].
+
+
+2.4.3
+
+
+Pitch
+
+
+Pitch is the rotation of the sprung mass about its transverse axis, shown in Figure 2.18(c).
+It occurs when the front and rear axles are displaced vertically in opposite directions, and
+is produced by the longitudinal load transfer during acceleration, known as squat, and
+during braking, known as dive [6].
+
+The mode is reacted by the corner springs and dampers, and the fraction of the lon-
+gitudinal load transfer that reaches the chassis through the links rather than through the
+springs is set by the anti-dive and anti-squat geometries of Section 2.5.1. Its control mat-
+ters because the attitude of the body displaces the aerodynamic centre of pressure along
+the vehicle during transient manoeuvres [7].
+
+
+2.4.4
+
+
+Warp
+
+
+Warp, also called cross-articulation, is the displacement of diagonally opposite wheels
+by equal amounts in opposite directions, shown in Figure 2.18(d). It is the mode that
+determines whether the four tyres remain in contact with an uneven surface [6].
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 4.10 (The Case for Decoupled Architecture) | PDF Pages: 107..115
+====================================================================
+
+--- PDF p.107 ---
+4.6 Vehicle Models
+
+
+73
+
+
+C∗
+
+ξi = 2Mii∗ K∗ ,
+ii ii
+
+with U the mass-normalised modal matrix. Coarser still is the single-degree-of-freedom
+idealisation, which discards the unsprung mass and places the sprung mass directly on the
+ride rate, the rate that supports it at the ground, giving ξ = cw/cc with
+
+
+M∗ = UTMU, C∗ = UTCU, K∗ = UTKU,
+
+
+(4.30)
+
+
+
+cc = 2 RR ms,c.
+
+
+(4.31)
+
+
+This is the form in which damping ratios are quoted in the literature, and at the
+conventional compromise ξ = 0.7 [6] it returns cw ≈ 1.66 kNs/m for the front corner.
+
+That figure must be treated with care. Discarding the unsprung mass is a poor ap-
+proximation here: with Kt/WRF = 3.7 a significant share of the suspension deflection is
+taken up by the tyre, and the damper sees correspondingly less relative velocity than the
+idealisation assumes. Solving the two-DOF system exactly with cw = 1.66 kNs/m returns
+a ride damping ratio of 0.42 and a wheel-hop ratio of 0.65, not the 0.70 requested. The
+single-degree-of-freedom estimate is therefore retained only as an order of magnitude.
+
+
+4.6.2
+
+
+Seven-Degree-of-Freedom Model
+
+
+The benefit of the decoupled architecture acts on the roll and pitch modes of the sprung
+mass, so a model of the complete vehicle is required; the seven-degree-of-freedom form
+adopted here, and shown in Figure 4.2, is the usual one for this purpose [27, 29]. It
+comprises a sprung mass with three degrees of freedom, heave z, pitch θ and roll φ,
+together with four unsprung masses with one vertical degree of freedom each,
+
+
+x =  z, θ, φ, zu,F L, zu,F R, zu,RL, zu,RR T.
+
+
+(4.32)
+
+
+Heave is positive upwards, pitch positive nose-down and roll positive left-side-up. The
+inertial properties are the sprung mass, the pitch inertia Ip and the roll inertia Iyy of the
+sprung mass, listed in Table 3.2. In the vehicle coordinate system adopted here the X
+axis is transverse and the Y axis longitudinal, so pitch is a rotation about X and roll
+a rotation about Y . The pitch inertia was extracted from the Computer-Aided Design
+(CAD) assembly in Siemens NX from the centroidal radius of gyration kx = 803.5 mm,
+
+
+Ip = ms kx2 = 146.6 kg · m2.
+
+
+(4.33)
+
+
+Writing Newton’s equations for the sprung mass and for each unsprung mass,
+
+
+ms z ̈ = − (F F + FR) ,
+
+Ip θ ̈ = a FF − b F R,
+
+Iyy φ ̈ = − (Γ F + Γ R) ,
+
+
+mu,c z ̈u,i = Kt (zr,i − z u,i) + Fu,i,
+
+
+(4.34)
+
+
+74
+
+
+Elastic and Damping Definition
+
+
+(a) front axle, front view
+
+
+(b) side view
+
+z
+
+
+sprung mass
+
+Kh,F , ch,F
+
+
+axle unit
+
+of (a)
+
+
+axle unit
+
+of (a)
+
+
+ms, Ip
+
+
+θ
+
+
+zu,F L
+
+
+zu,F R
+
+
+mu,F
+
+
+mu,R
+
+
+mu,F L
+
+Kt
+
+
+mu,F R
+
+Kt
+
+
+Kr,F , cr,F
+
+
+a
+
+
+b
+
+
+zg,F L
+
+
+zg,F R
+
+
+tF
+
+
+Figure 4.2: Seven-DOF model of the roll-heave decoupled suspension. Each axle carries
+a heave element, acted on by both wheels jointly, and a roll element, acted on by their
+difference; the rear axle is identical in form to the front axle shown in (a).
+
+
+for i ∈ {F L, F R, RL, RR}, where
+
+
+FF , FR
+
+Γ F, Γ R
+
+Fu,i
+
+zr,i
+
+zw,F , zw,R
+
+φw,F , φw,R
+
+a, b
+
+
+total heave force of the front and rear axle, both wheels included
+
+roll moment of the front and rear axle
+
+force the suspension applies to the unsprung mass at corner i
+
+road vertical displacement at corner i
+
+heave deformation of each axle, chassis relative to wheels
+
+roll deformation of each axle
+
+longitudinal distances from the sprung-mass centre of gravity to
+the front and rear axles, 0.822 m and 0.708 m
+
+front and rear track widths.
+
+
+tF , tR
+
+
+The axle loads follow from the deformations and from the elastic and damping prop-
+erties of each path,
+
+
+FF = 2 (WRF zw,F + ch,F z ̇w,F ) , Γ F = Kφ,F φw,F + cφ,F φ ̇w,F ,
+
+FR = 2 (WRR zw,R + ch,R z ̇w,R) , Γ R = Kφ,R φw,R + cφ,R φ ̇w,R,
+
+the factor of two in the heave terms accounting for both wheels of an axle deflecting by
+zw, while the roll stiffness is already an axle-level quantity and needs none. Each corner
+receives half of the axle heave force and the roll moment divided by the track,
+
+
+(4.35)
+
+
+Fu,F L = 21 FF + ΓtFF , Fu,F R = 21 FF − ΓtFF ,
+
+and analogously at the rear. The axle deformations, after linearisation under the small-
+angle assumption, are
+
+
+(4.36)
+
+
+4.6 Vehicle Models
+
+
+75
+
+
+zw,F = z − a θ − 21 (zu,F L + zu,F R), φw,F = φ − t1F (zu,F L − z u,F R),
+
+zw,R = z + b θ − 12 (zu,RL + zu,RR), φw,R = φ − t1R (zu,RL − z u,RR).
+
+Collecting the coefficients yields the mass, damping and stiffness matrices of the system;
+their assembly is reported in Appendix C.
+
+
+(4.37)
+
+
+4.6.3
+
+
+Modal Behaviour and the Decoupling Argument
+
+
+The modal analysis returns three low-frequency modes of the sprung mass and four wheel-
+hop modes, collected in Table 4.10. The modes are identified by shape and not by their
+order in the spectrum: the mass-normalised mode shapes are compared after scaling the
+rotationsbyacharacteristiclength, aforpitchandt/2forroll, sothatallparticipationsare
+expressed in metres, and the largest participation names the mode. Where that participa-
+tion belongs to an unsprung coordinate, the mode is a wheel-hop mode and the phasing of
+the four corners is matched against the in-phase, roll-like, pitch-like and warp-like patterns
+to complete the name.
+
+
+Table 4.10: Natural frequencies of the seven-DOF model at the adopted elastic configura-
+tion.
+
+
+Mode
+
+Pitch
+Heave
+Roll
+Wheel hop, warp-like
+Wheel hop, roll-like
+Wheel hop, pitch-like
+Wheel hop, in-phase
+
+
+Character
+
+sprung, symmetric, pitch-dominated
+sprung, symmetric, heave-dominated
+sprung, antisymmetric
+unsprung, antisymmetric front-to-rear
+unsprung, antisymmetric left-to-right
+unsprung, symmetric front-to-rear
+unsprung, symmetric
+
+
+fn [Hz]
+
+3.40
+
+3.57
+
+5.51
+17.59
+17.77
+18.33
+18.75
+
+
+Both sprung frequencies fall within the typical Formula Student band [1, 6], and they
+lie close to one another because the ride rates happen to be distributed in almost exactly
+the ratio b/a that decouples heave from pitch: the design gives RRF /RRR = 0.863 against
+b/a = 0.862, and a coupling term RRRb − RR F a of −0.005 N/mm. That is a property of
+the design point, since the aerodynamic load distribution that sets the ride rates migrates
+as the platform descends, and it is reported as an outcome and was not adopted as an
+objective.
+
+The roll mode sits 1.9 Hz above the other two because the roll inertia of the sprung
+mass is small relative to the roll stiffness the aerodynamic platform requires. The four
+wheel-hop modes lie between 17.6 and 18.8 Hz, a separation from the sprung modes of
+about five, which is the quantity that governs the attainable damping ratios in Section 4.7.
+
+The decisive observation is structural rather than numerical, and follows from the
+form of K and C. The heave elements populate the z and θ coordinates and the roll
+elements populate φ, with no entry common to both: the two elastic paths occupy disjoint
+blocks. A change to one path therefore leaves the frequencies and the damping ratios of
+
+
+76
+
+
+Elastic and Damping Definition
+
+
+the other unaltered, which is the decoupling property stated qualitatively in Chapter 3
+now expressed in the governing equations.
+
+The model is linear: it assumes small angles, constant motion ratios, a fixed roll centre
+and a linear tyre, and does not represent the coupling between vertical, longitudinal and
+lateral dynamics. These assumptions are appropriate for setting the modal frequency and
+damping targets and for demonstrating the decoupling property. The first two of them are
+lifted by the kinematic verification of Chapter 5, where the motion ratios of Section 3.8
+are measured along the travel and the roll centre is allowed to migrate; the small-angle
+and linear-tyre assumptions, and the absence of cross-axis coupling, remain limitations of
+the present treatment.
+
+
+4.7
+
+
+Damping Definition
+
+
+The decoupled architecture makes four damping coefficients available, ch,F , ch,R, cφ,F and
+cφ,R, against the two of a conventional four-corner layout. Two of them set the heave and
+pitch damping ratios, and the remaining two set the level of roll damping together with
+its front-to-rear distribution. The latter is the transient counterpart of the roll stiffness
+distribution: where the stiffness split governs the steady-state balance, the damping split
+governs the balance during the build-up of lateral acceleration.
+
+
+4.7.1
+
+
+Attainable Damping Ratios
+
+
+The single-degree-of-freedom relation of Section 4.6.1 is monotonic in the damping coeffi-
+cient and therefore implies that any damping ratio can be reached by making the damper
+stiff enough. That implication does not survive the introduction of the tyre as a separate
+degree of freedom. As the coefficient grows the damper progressively locks the unsprung
+mass to the sprung mass, and in the limit the vehicle oscillates as a single body on the
+undamped tyre springs, so the damping ratio of the sprung modes rises, reaches a ceiling,
+and falls again, as Figure 4.3 shows.
+
+Across the sweep the modes are followed by continuation from the undamped system,
+each eigenvalue being matched to its nearest neighbour as the damping is introduced
+gradually, so that a mode is tracked by its shape and not by its position in the spectrum.
+This is what keeps the curves of Figure 4.3 continuous once the wheel modes become
+overdamped and the eigenvalue ordering changes.
+
+The ceilings are ξh = 0.52 at ch,F ≈ 2.16 kNs/m for the heave mode and ξp = 0.490 at
+ch,F ≈ 2.20 kNs/m for the pitch mode, so the conventional target of 0.7 [6] is not attainable
+on this vehicle for any choice of damper. The reason is the limited separation between
+the sprung and unsprung frequencies. The ride frequencies imposed by the aerodynamic
+constraint are high, at 3.57 and 3.40 Hz, while the wheel-hop frequency sits near 18 Hz,
+giving a ratio close to 5.1 against the 8 to 12 typical of road vehicles [6]. A single damper
+
+
+4.7 Damping Definition
+
+
+77
+
+
+1.6
+
+
+Heave
+Pitch
+Wheel hop, least damped
+
+
+1.4
+
+
+1.2
+
+
+critically damped
+
+
+1
+
+
+0.8
+
+
+conventional target ξ =0.70
+
+
+0.6
+
+
+ceiling ξh = 0.524 at 2.16 kNs/m
+
+
+0.4
+
+
+0.2
+
+
+0
+
+0
+
+
+1,000 2,000 3,000 4,000 5,000
+
+Front heave damping referred to the wheel, chF [Ns/m]
+
+
+6,000
+
+
+Figure 4.3: Modal damping ratios of the seven-DOF model as a function of the front heave
+damping coefficient referred to the wheel, with ch,R held in proportion to the ride rates.
+The sprung ratios reach a ceiling well below the conventional target, while the wheel-hop
+modes reach the critically damped condition before that ceiling is attained.
+
+
+cannot serve the two frequency ranges independently, and the compromise between sprung-
+mass control and wheel control becomes binding at a much lower damping level than the
+quarter-car estimate suggests. This follows directly from the aerodynamic-driven sizing
+philosophy, and is a design constraint of this vehicle and not a deficiency of the concept.
+
+
+4.7.2
+
+
+Nominal Coefficients
+
+
+The wheel modes provide the bound that the sprung modes cannot. Damping is raised un-
+til the least damped of the four wheel-hop modes reaches the critically damped condition,
+on the grounds that beyond it the wheel no longer oscillates but also no longer follows the
+road, so the contact-patch load varies more while the damper contributes nothing further
+to body control [6, 7]. That bound falls at ch,F = 1.89 kNs/m referred to the wheel, where
+the heave damping ratio would be 0.48.
+
+The design point must sit clear of it by at least the resolution of the hardware. The
+selected damper is adjusted in 19 discrete positions per circuit, and across that range the
+force at 0.25 m/s varies from 1600 to 4960 Ns/m at the element, so one position is worth
+some 187 Ns/m there and 77 Ns/m referred to the wheel. A round value of 1.80 kNs/m
+is therefore adopted, 1.2 positions below the bound, at the cost of a heave damping ratio
+of 0.46 instead of 0.48.
+
+The rear coefficient is set in the same ratio as the ride rates, ch,R/ch,F = RRR/RRF ,
+which is the condition for both axles to carry the same damping ratio. The roll coefficients
+
+
+adopted chF = 1.80 kNs/m
+
+
+Modal damping ratio, ξ [–]
+
+
+78
+
+
+Elastic and Damping Definition
+
+
+are then chosen to place the roll damping ratio at the level of the heave ratio, so that
+no mode of the sprung mass is markedly better damped than another, and split evenly
+between the axles in line with the 50/50 roll stiffness distribution.
+
+
+Table 4.11: Nominal damping coefficients of the decoupled suspension.
+
+
+Parameter
+
+Front heave damping, per wheel, at the wheel
+Rear heave damping, per wheel, at the wheel
+Front axle roll damping
+Rear axle roll damping
+Front heave element coefficient
+Rear heave element coefficient
+Roll element coefficient
+
+
+Symbol
+
+ch,F
+
+ch,R
+
+cφ,F
+
+cφ,R
+
+–
+
+–
+
+–
+
+
+Value
+
+1.80 kNs/m
+2.09 kNs/m
+499 Nms/rad
+499 Nms/rad
+4.36 kNs/m
+5.05 kNs/m
+1.50 kNs/m
+
+
+The damping ratios these coefficients produce on the complete model are listed in
+Table 4.12, alongside the projected values of Equation 4.30. The projection overestimates
+the sprung ratios by between three and eight per cent and the wheel-hop ratios by up
+to fifteen, which measures the modal damping coupling it neglects and is the reason the
+exact formulation is used throughout.
+
+
+Table 4.12: Modal damping ratios at the nominal operating point.
+
+
+Mode
+
+Pitch
+Heave
+Roll
+Wheel hop, warp-like
+Wheel hop, roll-like
+Wheel hop, pitch-like
+Wheel hop, in-phase
+
+
+fn [Hz]
+
+3.40
+3.57
+5.51
+17.59
+17.77
+18.33
+18.75
+
+
+ξ exact
+
+0.43
+0.46
+0.46
+0.29
+0.33
+0.81
+0.93
+
+
+ξ projected
+
+0.42
+
+0.43
+
+0.42
+
+0.26
+
+0.32
+
+0.70
+
+0.79
+
+
+These ratios are lower than the figures usually quoted for this class of vehicle, and the
+difference is one of definition and not of hardware. Published values are almost invariably
+the single-degree-of-freedom ratio cw/cc of a single corner, computed with the tyre treated
+as rigid or absorbed into a ride rate. Evaluated on that basis the same coefficients give
+the corner figures of Table 4.13, which sit inside the conventional band, while the modal
+ratios of Table 4.12 describe the vehicle as a whole and are necessarily smaller, because
+part of the suspension deflection is taken up by the tyre and never reaches the damper.
+
+
+Table 4.13: Corner damping ratios of the same coefficients under the two conventions used
+in the literature.
+
+
+Definition
+cw/(2RR ms,c), on the ride rate
+
+cw/(2 WR ms,c), on the wheel rate
+
+
+Front
+0.76
+0.67
+
+
+Rear
+0.76
+0.67
+
+
+4.7 Damping Definition
+
+
+79
+
+
+Both are reported because they answer different questions. The corner ratio is the one
+to quote when comparing damper hardware with other vehicles; the modal ratio governs
+how the vehicle actually settles, and it is the only one that can be compared against the
+ceiling of Section 4.7.1. The response sweep of Section 4.10.3 later provides an independent
+check on the choice: of all the combinations examined there, the one that minimises the
+ride-height variation lies within one per cent of the operating point adopted here.
+
+
+4.7.3
+
+
+The Roll Path and the Antisymmetric Modes
+
+
+The block structure of C partitions the seven modes between the two paths, and the par-
+tition is exact. Table 4.14 evaluates the model with each path in turn disabled. Removing
+the roll dampers leaves the roll mode and the two antisymmetric wheel modes at zero
+damping and every other ratio unchanged; removing the heave dampers does the same to
+the remaining four. No mode draws damping from both paths, and no coefficient of one
+path appears in the ratios of the other.
+
+
+Table 4.14: Modal damping ratios with each damping path disabled in turn. The heave
+and roll paths partition the seven modes with no overlap.
+
+
+Mode
+
+Pitch
+Heave
+Roll
+Wheel hop, warp-like
+Wheel hop, roll-like
+Wheel hop, pitch-like
+Wheel hop, in-phase
+
+
+Nominal
+
+0.43
+
+0.46
+
+0.46
+
+0.26
+
+0.33
+
+0.81
+
+0.93
+
+
+cφ = 0
+
+0.43
+0.46
+
+0
+
+0
+
+0
+0.81
+0.93
+
+
+ch = 0
+
+0
+
+0
+0.46
+0.26
+0.33
+
+0
+
+0
+
+
+This is the decoupling property of Section 4.6.3 in numerical form, and it is what
+allows either path to be tuned without disturbing the other. It also carries the one cost
+the architecture imposes. In a conventional four-corner layout the corner dampers act
+on every mode, so the antisymmetric wheel modes are damped whether or not anyone
+intended it; here they are reached only through cφ. The warp-like mode is the least
+damped of the four at the nominal point, at ξ = 0.26, and it is the mode a single-wheel
+kerb strike excites, so its damping has to be rechecked whenever the roll coefficients are
+changed at the track.
+
+
+4.7.4
+
+
+Verification Against the Selected Damper
+
+
+Converting the wheel-referred coefficients to the damper requires the relation of Equa-
+tion 4.7: because both wheels of an axle act jointly on the central heave element,
+
+
+cel = ch MR2 2 , cr = cφ MRt2 r2 ,
+
+the second following from the roll wheel-rate relation in the same way. The factor of two
+halves the required coefficient relative to the conventional single-pushrod result.
+
+
+(4.38)
+
+
+80
+
+
+Elastic and Damping Definition
+
+
+The selected hardware is the KW V5 Racing Formula Student damper, available in
+three valve settings, each adjustable in 19 positions per circuit. The supplier quotes the
+force at 0.25 m/s at the extremes of the adjustment range of each setting; converting
+those forces to equivalent linear coefficients at that velocity, and averaging compression
+and rebound to match the symmetric model, gives Table 4.15. The reference velocity is
+representative, since the heave element reaches 0.20 m/s for a 10 mm wheel amplitude at
+the heave natural frequency.
+
+
+Table 4.15: Required coefficients referred to the damper, against the adjustment range of
+each valve setting. Ranges are equivalent linear coefficients at 0.25 m/s, with compression
+and rebound averaged. Each entry states where the adjustment range lies with respect to
+the requirement.
+
+
+Heave, front
+
+Required c at the element [Ns/m] 4356
+Force implied at 0.25 m/s [N] 1089
+
+Adjustment range of each valve setting [Ns/m]
+#S2FS04 standard 1600–4960 covered
+#S2FS05 soft 670–2360 below
+#S2FS06 hard 2480–7120 covered
+
+
+Heave, rear
+
+5051
+
+1263
+
+
+Roll
+
+1499
+375
+
+
+below
+below
+covered
+
+
+above
+covered
+above
+
+
+No single valve setting serves all three elements. The standard setting covers the front
+heave element but falls short of the rear, and is too stiff for the roll element even fully
+open; the soft setting covers only the roll element, and the hard setting covers both heave
+elements but not the roll one. The operating point is therefore realised with the two heave
+elements on the hard setting and the two roll elements on the soft one, which keeps the
+car to two damper specifications. Across the hard range each adjuster position is worth
+some 258 Ns/m at the element, so the front and rear heave dampers are the same unit
+about three positions apart, both well inside their range.
+
+The magnitude of the required heave coefficients is itself a consequence of the architec-
+ture. The heave element moves at 2/MR = 0.91 times the wheel velocity, so its effective
+velocity ratio is MR/2 = 1.1 rather than MR, but it carries the duty of both wheels. Had
+the same wheel rates been realised with one damper per corner at that same velocity
+ratio, each would require 2178 Ns/m at the front and 2525 Ns/m at the rear, or 545 N
+and 631 N at 0.25 m/s, comfortably within the standard setting. It is the concentration
+of two wheels’ damping duty into a single central element that doubles the force demand,
+and this hardware cost grows with the motion ratio.
+
+
+4.7.5
+
+
+Distribution of the Roll Damping
+
+
+The architecture offers four damping coefficients but only three of them appear in the
+modal results: changing the distribution of the roll damping between the axles, at constant
+total, leaves every damping ratio unaltered. It is nonetheless a design parameter, and the
+one adopted in Section 4.7.2 by analogy with the stiffness distribution has so far not been
+justified.
+
+
+4.7 Damping Definition
+
+
+81
+
+
+What it governs is the balance during the build-up of lateral acceleration. In steady
+state the lateral load transfer distribution is fixed by the roll stiffness distribution and the
+dampers carry nothing. While the roll angle is still changing, the roll dampers carry a
+moment proportional to the roll rate, apportioned between the axles by the damping split
+and not by the stiffness split. The transient distribution therefore departs from the steady
+one by an amount proportional to the difference between the two splits, and the departure
+vanishes when they are equal. This is a freedom the four-corner layout does not possess:
+there the roll damping of each axle is tied to its heave damping by Equation 4.43, so the
+split is fixed by the ride sizing and is unavailable for tuning.
+
+
+70
+
+
+steady state, set by
+the stiffness distribution
+
+
+60
+
+
+50
+
+
+30 % front damping
+50 %, adopted
+70 % front damping
+
+
+40
+
+
+30
+
+
+0
+
+
+0.1
+
+
+0.2
+Time [s]
+
+
+0.3
+
+
+0.4
+
+
+20
+
+
+10
+
+
+adopted: transient equals steady
+
+
+0
+
+
+−10
+
+
+−20
+
+
+20
+
+
+30
+
+
+40 50 60
+Front share of the roll damping [%]
+
+
+70
+
+
+80
+
+
+Figure 4.4: Front share of the elastic lateral load transfer during a lateral acceleration
+ramp, for three roll damping distributions (above), and the peak departure from the
+steady-state value across the sweep (below). The total roll damping is constant.
+
+
+The sweep, presented in Figure ??, confirms the relation and gives its magnitude:
+the peak departure is linear in the split, at approximately 0.70 percentage points of load
+transfer per percentage point of damping distribution. At 30 % front damping the front
+axle carries only 35.9 % of the load transfer at the peak of the transient against 50 %
+in steady state, a departure of 14.1 points that decays over roughly 0.2 s; at 70 % the
+departure is of equal size and opposite sign.
+
+The 50/50 distribution is therefore the unique setting for which the vehicle presents
+
+
+Peak departure [points]
+
+
+Front load transfer [%]
+
+====================================================================
+SOURCE: Ventura Lecha (2025) Ch. 3 (Heave-Roll Decoupled Overview) | PDF Pages: 31..43
+====================================================================
+
+--- PDF p.31 ---
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 29
+
+
+The results indicate that one of the natural frequencies is signicantly higher than the other,
+and the associated mode shape vector demonstrates that the high frequency corresponds to the
+displacement of the unsprung mass. In contrast, f1 is linked primarily to the movement of the
+chassis.
+
+
+Natural frequencies are critical to consider, as road inputs that occur at these frequencies can
+lead to resonance eects. Such resonance would cause excessive vibrations in the vehicle, which
+would adversely impact performance.
+
+
+2.3.5 Damping Ratio
+
+The damping ratio measures how quickly a system's oscillations decay in the absence of external
+disturbances. For a single degree-of-freedom oscillator, the damping ratio is dened as  ̆= √ c ,
+2 mk
+where c is the damping coecient, m is the mass, and k is the stiness. However, for multi-
+degree-of-freedom systems, such as a quarter-car vehicle model, calculating the damping ratio
+becomes more complex due to the coupling between dierent modes of vibration.
+
+
+There are several ways to approach this challenge. In this thesis, the chosen method involves
+disregarding the coupling terms in the damping matrix entirely, thereby simplifying the calcu-
+lations. While this might seem like a signicant approximation, it delivers suciently accurate
+results for practical suspension design, especially when combined with numerical simulations.
+Using this approach, the damping ratio for each mode can be calculated based on the stiness,
+damping, and mass matrices transformed into modal coordinates:
+
+
+C ∗
+
+ ̆i = 2 p M ii∗ K ∗
+ii ii
+
+
+(16)
+
+
+With:
+
+
+M ∗ = U T MU,
+
+
+∗ = U T CU
+
+
+∗ = U T KU
+
+
+C
+
+
+K
+
+
+(17)
+
+
+being U = [ u 1 , u2 ] the mode shape matrix that has the mode shape vectors in its columns.
+Substituting with the values obtained in section 2.3.4 and c = 2200 Ns/m:
+
+
+"
+
+M ∗ = 50.823
+0
+
+
+#
+
+,
+
+
+"
+
+C ∗ = 1436 .7
+1861 .9
+
+
+#
+
+1861 .9
+,
+2413 .1
+
+
+"
+
+K ∗ = 10 3 20.86
+0
+
+
+#
+
+
+0
+14 .189
+
+
+0
+152 .5
+
+
+(18)
+
+
+As expected, the C matrix is not diagonal due to the coupling in the damping between dierent
+nodes. By neglecting it and using equation (16), damping ratios can be calculated:
+
+
+ ̆1 = 0 .70 ,
+
+
+ ̆2 = 0 .82
+
+
+(19)
+
+
+To illustrate the eects damping has on the car, Figure 23 presents both a step response to
+a heave force perturbation and a frequency analysis for a road displacement (zt) simulated for
+dierent cw values.
+
+
+page 30
+
+
+Report
+
+
+Figure 23: Quarter Car step response and frequential analysis for dierent wheel dampings
+
+
+From the step response, it can be observed that higher damping values result in longer settling
+times, while lower damping values lead to overshoot. In the Bode diagram, the curves on the
+left represent chassis displacement, while the curves on the right correspond to tire deformation.
+Notably, the magnitude of the responses does not follow a linear trend, as both excessively high
+and low damping values increase the response magnitude.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 31
+
+
+3
+
+
+Heave-Roll Decoupled Suspension System
+
+
+A decoupled suspension system divides the suspension into independent subsystems, each con-
+trolling a specic chassis movement.
+
+
+The necessity for a decoupled suspension system is found when analyzing a conventional four-
+corner suspension, where each wheel is supported by an individual spring-damper. In such
+systems, the spring and damper stiness determine both roll and heave dynamics, often requiring
+a compromise between the two.
+
+
+One of the simplest methods to decouple roll and heave is the use of an anti-roll bar, which
+is a device that increases roll stiness without aecting the heave movement. Because of their
+simplicityandlowweight,anti-rollbarsarewidelyusedinmostroadvehicles. Conversely,aheave
+spring is designed to specically increase heave stiness. While uncommon in regular passenger
+vehicles due to packaging constraints, heave springs are frequently utilized in motorsports such
+as Formula 1 and LMP1, where vehicles experience signicant aerodynamic loads which are very
+pitch and heave sensitive.
+
+
+While these systems introduce additional components to a four corner design, it is also possible
+to not include the corner spring and damper, and use only a single roll and heave element
+for each axle. This conguration is known as a Heave-Roll Decoupled suspension system and
+allows control over these two dynamic modes with very few components. Due to the packaging
+challenges it presents compared to conventional four-corner suspensions, it is typically only seen
+in open-wheel race cars, although some high-performance road cars, such as the Mercedes-AMG
+One, employ a Heave-Roll decoupled conguration.
+
+
+In addition to roll and heave decoupling, some advanced suspension systems allow for complete
+decoupling across heave, roll, and pitch. The examples shown in Figure 24 oer independent
+control over each chassis motion. However, they introduce signicant complexity and packaging
+challenges, and are often not allowed in some categories such as F1, which limits their adoption.
+
+
+Figure 24: Anti-Pitch-Bar from UGent Racing team [6] (left) and a fully decoupled hydraulic suspension
+by AMZ racing team [7] [8] (right)
+
+
+This chapter explores the mechanics of a Heave-Roll decoupled suspension system, providing an
+in-depth analysis of how these system functions, its advantages, and its drawbacks.
+
+
+page 32
+
+
+Report
+
+
+3.1 System Overview
+
+The Heave Roll-Decoupled Suspension system is characterized by two spring-damper units per
+axle, each connected at both ends to the bellcranks, whose axes of rotation are parallel to one
+another. For one spring-damper unit to control the roll motion, while the other controls the heave,
+the bellcranks are designed asymmetrically. Specically, the roll spring-damper is mounted at
+the top of one bellcrank and at the bottom of the other, positioning the roll damper diagonally.
+
+
+3.1.1 Working principles
+
+To illustrate the movements of each suspension component, Figure 25 displays the displacements
+of the pushrods and dampers when the axle is subjected to a heave motion, while Figure 26
+shows the displacements during roll motion.
+
+
+Figure 25: Displacements in Heave
+
+
+Figure 26: Displacements in Roll
+
+
+A key aspect of the Heave-Roll decoupled suspension is that, depending on the direction of the
+vehicle's roll, the roll spring-damper unit will either extend or compress. This introduces certain
+challenges in the roll spring-damper design, which are addressed in more detail later in the next
+section.
+
+
+3.1.2 Components
+
+The Heave Roll-Decoupled Suspension consists of a heave element, a roll element, two bellcranks,
+and the components that connect the bellcranks to the chassis.
+
+
+As discussed in the previous section, the behavior of the roll damper varies depending on the
+direction of roll. Since suspension springs are not designed to operate in tension, and the roll
+damper should be fully extended when the vehicle is at rest, an additional device must be added
+to the system to ensure both right-hand and left-hand turns produce a compression movement
+on the roll damper and spring.
+
+
+This device is known as an anti-tension device, and it is typically installed between the bellcranks
+and a conventional spring-damper. Figure 27 illustrates a prototype made by the team. An
+alternative approach is to design a damper that incorporates the anti-tension mechanism directly,
+which reduces internal frictions at the expense of being considerably more complex, as it requires
+the damper to be custom-built for this application. An example would be Multimatic's Roll
+damper shown in Figure 28.
+
+
+Remarkably, the anti-tension device essentially doubles the damper's eective range. For exam-
+ple, if a standard damper can compress 40 mm, with the anti-tension device it can eectively
+extend by an additional 40 mm. Since the damper only experiences displacement due to roll, a
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 33
+
+
+Figure 27: Anti-Tension device prototype
+
+
+Figure 28: Multimatic Roll Damper
+
+
+high motion ratio (see the following section) on the roll element is often required to ensure the
+damper operates within its optimal displacement range.
+
+
+The heave element, on the other hand, consists on a conventional spring-damper setup. However,
+it experiences twice the displacement, as both ends of the damper move during heave. This
+makes it preferable to select a heave damper with a larger displacement capacity. At rst glance,
+a reduction of the MR on the heave element might seem like a good solution to mitigate the
+displacement issue. However, because the roll damper benets from a higher MR, the placement
+of the pushrod becomes a compromise between achieving a suciently low MR for the heave
+damper and a high MR for the roll damper. Using a heave damper with large displacement
+capabilities helps alleviate this compromise.
+
+
+Finally, aside from their asymmetric design, the bellcranks and the components that attach them
+to the chassis are conventional. Similar designs can be found in four-corner suspension systems
+where the dampers are mounted in parallel.
+
+
+3.1.3 Motion Ratios
+
+In contrast to a traditional four-corner suspension setup, where only the motion ratio of the spring
+displacement relative to the wheel jounce is dened, in a heave-roll decoupled suspension system
+requires up to 6 motion ratios to accurately dene the system's dynamics. A comprehensive
+analysis of these motion ratios and their variation throughout the suspension's range of motion
+is essential to ensure the vehicle will have the desired dynamic behavior. Notably, the anti-tension
+device does not need to be considered when evaluating the system's kinematics.
+
+
+The key motion ratios used in designing the suspension kinematics are as follows:
+
+
+ Roll Motion Ratio: Dened as the displacement of the roll element divided by the roll
+motion of the vehicle.
+
+
+ Heave Motion Ratio: Dened as the displacement of the heave element divided by the
+heave motion of the vehicle.
+
+
+ Individual Roll Motion Ratio: Dened as the displacement of the roll element divided
+by the jounce of a single wheel. There are separate values for the left and right wheels.
+
+
+ Individual Heave Motion Ratio: Dened as the displacement of the heave element
+divided by the jounce of a single wheel. Similar to the roll MR, there are distinct values
+
+
+page 34
+
+
+Report
+
+
+for the left and right wheels.
+
+
+The roll motion is measured relative to the chassis, where the chassis points remain xed while the
+wheels move in opposite directions. The motion ratios are numerically calculated by measuring
+damper displacement as the wheels undergo a nite vertical movement of ± ∆ z.
+
+
+The heave and roll motion ratios can be utilized to calculate the heave and roll wheel rates,
+which will simplify the modelization of the system's dynamics.
+
+
+To derive the heave wheel rate, k wH = δF wH /δz wH , from the heave spring rate, k sH = δF sH /δz sH ,
+the principle of virtual work can be applied, yielding Equation 20
+
+
+·δz ∗
+wH
+
+
+= δF sH ·δz sH∗
+
+
+δF wH
+
+
+(20)
+
+
+Where z∗ and z∗ are the virtual displacements of the axle and the springs, respectively. By
+wH wH
+
+substituting δF wH and δF sH for their heave and spring rate expressions, and incorporating the
+
+denition of the Heave Motion Ratio, k wH can be derived from Equation 21.
+
+
+2
+H
+
+
+k wH
+
+
+= ksH ·MR
+
+
+(21)
+
+
+A similar approach can be used to calculate the equivalent roll wheel rate. In this case, however,
+a moment is applied to the axle rather than a force, and the virtual displacement is rotational:
+
+
+δ wR · δθ w∗R
+
+
+= δF sR · δz sR∗
+
+
+(22)
+
+
+Yielding the roll wheel rate as Equation 23, which quanties the couple required at one axle to
+produce a unit radian of roll.
+
+
+2
+R
+
+
+k wR
+
+
+= ksR ·MR
+
+
+(23)
+
+
+Because the values of these Motion Ratios vary throughout the suspension's travel, the resulting
+wheel rates also change dynamically with displacement.
+
+
+3.2 Benets
+
+The heave-roll decoupled suspension system provides several advantages over traditional four-
+corner suspension setups, which will be explored in this section.
+
+
+3.2.1 Individual Motion Ratios
+
+As introduced in Section 3.1.3, the heave-roll decoupled suspension system includes up to six
+motion ratios. While this complexity adds challenges to the design process, it also oers greater
+exibility in optimizing vehicle dynamics. One of the most signicant improvements comes from
+the individual roll MR.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 35
+
+
+In a conventional four-corner suspension system, it is common practice to design the MR to
+increase as the wheel travels upward, eectively stiening the suspension toward the end of its
+travel, which allows the use of softer springs without compromising chassis displacements.
+
+
+During roll, one wheel rises while the other lowers, causing the MR of one wheel to increase and
+the other to decrease. To mitigate the jacking eect discussed in Section 2.2.7, it would be ideal
+for the MR of the outer wheel to decrease while the MR of the inner wheel increases. However,
+in conventional suspension systems, this is not achievable, as it would compromise the heave
+behavior.
+
+
+The limitation is overcome in the heave-roll decoupled suspension, where the individual roll
+MR is completely independent of the heave MR. This solution not only reduces jacking, but by
+making the loaded wheel have a softer wheel rate, it also improves mechanical grip.
+
+
+This approach causes the roll MR to decrease as the vehicle lowers toward the ground, lowering
+its roll stiness. While it could not be ideal in motorsport disciplines with high aerodynamic
+loads, it is not as relevant in Formula Student cars. Furthermore, the reduction in roll stiness
+contributes to shifting the LLTD rearward during braking and forward during acceleration due to
+the natural pitching of the car. As discussed in Section 2.3.1, this shift is benecial for Formula
+Student circuits.
+
+
+3.2.2 Tuning
+
+In a conventional four-corner suspension system, during corner entry, the outer wheel's damper
+compresses as the inner wheel's damper extends. The reverse occurs at the corner exit. With
+this type of suspension, it is challenging to tune the vehicle's behavior at the dierent stages
+of the corner independently, as any adjustments to the damper's bump or rebound settings will
+impact both segments equally.
+
+
+If the same maneuver is analyzed with a decoupled suspension design, the roll damper compresses
+during the corner entry and extends during the corner exit. This allows for an eective way to
+tune independently the vehicle's balance at both segments.
+
+
+It is worth noting that most corners are not taken at a constant speed, and pitching occurs due
+to braking at the corner entry and acceleration at the corner exit. In a conventional four-corner
+suspension system, this pitching tendency compresses the front dampers at the corner entry and
+extends them at the corner exit, providing some capacity for independent tuning of entry and exit
+behavior. However, since the same happens to the heave damper on the decoupled suspension,
+the latter is still superior at tuning independely each corner stage.
+
+
+3.2.3 Independent Roll and Pitch Damping Ratios
+
+Section 2.3.5 discussed the impact of the damping ratio on a 2-DOF system, which provides a
+reasonable approximation of a car's heave characteristics. However, this model omits pitch and
+roll dynamics, suggesting that a single parameter might be sucient to tune the damping of the
+car.
+
+
+In contrast, analyzing the complete vehicle with a 7-DOF model reveals the advantages of a
+decoupled suspension design, which adds an extra degree of freedom to tune the damping char-
+acteristics for heave and roll separately.
+
+
+page 36
+
+
+Report
+
+
+The 7-DOF model is represented by a sprung mass with three degrees of freedom (heave, roll,
+and pitch) along with four unsprung masses, each with a single degree of freedom for vertical
+movement. Figure 29 depicts the sprung mass model, where m s represents its mass value, while
+Ixx and Iyy are its roll and pitch inertias, respectively. Parameters a and b denote the distances
+from the car's CoG to the axles. Forces F F ront and F Rear and moments F ront a3nd Rear
+summarize all the loads transmitted to the chassis through the suspension. Roll and Pitch are
+represented by θ and φ respectively, and heave is denoted by z.
+
+
+A generic representation of the unpsrung mass is shown in Figure 30, where i can be replaced
+by F L , F R , RL , RR , depending on the wheel. The force F us |i is exerted by the suspension on
+the unsprung mass, and forces F kt |i and F ct|i represent the spring and damping forces from the
+tire. Displacements zu |i represent the unpsrung mass vertical movement, while zt|i represent the
+displacements of each tire contact patch due to road irregularities.
+
+
+Figure 29: Sprung mass model
+
+
+Figure 30: Unsprung mass model
+
+
+The derivation of the equations of motion and the K , M and C matrixes required for the
+modal analysis is covered in section A of the appendix. The generalized coordinates are given in
+Equation 24. The values for the car inertias and stifnesses have been derived from CAT16x and
+are summarized in Table 2 and Table 3 respectively.
+
+
+x = [ z, θ, φ, zu |F L , zu |F R , zu |RL , zu |RR ]T
+
+
+(24)
+
+
+Ixx (kg · m2 )
+
+14 .5
+
+
+Iyy (kg ·m2 )
+
+75 .8
+
+
+m s (kg)
+
+224
+
+
+m us (kg)
+4 ·14 .1
+
+
+Table 2: Inertia values for CAT16x including a 68kg driver
+
+
+k wH |F (N/m)
+52000
+
+
+k wH |R (N/m)
+
+88000
+
+
+k wR |F (Nm/rad)
+
+26220
+
+
+k wR |R (Nm/rad)
+
+40555
+
+
+kt (N/m)
+125000
+
+
+Table 3: Stiness values for CAT16x
+
+
+The modal shape matrix and natural frequencies can be calculated as in Section 2.3.4. The
+results are as follows:
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 37
+
+
+
+0
+
+0 .1119 
+
+0 
+
+0 .6713 
+
+0.6713 
+
+0.2077 
+
+0 .2077
+
+
+
+
+0 .8245
+
+ 0
+
+
+ 0.4474
+
+
+
+U =  0.2080
+
+
+
+ 0.2080
+
+
+
+ 0.1295
+
+0 .1295
+
+
+0 .1618
+0
+0 .9162
+
+0 .0997
+
+0 .0997
+0 .2393
+0 .2393
+
+
+0 .0137
+0
+0.0299
+0.7063
+0.7063
+0.0242
+0.0242
+
+
+0 .0198
+0
+0 .0490
+0 .0213
+0 .0213
+
+0 .7058
+
+0 .7058
+
+
+0
+0.9267
+0
+0.1606
+
+0 .1606
+0.2117
+
+0 .2117
+
+
+0
+0.3101
+0
+
+0 .1782
+0.1782
+
+0 .6482
+0.6482
+
+
+(25)
+
+
+Mode
+Frequency (Hz)
+
+
+1
+3.28
+
+
+2
+4 .66
+
+
+3
+17 .9
+
+
+4
+19 .0
+
+
+5
+8 .74
+
+
+6
+20 .3
+
+
+7
+18 .5
+
+
+Table 4: Natural frequencies of a 7-DOF model of CAT16x
+
+
+From the frequencies in Table 4 it can be appreciated how three frequencies are relatively low,
+while the rest of them that have higher values. Analysis of the mode shape matrix in 25 shows that
+the low natural frequencies are linked to the chassis displacements, while the higher frequencies
+are linked with unpsrung mass movements.
+
+
+Focusing on the lower frequencies, the rst column of the U matrix corresponds mainly to a heave
+displacement of the chassis coupled with a component of pitch, which can be attributed to the
+dierence in heave stinesses between the front and rear axles. The second column represents a
+pitch movement of the sprung mass, while the fth one corresponds to the roll movement, which
+has a higher frequency than both pitch and heave since it has a much lower intertia compared
+to them.
+
+
+Using the damping values in table 5, the damping ratio  ̆is calculated using Equation 16. The
+damping of the tire has been neglected.
+
+
+cwH |F (Ns/m)
+2016
+
+
+cwH |R (Ns/m)
+1933
+
+
+cwR |F (Nms/rad)
+5600
+
+
+cwR |R (Nms/rad)
+
+5600
+
+
+Table 5: Damping values for CAT16x
+
+
+Mode
+
+ ̆
+
+
+1
+0 .82
+
+
+2
+0 .78
+
+
+3
+1.13
+
+
+4
+1 .11
+
+
+5
+1 .00
+
+
+6
+1.47
+
+
+7
+1 .08
+
+
+Table 6: Damping Ratios of a 7-DOF model of CAT16x
+
+
+The damping ratios for heave and pitch fall within the recommended range of 0.70.8. However,
+the roll movement shows signs of becoming overdamped. In a traditional four-corner suspension
+system, it is not feasible to solve it by adjusting only the roll damping, as it is linked to heave
+damping through the relationship cwR = cwH ∗ T 2 / 4
+
+
+Figure 31 illustrates this limitation by plotting the heave, pitch, and roll damping ratios against
+the individual wheel damping for the CAT16x suspension. The dierence between the damping
+ratios also depends on the system's stiness and inertia matrix, meaning that the dierence in
+damping characteristics will vary across dierent vehicle designs.
+
+
+To observe how these damping ratios aect the car behavior, step responses to external force
+or moment perturbations in heave, pitch, and roll were simulated in Simulink for two distinct
+
+
+page 38
+
+
+Report
+
+
+Figure 31: Comparison of Heave, Roll and Pitch damping ratios for dierent cw
+
+
+CAT16x damping congurations, as shown in Figure 32. The rst conguration is optimized to
+minimize overshoot in heave, while the second is adjusted to control roll. Table 7 provides the
+damping ratios for each conguration.
+
+
+Figure 32: Step response of a heave-optimized four corner suspension (Conguration 1) compared to a
+roll-optimized four corner suspension (Conguration 2)
+
+
+Mode
+
+ ̆1
+ ̆2
+
+
+1
+0 .87
+0 .49
+
+
+2
+0 .84
+0 .47
+
+
+3
+1.21
+0.68
+
+
+4
+1 .19
+0 .67
+
+
+5
+1 .08
+0 .61
+
+
+6
+1.53
+0.87
+
+
+7
+1 .20
+0 .68
+
+
+Table 7: Damping Ratios for two dierernt four corner congurations
+
+
+When the pitch and heave movements are optimized to reduce overshoot, the roll response
+oscillates much more compared to the conguration where damping is optimized around the roll
+movement. Notably, roll requires a signicantly lower damping ratio than the other modes and
+increasing the roll damping ratio can actually lead to greater oscillations.
+
+
+A decoupled suspension conguration introduces an additional degree of freedom per axle, en-
+abling optimized responses for both heave and roll. Figure 33 illustrates the improvement com-
+paring it to the previously introduced conguration 1. In this setup, the damping ratios are
+0.87, 0.84, and 0.61 for heave, pitch, and roll, respectively. Chapter 8 provides a more detailed
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 39
+
+
+analysis of the damping ratio optimization.
+
+
+Figure 33: Step response of the decoupled suspension (Conguration 3) compared to the heave-optimized
+four corner suspension (Condifuration 1)
+
+
+3.3 Downsides
+
+Despite the potential benets of the decoupled system, several drawbacks must be addressed to
+achieve an eective suspension design. This section explores these challenges in detail.
+
+
+3.3.1 Design Complexity
+
+Due to the asymetry, the 6 dierent motion ratios, the anti-tension device and the need to
+decouple kinematically the roll and heave movements, the design of a decoupled suspension
+system is considerably more complex and time-consuming than a four-corner suspension. While
+modern software can automate some of this design process, it still requires signicantly more
+time to develop and optimize compared to a traditional system. Additionally, the asymmetry
+complicates aerodynamic simulations, as both sides of the car must be simulated, increasing the
+overall computational eort.
+
+
+3.3.2 Wheel Travel
+
+One challenge posed by decoupling roll from heave is the diculty in limiting wheel travel. In
+a traditional four-corner suspension, wheel travel is constrained by a single damper range of
+motion. However, with a decoupled suspension system, where both roll and heave have separate
+dampers, wheel movement from roll can continue even after the heave damper reaches its limit.
+This can theoretically result in excessive wheel travel, making it more dicult to avoid collisions
+within the suspension's range of motion.
+
+
+In practical terms, it is unrealistic to expect both heave and roll extremes simultaneously, and for
+most road conditions, wheel displacements will be similar to that of a four-corner system. Thus,
+designing within the maximum wheel travel allowed by the heave damper, with an additional
+safety margin for roll, is generally sucient.
+
+
+3.3.3 Packaging
+
+The positioning of the roll and heave dampers presents packaging challenges, as these components
+must be centrally mounted to connect both sides of the car. In many vehicles, placing these
+
+
+page 40
+
+
+Report
+
+
+dampers can be dicult due to interference with the engine or other components. Although
+Formula Student cars are open-wheeled, making it easier to integrate the system, the diagonal
+connection of the roll damper consumes signicant vertical space. This is particularly challenging
+at the front of the car, where dampers mounted at the top could obstruct the driver's view. Figure
+34 shows a front and side view comparison between the CAT16x suspension system and an early
+sketch of a decoupled suspension system.
+
+
+Figure 34: Space comparison between decoupled and four-corner suspension systems
+
+
+One potential solution is to use pullrods to position the suspension system below the car. How-
+ever, this approach may not be feasible if the car has front-mounted motors, as the pullrods
+could interfere with them. The rear of the car typically provides more space, making damper
+placement easier.
+
+
+3.3.4 Changing Stiness Distribution
+
+One drawback of not using an anti-roll bar is that adjusting roll stiness becomes more dicult,
+as it requires changing the springs on the roll damper instead of simply modifying the anti-roll
+bar mounting position to adjust its motion ratio. One approach to solve the issue would be
+to implement interchangeable motion ratios on the roll damper by providing multiple mounting
+points on the bellcranks. However, it adds signicant complexity to the mechanical and kinematic
+design of the bellcranks. Another option is to use an anti-roll bar while removing the springs
+from the roll damper. This approach eectively addresses the issue of roll stiness adjustment,
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 41
+
+
+though it introduces additional components, further complicating the packaging of the system.
+
+====================================================================
+SOURCE: Carlomagno (2020) Ch. 1.1-1.2 & 1.3.1 (Modes, Ortiz, Taxonomy, Ideal Matrix) | PDF Pages: 9..28
+====================================================================
+
+--- PDF p.9 ---
+1 Introduction 
+
+
+ 
+
+ 
+
+The present chapter is organized in five paragraphs where the first is dedicated to an 
+
+introduction at the interconnected suspensions, for the purpose of introduce at the lector what 
+
+the word ‘interconnected’ means and which are their features; in the second chapter are 
+
+described the different solutions proposed by Universities and Industry. The third paragraph 
+
+illustrate the interconnection modelling solutions exposed in literature while the f ourth describe 
+
+the results coming from tests or simulations published. Finally, this chapter ends with a 
+
+paragraph dedicated to the introduction at present work and to its purposes.  
+
+ 
+
+ 
+
+1.1 Background 
+The suspension is a system that has two functions, the first is to isolate the vehicle body from 
+
+road irregularities and the second is to control the relative motion, forces and moments between 
+
+the tires and the sprung mass. These functions are explicated by mechanical linkages, restoring 
+
+and damping element, such as springs and dampers. 
+
+The suspension system has a fundamental role in the definition of vehicle handling and ride 
+
+behaviour. Generally, in a conventional suspension system these two requirements are 
+
+opponent, such as to improve the handling is required high stiffness and high damping in order 
+
+to minimize the tire vertical load variation, while to improve the comfort is required a softer 
+
+setup to filter the excitations coming from the road surface. So, in this scenario, since the 
+
+beginning of automotive industry have appeared the interconnected suspensions and more 
+
+recently active/semi-active suspensions, in order to find a trade-off between these two 
+
+objectives. 
+
+The interconnected suspensions are a system in which the displacement of a wheel induces a 
+
+force on another wheel station [1], so their application allows to the designers to get a deeper 
+
+control over the stiffness and damping of each suspension mode, instead of being completely 
+
+defined by the  single-wheel stiffness and damping. In general, these solutions are passive, so it 
+
+means that no power must be supplied by a hydraulic or electric unit and no electronic control 
+
+units are used. 
+
+
+ 
+
+
+9 
+
+
+ 
+
+
+The term suspension mode describes the simultaneous vertical motion of wheels (unsprung 
+
+masses) relative to the vehicle body (sprung mass) [2]. For a vehicle it is possible to define four 
+
+modes (Fig.1): 
+
+• Heave, when all wheels are in phase; 
+
+• Pitch, when the wheels of the same axle (front/rear) are in phase each other but out of the 
+
+phase with wheels of the other axle; 
+
+• Roll, when wheels of the same side (right/left) are in phase each other but out of the phase 
+
+with wheels of the other side; 
+
+• Warp or articulation mode, when the wheel of one diagonal are in phase each other but out 
+
+of the phase with the wheels of the other diagonal.  
+
+
+ 
+
+To each of the mode some characteristics of the vehicle dynamics behaviour can be associated 
+
+and a suspension that is able to decouple the different modes, so that for each mode is possible 
+
+to assign a proper value of stiffness and damping, represent the optimal way to reach the trade-
+
+off between ride and handling. 
+
+ 
+
+Heave is the mode that carry the static load due to the mass of the vehicle and the aerodynamic 
+
+downforce. In general, for all type of vehicle it is desired a slight rising rate for low wheel travel 
+
+to improve the comfort, while a rigid progressive springing is preferable in case of highly loaded 
+
+vehicle to avoid abrupt contact at end of suspension travel. In case of race cars, a rigid heave 
+
+mode is always desirable, due the fact that aerodynamic downforces generation is very sensitive 
+
+to ride heights variations. 
+
+ 
+
+
+ 
+
+
+Fig. 1. Suspension modes [3] 
+
+
+10 
+
+
+ 
+
+
+Pitch is the mode that is activated when a vehicle is accelerating or decelerating due the fact that 
+
+generally the suspensions are designed with the pitch centre below the centre of gravity of the 
+
+vehicle and so the body tends to ‘dive’ or- axis ‘of a vsqeuhaticl’e)  (angular movements around y
+
+as a consequence of the inertial longitudinal acceleration. Pitch mode is the most suited to  absorb 
+
+road bumps and for this reason is strictly linked with the ride and comfort of the vehicle and so, 
+
+in case of passenger car a quite soft configuration with a linear behaviour is preferred. For the 
+
+race cars is still valid what said for heave mode. 
+
+ 
+
+Roll mode is the most important for car directional stability and handling performance. When a 
+
+vehicle is in a cornering phase, the centrifugal force generates a moment that act on longitudinal 
+
+axis of the vehicle body. The designers want a stiff roll mod e with a linear and symmetric trend 
+
+to eliminate the roll angle due the fact that it is uncomfortable and it is the cause of wheel camber 
+
+variation and roll steer that reduce the contact area between the tire and the road and so, the 
+
+capability of the tire to applicate a force on the road surface. Also, in case of vehicle with a high 
+
+centre of gravity as the SUVs or commercial vehicles, a stiffer roll mode allows to reduce the 
+
+roll-over risk.  
+
+ 
+
+Warp mode is quite different with respect the others. Indeed, it is activated only by road 
+
+irregularities or by the presence of banking and inclination angle of the road surface; so, in case 
+
+of an ideally perfectly flat road it is not present.  An ideal warp mode should be free to move 
+
+and totally unsprang, so that no spring or damper displacement must occurs. A stiff warp mode 
+
+penalizes the handling and the grip capabilities of the tires because it induces vertical wheel 
+
+load variation and avoid the tire to follow the road irregularities reducing the contact with the 
+
+road surface (Fig.2).  In a vehicle with a conventional suspension system the warp stiffness is 
+
+the same of the roll stiffness, so it means that a vehicle in a cornering phase on an irregular road 
+
+will be subjected to a non-controllable vertical load variations between the axles that will change 
+
+its balance, inducing understeer or oversteer as function of road profile. Also to give better the 
+
+idea, when a car with a stiff twist mode is parked on uneven ground, then the pair of diagonally 
+
+opposite wheels that are on the high ground will carry most of the weight of the car, while the 
+
+other pair of wheels will carry less weight. A soft twist-mode allows the four wheels contact 
+
+patch to accommodate to any unevenness of the ground, and thus share the vertical loads that 
+
+act on the car [3]. 
+
+ 
+
+ 
+
+
+11 
+
+
+ 
+
+
+  a)               
+
+
+ b) 
+
+
+ 
+
+Fig.2 a) An off-road warp excitation.  b) differences of the same vehicle provided ad not provided with the 
+
+KDSS system capable to reduce warp stiffness: a soft warp mode allows to increase the wheel travel and as 
+
+consequence the tire contact area with road surface. [4] 
+
+
+ 
+
+ 
+
+In normal vehicle operation is not possible to individuate a single mode of operation, but a 
+
+combination of the four mode, so that the stiffness and the damping of each wheel is always the 
+
+linear combination of the four different modes. 
+
+ 
+
+While layouts that allow to interconnect all vehicle corners are uncommon, some typologies of 
+
+two-wheels interconnections are used in all vehicles. The interconnections typologies are 
+
+divided by Ortiz [5] in:  
+
+• Anti-synchronous interconnections, made through Z-bars, that stiffen in-phase suspension 
+
+motion;  
+
+• Anti-oppositional interconnections, by means of U-bars, that stiffen out-of-phase suspension 
+
+motion; 
+
+ 
+
+In table 1 is possible to find the effects of these interconnections.  
+
+ 
+
+
+ 
+
+
+Table 1. Wheel pair interconnections developed by Ortiz [5]  
+12 
+
+
+ 
+
+
+1.2 Applications 
+Since the beginning of automotive industry different kinds of solutions to increase the ride and 
+
+handling capabilities of the vehicles have been introduced:  the interconnected suspensions are 
+
+one of them. Referring to passive solutions, it is possible to individuate three typologies of 
+
+interconnections: 
+
+• Mechanical; 
+
+• Hydro-pneumatic; 
+
+• Hydraulic. 
+
+
+ 
+
+1.2.1 Mechanical interconnections 
+Referring to front-rear interconnections, one of the most famous and earlier solution it is the 
+
+suspension system installed on the Citroen 2 CV (Fig.3); this car has been built from 1948 to 1990 
+
+and it has become known for its simplicity, low maintenance costs and versatility. Both the front 
+
+and the rear have been provided with two trailing arms connected each other through a bell-
+
+crank and push rod to a cylinder installed horizontally with respect the vehicle body. The coil 
+
+springs gives the stiffness to the system, while the damping is given by friction dampers.  
+
+ 
+
+
+ 
+Fig.3 Real scheme of 2 CV interconnected suspension [2] 
+
+
+ 
+
+
+ 
+
+
+                                                  
+Fig.4 Conceptual scheme of interconnection [9] 
+
+ 
+
+The benefit of these scheme is to have a soft pitch mode that improves the ride and the bump 
+
+absorption capability and, at same time, a rigid heave mode that increase the load capacity. 
+
+These results have been possible by the interconnection scheme, where front and rear wheels 
+
+are connected to element C through two springs, A and B, of different stiffness. The A spring is 
+
+13 
+
+
+ 
+
+
+softer and allows to have a low pitch ride frequency, while B is stiffer in order to have a high 
+
+load carry capability. As it possible to see from the conceptual scheme of Fig.4, in case of front 
+
+bump the soft A spring is compressed at front and the rotation of the plate C compres ses the A 
+
+spring on the rear: the pitch motion is -barr’edu,ced.  alsoA lso,the  rowllo rkinmg ode as is a ‘Z
+
+stiffened, increasing the stability in corners. 
+
+ 
+
+In the 1968 the inventor William Allison proposed a front-rear interconnection using torsion 
+
+bars (Fig.4). The vehicle is provided with simple trailing arms both at front and rear, but on each 
+
+side a torsion bar (24 and 22 in the Figure) that link them is installed in order to stiffen the roll 
+
+and the bounce mode. 
+
+ 
+
+
+3 
+
+Fig. 4 The front-rear interconnection proposed by Allison [10] 
+
+ 
+
+Going to more recent applications, the anti-roll bar is a kind of two-wheels mechanical 
+
+interconnection that is widespread in all kind of vehicle and it is possible to classify it as U -bar, 
+
+due the fact that it acts when the wheels of the same axle moves out of phase, while, in case of 
+
+in-phase motion, it has a null effect on the total stiffness of a single wheel. Its application is 
+
+motivated by the fact that in a conventional suspension system with a damper -coil spring 
+
+element for each vehicle corner, the designers decide the stiffness of the coil spring as function 
+
+of the natural ride frequency desiderated (a common passenger car suspension has a front ride 
+
+frequency from 1,2÷2,0 Hz, lower value could cause sickness while higher values bring to a 
+
+unpleasant ride comfort), and then increase the roll stiffness by means of the roll bar to improve 
+
+the stability in corners and the handling. The anti-roll bars in general are very simple, in fact the 
+
+interconnection is realized through torsion bar activated by links jointed to suspension arms 
+
+(Fig.5). In the last decades some active anti-roll bar that exploit hydraulic or electro-mechanic 
+
+system have been introduced in premium cars. 
+
+
+14 
+
+
+ 
+
+
+ 
+
+Another type of two-wheel mechanical interconnection is what is called in motorsport 
+
+environment ‘-elethmirednt’: it has -bara  fanundct cioonn nectso ft he wa heZels on the same 
+
+axle to stiffen the pitch and the heave mode. As stated before, in racecars there are completely 
+
+different requirement to fulfil with respect passenger cars, indeed the comfort is no longer a 
+
+requirement, but all choices are directed to the improvement of the performances and so, as in 
+
+the case of high downforce race cars, an important aspect is to maintain a low ride he ights 
+
+variation as function of the speed, and for this reason the third springs is used.  The third 
+
+element can be actuated directly by the push/pull rods (Fig. 6a) or by a set of rods and a rocker 
+
+arm (Fig. 6b). 
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. 5 Torsion bar [6] 
+
+
+ 
+
+ 
+
+
+ 
+
+ 
+
+Fig 6a) A typical F1 heave spring-damper installation with disc spring elements, Red Bull F1 team 2019 [7]; 
+
+6b) A third spring-damper (black) actuated by rods and rocker arm mechanism [8]. 
+
+
+ a)  
+
+
+ b) 
+
+
+ 
+
+
+15 
+
+
+ 
+
+
+Another interesting mechanical application is what is proposed by Mercedes AMG with the 
+
+Project 1 road legal hyper-car, whose concept was presented in 2017. This car abandons the 
+
+conventional scheme of a spring-damper system for each wheel in favour of a Z-bar and a T-bar 
+
+for each axle to control respectively the pitch and the roll of the axle in an independent way (Fig. 
+
+7).  Indeed, the bars are represented by two spring-damper system which activation is 
+
+demanded to an appropriate rocker arm mechanism, that in case of symmetric wheel travel can 
+
+compress the heave spring-damper while the point of actuation of the roll-spring damper are 
+
+subjected to a rotation so that this element is not compress. The opposite happens in case of roll. 
+
+This solution has the advantage to set two different springing and damping characteristic 
+
+between roll and damping, increasing the freedom for the designers to optimize the 
+
+performance of the vehicle, considering the different requirements for aerodynamics, handling 
+
+and comfort.  
+
+ 
+
+ 
+
+
+ 
+
+
+ 
+
+Figure 7 Mercedes-AMG Project 1 front suspension system, 2017. The horizontal element is the pitch 
+
+spring-damper, while the oblique is the roll one [29]. 
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+16 
+
+
+ 
+
+
+1.2.2 Hydro-pneumatic interconnections 
+
+ 
+In the ‘70sntrodu ce a Mneowu lktoinnd  of iinterconnection between front and rear axle, using 
+
+hydraulic connection pipes and pneumatic accumulators. The scope of this system is the same 
+
+of the 2 CV suspension, so to reduce the stiffness of the pitch mode and improve the comfort in 
+
+case of road irregularities. The system is made by a piston linked t o suspension arm that act on 
+
+cylinder fill with oil and connected with a pipe to the front axle wheel; a flexible membrane 
+
+separates the cylinder from a pneumatic accumulator filled with high pressure gas.  
+
+The work modalities are represented in Fig. 8: in case of pitch or warp (front wheel up and rear 
+
+wheel down) the oil goes from the front chamber to the rear chamber without acting on the 
+
+membrane, so low stiffness is obtained; in case of bounce or roll (front and rear wheels both up 
+
+or down) t fhleo w beotiwl een ctanhe’ twot cylinders, then the it press against the lower side of 
+
+the membrane which deflection is contrasted by the high pressure gas, so higher stiffness is 
+
+obtained. 
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. 8 Moulton’s Hydragas behaviour o n pitch and bounce mode [11]
+
+ 
+
+
+ 
+
+Experimental tests, conducted by authors in [11] on different kinds of car segments to evaluate 
+
+the vertical acceleration perceived by passengers with and without the Hydragas suspensions,  
+
+have showed a significant improvement of ride performances at low frequencies of excitation, 
+
+while, for higher frequencies (above 15 Hz) not a unique trend is evident.  
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+17 
+
+
+ 
+
+
+1.2.3 Hydraulic interconnected suspension (HIS) 
+
+These types of interconnections are the most diffused in the different applications due to their 
+
+greater flexibility in the vehicle packaging and installation.  
+
+The first concept dates back even in the 1927 with the idea of an American engineer called 
+
+Hawley, who patent a system composed by double acting cylinders, in place of shock absorbers, 
+
+connected on the same axle through pipes (Fig.8). The author’s declared aim was to increase the 
+
+energy absorption capability of the shock absorbers and to compensate the movement of one 
+
+corner wheel with which of the other side wheel, reducing the roll mot ion [12]. 
+
+
+                  
+Fig. 8 Hawley’s shock absorbers intercon nection patent, 1927 [12]
+
+
+   
+
+More recently E. Zapletal proposed a new concept of suspension, called ‘Balanced Suspension’,  
+
+that theoretically can fully decouple the suspension modes and to set in an independent way 
+
+the stiffness and the damping of each mode. The system exploits hydraulic pipes to connect the 
+
+front shock-absorbers to a mechanical central unit, that using specific linkages is able to 
+
+guarantee an independent control of each mode, such as high roll stiffness and soft warp mode 
+
+(Fig. 9). 
+
+
+       
+Fig.9 Balanced suspension proposed by E. Zapletal [3] 
+
+
+ 
+
+
+18 
+
+
+ 
+
+
+In 2002 J. Fontdecaba in [13] proposed a Hydraulic scheme that is able to decouple the modes 
+
+and evaluated the potential benefits through experimental tests on a SUV. The system consists 
+
+of four hydro-pneumatic accumulators actuated by suspension linkages that defines the 
+
+stiffness and daming for roll mode; all accumulators are hydraulically connected by means of 
+
+pipes to a hydraulic central unit, also provided with hydro-pneumatic accumulators,  that is 
+
+able to reduce the pitch and heave stiffness, and by a means of a iso -static valve, it is able to free 
+
+the articulation motion.  
+
+The scheme of the system is illustrated in Fig. 10. 
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. 10 Fontdecaba’ s suspension [13].
+
+ 
+
+ 
+
+Smith and Walker, of the Cambridge University, presented in [14] a hydro-mechanical 
+
+connection that ideally should be capable to decouple suspension modes. They substitute the 
+
+classical shock-absorber with a hydraulic actuator activated by suspension rockers, that send oil 
+
+to a central unit, where, by mechanical leverage called kinematic constraint mechanism (KCM), 
+
+they are able to activate four spring-damper system, each one for each suspension mode (Fig. 
+
+14).  
+
+ 
+
+ 
+
+A similar concept was applied by the members of AMZ Formula Student team of ETH of Zurich 
+
+for the 2017 race car design. They used a passive hydraulic system to fully decouple the 
+
+suspension modes, by using hydraulic actuators connected on the suspension push rods that 
+
+send fluid in four double acting hydraulic cylinders where 
+
+19 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. 14 Interconnection by means of kinematic constrain mechanism (1 acturator; 2 Hydraulic circuit; 3 
+
+KCM; 4-7 damper-spring elements for bounce, pitch, roll and warp; 8 rocker mechanism; 9 pre-load spring; 
+
+10 suspension rods; 11 central unit) [14] 
+
+ 
+
+ 
+
+pistons can move axially activating three air spring elements. The movement of the pistons is 
+
+controlled by the pressure and the amount of oil sent by each wheel corners and by the kind of 
+
+interconnection (Fig. 15a). Three translational spring-damper elements are used to control the 
+
+springing and the damping of heave, pitch and roll mode while the warp mode is integrated in 
+
+the roll element,  where they substitute the warp element with a lever arm that is able to free 
+
+the articulation mode cancelling the warp springing and that is used also to change the front -
+
+rear roll balance[15]. Furthermore, they install a rotational damper to suppress the warp 
+
+oscillation coming from tires behaviour.  
+
+An interesting video of the system in action is available at [16].  
+
+ 
+
+ 
+
+A widely diffused application is the KDSS (Kinetic Dynamic Suspension System) developed by 
+
+the australian Kinetic Pty LTD, nowadays acquired by Tenneco. This system is appeared in the 
+
+late ‘00s and is still present on some SUVs of the Toyota group. It allows to engage and 
+
+disengage the front and the rear anti-roll bar through a hydraulic system composed by two 
+
+double acting cylinders (one for axle) improving both the performances on roads and on off -
+
+road condition (Fig. 16) 
+
+
+20 
+
+
+ 
+
+
+  a) 
+
+
+b) 
+
+
+ 
+
+Fig 15 a) Schematic of hydraulic connection and spring-damper unit activation;  b) Real system application 
+
+(1 Pitch spring-damper, 2 heave spring-damper, 3 Roll spring-damper, 4 lever arm mechanism). [15] 
+
+ 
+
+ 
+
+In case of roll on flat road, the fluid remains still inside the circuit and the pressure of the oil is 
+
+the same of which of pneumatic accumulators, so the anti-roll bars are engaged, improving 
+
+handling capability and safety. In case of off-road, the movement of the wheels induce the oil to 
+
+move from rear to front, pushing down the pistons that disengage the anti-roll bars, allowing a 
+
+higher wheel travel and a better contact with the ground (Fig. 2). In case of small irregularities, 
+
+the dampers inside the accumulators dampen the vibration increasing the ride performances.  
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. 16 KDSS suspension system [17] 
+
+
+21 
+
+
+ 
+
+
+The same company Kinetics Pty LTD has over 100 patents on different hydraulic 
+
+interconnection schemes, including both interconnection in the roll plane and in the pitch plane. 
+
+One of the most common schemes is the ‘H2’, an interconnection in the roll plane obtained with 
+
+two side-symmetric hydraulic circuits, represented in the Fig.17: 
+
+ 
+
+
+ 
+
+
+Fig. 17 H2 hydraulic arrangement [2] 
+
+ 
+
+
+ 
+
+The H2 kinetic configuration is composed by four double acting cylinders connected to wheels 
+
+by suspension rods, ten damping valve, two nitrogen accumulators and pipes. Generally, the 
+
+vehicle on which is installed can maintain the restoring elements to carry the weight of the body, 
+
+but the damping is given by the compression and rebound valve integrated into the cylinders.  
+
+In heave mode the oil flows from the upper chamber of each cylinder to t he lower chamber of 
+
+the opposite side cylinder; due the presence of the rod, the volume of oil outgoing and ingoing 
+
+are different, so the remaining volume flows through the roll valve into the accumulators,  
+
+slightly contributing to heave damping. 
+
+In roll mode the top chambers of one side have outgoing flow, the bottom ingoing, while, in the 
+
+other circuit the opposite situation; the only way where the displaced volume can go is into the 
+
+
+22 
+
+
+ 
+
+
+roll accumulators: the roll dynamic properties are given by the roll valve setting and the 
+
+pressure of the nitrogen inside the accumulator. 
+
+In pitch and warp mode the flow is displaced by the different chambers and not inside the roll 
+
+accumulators, so these modes are not affected. 
+
+A schematic illustration of what has been said above is in Fig.18. 
+
+ 
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. 18 Ideally actuation in the different suspension mode: (a) heave, (b) roll, (c) pitch, (d) warp. [2]  
+
+ 
+
+23 
+
+
+ 
+
+
+Based on the H2 configuration, McLaren has developed a semi-active suspension system called 
+
+‘-Pacrotive Chassis Control’, installed on more extreme passenger cars starting from 2017 thanks 
+
+to the collaboration with the company Tenneco. The main differences with H2 layout o f Fig. 17 
+
+are that there are four accumulators instead of two, and, that the bound and rebound dampers’ 
+
+rates are continuously adjustable by means of a needle valves and solenoids electronically 
+
+controlled. 
+
+This solution has different benefits: increase of roll stiffness, so better performances and stability 
+
+in corners without penalize the comfort; soft articulation mode, so the road surface irregularities 
+
+have not effects on the vertical load distribution to all vantage of a neutral dynamic behaviour.  
+
+The overall scheme layout is presented in Fig. 19. 
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. 19 McLaren hydraulic interconnection applied on 720S [18]. 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Just as a mention, interconnection configurations between front and rear were also present in 
+
+the most acclaimed racing championships.  Citroen and Mitsubishi developed hydraulic 
+
+interconnected suspension respectively for the World Rally car series and for the Dakar Rally 
+
+series, but due the huge advantages given by these systems, starting from 2006 were banned.  
+
+ 
+
+
+24 
+
+
+ 
+
+
+In 2013 interconnected suspensions appeared also in F1 with the name “FRICS” (Front Rear 
+
+InterConnected Suspension). This system has become famous with the Mercedes W05 but also 
+
+other teams, as Red Bull, have it. It was developed in order to increase the pitch stiffness in order 
+
+to reduce the ride height variations: aerodynamics designer could optimize the downforces 
+
+around a small window of ride heights, reducing compromises, as done in the ‘90s with active 
+
+suspensions. The system was banned in 2014 due its complexity and because judged as an 
+
+‘active’ aerodynamic  component.
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+25 
+
+
+ 
+
+
+1.3 Proposed Modelling in Literature  
+
+
+ 
+
+1.3.1 Ideal interconnection Modelling 
+
+The advantage of an ideal passive decoupling scheme on the vehicle dynamics was explained  
+
+by J. Fontdecaba in [13] using a simple mathematical formulation. In fact, neglecting for the 
+
+moment the damping, the type of interconnection etc, the stiffness of each suspension mode can 
+
+be linked with the wheel displacements (assuming xfr front right, xfl front left, xrr rear right, xrl 
+
+rear left) with:  
+
+ 
+
+
+(￿+￿+￿+￿= ￿￿+￿+￿+￿ ( )
+
+￿￿￿￿￿￿ ￿￿￿￿￿￿
+
+(￿+￿−￿−￿= ￿￿+￿−￿−￿ ( )
+￿￿￿￿￿￿ ￿￿￿￿￿￿
+
+(￿−￿+￿−￿= ￿￿￿￿￿￿￿￿−￿+￿−￿ ￿(￿￿￿￿￿￿)
+
+(￿−￿−￿+￿= ￿￿￿￿￿￿￿￿−￿−￿+￿ ￿(￿￿￿￿￿￿)
+
+
+ 
+
+                                                                                             
+
+Where KH is the heave stiffness, KP the pitch stiffness, KR the roll stiffness and KX the warp 
+
+stiffness. The system of equations above can be written in the matrix form: 
+
+ 
+
+ 
+
+￿￿1 1 1 1 −1￿ 0 0 0 1 1 1 1 ￿￿
+
+[￿￿￿￿]= [11 −11 −11 −1−1][00 ￿0 ￿0￿ 00] [11 −11 −11 −1−1] [￿￿￿￿]    (1.1)   
+
+￿￿1 −1 −1 1 0 0 0 ￿￿ 1 −1 −1 1 ￿￿
+                          
+
+ 
+
+Considering a vehicle with the conventional and symmetric front-rear suspension system, the 
+
+stiffness matrix became: 
+
+ 
+
+
+￿ 0 0 0 ￿ 0 0 0
+ 
+
+0 ￿ 0 0 0 ￿ 0 0
+
+[  ]=[  ]     (1.2) 
+
+0 0 ￿ 0 0 0 ￿+2￿ 0
+￿  
+
+0 0 0 ￿ 0 0 0 ￿+2￿
+￿  
+
+
+ 
+
+With Ks representing the stiffness given by coil springs installed on each wheel corner and Kb 
+
+the stiffness of the anti-roll bar. 
+
+In case of an ideal suspension system that is capable to have a null warp stiffness:  
+
+26 
+
+
+ 
+
+
+ 
+
+
+￿ 0 0 0 ￿ 0 0 0
+
+[0 ￿ 0 0]=[0 ￿ 0 0]      (1.3) 
+0 0 ￿￿ 0 0 0 ￿+2￿  0
+
+0 0 0 ￿￿ 0 0 0 0
+
+
+ 
+
+So, considering Ki the elasticity of each wheel corner, we get: 
+
+ 
+
+
+1 3 1
+￿=￿ 4(￿+￿+￿+￿ ￿  )= 4￿+￿        2          (1.4) 
+
+
+ 
+
+That means that with a soft warp mode, other the advantages explained before, it is also possible 
+
+to reduce the wheel elasticity from 25% to 50%, reducing the force transmitted to the sprung mass 
+
+in case of wheel bump, so increasing the road filtering capability and the related comfort.  
+
+Same considerations can be done for the damping matrix. 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+1.3.2 Hydraulic System Modelling  
+
+During the years generally two kind of modelling approach have been proposed: the first in 
+
+time domain to perform simulations that evaluate the  effects of the interconnection on vehicle 
+
+stability and capability to suppress the roll motion; the second, in frequency domain, to evaluate 
+
+the ride performances through the analysis of frequency response functions. In both approaches 
+
+non-linear effects can be considered. Generally, the models and the analysis proposed are 
+
+referred to simplified half-car vehicle model, as illustrated in Fig.20, so the front -rear 
+
+interconnection is not considered. 
+
+ 
+
+
+27 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. 20 Half-car schematic with HIS [19] 
+
+
+ 
+
+One of the first analytic analysis in time domain was proposed by P. Liu in [20], where a half -
+
+car 4-DOF model provided with a hydro-pneumatic interconnection in the roll plane was 
+
+considered for study the anti-rollover and ride performance on heavy vehicles.  The 
+
+interconnection scheme is of ‘H2’ typology with a pneumatic accumulator on each wheel corner 
+
+(Fig.21). 
+
+The analytical model is derived from vertical suspension movement coming from ro ad 
+
+irregularities and from roll moment acting on the sprung mass. The heave and roll motion 
+
+equations of the sprung mass are described by: 
+
+ 
+
+
+￿̈−￿−￿=0  ￿′ ￿′
+
+
+ 
+
+
+￿−￿−￿= ̈ ′ ′
+ ￿￿ ￿￿ ￿
+
+
+ 
+
+Where  is the sprung mass,  the vehicle’s roll mome annt  d  tohfe  ￿ froinnte anrtida, r ear 
+
+half-track and  t￿he roll moment generated on the vehicle sprung mass; 
+
+Fl Fr are the left and right dynamic strut forces through the suspension, given by the sum of 
+
+restoring (Frs and Fls ) and damping forces (Frc and Flc ): 
+
+ 
+
+
+￿=￿+￿ ￿′ ￿￿′ ′  and  ￿=￿+￿ ￿′ ￿￿′ ′
+
+
+ 
+
+ 
+
+
+28
+
+====================================================================
+SOURCE: Carlomagno (2020) Ch. 3.2.1 (Reference Vehicle Data) | PDF Pages: 53..56
+====================================================================
+
+--- PDF p.53 ---
+3.2 Vehicle model 
+
+ 
+
+
+3.2.1 General vehicle data 
+The vehicle model selected for this work is a high-performance vehicle, because for architecture 
+
+and costs involved, it is the most suited for the interconnected suspension system proposed. 
+
+Indeed, the front pitch/heave spring-damper is compatible only with a vehicle with the 
+
+combustion engine installed at rear, in a central position or with an electric powertrain 
+
+configuration, because the space required by the front spring damper cannot coexists with the 
+
+a combustion engine installed at front. Also the costs, despite the interconnected suspension 
+
+system proposed is fully passive and do not require any hydraulic pumps or electronic 
+
+controlled components, it increase the number of component of the suspension system and raise 
+
+the complexity level, that has an effect in the vehicle installation phase and in which of the 
+
+maintenance: for this reason it is suitable only for premium cars.  
+
+ 
+
+The high-performance car model available in the Vi-CarRealTime library do not correspond to 
+
+any real vehicle produced, but it is a model with realistic characteristics and performances. Even 
+
+the tire models, described in .tir format,  replicates realistic data. The name of the model’s 
+
+database is ‘SportCar’ and it  is updated at 19.2 release.
+
+Most of vehicle data are described in the Table 3.1. The dampers’ characteristics are shown in 
+
+3.2.2 paragraph. 
+
+ 
+
+In order to better describe the vehicle model used, starting from the parameters in the Table 3.1, 
+
+it is possible to evaluate the front and rear wheel rates, the ro ll stiffnesses and the ride 
+
+frequencies. 
+
+ 
+
+The wheel rates, that represent the stiffness at wheels given by the coil springs, are evaluated 
+
+from the spring stiffness and the motion ratios: 
+
+ 
+
+
+=￿=35.32                 (3.1) 
+
+
+
+ 
+
+ 
+
+
+￿ 
+
+= ￿=62.13                 (3.2) 
+
+￿  
+￿
+
+
+ 
+
+
+53 
+
+
+ 
+
+
+                         Table 3.1 
+Parameter 
+
+
+       Symbol   Value  
+
+
+Unit 
+
+
+Overall vehicle mass                                                   1554.2  
+
+
+[kg] 
+
+
+Sprung mass                                                  
+
+Front unsprung mass                                                   91.72 
+
+Rear unsprung mass                                                   
+
+
+ 
+
+
+1360 
+
+
+ 
+
+
+[kg] 
+
+
+ 
+
+
+[kg] 
+
+
+102.6 
+
+
+ 
+
+
+[kg] 
+
+
+  
+
+
+Rear weight distribution 
+
+
+-  
+
+
+ 55.50%  
+
+
+- 
+
+
+  
+
+
+ 
+
+
+Rear axle to CG 
+
+
+ 
+
+
+1220 
+
+
+ 
+
+
+[mm] 
+
+
+ 
+
+
+Wheelbase 
+
+
+  
+
+
+ 
+
+
+2740 
+
+
+ 
+
+
+[mm] 
+
+
+h   
+
+
+Height of vehicle CG 
+
+
+456 
+
+
+ 
+
+
+[mm] 
+
+
+ 
+
+
+ 
+
+
+Height of sprung mass CG   
+
+
+h  486 
+
+
+ 
+
+
+[mm] 
+
+
+  
+
+
+ 
+
+
+ 
+￿
+
+￿,￿ ￿
+
+
+Front track 
+
+
+ 
+
+
+1678 
+
+
+ 
+
+
+[mm] 
+
+
+  
+
+
+Rear track 
+
+
+ 
+
+
+1691 
+
+
+ 
+
+
+[mm] 
+
+
+  
+
+
+Rear/Front wheel radius 
+
+
+ 
+
+
+326 
+
+
+ 
+
+
+[mm] 
+
+
+  
+
+
+   
+
+
+Motion ratio front spring* 
+
+
+1.64 
+
+
+ 
+
+
+- 
+
+
+  
+
+
+ ￿  
+
+
+Motion ratio rear spring* 
+
+
+1.30 
+
+
+ 
+
+
+- 
+
+
+  
+
+
+￿   
+
+
+Spring rate front 
+
+
+95 
+
+
+ N/mm 
+
+
+  
+
+
+￿ ￿  
+
+
+Spring rate rear 
+
+
+105 
+
+
+ N/mm 
+
+
+  
+
+
+￿￿   5 
+
+
+ARB rate at front wheel 
+
+
+ N/mm 
+
+
+  
+
+
+￿￿  ￿ 15 
+
+
+ARB rate at rear wheel 
+
+
+ N/mm 
+
+
+  
+
+
+￿   
+
+￿ ￿  
+
+ ￿￿  3 
+
+
+Front tire vertical rate 
+
+
+200 
+
+
+ N/mm 
+
+
+  
+
+
+Rear tire vertical rate 
+
+
+300 
+
+
+ N/mm 
+
+
+Motion ratio front ARB*/**   
+
+
+ 
+
+
+- 
+
+
+Motion ratio front ARB*/**   
+
+
+ ￿￿ ￿1.81 
+
+
+ 
+
+
+- 
+
+
+  
+
+
+  
+
+
+Roll gradient** 
+
+
+2.55 
+
+
+ deg/glat 
+
+
+  
+
+
+- 
+
+
+Engine power 
+
+
+ 
+
+
+554 
+
+
+ 
+
+
+CV 
+
+
+  
+
+
+- 
+
+
+0-100 km/h 
+
+
+ 
+
+
+3.4 
+
+
+ 
+
+
+s 
+
+
+Max speed 
+
+
+  
+
+
+- 
+
+
+ 
+
+
+340 
+
+
+ 
+
+
+km/h 
+
+
+*wheel displ/spring dispacement              **calculated or evaluated from simulations 
+
+
+ 
+
+ 
+
+
+54 
+
+
+ 
+
+
+The front and the rear ride frequencies are (from [32]):  
+
+ 
+
+
+= 2 ￿ 1 ∙√￿=1.72 ￿                     (3.3) 
+ 
+
+
+ 
+
+
+1 ￿
+=￿ 2 ￿ ￿∙√￿￿=2.04 ￿                     (3.4) 
+
+
+ 
+
+Where ,  ￿are the front and the rear sprung mass of a single wheel.  
+
+ 
+
+To calculate the roll stiffness at whWeeRlSs ’()t,hat  wwee  wmilul st calclo nsid‘er both the coil 
+
+springs contribution and the antiroll bar contribution [31]: 
+ 
+
+
+=￿￿￿￿_￿￿￿￿ +￿_￿￿￿￿                     (3.5) 
+
+
+ 
+
+ 
+
+
+ =∙2∙￿=867.86                      (3.6) 
+￿_￿_￿￿￿2 180 
+
+
+ 
+
+
+￿_￿_￿￿￿￿ =∙￿￿2 2∙180￿=1550.4                      (3.7) 
+
+
+ 
+
+
+￿_￿￿￿_￿ =∙￿2￿2∙180￿=122.86                      (3.8) 
+
+
+ 
+
+
+ =∙￿￿￿￿2∙￿=374.4                        (3.9) 
+￿_￿￿￿_￿￿ 2 180 
+
+
+ 
+ 
+
+Where  indicate the roll angle of the vehicle body. So, the front and the rear roll stiffness are: 
+ 
+ 
+
+
+
+￿_￿￿￿_￿_￿￿￿￿￿_￿=￿ +￿￿￿=990.72                       (3.10)  
+
+
+ 
+
+
+
+
+=￿ +￿ =1924.70                     (3.11) 
+￿_￿￿￿￿_￿_￿￿￿￿￿￿_￿￿￿￿ 
+
+
+ 
+The total roll stiffness is:  
+
+
+55 
+
+
+ 
+
+
+ 
+
+
+
+￿_￿￿￿￿￿￿_￿￿￿￿=￿ +￿￿=2915.4 ￿                      (3.12) 
+
+
+ 
+ 
+From equations 3.10, 3.11 and 3.12 it is possible to evaluate the front-rear roll distribution at 
+
+wheels: 
+ 
+
+
+￿_￿ ￿
+%￿￿_￿=￿￿_￿￿￿￿￿≅34 %                     (3.13) 
+
+
+ 
+
+
+%￿ =￿_￿￿≅66 %    ￿                  (3.13) 
+
+￿_￿￿￿ 
+￿_￿￿￿￿￿
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+
+    3.2.2 Damper characteristics 
+The conventional damper characteristics for automotive application are not linear, this because 
+
+it is required an high damping coefficient at low dampers rate to absorb the elastic energy 
+
+involved  in  roll or pitch motion, while at higher dampers rate, where the wheels are generally 
+
+subjected to a road obstacles or irregularities, it is preferred a lower damping coefficient to 
+
+increase the filtering action. 
+
+Furthermore, the curves are not symmetric in the bounce and rebound working area, because it 
+
+is generally preferred a higher damping in the rebound phase to avoid pumping phenomena.  
+
+ 
+
+All the above considerations are present in the characteristic damping curve for the vehicle 
+
+model in Vi-CarRealTime. Them are described in the software by mean of tables. 
+
+The front and rear damper forces as function of damper rates are illustrated in Fig. 3.2 and Fig. 
+
+3.4, while the damping coefficients as function of the damper rate in Fig. 3.3 and 3.5: them are 
+
+needed for the evaluation of the damping force according to the formulation that will be 
+
+explained in the appendix A.3.1 and A.3.2 section. 
+
+
+56
+
+====================================================================
+SOURCE: Carlomagno (2020) App. A.2 (Stiffness Matrix) | PDF Pages: 128..131
+====================================================================
+
+--- PDF p.128 ---
+A.2 Stiffness subsystem 
+ 
+
+A.2.1 Matrix Formulation 
+
+The modelling proposed, as said, is based on the ideal formulation proposed by J. Fontdecaba 
+
+in [13] and arranged for this type of real interconnection.  
+
+Considering what said in the chapter 1.3.1, it is possible to decouple the stiffness contribution 
+
+for each mode with the matrix system 1.1, that is valid where the front and the real stiffnesses 
+
+are the same. 
+
+Generally, a conventional vehicle has different stiffness for the front and the rear axle, so that 
+
+the matrix system 1.1 became: 
+
+ 
+
+
+￿￿1 1 1 1 −1 ￿(+￿)￿(−￿) 0 0  1 1 1 1 ￿￿
+[￿￿￿￿]= [11 −11 −11 −1−1]   ￿(−￿)0 ￿(+￿)0 ￿￿(+￿)0 ￿￿(−￿)0    1[1 −11 −11 −1−1][ ￿￿￿￿] 
+
+￿￿1 −1 −1 1 [0 0 ￿￿(−￿)￿￿(+￿)]1 −1 −1 1 ￿￿
+
+(A.5) 
+
+ 
+
+Where ￿, ￿, ￿,￿ ￿ ￿represent respectively the stiffness for heave, pitch, roll and warp; the 
+
+subscript in bracket (f+r) indicate the sum of front and rear contributions, while  (f-r) the 
+
+difference. 
+
+ 
+
+For a conventional suspension system, the warp and the roll contribution are the same, so:  
+
+ 
+
+￿￿1 1 1 1 −10 0 1 1 1 1 ￿￿
+
+[￿￿￿￿1]= [1 −11 −11 −1−1] [000 10] [1 −11 −11 −1−1] []  ￿￿￿￿    (A.6) 
+
+￿￿1 −1 −1 1 0 0 1 −1 −1 1 ￿￿
+ 
+
+With: 
+
+ 
+
+
+=(￿+￿) 21 ￿                                                               =21(￿−￿ ￿)                                           
+
+ (A.7) 
+
+
+  
+
+=[￿+2￿21( ￿￿)( + ￿+2￿￿ ￿￿)]        ￿   =[￿+2￿21( ￿￿)( -￿ ￿+2￿￿￿)] ￿
+
+ 
+
+
+128 
+
+
+ 
+
+
+With ￿ and ￿ the stiffness of front and rear coil springs, and ￿  and ￿  the stiffness of 
+ ￿ ￿￿￿￿￿
+
+the front and the rear anti-roll bars. 
+
+ 
+
+ 
+
+A.2.2 Roll stiffness 
+
+The equation A.7 valid for a standard vehicle is not more appropriate for the proposed 
+
+suspension system because to control the roll motion there are not the conventional coil springs 
+
+and the torsion-bars, but a single spring actuated by a lever arm. 
+
+ 
+
+The central lever arm’s equations seen into the 2.nt2.s A, 3 section and valid for the forces at poi
+
+B, C can be transferred to the stiffness, so that the front -rear roll stiffness distribution depends 
+
+on the relation between the length a and b of the lever arms: 
+
+ 
+
+
+
+
+￿ =( )￿             (￿.8) 
+￿￿+￿￿ ￿￿￿￿￿￿
+
+
+ 
+
+
+
+￿￿=(￿+￿￿)￿￿        ￿￿    (￿.9) ￿￿￿
+
+
+ 
+
+Where ￿  is the stiffness of the roll spring, expressed in N/mm. The calculation of this value 
+￿￿￿￿￿￿
+
+for the vehicle chosen will be shown in the next chapter. 
+
+ 
+
+
+ 
+
+A.2.3 Stiffness matrix 
+
+ 
+
+The stiffness matrix is obtained from A.5, A.8, A.9 equations: 
+
+ 
+
+￿￿1 1 1 1 −10 0 1 1 1 1 ￿￿
+
+￿1 1 −1−1 0 0 1 1 −1−1 ￿
+[￿￿￿]= [1 −1 1 −1] [0 0 ] [1 −1 1 −1] []  ￿￿￿  (A.10) 
+
+￿￿1 −1 −1 1 0 0 1 −1 −1 1 ￿￿
+
+ 
+
+Where, 
+
+
+1
+=2(￿￿+￿￿￿￿￿￿) ￿￿
+
+
+ 
+
+
+129 
+
+
+ 
+
+
+1
+=2(￿￿−￿￿￿￿￿￿) ￿￿
+
+
+ 
+
+
+1
+=2(￿￿￿￿￿￿￿+￿ ) 
+
+
+ 
+
+
+1
+
+=(￿ −￿ ) 
+2 ￿￿￿￿￿￿
+
+
+ 
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. A.4 The Stiffness subsystem is described by a MATLAB function; it is possible to observe the input and 
+the output of the system. 
+
+
+ 
+
+
+ 
+
+
+130 
+
+
+ 
+
+
+A.3 Damping subsystem 
+ 
+
+A.3.1 Damping matrix 
+
+The proposed suspension system provides the application of three dampers, divided in:  
+
+• A double acting damper on the front axle to control the pitch and the heave mode at front 
+
+(element 4 in Fig. A.5); 
+
+• A double acting damper to control the pitch and the heave on the rear axle (element 10 in 
+
+Fig. A.5) 
+
+• A single acting damper with a linear characteristic to control the roll of the whole sprung 
+
+mass (element 7). 
+
+
+ 
+
+
+                  
+Figure A.5 Overall suspension architecture with interconnection mechanism for the simplified model: 1 
+Rockers – 2 – 3 – 8 – 9 hydraulic actuators – 4 front heave spring-damper – 5 front double hydraulic 
+cylinder actuator –6 rear double hydraulic actuator – 7 roll spring-damper – 10 rear heave spring-damper. 
+ 
+ 
+The warp motion is not provided of a dedicated damper. The present configuration has the 
+
+advantage to manage the damping curve in an independent way between the pitch and the roll 
+
+mode, increasing the capability of the suspension to handle the trade -off between handling and 
+131

@@ -45,8 +45,8 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
         'FontWeight', 'bold', 'FontSize', fs_tab1);
     pnl_ctrl.Layout.Row = 1; pnl_ctrl.Layout.Column = 1;
 
-    g_ctrl = uigridlayout(pnl_ctrl, [4, 1]);
-    g_ctrl.RowHeight = {64, 64, 64, '1x'};
+    g_ctrl = uigridlayout(pnl_ctrl, [5, 1]);
+    g_ctrl.RowHeight = {64, 64, 64, 28, '1x'};
     g_ctrl.Padding = [6 6 6 6]; g_ctrl.RowSpacing = 2;
 
     wt_lims    = safe_limits([F.wt; R.wt]);
@@ -102,10 +102,20 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
     for p = 1:nPlot
         param_names{nFV + p} = sprintf('%d. %s', p, plot_defs{p, 2});
     end
+    gl_ack = uigridlayout(g_ctrl, [1, 2]);
+    gl_ack.Layout.Row = 4; gl_ack.Layout.Column = 1;
+    gl_ack.ColumnWidth = {120, '1x'};
+    gl_ack.Padding = [0 0 0 0]; gl_ack.ColumnSpacing = 6;
+    uilabel(gl_ack, 'Text', 'Ackermann mód:', 'FontWeight', 'bold', 'FontSize', 12);
+    ack_mode_items = {'Előjeles (Milliken)', 'OptimumKinematics'};
+    dd_ack_mode = uidropdown(gl_ack, 'Items', ack_mode_items, ...
+        'Value', pick(opts, 'ack_mode', ack_mode_items{1}, ack_mode_items), 'FontSize', 12, ...
+        'ValueChangedFcn', @(~, ~) update_overview_only());
+
     tbl_vals = uitable(g_ctrl, ...
         'ColumnName', {'Paraméter', 'Front / Teljes autó', 'Rear'}, 'ColumnWidth', {'5x', '5x', '3x'}, ...
         'RowName', {}, 'FontSize', 12, 'Data', [param_names, cell(nFV + nPlot, 2)]);
-    tbl_vals.Layout.Row = 4; tbl_vals.Layout.Column = 1;
+    tbl_vals.Layout.Row = 5; tbl_vals.Layout.Column = 1;
 
     pnl_vis = uipanel(g_t1, 'Title', 'Felfüggesztés Nézet', ...
         'FontWeight', 'bold', 'FontSize', fs_tab1);
@@ -259,7 +269,8 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
             'axle', dd_axle.Value, 'angle', dd_angle.Value, 'labels', chk_labels.Value, ...
             'wheel', chk_wheel.Value, 'cp', chk_cp.Value, 'rc', chk_rc.Value, ...
             'front_ic', chk_fic.Value, 'side_ic', chk_sic.Value, ...
-            'pitch_center', chk_pc.Value, 'tab', find(tg.Children == tg.SelectedTab, 1));
+            'pitch_center', chk_pc.Value, 'ack_mode', dd_ack_mode.Value, ...
+            'tab', find(tg.Children == tg.SelectedTab, 1));
     end
 
     function [sld, edt, btn] = make_slider(parent_gl, row_i, label, unit, lims, setter, grid_vals)
@@ -363,13 +374,20 @@ function [fig, api] = kt_vehicle_dashboard(resF, resR, target_rolls, parent_cont
         fv = compute_full_vehicle_metrics(F, R, stF, stR, cg_static, wt_v, steer_v, roll_v);
         fmt3v = @(v) sprintf('[%.3f; %.3f; %.3f]', v(1), v(2), v(3));
         tdata = tbl_vals.Data;
+        if strcmp(dd_ack_mode.Value, 'OptimumKinematics')
+            ack_disp_val = fv.ackermann_optkin;
+            tdata{6, 1} = 'Ackermann % (OptimumKinematics)';
+        else
+            ack_disp_val = fv.ackermann_pct;
+            tdata{6, 1} = 'Ackermann % (Előjeles)';
+        end
         fv_vals = {
             fmt3v(fv.front_rc);
             fmt3v(fv.rear_rc);
             fmt3v(fv.left_pc);
             fmt3v(fv.right_pc);
             sprintf('%.3f', fv.turn_radius_m);
-            sprintf('%.3f', fv.ackermann_pct);
+            sprintf('%.3f', ack_disp_val);
             sprintf('%.3f', fv.front_track);
             sprintf('%.3f', fv.rear_track);
             sprintf('%.3f', fv.left_wb);
@@ -762,8 +780,13 @@ function fv = compute_full_vehicle_metrics(F, R, stF, stR, cg_static, wt_v, stee
         fv.turn_radius_m = Inf;
     end
 
-    % OptimumG Ackermann percentage [%]: 0% = parhuzamos, 100% = idealis Ackermann
+    % Ackermann percentage [%]:
+    %   ackermann_pct    : Elojeles (szokasos / Milliken): 100 * (d_in - d_out) / (d_ack - d_out)
+    %                      0% = parhuzamos, 100% = idealis Ackermann, <0% = anti-Ackermann
+    %   ackermann_optkin : OptimumKinematics (Help File 7.3.3.22, Fig. 61): 100 * (d_in / d_ack)
     % (+toe a bal kereken = toe-in = jobb kanyar -> delta_avg >= 0 eseten a JOBB kerek a belso!)
+    fv.ackermann_pct    = NaN;
+    fv.ackermann_optkin = NaN;
     if abs(steerL) > 0.05 && abs(steerR) > 0.05
         if delta_avg >= 0
             d_in = abs(steerR); d_out = abs(steerL);
@@ -775,14 +798,11 @@ function fv = compute_full_vehicle_metrics(F, R, stF, stR, cg_static, wt_v, stee
             d_ack = atand(wb_avg / denom);
             if abs(d_ack - d_out) > 1e-6
                 fv.ackermann_pct = 100 * (d_in - d_out) / (d_ack - d_out);
-            else
-                fv.ackermann_pct = NaN;
             end
-        else
-            fv.ackermann_pct = NaN;
+            if abs(d_ack) > 1e-6
+                fv.ackermann_optkin = 100 * (d_in / d_ack);
+            end
         end
-    else
-        fv.ackermann_pct = NaN;
     end
 
     % Steering ratios (d(SWA)/d(RWA)), SWA/rack = 99.546 / 30 deg/mm (FRED-006 attetel)

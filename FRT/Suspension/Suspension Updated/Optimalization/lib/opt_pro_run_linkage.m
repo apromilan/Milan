@@ -266,9 +266,12 @@ function res_vec = pro_residuals_p(x, nC, nK, model_type, WC_init, s, opts_fs, g
 
     [st0L, q0L] = opt_eval_state(model_type, C, K, WC_init, 0, 0, 0, s, opts_fs, 0);
     q0R = [];
+    toeL0 = 0; if st0L.ok, toeL0 = st0L.toe; end
+    toeR0 = 0;
     if g.use_steer && g.use_ack
         C_R0 = C; C_R0(:,2) = -C(:,2); K_R0 = K; K_R0(:,2) = -K(:,2); WC_R0 = WC_init; WC_R0(2) = -WC_init(2);
-        [~, q0R] = opt_eval_state(model_type, C_R0, K_R0, WC_R0, 0, 0, 0, s, opts_fs, 0);
+        [st0R, q0R] = opt_eval_state(model_type, C_R0, K_R0, WC_R0, 0, 0, 0, s, opts_fs, 0);
+        if st0R.ok, toeR0 = st0R.toe; end
     end
 
     if g.use_heave && g.nh > 0
@@ -315,7 +318,7 @@ function res_vec = pro_residuals_p(x, nC, nK, model_type, WC_init, s, opts_fs, g
                     ptr = ptr + 1;
                     if ~stR.ok, res_vec(ptr) = 1000;
                     else
-                        ack = u.ackermann_pct(stL.toe, stR.toe, s.Wheelbase, s.Trackwidth);
+                        ack = u.ackermann_pct(stL.toe, stR.toe, s.Wheelbase, s.Trackwidth, toeL0, toeR0);
                         res_vec(ptr) = sqrt(s.W_Ackermann) * (ack - g.t_ack(idx));
                     end
                 end

@@ -73,12 +73,27 @@ function opt_results_panel(parent_gl, out, tgt, settings, out_excel_path)
     pnl_ctl = uipanel(gl_3d, 'BorderType', 'none');
     pnl_ctl.Layout.Row = 2; pnl_ctl.Layout.Column = 1;
 
-    % JOBB: 4 plot (2x2)
+    % JOBB: 4 plot (2x2) + Ackermann megjelenitesi mod valaszto
     pnl_plots = uipanel(gl_body, 'Title', 'Összehasonlító Görbék (4 grafikon egy oldalon)', 'FontWeight', 'bold', 'FontSize', 12);
     pnl_plots.Layout.Row = 1; pnl_plots.Layout.Column = 2;
-    gl_p = uigridlayout(pnl_plots, [2, 2]);
+    gl_pwrap = uigridlayout(pnl_plots, [2, 1]);
+    gl_pwrap.RowHeight = {28, '1x'}; gl_pwrap.ColumnWidth = {'1x'};
+    gl_pwrap.Padding = [6 4 6 6]; gl_pwrap.RowSpacing = 4;
+
+    gl_ackbar = uigridlayout(gl_pwrap, [1, 3]);
+    gl_ackbar.Layout.Row = 1; gl_ackbar.Layout.Column = 1;
+    gl_ackbar.ColumnWidth = {160, 210, '1x'};
+    gl_ackbar.Padding = [0 0 0 0]; gl_ackbar.ColumnSpacing = 6;
+    uilabel(gl_ackbar, 'Text', 'Ackermann megjelenítés:', 'FontSize', 11, 'FontWeight', 'bold');
+    ack_mode_items = {'Előjeles (Milliken)', 'OptimumKinematics'};
+    dd_ack_mode = uidropdown(gl_ackbar, 'Items', ack_mode_items, 'Value', ack_mode_items{1}, 'FontSize', 11);
+    uilabel(gl_ackbar, 'Text', '(Az optimalizálás mindig az előjeles módszerrel történik)', ...
+        'FontSize', 10, 'FontColor', [0.4 0.45 0.52]);
+
+    gl_p = uigridlayout(gl_pwrap, [2, 2]);
+    gl_p.Layout.Row = 2; gl_p.Layout.Column = 1;
     gl_p.RowHeight = {'1x', '1x'}; gl_p.ColumnWidth = {'1x', '1x'};
-    gl_p.Padding = [6 6 6 6]; gl_p.RowSpacing = 6; gl_p.ColumnSpacing = 6;
+    gl_p.Padding = [0 0 0 0]; gl_p.RowSpacing = 6; gl_p.ColumnSpacing = 6;
 
     [curve_items, def_4] = get_curve_options(out, settings);
     plot_axes = gobjects(4, 1);
@@ -92,8 +107,17 @@ function opt_results_panel(parent_gl, out, tgt, settings, out_excel_path)
 
         plot_dds(k) = uidropdown(cell_gl, 'Items', curve_items, 'Value', def_4{k}, 'FontSize', 11);
         plot_axes(k) = uiaxes(cell_gl);
-        plot_dds(k).ValueChangedFcn = @(~, ~) draw_one_plot(plot_axes(k), plot_dds(k).Value, out, tgt, settings);
-        draw_one_plot(plot_axes(k), plot_dds(k).Value, out, tgt, settings);
+        plot_dds(k).ValueChangedFcn = @(~, ~) draw_one_plot(plot_axes(k), plot_dds(k).Value, out, tgt, settings, dd_ack_mode.Value);
+        draw_one_plot(plot_axes(k), plot_dds(k).Value, out, tgt, settings, dd_ack_mode.Value);
+    end
+    dd_ack_mode.ValueChangedFcn = @(~, ~) refresh_ack_plots();
+
+    function refresh_ack_plots()
+        for pk = 1:4
+            if contains(plot_dds(pk).Value, 'Ackermann')
+                draw_one_plot(plot_axes(pk), plot_dds(pk).Value, out, tgt, settings, dd_ack_mode.Value);
+            end
+        end
     end
 
     % 3D frissito callback: mindharom csuszka (Heave + Steer + Roll) egyutt, szuperponalva!
@@ -328,7 +352,8 @@ function [items, def4] = get_curve_options(out, settings)
     end
 end
 
-function draw_one_plot(ax, cname, out, tgt, settings)
+function draw_one_plot(ax, cname, out, tgt, settings, ack_mode)
+    if nargin < 6 || isempty(ack_mode), ack_mode = 'Előjeles (Milliken)'; end
     cla(ax); hold(ax, 'on'); grid(ax, 'on');
     ri = out.res_init; ro = out.res_opt;
     x = []; yi = []; yo = []; xt = []; yt = []; xl = ''; yl = '';
@@ -366,13 +391,18 @@ function draw_one_plot(ax, cname, out, tgt, settings)
             x = ro.dy; yi = ri.Scrub; yo = ro.Scrub; xl = 'Kormánymű Y [mm]'; yl = 'Scrub [mm]';
             [xt, yt] = get_t(tgt, 'Scrub');
         case 'Ackermann (Steer)'
-            x = ro.dy; yi = ri.Ackermann; yo = ro.Ackermann; xl = 'Kormánymű Y [mm]'; yl = 'Ackermann (Milliken) [%]';
-            [xt, yt] = get_t(tgt, 'Ackermann');
-            if isfield(ro, 'Ackermann_OptG') && any(isfinite(ro.Ackermann_OptG))
-                plot(ax, x, ro.Ackermann_OptG, ':', 'Color', [0.45 0.45 0.45], 'LineWidth', 1.4, 'DisplayName', 'OptimumG ref. (tájékoztató)');
+            x = ro.dy; xl = 'Kormánymű Y [mm]';
+            if strcmp(ack_mode, 'OptimumKinematics')
+                yl = 'Ackermann (OptimumKinematics) [%]';
+                if isfield(ri, 'Ackermann_OptG'), yi = ri.Ackermann_OptG; end
+                if isfield(ro, 'Ackermann_OptG'), yo = ro.Ackermann_OptG; end
+            else
+                yi = ri.Ackermann; yo = ro.Ackermann;
+                yl = 'Ackermann (Előjeles / Milliken) [%]';
+                [xt, yt] = get_t(tgt, 'Ackermann');
             end
         case 'Ackermann OptimumG ref. (Steer)'
-            x = ro.dy; xl = 'Kormánymű Y [mm]'; yl = 'Ackermann (OptimumG ref.) [%]';
+            x = ro.dy; xl = 'Kormánymű Y [mm]'; yl = 'Ackermann (OptimumKinematics) [%]';
             if isfield(ri, 'Ackermann_OptG'), yi = ri.Ackermann_OptG; end
             if isfield(ro, 'Ackermann_OptG'), yo = ro.Ackermann_OptG; end
         case 'Camber (Roll)'

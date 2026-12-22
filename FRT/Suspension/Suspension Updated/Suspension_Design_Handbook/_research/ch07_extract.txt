@@ -1,0 +1,3897 @@
+
+=================================================================
+SOURCE: Haubenreich_Law_SAE2000_01_3569_Tuning | FILE: racing-chassis-and-suspension-design-pt-90-0768011205-9780768011203_compress.pdf | PDF PAGES: 148..157
+=================================================================
+
+--- [PDF p.148] ---
+over 7% reduction in stiffness compared to Case 23. The 
+structural configuration of Case 23 includes the modifica­
+tions with the most significant increase in torsional stiff­
+ness with minimal increase in weight and CG height and 
+is therefore selected as the final design. 
+
+The torsional stiffness prediction of the final design is 
+232% higher than the baseline configuration. The weight 
+of the final design is W = 861 lb (40 lb or 5% increase 
+over baseline). The CG height of the final chassis design 
+is 0.5 inches above the original baseline configuration, 
+which is insignificant relative to the overall CG height of 
+the car with a total weight of 3400 lb. The net increase in 
+the total CG height of the car with the final design as 
+compared to the baseline chassis is only 0.25 inches [7]. 
+This improved chassis design requires only simple modi­
+fications and additions of standard tubing to the Hopkins 
+chassis, yet does not require changing the configuration 
+
+of the box beams of the frame rails. 
+
+Figure 32 shows a comparison of the twist angle on the 
+driver and passenger side along the length of the chassis 
+for the baseline Hopkins chassis (Case 1) and the final 
+chassis design (Case 23). The twist angles of the new 
+design are significantly lower than the baseline Hopkins 
+chassis. Figure 33 shows that the high rate of change in 
+twist angle in the transition section between the front and 
+roll cage has reduced significantly in the final design with 
+relatively uniform change in stiffness throughout the 
+chassis length. 
+
+
+areas with greatest potential for further increase in tor­
+sional stiffness are the horizontal V-bar behind the fire­
+wall and the diagonal roof bars. Further reinforcement 
+around the V-bar to stiffen the front transition section 
+
+would have to be made such that sufficient clearance is 
+allowed for engine and other components to be serviced. 
+The diagonal bar on the roof could be increased in size, 
+however this would also raise the height of the CG loca­
+tion. 
+
+
+case 1 & 23: b) Change In TYottst 
+
+
+0.02 
+
+
+-+-base_driwr 
+
+r,·~·"-.1 -----11-linaJ....pass 
+
+
+c 0.01 
+
+~ 
+
+! 
+l' 0.005 
+
+
+...,., 
+
+
+~ 
+
+-
+• ~~ ~ ~ ~ i ~l.i!f ~ 2 W R ~ g W 8 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ 
+
+
+-0.005 
+
+
+~·· 
+
+Figure 33. Change in Twist: Comparison of Baseline and 
+Final Design 
+
+
+Sensftlvlty analysis for final design - 5 Most sensHIYe members 
+
+
+Case 1 & 23: a) Twist Angle 
+
+
+i .. Q1~------~-=~----------------------~ 
+
+
+Figure 34. The five most sensitive members for the final 
+design. 
+
+
+~·· 
+
+Figure 32. Twist Angle Comparison of Baseline and Final 
+Design 
+
+
+SENSITIVITY ANALYSIS OF THE FINAL DESIGN 
+
+
+A sensitivity analysis of the final design Case 23 was per­
+formed to identify areas that may be modified to increase 
+chassis torsional stiffness. The five most sensitive mem­
+bers in the final design are given in Figure 34. Figure 35 
+shows the locations of these members on the chassis. 
+The largest sensitivity values for the final design are an 
+order of magnitude lower than the Hopkins chassis indi­
+cating that there is little room for further increase in tor­
+sional stiffness as compared to the Hopkins chassis. The 
+
+
+Inclined frame 
+
+rail above rear 
+axle (3) 
+
+
+LowerX-bar arm bar behind 
+(4) firewall(!) 
+
+Figure 35. The 5 most sensitive members for the final 
+
+design. 
+
+
+133 
+
+
+A rapid prototype (RP) at 1/2oth scale of the final design 
+
+was built in the Clemson Rapid Prototyping Lab using a 
+Stereolithography (SLA) process, see Figure 36. This 
+prototype was used to check for chassis/component 
+packaging clearances and shared with race team engi­
+neers and managers to quickly communicate design 
+changes. 
+
+
+structure behind the firewall, front A-bars in the front clip, 
+and diagonal bars on the roof. Other modifications with 
+significant impact on torsional stiffness were the addition 
+of engine-bay bars and diagonal bars across the corners 
+of the windshield. Another important member is the rear 
+diagonal bar, which reduces the asymmetric twist behav­
+ior of the chassis considerably. 
+
+With strategic placement of structural members the tor­
+sional stiffness of the final design by 232% over the base­
+line Hopkins chassis design. The weight of the final 
+design was W = 821 lb, an increase of only 40 lbs. The 
+CG height of the final chassis design was only 0.5 inches 
+above the original baseline configuration, which is insig­
+nificant relative to the overall CG height of the car with a 
+required minimum weight of 3400 lb. The improved chas­
+sis design requires only simple modifications to the tub­
+ing of the original Hopkins chassis, and does not require 
+
+changing the configuration of the frame rails. A physical 
+1/20 scale rapid prototype (RP) model of the final design 
+was built to help communicate structural changes to 
+other engineers and race team members. 
+
+The y and z rotational restraints at the rear spring 
+perches used in this study model the constraints applied 
+by a twist fixture used by several race teams to measure 
+torsional stiffness [5]. Recent studies given in [6] have 
+shown that these restraints are "over-constrained" lead­
+
+ing to stiffness predictions which are elevated over the 
+minimum constraint condition. For the purposes of this 
+study, the boundary conditions were sufficient to predict 
+relative changes between competing chassis configura­
+tions. We are currently evaluating absolute stiffness val­
+ues of several competing chassis designs using 
+"minimum-constrainf' conditions determined in [6]. 
+
+Results from this analysis with further optimization of the 
+chassis for torsional stiffness and center-of-gravity will be 
+reported in a future manuscript. 
+
+
+Figure 36. Rapid Prototype of Final Design 
+
+
+CONCLUSION 
+
+
+The sensitivity values for individual structural members 
+on the torsional stiffness of a baseline Hopkins chassis 
+were determined. A high sensitivity value indicated a 
+strong influence on the torsional stiffness behavior of the 
+overall chassis. Results from the sensitivity analysis iden­
+tified the roof, windshield, and front clip of the chassis as 
+areas with the greatest potential for redesign to improve 
+torsional stiffness. These sensitivity results were used as 
+a guide for modifying the baseline chassis with the goal 
+of increased torsional stiffness with minimum increase in 
+weight and low center-of-gravity (CG) placement. 
+
+The torsional stiffness of the Hopkins chassis with vari­
+ous combinations of added members in the front clip 
+area, engine bay, roof area, front window, and the area 
+behind the roll-cage was predicted using finite element 
+analysis. A total of 24 different design cases were consid­
+ered, culminating in a final design with a significantly 
+increased torsional stiffness yet only a small increase in 
+weight. Addition and relocation of structural members 
+were positioned with adequate clearance for servicing 
+engine and other vehicle and suspension components. 
+Only standard size tube members were used with no 
+modifications made to the frame rails. Twist angles of the 
+driver and passenger side of the chassis and the rate of 
+change in twist angle under torsion were compared for 
+the different designs. The twist angle information showed 
+that the transition section between the front clip and roll 
+cage had a large gradient in deflections, indicating a flex­
+ible area of the chassis. Based on the torsional stiffness 
+calculations, the most significant structural changes to 
+the baseline Hopkins chassis were the addition of a V-bar 
+
+
+REFERENCES 
+
+
+1. William F. Milliken and Douglas L. Milliken, "Race Car Vehi­
+
+cle Dynamics", SAE-International, 1995. 
+2. John Crawford, "Finite Element Analysis of a NASCAR 
+
+Winston Cup Stock Car'', SAE Paper No. 942527, SAE 
+
+Motorsports Engineering Conference, Detroit, Ml, Decem­
+
+ber 1994. 
+3. NASCAR Winston Cup Rule Book, 1997. 
+4. Integrated Design Engineering Analysis Software, Master 
+
+Series, Version 5.0, Structural Dynamics Research Corpo­
+
+ration, 1997. 
+5. Keiner, Henning. "Static Structural Analysis of a Winston 
+
+Cup Chassis under a Torsional Load". Report # TR-95-
+
+100-ME-MSP. Department of Mechanical Engineering, 
+
+Clemson University, 1995. 
+6. J.K. Lampert, "Design and Analysis of a Twist Fixture to 
+
+Measure the Torsional Stiffness of a Winston Cup Chas­
+
+sis", Masters Thesis, Department of Mechanical Engineer­
+
+ing, Clemson University, August 1998. 
+7. S. Raju, "Design and Analysis of a Winston Cup Race 
+
+Chassis for Torsional Stiffness using the Finite Element 
+
+Method", Masters Thesis, Department of Mechanical Engi­
+
+neering, Clemson University, August 1998. 
+
+
+134 
+
+
+2000-01-3569 
+
+
+An Investigation into the Effects of Suspension Tuning on the 
+Cornering of a Winston Cup Race Car 
+
+
+Robert W. Haubenreich and E. Harry Law 
+Clemson Univ. 
+
+
+Copyright© 2000 Society of Automotive Engineers, Inc. 
+
+
+Many of the suspension adjustments that are made to 
+
+improve the handling of asymmetric race cars on banked 
+oval tracks are not intuitively obvious to the engineer who 
+
+is used to thinking of symmetric cars on relatively flat 
+roads. Some of these issues were presented by Ortiz 
+(1999). "Dynamic wedge" is a significant influence on 
+handling of these kinds of race cars. "Dynamic wedge" 
+
+as used in this paper is taken to mean the change in 
+
+wedge due to vertical loading other than the static weight 
+of the car. This is a somewhat more restrictive use of 
+the term as compared to the usage by Ortiz. 
+
+
+ABSTRACT 
+
+
+Many of the suspension adjustments that are made to 
+improve the handling of asymmetric cars racing on 
+banked oval tracks are not intuitively obvious to the en­
+
+gineer who is used to thinking of symmetric cars on 
+relatively flat roads. This paper investigates the effects 
+
+of typical suspension adjustments on the steady state 
+handling of a Winston Cup race car. A relatively simple 
+nonlinear car model is combined with a sophisticated tire 
+
+model to predict steady-state handling on a banked 
+track. The concept of dynamic wedge is explained, and 
+
+its effects on handling of asymmetric race cars on 
+banked ovals are examined. Results are presented that 
+show the sensitivity of the handling to changes in various 
+
+suspension characteristics. 
+
+
+A very complete model of a Winston Cup car during 
+steady cornering was described in an earlier paper by 
+Day and Law (1996). In that paper, the effects on han­
+
+dling of suspension geometry and stiffness asymmetries 
+were presented and explained. 
+
+
+INTRODUCTION 
+
+
+This paper presents the initial results of a project aimed 
+
+at investigating the effects of typical suspension adjust­
+ments on the steady state cornering of an asymmetric 
+
+Winston Cup race car on a banked track. A relatively 
+simple nonlinear car model is combined with a sophisti­
+cated tire model to predict the steady-state handling 
+
+characteristics. In contrast to results described by Day 
+and Law (1996), results in the current paper show di­
+
+rectly the effects of various parameters on the under­
+steer and oversteer characteristics of the car. These 
+parameters include individual spring rates, CG location, 
+
+and static wedge. In particular, the role of dynamic 
+wedge in cornering of asymmetric cars on banked ovals 
+is extensively discussed. 
+
+
+Race teams regularly adjust the chassis setup of a race 
+car to improve the car's cornering performance. 
+
+Changing the setup changes the conditions under which 
+the tires operate, thus changing the forces and moments 
+
+that they generate. In turn, the changes in tire force and 
+moment characteristics change the handling of the race 
+
+car. Due to the particular suspension design used in 
+Winston Cup race cars, a single suspension adjustment 
+often causes multiple changes in the tire's operating en­
+
+vironment, either in orientation or normal load, or both. 
+The coupling between chassis kinematics and tire load­
+
+ing creates a nonlinear relationship between chassis 
+adjustment and vehicle response. This nonlinear rela­
+
+tionship frequently leads to a poor understanding of the 
+tire's role in vehicle handling and helps create an envi­
+
+ronment in which chassis tuning is considered to be as 
+much art (or magic) as science. 
+
+
+METHOD OF ANALYSIS 
+
+
+DESCRIPTION OF CAR MODEL 
+
+
+Several approaches to analyses of steady cornering 
+
+have been presented and discussed by various authors. 
+
+Milliken's presentation is oriented towards cornering of 
+
+race cars where nonlinear tire characteristics and weight 
+
+transfer become predominant (Milliken and Milliken, 
+
+1995). Gillespie presents an analysis of the effects of 
+
+weight transfer on understeer coefficient (Gillespie, 
+1992), while "semi-linearized" models are discussed by 
+
+Genta (1997). 
+
+
+The model developed for this project represents a four­
+wheeled car having sprung and unsprung masses. The 
+
+model has six degrees of freedom: roll, pitch, and heave 
+displacements of the sprung mass, and lateral, longitu­
+dinal and yaw velocities of the complete car. Equations 
+
+have been derived that describe the steady state cor­
+nering of the car on a banked track (Haubenreich, 1999). 
+
+A front view of the vehicle model is shown in Figure 1. 
+
+
+135 
+
+
+Zrc is the height of the roll center and will be different at 
+the front and rear. 
+
+
+Anti-roll bars (or sway bars) are modeled for both front 
+
+and rear suspensions. Sway bar stiffness is specified in 
+lb/in, where the force acts at the end of the sway bar arm 
+and is perpendicular to the arm. Deflection is the relative 
+
+motion between the ends of the two arms. This method 
+of specifying anti-roll bar stiffness is consistent with the 
+
+common race shop practice of using a test rig to rate 
+anti-roll bars. The front sway bar geometry is specified 
+with a motion ratio which is used to calculate a vertical 
+
+rate at the wheel that is effective only in roll. This 
+effective vertical rate is used to calculate a torsional or 
+
+roll stiffness that appears in the roll moment equations. 
+The rear sway bar geometry is specified using a spring 
+base which is used to calculate a roll rate for use in the 
+
+roll moment equations. Anti-roll bar motion ratios are 
+assumed to be symmetric left to right. 
+
+
+T----+1 
+
+
+The model provides for an asymmetric center of gravity 
+
+of the sprung mass, the location of which is calculated 
+from the four static wheel loads, the height of the total 
+
+car center of gravity, and the unsprung masses. The 
+center of gravity of each unsprung mass is assumed to 
+lie on the vehicle centerline. 
+
+
+Figure 1. Vehicle model 
+
+
+A force-based roll center concept has been used in de­
+riving the equilibrium equations. Thus, the roll centers 
+
+are defined as points at which lateral forces are trans­
+ferred between the sprung and unsprung masses and 
+are not used to define the kinematics of the sprung mass 
+
+(Dixon, 1987; Moline, Vaduri and Law, 2000). For 
+simplicity, in this first phase of the project, the roll centers 
+
+are assumed to be located on the vehicle centerline and 
+are fixed with respect to the unsprung masses (see Zrc 
+in Figure 1 ). The sprung mass can roll, pitch, and heave 
+
+with respect to the unsprung masses in response to 
+aerodynamic loading, inertial effects, and banking. The 
+
+unsprung masses are treated as solid axles in the 
+development of the equilibrium equations. Conse­
+quently, jacking effects are not included in the model. 
+
+
+Aerodynamic forces are modeled with coefficients for 
+drag and lift. The drag force acts at the center of pres­
+sure, the location of which is specified by the user. 
+
+Aerodynamic downforces act on the sprung mass at the 
+intersections of the front and rear axle centerlines with 
+
+the vehicle centerline. In reality, the coefficients are 
+functions of the body attitude, but in this phase of the 
+project, they are considered constant. Data for these 
+
+would typically be obtained from wind tunnel testing. 
+
+
+There are other features that are not included in the cur­
+rent model. These include: 1. tire camber change with 
+
+body roll and heave, 2. suspension jacking effects, 3. 
+positions of the roll centers as functions of body attitude, 
+4. roll and bump steer, 5. variation of aerodynamic 
+
+characteristics with body attitude, and 5. compliance 
+steer. These will be included in a future version of the 
+
+model and simulation. 
+
+
+Pitch centers are used to model the longitudinal reaction 
+forces between the sprung and unsprung masses. Simi­
+lar to roll centers, pitch centers are defined as points at 
+
+which longitudinal forces are transmitted between the 
+sprung and unsprung masses. The height of the front 
+
+pitch center defines the anti-dive characteristics of the 
+front suspension, and the height of the rear pitch center 
+defines the anti-squat and anti-lift characteristics of the 
+
+rear suspension. In the project model the pitch centers 
+lie on the centerline of the car. 
+
+
+EQUATIONS OF MOTION 
+
+
+The free body diagram for the complete car is shown in 
+
+Figure 2. Two equations for the complete car can be 
+written by summing forces in the X (longitudinal) and Y 
+
+(lateral) directions. A third equation can be written by 
+summing yaw moments for the complete car about the Z 
+
+axis (normal to the plane of the road). For simplicity, the 
+two front wheel steer angles are assumed to be equal in 
+these equations, as are the two thrust forces at the rear 
+
+tires. Front tire cornering drag is neglected in the yaw 
+moment equation. Subscripts 1 through 4 in Figure 2 
+
+correspond to the left front (LF), right front (RF), left rear 
+(LR), and right rear (RR) wheels respectively. Other 
+symbols are defined in the Nomenclature. 
+
+
+The model permits the use of asymmetric spring rates 
+
+and motion ratios. The springs are assumed to be linear 
+
+and the motion ratios are assumed constant. In devel­
+oping wheel rates, the front axle is modeled as an inde­
+pendent suspension. That is, motion ratios are used to 
+
+calculate equivalent vertical rates at the wheels that are 
+then used in the equilibrium equations. The front track is 
+
+used as the equivalent spring base in the roll moment 
+equation. As is appropriate in a model of a Winston Cup 
+car, the rear suspension is modeled as a solid axle. 
+
+Motion ratios are used to calculate equivalent spring 
+rates at the rear axle centerline, and the separation dis­
+
+tance between the equivalent springs is used as the 
+spring base in the moment equations. 
+
+
+136 
+
+
+2. Two per-axle lateral tire forces 
+
+3. Rear axle thrust force 
+4. Two lateral reaction forces at the roll centers 
+5. Two longitudinal reaction forces at the pitch centers 
+
+6. Heave of the sprung mass 
+7. Roll of the sprung mass 
+
+8. Pitch of the sprung mass 
+
+
+Wt 
+
+
+FXJ 
+
+
+FZaeror 
+
+
+Fz, 
+
+
+Figure 2. Free body diagram of complete car 
+
+
+The free body diagram for an unsprung mass is shown in 
+Figure 3. Four equations can be written for each of the 
+
+unsprung masses by summing forces in the X, Y, and Z 
+directions and summing roll moments about the X axis 
+
+through the unsprung mass CG. 
+
+
+Fsnght 
+
+
+Figure 4. Free body diagram of sprung mass 
+
+
+In the model, the nonlinear terms are due to the follow­
+ing: 
+
+
+1. The sprung mass CG height is allowed to change 
+
+with vertical loading. In the roll moment equation for 
+
+the sprung mass, the moments of the lateral reaction 
+
+forces at the roll centers are comprised of the 
+
+reaction forces times the (variable) height of the CG 
+
+above the roll centers. 
+
+
+2. In the pitching moment equation, the moment arms 
+
+between the CG and the longitudinal reaction forces 
+
+(from the unsprung masses) acting at the pitch 
+
+centers change with heave. 
+
+
+Figure 3. Free body diagram of unsprung mass 
+
+
+The free body diagram for the sprung mass is shown in 
+Figure 4. Three equations can be written for the sprung 
+
+mass by summing forces in the Z direction (heave) and 
+moments about the X axis (roll) and the Y axis (pitch). 
+
+Moments are taken about the sprung mass CG. 
+
+
+3. As the car develops a sideslip angle, there is longitu­
+
+dinal weight transfer due to the component of the 
+
+centripetal acceleration along the longitudinal x axis. 
+
+This affects the tire normal loads and, hence, in the 
+
+second stage of the solution procedure (described 
+
+below) the calculation of individual tire slip angles. 
+
+
+The fourteen nonlinear algebraic equations resulting 
+from the analysis described above can be written in the 
+
+form A{x)*x = b where x represents the vector of four­
+teen unknowns. The elements of x are: 
+
+
+4. The tire lateral forces are nonlinear functions of slip 
+
+angle, camber angle, and normal load. While in re­
+
+ality, the lateral forces are also functions of tractive 
+
+or braking effort, the tire data available to us was for 
+
+
+1. Four vertical tire forces 
+
+
+137 
+
+
+the case of zero tractive and braking effort. These 
+
+effects will be included as appropriate tire data be­
+comes available. 
+
+
+The four equations are solved iteratively using a Newton­
+
+Raphson technique. At each step, the tire model is 
+accessed with the values of load and camber angle and 
+the current value of slip angle. It outputs a value of lat­
+
+eral force for that particular tire and the iteration contin­
+ues until convergence. Vehicle sideslip angle and front 
+
+wheel steer angle are then calculated using small angle 
+approximations 
+
+
+Thus, elements of x appear as nonlinear terms in the 
+
+A(x) matrix. The nonlinear algebraic equations described 
+
+above are solved iteratively in the first stage of the 
+simulation. In the second stage, the slip angles of the 
+
+front and rear tires are obtained (also from solution of 
+nonlinear algebraic equations). With these, the front 
+
+wheel steer angle and the body sideslip angle can be 
+calculated as will be described below. Due to the effects 
+cited in item #3 above, the tire normal loads change, and 
+the calculations described in the first stage are repeated. 
+The solution procedure was implemented in MATLAB 
+
+(Haubenreich, 1999). 
+
+
+(3) 
+
+
+and 
+
+
+BODY SIDESLIP ANGLE AND FRONT WHEEL STEER 
+ANGLE 
+
+
+(4) 
+
+
+Calculation of the body sideslip angle and front wheel 
+
+steer angle in the second stage of the simulation re­
+quires knowledge of: a) the tire normal forces (obtained 
+
+from the first stage), b) the per axle lateral tire forces 
+(obtained from the first stage), and c) the dependence of 
+the tire lateral forces on slip angle, camber, and normal 
+
+load. This latter information is obtained from tire tests 
+and implemented in a tire model. In this project, the tire 
+
+model is contained in an external MATLAB file, and co­
+efficients are used to describe the tire's sensitivity to 
+
+load, camber, and slip angle (Bakker et al, 1989). The 
+
+characteristics of Winston Cup tires are usually different 
+for left and right side tires and also are specific to a given 
+race track. A model for each different tire in terms of the 
+
+Pacejka coefficients (or an equivalent representation) is 
+used in the second stage. 
+
+
+where the radius of the curve, R, is measured in the 
+horizontal plane. 
+
+
+CHASSIS SETUP STUDY 
+
+
+A study was undertaken to investigate the sensitivity of a 
+Winston Cup race car to common chassis adjustments. 
+
+The following parameters were investigated for two tire 
+constructions: 1. nose weight, 2. static wedge, 3. 
+suspension spring rate, and 4. front anti-roll or sway bar 
+diameter. Each tire construction has left and right side 
+versions. 
+
+
+A Winston Cup race car having typical dimensional, 
+mass, and stiffness properties was defined for the setup 
+study. A description of the vehicle used for this study 
+
+appears in the Appendix. With one exception the same 
+baseline vehicle was used for each of the four studies. 
+
+In the anti-roll bar study, instead of 400 lb/in., the base­
+line front anti-roll bar rate was 829 lb/in., equivalent to a 
+bar diameter of 1.375 inch. 
+
+
+In the second stage of the simulation, individual tire lat­
+eral forces and slip angles are calculated using four 
+nonlinear equations. Two equations can be written 
+
+equating the sum of the unknown individual tire forces to 
+the per axle tire force calculated by the vehicle model, 
+i.e. at each axle 
+
+
+(1) 
+
+
+Fy left + Fy right = Fy axle 
+
+
+A generic track having a corner radius of 750 ft and a 
+bank angle of 12 degrees was defined for the study. Its 
+characteristics represent a medium sized oval track with 
+
+relatively low banking. Tangential velocity was set to 175 
+
+mph. In the program output as well as in the following 
+discussion, "Centripetal acceleration" refers to the 
+
+normal component of acceleration due to cornering, i.e. 
+V2/Rg, where R is measured in the horizontal plane. 
+"Lateral acceleration" is the component of normal accel­
+eration parallel to the plane of the road. "Measured Ay'' 
+
+is lateral acceleration minus the component of gravity 
+parallel to the plane of the road and is equal to what an 
+on-board inertial accelerometer would measure. "Vertical 
+
+acceleration"' refers to the component of normal ac­
+celeration perpendicular to the plane of the road. "Cor­
+
+nering load coefficient" is the sum of the lateral tire 
+forces divided by the sum of the tire normal loads. This 
+
+value describes the average cornering demand on the 
+
+
+and two equations can be written equating the individual 
+
+tire slip angles at the front and rear axles, i.e. at each 
+axle 
+
+
+(2) 
+
+
+a left - aright = 0 
+
+
+The individual tire forces depend nonlinearly on load, 
+camber angle, and slip angle. The tire load and camber 
+angle are known from the first stage. Note that for a 
+
+given suspension geometry, camber angle is known as a 
+function of sprung mass roll angle which is an output of 
+
+the first stage. In the work reported in the present paper, 
+the tire camber angles are held constant at zero de­
+grees. 
+
+
+138 
+
+
+WEDGE OR CROSS WEIGHT 
+
+
+set of tires and is useful for normalizing and comparing 
+different track and vehicle configurations. 
+
+
+Wedge, or cross weight, is a commonly used oval track 
+racing term that refers to the proportion of tire normal 
+loads borne by diagonally opposed wheels. For oval 
+
+track race cars turning to the left, wedge is positive when 
+the sum of the RF and LR tire normal loads exceeds 50 
+percent of the total. In left turns, increasing the wedge 
+
+increases the difference in normal loads borne by the 
+two front tires which then decreases the cornering 
+
+efficiency of the pair due to tire load transfer sensitivity. 
+The two front tires must run at larger slip angles to 
+generate the same combined lateral force, and thus 
+
+understeer increases. The net result is similar to that of 
+increasing front suspension stiffness. At the rear, an 
+
+opposite effect occurs when wedge is increased. 
+Increasing the wedge decreases the normal load differ­
+ence between the two rear tires, thus improving corner­
+
+ing efficiency, decreasing slip angles, and increasing 
+understeer. Static wedge can be obtained in several 
+
+different ways, but in Winston Cup-type race cars it is 
+obtained using adjustable upper spring perches. 
+
+
+Tire characteristics representative of actual Winston Cup 
+tires from a previous year were used in the study. Due to 
+
+confidentiality considerations, these characteristics are 
+not quantitatively described here. 
+
+
+UNDERSTEER COEFFICIENT 
+
+
+Understeer coefficient is used in this study to evaluate 
+the effect of different suspension setups. Understeer 
+coefficient is defined as the difference between front and 
+
+rear slip angles divided by the lateral acceleration in g's, 
+as shown in Equation (5). 
+
+
+(«f - a ) 
+Kus = v 2 r 'deg/g 
+
+--cos <l>t 
+
+Rg 
+
+
+(5) 
+
+
+Of the various parameters commonly used to charac­
+terize steady state handling, understeer coefficient 
+
+probably comes closest to capturing what a driver is re­
+ferring to when he talks about "balance". When the un­
+
+dersteer is too great, the front tires saturate or lose ad­
+
+hesion before the rear tires, and the driver says that the 
+car is "tight" or that it has "a push". When the understeer 
+is too low, the rear tires saturate before the fronts, and 
+the driver will complain that the car is "loose". At the limit 
+
+of adhesion, a race car that is loose will tend to spin out, 
+
+and one that is tight will tend to slide nose-first into the 
+wall. 
+
+
+DYNAMIC WEDGE 
+
+
+The term "dynamic wedge" as used in this paper refers 
+
+to the change in wedge which occurs as a result of 
+aerodynamic downforce or vertical acceleration (i.e., the 
+
+acceleration component perpendicular to the track). This 
+definition contrasts with the one used by Ortiz, who de­
+fines "dynamic wedge" in connection with differences in 
+
+normal tire loads caused by any effect other than static 
+spring preload (Ortiz, 1999). 
+
+
+Dynamic wedge only occurs in asymmetric cars, which 
+
+includes most oval track race cars. Under aerodynamic 
+downforce or uniform vertical acceleration, the proportion 
+
+of tire normal loads will increase for the more stiffly­
+sprung pair of diagonally-opposed wheels. Thus for a 
+typical oval track race car, if the combined stiffness of 
+
+the RF-LR spring pair is greater than that of the LF-RR 
+pair, wedge will increase as a result of positive vertical 
+
+acceleration. For example, the wedge of a typical 
+Winston Cup downforce car having a 300 lb/in spring 
+split in the front and a 25 lb/in spring split in the rear will 
+
+increase by 0.5% due solely to aerodynamic downforces 
+at 180 mph. Note that even when a car is cornering at 
+its neutral speed on a banked track, and net tire lateral 
+
+forces and lateral weight transfer are zero, dynamic 
+
+wedge occurs for an asymmetrically-sprung race car. 
+Neutral speed in this case refers to the cornering speed 
+
+on a banked corner at which the component of gravity 
+parallel to the plane of the road is equal to the compo­
+nent of normal acceleration parallel to the plane of the 
+
+road. 
+
+
+For the most part, a car that a driver describes as neutral 
+
+will not have an understeer coefficient of zero, as might 
+be imagined, but rather a small positive value. Different 
+drivers prefer different levels of understeer, and the 
+
+preferred level of understeer varies from track to track. 
+For example, the differing requirements between stability 
+
+and maneuverability between superspeedway and short 
+tracks would likely be associated with a different level of 
+understeer in cars built for Talladega as compared to 
+
+cars built for Martinsville. 
+
+
+SUSPENSION STIFFNESS 
+
+
+Before discussing the results, it may be useful to review 
+
+a few concepts and terms. First, recall that increasing 
+
+the front suspension roll stiffness generally increases 
+limit understeer, and increasing the rear roll stiffness 
+generally decreases understeer. This is because in­
+
+creasing the roll stiffness on one axle increases lateral 
+load transfer across that axle. In turn, the cornering ef­
+
+ficiency of that axle is decreased due to the effects of tire 
+load transfer sensitivity. The decreased cornering 
+efficiency causes the tires to run at larger slip angles to 
+
+generate the same combined lateral force. Thus, since 
+understeer is directly related to the difference in front and 
+
+rear slip angles as shown in Equation (5), it can be 
+affected by adjusting suspension roll stiffness. 
+
+
+To further illustrate the effects of dynamic wedge, con­
+sider two setups for a typical Winston Cup car. The 
+
+suspension settings for the two cases are identical, ex­
+cept that the first case has equal left and right spring 
+
+stiffnesses (zero spring split), and the second has a 400 
+lb/in. front spring split (RF greater than LF). Total verti-
+
+
+139 
+
+
+cal and roll stiffnesses are the same for the two cases. 
+
+At 175 mph on a 750 ft radius corner banked at 20 de­
+grees, the difference in tire normal loads across the front 
+axle is 18 lb. greater for the spring split case than for the 
+
+symmetric case. The difference across the rear axle is 
+11 lb. less. Since the front and rear roll stiffnesses are 
+
+the same for both setups, these differences are not due 
+to differences in lateral load transfer but to differences in 
+dynamic wedge. 
+
+
+0.6,---..,-----.----r------c--,...--..,--;:==:::==il 
+-lireA I 
+
+. 1 - lireB . 
+
+
+0.55 
+
+
+Thus, because of tire load transfer sensitivity as dis­
+cussed above, dynamic wedge leads to a greater value 
+of understeer for the spring split case than for the sym­
+
+metric case (0.395 deg/g versus 0.383 deg/g). While the 
+differences in dynamic tire loads between the two setups 
+
+do not seem all that great, experience with actual cars 
+indicates that a change of 400 lb/in. in front spring split 
+will usually make a discernable difference in the 
+
+cornering characteristics of a Winston Cup car. 
+
+
+0.35 
+
+
+0.3 ':::------,=-=--_L_---:-:'-c=-------:'-=-------:-"-=---::':--=-"-=----::' 
+Q ~ ~ ~ G ~ 00 ~ 
+
+Cross weight, percent 
+
+Figure 6. Understeer coefficient versus cross weight 
+
+
+~ 
+
+
+0.6,---..,-----.----r------c--,...--..,--;:==:::==il 
+
+-lireA I 
+. 1 - lireB . 
+
+
+RESULTS OF CHASSIS SETUP STUDY 
+
+
+0.55 
+
+
+Figures 5 through 11 show calculated understeer coeffi­
+
+cients for two tire constructions over a typical range of 
+chassis adjustments for the nominal car and generic 
+track. Understeer coefficient in deg/g is calculated as 
+
+shown in Equation (5). 
+
+
+0.5 
+
+.g: 
+
+-8 0.45 
+
+~ ~--------------------------_, 
+><: 
+
+
+0.4 
+
+
+0.35 
+
+
+0.3L---'------:':c----:-:'-c------:'---'----'------:':c-----::' 
+1000 1050 1100 1150 1200 1250 1300 1350 
+
+LF Spring Rate, lblinch 
+
+Figure 7. Understeer coefficient versus LF spring rate 
+
+
+1400 
+
+
+0.55 
+
+
+0.5 
+
+
+0.6,---..,-----.----r------c--,...--..,--;:==:::==il 
+-lireA I 
+
+. 1 - lireB . 
+
+
+0.55 
+
+
+0.5 
+
+
+51.5 52 52.5 
+Nose weight, percent 
+
+Figure 5. Understeer coefficient versus nose weight 
+
+
+51 
+
+
+53 
+
+
+53.5 
+
+
+54 
+
+
+50.5 
+
+
+0.4 
+
+
+0.35 
+
+
+0.3'----'------:':c----:-:'-c------:'---'----'------:':c--_...J 
+1300 1350 1400 1450 1500 1550 1600 1650 
+
+RF Spring Rate, lblinch 
+
+Figure 8. Understeer coefficient versus RF spring rate 
+
+
+1700 
+
+
+140 
+
+
+chassis adjustments. Sensitivity is calculated by dividing 
+
+the percent change in understeer by the percent change 
+in chassis adjustment. Sensitivity is a function of the 
+percent change in the adjustment parameter, and these 
+
+percent changes are listed in the table. The values of 
+the baseline understeer coefficient are 0.438 and 0.476 
+
+deg/g for the car equipped with Tire A and Tire B 
+respectively. 
+
+
+0.6,-----,....-----,..-----,......,======il 
+-lireA I 
+
+. 1 - lireB. 
+
+- - - - - -,- - - - - - -, - - - - - - ,- - - - - - -
+
+
+0.55 
+
+
+Table 1 Understeer Sensitivity 
+
+
+Tire A 
+
+7.58 
+
+3.18 
+
+0.01 
+
+0.16 
+
+0.55 
+
+-0.51 
+
+0.34 
+
+
+Tire B 
+
+3.69 
+
+2.06 
+
+0.01 
+
+0.10 
+
+0.35 
+
+-0.33 
+
+0.22 
+
+
+Parameter 
+
+Nose weight 
+
+Cross weight 
+
+LF spring rate 
+
+RF spring rate 
+
+LR spring rate 
+
+RR spring rate 
+
+Front bar diameter 
+
+
+%Change 
+
+1.0 
+
+1.0 
+
+8.3 
+
+6.7 
+
+7.1 
+
+7.1 
+
+9.1 
+
+
+0.35 
+
+
+- - - - - - '- - - - - - -, - - - - - - ,- - - - - - -
+
+
+o.~5'-:-0-----,.30L.0 ___ --,35-:':-:0----4c'c00----:-'450 
+
+LR Spring Rate, lblinch 
+
+Figure 9. Understeer coefficient versus LR spring rate 
+
+
+0.6,-----,....-----,..-----,......,======il 
+-lireA I 
+
+. 1 - lireB. 
+
+- - - - - -,- - - - - - -, - - - - - - ,- - - - - - -
+
+
+0.55 
+
+
+Sensitivity functions may not mean as much to crew 
+chiefs or race engineers as "understeer gain". Under­
+steer gain, as defined in this paper, is the change in un­
+dersteer coefficient for a specified increment in the pa­
+rameter of interest (usually taken at the baseline or 
+nominal configuration). To facilitate the comparison 
+between different parameters or types of adjustments, 
+adjustments are presented in terms of "standard" incre­
+ments. For example, 1 00 lb/in is a typical change in front 
+spring rate for a Winston Cup car, and 25 lb/in is a 
+typical rear spring rate change. Table 2 shows under­
+steer gains as calculated for this study. 
+
+
+0.35 
+
+
+- - - - - - '- - - - - - -, - - - - - - ,- - - - - - -
+
+
+0.3L----'-----"'-----"'--------' 
+250 300 350 400 450 
+
+RR Spring Rate, lblinch 
+
+
+Figure 10. Understeer coefficient versus RR spring rate 
+
+
+Table 2 Understeer Gain (deg/g per standard increment 
+of parameter change) 
+
+
+0.6,-----,....-----,..-----,......,======il 
+
+-lireA I 
+1. - lireB . 
+
+- - - - - - '- - - - - - -, - - - - - - ,- - - - - - -
+
+
+0.55 
+
+
+Baseline 
+Value 
+
+
+Standard 
+Increment 
+
+
+Tire A 
+
+
+Parameter 
+
+
+Tire B 
+
+
+Nose 
+weight 
+Cross 
+weight 
+
+LF spring 
+rate 
+
+RF spring 
+rate 
+
+LR spring 
+rate 
+
+RR spring 
+rate 
+
+Front bar 
+
+diameter 
+
+
+52.0% 
+
+
+0.5% 
+
+
+0.032 
+
+
+0.017 
+
+
+49.0% 
+
+
+0.5% 
+
+
+0.014 
+
+
+0.010 
+
+
+0.4 
+
+
+- - - - - -
+O-
+
+
+-
+
+
+-
+
+
+-
+
+
+-
+
+
+-
+
+
+.0 
+
+
+-
+
+
+-
+
+
+-
+
+
+-
+
+
+-
+
+
+-
+
+
+L 
+
+
+-
+
+
+-
+
+
+-
+
+
+-
+
+
+-
+
+
+-
+
+
+1200 
+lb/in 
+
+1500 
+lb/in 
+
+
+0.001 
+
+
+0.000 
+
+
+100 lb/in 
+
+
+0.35 
+
+
+- - - - - - '- - - - - - -, - - - - - - ,- - - - - - -
+
+
+100 lb/in 
+
+
+0.005 
+
+
+0.003 
+
+
+0.3L- ___ ,__ ___ ..__ ___ .L.._ __ ____J 
+
+1.125 1.25 1.375 1.5 1.625 
+Bar diameter, inch 
+
+
+350 lb/in 
+
+
+251b/in 
+
+
+0.017 
+
+
+0.012 
+
+
+Figure 11. Understeer coefficient versus front sway bar diameter 
+
+
+350 lb/in 
+
+
+251b/in 
+
+
+-0.016 
+
+
+-0.011 
+
+
+One way of looking at the change in understeer is to 
+calculate a sensitivity value for each parameter. Table 1 
+compares understeer sensitivity for several common 
+
+
+1.375 in. 
+
+
+0.125 in. 
+
+
+0.013 
+
+
+0.009 
+
+
+141 
+
+
+As an example, with Tire A, increasing the nose weight 
+
+from 52% to 52.5% increases the understeer by 0.032 
+deglg, from 0.438 deglg to 0.470 deglg. The increment 
+used for the comparison is shown in column 3. The 
+
+greater the absolute magnitude of understeer gain, the 
+more sensitive the race car is to a particular adjustment. 
+
+
+(which increases understeer), but also increases lateral 
+
+weight transfer (which decreases understeer). Based on 
+a qualitative analysis, one might reasonably assume that 
+the decrease in understeer due to stiffening the RR 
+
+spring would be greater than any increase in understeer 
+due to stiffening the LR spring. We would expect that 
+
+similar but reverse trends would hold for decreasing the 
+spring stiffnesses. In other words, we would expect the 
+RR spring to be a more effective tuning tool than the LR 
+
+spring. However, this is not the case for this car on this 
+corner. 
+
+
+As can be seen in Figures 5 through 11, the car has a 
+
+significantly higher understeer coefficient in the baseline 
+configuration with Tire B than it does with Tire A. How­
+ever, the car is more sensitive to chassis adjustments 
+with Tire A than with Tire B. This is most apparent in 
+Figure 5, which shows the effect of nose weight on un­
+
+dersteer coefficient. For the vehicle and track configu­
+ration used in this study, the car is about 50% more sen­
+
+sitive to chassis setup changes with Tire A as compared 
+with Tire B. 
+
+
+As can be seen in Figures 9 and 1 0 and in the tables, the 
+
+increase in understeer due to increasing the LR spring 
+rate is slightly greater than the decrease due to stiffening 
+
+the RR spring, i.e., the LR spring has a somewhat 
+stronger effect on the magnitude of the change in 
+understeer. This rather surprising result occurs because 
+
+of dynamic wedge. As it turns out, for this configuration, 
+the increase in the LR tire normal load due to dynamic 
+wedge is greater than the normal load loss due to lateral 
+
+weight transfer. By itself, this fact would generate an 
+increase in understeer for increasing LR spring rate, but 
+
+because of the differences in load transfer sensitivity 
+between left and right side tires used in the model, the 
+effect becomes even more significant, resulting in a 
+
+greater gain for the LR spring. 
+
+
+Nose Weight. Cross Weight. And Sway Bar Diameter 
+
+
+Nose weight is the most important "tuning tool" for this 
+
+track and vehicle configuration, followed by rear spring 
+rate. Cross weight and front anti-roll bar diameter are 
+
+comparable in their effectiveness, with cross weight be­
+ing slightly more effective than front anti-roll bar di­
+ameter. The front springs are the least effective tuning 
+
+tools in this study. 
+
+
+Thus, while exerting opposite effects on understeer with 
+increasing stiffness, equal changes in either the LR or 
+
+RR spring stiffness will generate approximately equal 
+changes in the magnitude of the understeer. This sug­
+
+gests that for the vehicle and track configuration used in 
+this study, the LR and RR springs are equally effective 
+as tuning tools, with the LR spring having a slight edge. 
+
+
+Dynamic Wedge I Front Springs 
+
+
+It is interesting to note that even at a modest 12 degrees 
+
+of banking, the effect of dynamic wedge for the asym­
+metric Winston Cup race car is more significant than 
+lateral weight transfer effects due to suspension stiff­
+
+ness. This can be deduced by examining the understeer 
+gain for each of the four suspension springs. 
+
+
+It should be noted and emphasized that the effectiveness 
+of a particular suspension parameter as a tuning tool will 
+be a function of the vehicle suspension configuration, the 
+
+tire characteristics, and the operational conditions (i.e., 
+speed, bank angle, and corner radius). This fact 
+
+emphasizes the potential utility of an analysis and 
+simulation methodology like that described in this paper. 
+
+
+Recall that increasing the wedge (static or dynamic) in­
+creases the normal load difference between the two front 
+tires, thus degrading cornering efficiency, increasing slip 
+
+angles, and increasing understeer. Also recall that if the 
+combined stiffness of the RF-LR spring pair is stiffer 
+than that of the LF-RR pair, dynamic wedge will increase 
+
+as a result of positive vertical acceleration 
+
+
+BANK ANGLE STUDY 
+
+
+At the front (Figures 7 and 8), increasing the RF spring 
+
+rate increases dynamic wedge and lateral weight trans­
+fer, both of which increase understeer. Increasing the LF 
+
+spring rate increases lateral weight transfer (which 
+increases understeer), but decreases dynamic wedge 
+
+(which decreases understeer). One would therefore ex­
+pect the understeer gain to be higher for the RF spring 
+than for the LF spring, and it is, even though the mag­
+
+nitudes in this case are small. 
+
+
+A second study was undertaken to investigate the inter­
+action of bank angle and chassis setup. The following 
+
+parameters were investigated: 1. nose weight, 2. static 
+wedge, or cross weight (obtained by turning "virtual" 
+
+jackscrews), and 3. suspension spring rate. 
+
+
+A completely symmetric Winston Cup-type race car was 
+defined for this study. Nominal values were used for 
+
+track, wheelbase, vehicle weight, and CG height. Spring 
+rates and motion ratios are symmetric left to right. 
+Spring rates and motion ratios were chosen to yield 
+
+equal wheel rates while keeping spring rates at 
+appropriate values (this is so that the previously-intro­
+
+duced standard increment of front spring rate is a realis­
+tic proportion of the nominal). Unsprung masses and roll 
+center heights are equal front and rear. Anti-roll bar 
+
+
+Dynamic Wedge I Rear Springs 
+
+
+At the rear (Figures 9 and 1 0), however, a different 
+
+situation exists. Stiffening the RR spring decreases un­
+dersteer by both decreasing dynamic wedge and in­
+creasing lateral weight transfer at the rear. On the other 
+
+hand, stiffening the LR spring increases dynamic wedge 
+
+
+142 
+
+=================================================================
+SOURCE: Kofalusi_2014_Ch3_4_Stabilizator | FILE: 2011-0042_futomu_rendszerek_mechatronikaja.pdf | PDF PAGES: 53..59
+=================================================================
+
+--- [PDF p.53] ---
+Rugózás és stabilizátorok 
+
+
+ 
+
+
+ 
+
+
+ 
+
+A rugózás miatt kialakuló kellemetlen hatások közé sorolandó, hogy vízszintes irányú erő következtében a 
+jármű megbillen, megdől. Ez történik kanyarodáskor, amikor a centrifugális erő hatására a karosszéria kifelé 
+billen, valamint amikor a jármű gyorsításkor hátul, illetve fékezéskor elől lesüllyed (bólintó mozgás). A 
+kanyarban bekövetkező billenést stabilizátorok beszerelésével és a súlypont alacsonyabbra helyezésével, illetve 
+a nyomtáv növelésével lehet csökkenteni. 
+
+
+A karosszéria önlengésszáma a kerekeket megtámasztó rugók jellemzőiről tájékoztat. A lengésszám 
+tengelyenként határozható meg, a kocsi első és hátsó részének lenyomásával és elengedésével, tehát 
+lengetésével. Egy teljes lengés be- és kirugózásból áll, a percenkénti lengések száma adja meg a karosszéria 
+lengésszámát. A lengéscsillapítók a lengésszámot nem befolyásolják, csak be- és kirugózás számára jelentenek 
+ellenállást, aminek következtében az amplitúdó csökken. Nagy szerepe van viszont a tömegnek. Minél nehezebb 
+a jármű, illetve a rakomány, annál kisebblen a gésszám. 
+
+
+A percenként hatvannál kisebb lengésszám a nagyon lágy rugózás jellemzője, egyes embereknél rosszullétet 
+okoz. Az erős csillapítás megakadályozza, hogy a rugó több teljes lengést végezhessen, és így a rosszullét oka 
+megszűnik. Kemény, percenktén 90 körüli lengésszámú rugózás rázza a gerincet, a hátsó futómű nagy 
+terhelhetősége miatt mégis gyakran szükséges. Harmonikusan hangolt csillapítással azonban még ebben az 
+esetben is megvalósítható a kényelmes rugózás. A saját tömeg és a maximális terhelés kedvezőtlen aránya miatt 
+kisebb kocsikban keményebb rugózást kell alkalmazni, aminek mérsékelt utazási komfort a következménye 
+(percenként száznál nagyobb lengésszám). Leginkább a nagy és nehéz járművek esetében fordulnak elő a kis 
+lengésszámok. 
+
+3. A gépjárműveknél alkalmazott rugó fajták
+
+• Laprugók 
+
+
+ 
+
+
+• Hagyományos laprugó köteg 
+
+• Parabola laprugó 
+
+
+• Kompozit műanyagból készült lapru gó
+
+• Tekercsrugó 
+
+
+ 
+
+
+33  
+Created by XMLmind XSL-FO Converter. 
+
+
+Rugózás és stabilizátorok 
+
+
+ 
+
+
+ 
+
+
+• Torziós rugó 
+
+• Gumirugó 
+
+• Légrugó 
+
+
+• Légrugó, és tekercsrugó kombinációja (személygépkocsiknál) 
+
+• Légrugó, és laprugó kombinációja (haszonjárművekn él)
+
+
+Ezek közül a légrugó alkalmas a leginkább a karakterisztika menet közbeni egyszerű megváltoztatására például 
+segédkamra hozzá és lekapcsolásával. A légrugózás másik előnye, hogy viszonylag egyszerűen megvalósítható 
+a szintszabályozás a nyomás változtatásával. Ezért nem csak a haszonjárműveknél, hanem újabban a felsőbb 
+osztályba tartozó személygépkocsiknál is egyre gyakrabban alkalmazzák annak ellenére, hogy ezeknél a 
+járműveknél még a sűrített levegő ellátást és tármoláseg t is kell oldani. 
+
+
+Meg kell jegyezni továbbá a futómű konstrukció szempontjából azt a fontos tényt, hogy a tekercsrugók és a 
+légrugók csupán a szimmetriatengelyükkel megegyező irányú erők átvitelére alkalmasak ezért az ettől eltérő 
+
+irányú erők és az általukke ltett nyomatékok miatt lengőkarok beépítése válik szükségessé. Emiatt ezeknél a 
+
+futóműveknél egy kicsit bonyolultabbá válik a kerékfelfüggesztés. 
+
+4. Stabilizátor kialakítása és feladata 
+
+Kanyarodáskor a gépkocsi tömegközéppontjában ható centrifugális erőny omatéka megbillenti a kocsiszekrényt. 
+A kanyarbelső kerekek ilyenkor kirugóznak, a kanyarkülsők pedig berugóznak. Az oldal irányú dőlés 
+
+csökkentésére építik be a stabilizátort. Ezt a feladatot többnyire torziósrugó látja el, mely a karosszéria dőlési 
+szög merevséget növeli. Ennek mellékhatása, hogy a rugó karakterisztikát is keményebbé teszi abban az 
+
+esetben, ha például a két első kerék nem egyszerre rugózik ki-, vagy be. 
+
+
+A stabilizátor a kerékterhelések változtatása révén befolyásolja a gépkocsi önkormányzási tulajdonságát. Ha 
+például elöl merevebb a stabilizátor az a gépkocsi alulkormányzási hajlamát növelni fogja. Ha pedig hátulra 
+
+kerül merevebb a stabilizátor, inkább túlkormányzottá fog válni a gépkocsi. Ha kanyarodáskor a belső kerekek 
+
+terhelése csökken, ezzel az oldalvezető erő is csökken, ezért kis tapadási tényező esetén a gépkocsi kisodródhat. 
+
+A rugó, a lengéscsillapító, és a stabilizátor megfelelő méretezésével és összehangolásával lehet gondoskodni 
+arról, hogy a kerekek megfelelő oldalerő átvéritele legyenek képesek. 
+
+
+A stabilizátor beépítésének másik fontos szempontja, a menetkomfort növelése. Ezzel ugyanis csökkenthető a 
+kocsiszekrény oldal irányú billenése. Nem csak a független kerék felfüggesztésű, hanem a merevhidas 
+futóműveknél is alkalmazn astabkilizátorokat. Általában négy helyen rugalmas gumielemekkel rögzítik a torziós 
+rugót az alsó lengőkarhoz. Lehet azonban két helyen a futómű testhez, két helyen pedig a lengőkarhoz rögzíteni. 
+Alkalmaznak olyan beépítési módot is, ahol kiegészítő rudazattal a lengéscsillapítóhoz csatlakoztatják a 
+stabilizátort. Ilyen esetben a lengőkarok karcsúbbak és könnyebbek lehetnek, mert kisebb lesz a terhelésük. Ez 
+egyúttal lehetőséget kínál a rugózatlan tömeg részarányának csökkentésére is. 
+
+
+A stabilizátor alkalmazásának hátrányos következményei: 
+
+• a stabilizátor tömege növeli a futómű tömeg ét,
+
+• a beszerelésének van egy bizonyos helyigénye, 
+
+
+• ha az első kerekek nem egymással párhuzamosan mozognak, növeli a rugómerevséget, 
+
+• megváltoztatja a kerekek terhelését. 
+
+A stabilizátor alkalmazásának előnyei: 
+
+
+• a stabilizátorral a kívánalmaknak megfelelően befolyásolható a gépkocsi önkormányzási tulajdonsága. 
+
+
+Az alábbi ábrán a hagyományos passzív stabilizátorra látunk példákat. Korszerű futóműveknél elektronika által 
+működtetett, úgynevezett aktív stabilizátorokat építenek be, melyek a villanymotoros, vagy hidraulikus 
+
+beavatkozó egység segítségével akár aktív nyomaték kifejtésére is képesek és a legkülönbözőbb 
+
+
+ 
+
+
+34  
+Created by XMLmind XSL-FO Converter. 
+
+
+Rugózás és stabilizátorok 
+
+
+ 
+
+
+ 
+
+
+menetviszonyok között is meg tudják akadályozni a kocsiszekrény billenését, továbbá kedvező módon 
+befolyásolják a gépkocsi önkormányzási tulajdonságát. 
+
+
+3.6. ábra - Különböző kivitelű stabilizátorok. 
+
+
+ 
+
+
+4.1. Aktív és félig aktív stabilizátorok 
+
+
+A személygépkocsiknál eddig alkalmazott legtöbb aktív stabilizátor hidraulikával működik. Ugyanis az 
+elektromos beavatkozó egységek nagy teljesítmény igényük miatt nagyon megterhelnék a gépkocsi jelenleg még 
+
+általánosan elterjedt 12 V-os elektromos hálózatát, mert nagy az áramfelvételük. 
+
+
+A különböző autógyárak által jelenleg alkalmazott  aktív-, és fél aktív stabilizátorok: 
+
+• BMW Dynamic Drive 
+
+
+• Porsche Cayenne / VW Touareg ORS (Off Road Stabilisator) 
+
+• Land Rover ACE (Active Cornering Enchancement) 
+
+
+• Jeep Grand Cherokee 
+
+• Nissan Patrol 
+
+
+• Mercedes ABC (Active Body Control) 
+
+
+• Citroën AFS (Aktive Fahrwerk Stabilisierung) 
+
+• Bose Lineármotoros kerékfelfüggesztés 
+
+• Michelin Active Wheel 
+
+
+• Audi DRC (Dynamic Ride Control) 
+
+
+• Teneco-Kinetic XX, H2, RFS 
+
+4.2. Porsche Cayenne és VW Touareg –nél alkalmazott aktív 
+stabilizátor 
+
+
+Az utóbbi évtizedekben a SUV (Sport Utillity Vehicle) (sport célú gépkocsik) és a terepjárók egyre kedveltebbé 
+váltak és egyre többet adnak el belőlük. Ugyanolyan jól kell teljesítsenek a terepen, is legalább úgy, mint 
+közúton. A terepjáró képesség fokozása érdekében a nagyobb has-magasság miatt feljebb került az autó 
+tömegközéppontja és az ülések is. Terepjáró képességük jó, az összkerékhajtás és a szokásosnál nagyobb első és 
+hátsó terepszögek miatt. Nem engedhető meg azonban, hogy menet közben billegjenek, imbolyogjanak. Ezért ez 
+a járműkeatgória nagy figyelmet igényel a futómű fejlesztőktől. A szilárd burkolatú úton „feszes rugózás” 
+szükséges egy megfelelően erős csillapítással együtt. Ezzel ellentétben terepen jó, ha a kerekek lágy rugózásúak, 
+mert így egyik kerék sem veszíti el kapcsolatát a talajjal. 
+
+
+A Tyssenkrupp Automotive Mechatronics új fejlesztése hatékonyan köti össze a terepen és közúton történő 
+autózást. Az új stabilizátort a VW és a Porsche együttműködésében létrehozott luxusterepjáróba építették be 
+
+először. (VW Touareg és Porsche Cayenne modellek). 
+
+
+ 
+
+
+35  
+Created by XMLmind XSL-FO Converter. 
+
+
+Rugózás és stabilizátorok 
+
+
+ 
+
+
+ 
+
+
+A fejlesztés abból a szempontból is sikeres, hogy lehetővé teszi a nagy sebességű autózást (Porsche Cayenne 
+Turbo 266 km/h) úgy, hogy megfelelő marad az oldalstabilitás. Ez főleg kanyarmenetben lényeges, mert a 
+centrifugális erő jelenőts oldal irányú dőlést okozhat. Ekkor a stabilizátor két felét a beavatkozó egység 
+segítségével összekapcsolja az elektronika. Terepen viszont szétkapcsolja, így megszűnik a hagyományos 
+stabilizátor hatása. 
+
+
+3.7. ábra - Az aktív stabilizátor szétkapcsolt állapotban a bal oldalon, és összekapcsolt 
+állapotban a jobb oldalon. 
+
+
+ 
+
+
+Ezzel az Off-Road Stabilisator System-el (ORS System) rendelhető a Porsche Cayenne. Ezt kiegészíti mindkét 
+futóműhöz tartozó önzáró differenciálm ű.
+
+
+Az alkalmazott hidraulikarendszer előnye, hogy a villanymotorral hajtott fogaskerekes olajszivattyú csak akkor 
+kapcsol be, amikor a nyomás az előírt érték alá csökken. Egyébként a nyomástárolók biztosítják az energia 
+ellátást. A szivattyúházra szerelik a szelep egységet. A teljes hidraulika rendszert a gépkocsi hátuljába szerelik 
+be. Az aktív stabilizátor nyitónyomása 110 bar. A szivattyú addig működik, amíg a rendszer el nem éri a 145 
+bar-t és a nyomástároló is feltöltődik. Ha a stabilizátor összezárt állapotban van, és a rendszernyomás 70 bar 
+alatti, a hátsótengely kapcsolására sokat kell várni. 
+
+
+3.8. ábra - Az aktív stabilizátort működtető hidraulikus tápegység a nyomástárolóval és 
+az elektromágneses szelepekkel 
+
+
+ 
+
+A rendszer automatikusan összekapcsolja mindkét futóműnél a stabilizátor felek hea:t 
+
+• a sebesség nagyobb 50 km/h –nál, 
+
+
+• a keresztirányú gyorsulás nagyobb 0,9 g –nél és a sebesség nagyobb 35 km/h-nál. 
+
+
+Az aktív stabilizátor előnye: 
+
+
+• ez a konstrukció egyaránt jól kielégíti az elvárásokat terepen és közúton nagy sebességnél, 
+
+• egyszerű, jhóasznl álható tekercs- és légrugós futóműveknél egyará nt,
+
+
+• szennyeződésekre nem érzéken y,
+
+
+ 
+
+
+36  
+Created by XMLmind XSL-FO Converter. 
+
+
+Rugózás és stabilizátorok 
+
+
+ 
+
+
+ 
+
+
+• nagy kerékmozgásokat tesz lehetővé. 
+
+
+Hátránya: 
+
+
+• a passzív stabilizátor hatásán kívül nem alkalmas más karosszériamozgások csökkentésére, 
+
+• kedvezőtlen ár/érték arán y,
+
+
+• villanymotoros hajtású szivattyú egységet kell felszerelni, 
+
+4.3. BMW „Dynamic Drive” aktív stabilizátor 
+
+
+Ennek a beavatkozó egysége egy olyan hidraulikus állítómű, amely közvetlenül csavaró nyomaték kifejtésére 
+alkalmas. A stabilizátor egyik fele, a belső, a házhoz képest elforduló részhez kapcsolódik, a másik fele pedig a 
+
+házhoz. Így a kocsiszekrény billenése előtt már az ellen ható aktív nyomaték hozható létre. Elfordulási 
+
+szögtartománya ±38 ̊. 
+
+
+3.9. ábra - Az aktív stabilizátor nyomaték kifejtésére  alkalmas hidraulikus beavatkozó 
+egységgel 
+
+
+ 
+
+
+3.10. ábra - BMW 7 Dynamik Drive (2001) aktív stabilizátor a hátsó futóműn él
+
+
+ 
+
+
+3.11. ábra - A Teneco aktív stabilizátor változatai 
+
+
+ 
+
+
+37  
+Created by XMLmind XSL-FO Converter. 
+
+
+Rugózás és stabilizátorok 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+4.4. Teneco Kinetic 
+
+
+A Teneco Vállalat három hasonló aktív stabilizátor rendszert fejlesztett ki, melyeket a H2, XX, RFS nevekkel 
+különböztetik meg egymástól. Ezek a konstrukciók úgy képzelhetők el, mintha a stabilizátor rúdját kettévágták 
+
+volna. A különböző átmérőjű két rész egymásba illeszkedik és egymáshoz képest el tud forogni. Az egyik 
+
+részhez a hidraulikus munkahenger, a másikhoz a benne lévő dugattyú és annak rúdja csatlakozik .
+
+
+A stabilizátor két végének egymáshoz képesti elfordulásakor a dugattyú a hengerben elmozdul. A henger 
+azonban olajjal fel van töltve, így amikor a szelepek zárva vannak a folyadék zárt térbe kerül és ez 
+
+megakadályozza a stabilizátor felek egymáshoz képesti elfordulását. A teljes hidraulikus egység merev testként 
+
+viselkedik. Ilyenkor olyanná válik, mint egy hagyományos stabilizátor. Kanyarodáskor az egyik végén keletkező 
+csavaró nyomaték megjelenik a másik végén is. 
+
+
+Nyitott szelepeknél viszont a folyadék szabadon áramolhat, ezért a stabilizátor mindkét vége elmozdulhat. Nem 
+alakul ki csavaró nyomaték a torziós rúdban ezt az állapotot célszerű használni terepen .
+
+
+3.12. ábra - A stabilizátor felek közötti hidraulikus kapcsolat 
+
+
+ 
+
+
+38  
+Created by XMLmind XSL-FO Converter. 
+
+
+Rugózás és stabilizátorok 
+
+
+ 
+
+
+ 
+
+
+ 
+
+3.13. ábra - Az első és a hátsó futómű stabilizátorai közötti hidraulikus összeköttetés 
+hidraulikus kapcsolat 
+
+
+ 
+
+Egy elektronikus szabályzó rendszer gondoskodik arról, hogy a munkahenger olajterei mindig a pillanatnyi 
+helyzetnek megfelelően legyenek nyitva vagy zárva. TENECO Automotive két stabilizátor hengereinek tereit 
+
+összekötötte. Így a dugattyú alatti és feletti tér között az olaj szabadon áramolhat. Ez az állapot terepen 
+
+haladáskor következik be, amikor például két-két kerék átlósan emelkedik meg, illetve süllyed le. 
+
+
+Ívmenetben mindkét stabilizátorban ugyanolyan irányú csavaró nyomaték alakul ki, mindkét munkahengerben 
+azonos irányban mozdulna el a dugattyú, de a folyadék nem tud átáramlani egyikből a másikba. A stabilizátor 
+két fele mereven összekapcsolódik, mintha nem is két darabból lenne. A csavaró nyomaték átadódik a másik 
+oldalra, a kocsiszekrény dőlése mérsékelt marad .
+
+
+Az előző két eseten kívül a valóságban végtelen sokféle kombináció for dulhat elő, mint például kanyarodás 
+terepen, vagy nem egyforma kerék elmozdulások. Ezért tehát a szerkezet nem mindig működik ideálisan, de 
+mindig jobban, mint a hagyományos stabilizátor. 
+
+5. Személygépkocsik légrugózással 
+
+A személygépkocsik futóműveire őelssorban az acélrugók beépítése jellemző, de ennek ellenére a légrugózás 
+kínálta kedvező lehetőségeket a személygépkocsi gyártók is évtizedek óta igyekeznek kihasználni. Az első 
+légrugó alkalmazások a személygépkocsiknál a 60-as évek elején a Mercedesnél kezdődtek. Leggyakrabban az 
+acél és a légrugók kombinációival találkozunk. Az alkalmazott légrugók általában gördülőmembránosak és a 
+helytakarékosság miatt a lengéscsillapítóval koncentrikusan helyezik el. A személygépkocsiknál a sűrített 
+levegő ellátáshoz ogndoskodni kell a légszárításról és a nyomásszabályozással és légtartállyal ellátott 
+villanymotorral hajtott kompresszorról. Az egyes feladatok ellátása mechatronikai egységekkel valósul meg 
+legyen az akár az energia ellátás, vagy a működési paraméterek állításbe a, illetve a szintszabályozás. Meg kell 
+jegyezni azonban, hogy személygépkocsiknál a légrugós futómű konstrukció jelenleg még elsősorban a felsőbb 
+géposztály jellemzője.  
+
+
+3.14. ábra - A csomagtartóban elhelyezett sűrített levegő ellátó és tároló egység, a 
+gördülőmembrános légrugó a lengéscsillapítóval kombinálva.  
+
+
+ 
+
+
+39  
+Created by XMLmind XSL-FO Converter. 
+
+=================================================================
+SOURCE: Adams_1993_Ch5_StabilizerBars | FILE: Chassis Engineering  Конструирование шасси (Adams H.) (Z-Library).pdf | PDF PAGES: 37..42
+=================================================================
+
+--- [PDF p.37] ---
+joint as possible. There are obvious clearance con­
+siderations which must be resolved, but in general, 
+
+the closer the better. On Winston Cup cars, which 
+still use 5.0 diameter springs, it is impossible to get 
+the springs very close to the ball joint. This results 
+in big linkage ratios and the need for very high 
+spring rates. 
+
+It is also a good policy to mount the springs in a 
+nearly vertical position to keep the spring force at 
+its full value. 
+
+
+Rear Leaf Springs 
+
+Since rear leaf springs are also used to transmit 
+acceleration and braking forces, their positioning 
+
+and configuration is more critical. These forces 
+cause the axle housing to twist, and in doing this, 
+the leaf springs tend to wrap-up and distort. To 
+counteract this condition, it is necessary to increase 
+the number of leaves, or the thickness of the leaves, 
+to give the spring enough stiffness to resist these 
+forces. Unfortunately, adding leaves or making them 
+thicker, also increases the spring rate. This conflict 
+is solved by adding leaves only to the front of the 
+leaf spring, which provides the spring with the stiff­
+
+ness in the front half it needs to resist the axle 
+torque reaction while not increasing the spring rate 
+
+as much as if a full leaf was added. Most leaf springs 
+used on high performance cars have extra leaves 
+only on the front of the spring for this reason. 
+
+
+Rear Coil Springs 
+
+It is often possible to mount rear coil springs 
+
+directly on the axle housing . This configuration pro­
+
+duces wheel rates equal to the spring rates. The 
+
+rear springs can also be mounted on the rear control 
+
+arms, but since this introduces linkage ratio consid­
+
+erations, the wheel rate will not be the same as the 
+spring rate. 
+
+When mounting the rear springs, it is also neces­
+
+sary to consider the angle of the springs from verti­
+
+cal as this angle can affect the actual spring force. 
+
+Angling the springs from vertical can reduce the 
+
+effective force the spring can provide in the vertical 
+direction . A slight angle has little effect, but any­
+
+thing over 30 degrees will result in a significant 
+reduction in the vertical force on the axle, which 
+
+reduces the spring's effectiveness. 
+
+
+JOUNCE BUMPERS 
+
+Jounce bumpers are rubber blocks that keep the 
+
+lower control arms from hitting the frame on severe 
+
+bumps. Many enthusiasts throw these away which 
+
+is a mistake, because they don't realize that these 
+bumpers are really variable-rate springs. By using 
+jounce bumpers, it is possible to use softer spring 
+
+rates. In the free travel before the jounce bumpers 
+touch the frame, only the car springs are active in 
+
+
+This is a typical rubber jounce bumper installed on a lower control 
+arm. The jounce bumper prevents the lower control arm from hit­
+
+ting the frame on severe bumps. Don 't throw them away, like some 
+enthusiasts do-they act as variable-rate springs. 
+
+
+Winston Cup cars use 5.0-inch diameter springs, so it is 
+impossible to get the springs very close to the ball joint. This 
+
+results in big linkage ratios , and the need for very high spring 
+
+rates. 
+
+
+30 
+
+
+the suspension. On severe bumps, the jounce 
+bumpers are compressed between the frame and 
+
+the control arms, and the effective spring rate of the 
+
+suspension is increased. Jounce bumpers are 
+
+shaped to provide an ever-increasing rate as they 
+are compressed. It is a mistake to trim the shape of 
+
+a jounce bumper because it destroys the bumper's 
+progressive rate characteristics. Jounce bumpers 
+
+can be used on race cars for the same reasons they 
+
+work on production cars (Figure 5-5).
+
+"  
+SPRING SELECTION . 
+
+All of the above is good background information, 
+
+but in the end you have to make the decision on 
+
+which springs to use on your car. Understanding all 
+
+of the factors involved will help make that decision, 
+
+as well as help to rationalize the springs you are 
+
+already using. The following are some of the factors 
+
+that should be considered in choosing springs for 
+your car. 
+
+Aerodynamic Effects 
+
+Some race cars, like Indy racers, can have aerody­
+
+namic downforce that is greater than the weight of 
+
+the car. If you have a 2000-lb. car with 2000-lbs. of 
+downforce, you will need spring rates and spring 
+loads twice as high as if there were no aerodynamic 
+
+downforce. A stock body car on a 1/4 mile track 
+does not have much aerodynamic downforce, but 
+
+some Modified cars do have a considerable amount. 
+
+Spring Rates Left-to-Right 
+
+Circle track cars will have a large percentage of 
+their weight transferred to the right side of the car 
+during cornering. Since the effective weight on the 
+right side is increased, it follows that more spring 
+
+rate and spring load will be required. Keeping softer 
+spring rates on the left side is a popular choice, pro­
+viding it doesn't upset the overall balance of the car. 
+Road-racing and street-driven cars usually use the 
+same spring rates and spring loads from side-to-side 
+because they run around both left- and right-hand 
+turns . 
+
+Effects of Too Much Spring Rate 
+
+Since most race cars can adjust the spring load to 
+set the correct ride height, choosing the best spring 
+rate is usually of the most concern to racers. We 
+have discussed reasons why more spring rate might 
+be desired, but how do you know if you have too 
+high a spring rate? In general, it is best to run as soft 
+
+
+SPRING RATE CHANGE WITH JOUNCE BUMPER 
+
+/ - JOUNCE DUE LOAD TO 
+
+BUMPER 
+
+1/
+
+/ / -
+
+IpY
+
+1/
+100 / 
+
+100 200 300 400 
+
+INCHES OF WHEELTRAVEL 
+
+
+600 
+
+
+500 
+
+
+en 400 
+
+co 
+...J 
+
+« 0 
+
+0 
+
+...J 300 
+
+(9 
+
+Z 
+
+~ 
+
+o, 
+
+(/) 200 
+
+
+LOAD
+
+DUE TO 
+SPRING 
+
+
+Figure 5-5. When a jounce bumper is used to supplement the regu­
+lar spring rate, it provides a variable spring rate. The increase in 
+rate helps to prevent the suspension from bottoming out over 
+severe bumps while allowing the use of softer springs necessary 
+for a smooth ride and good cornering force. 
+
+
+a spring rate as possible. The traction between a 
+car's tires and the road is the only source for devel­
+
+oping cornering power. If the tires are not in contact 
+with the road, they develop zero cornering power. 
+
+Soft spring rates allow the tires to better follow road 
+bumps and irregularities so the tires stay in contact 
+
+with the road a higher percentage of the time. 
+Higher spring rates can also limit suspension in both 
+the bump and rebound directions. If your car is not 
+getting full suspension travel, it might not be allow­
+ing the tires to follow the road as much as possible . 
+Variable Rate Springs-A study of the optimum 
+spring rates for a car eventually come to the conclu­
+
+sion that the best spring rate is a variable one. We 
+would like to have a soft spring rate to absorb the 
+road irregularities and then have a high spring rate 
+to absorb the larger bumps. Springs are available 
+that are made with a variable rate . You can identify 
+these coil springs by noticing that the spacing 
+
+between the coils is different from one end to the 
+
+
+31 
+
+
+Indy cars generate tremendous aerodynami c downforc e, especially on high speed ovals like Michigan and Indianapolis . Springs with more 
+rate and load are needed. 
+
+
+improvement in handling . As long as the springs on 
+a car are stiff enough to keep the car from bottoming 
+out, they are adequate. If a car is lowered, a slight 
+increase in spring rate can be used to compensate 
+
+for the reduced ride travel. 
+
+Some car enthusiasts mistakenly believe that if 
+300 lbs-in. coil springs are good, then 600 lbs-in. 
+springs have to be better . They're wrong. Optimum 
+road-holding demands that the tires be in contact 
+with the pavement; a soft spring lets the wheels fol­
+low road irregularities so that the tires can generate 
+maximum adhesion . 
+
+Our recommendation for front springs on a street­
+driven car is to use the standard factory coils. For 
+street use, you can trim one half coil off the top of 
+
+
+other. The design concept for these springs is cor­
+rect , but in practice they don't work too well. Since 
+car springs only operate in a limited percentage of 
+
+their total travel, the amount of change in rate is 
+usually pretty small. Jounce bumpers provide this 
+same variable rate feature with more consistency. 
+
+
+Spring Rates for Oval Tracks 
+
+When a car runs on a banked track, spring rates 
+must be increased to compensate for the increase in 
+effective weight of the car. Chart 5-2 gives an 
+approximation for how much spring rates must be 
+increased for various bank angles. These calcula­
+tions are based on the car maintaining a 1.00 corner­
+ing force at all bank angles. Since a car might not be 
+able to maintain such a cornering force because of 
+aerodynamics or horsepower, these figures might be 
+high under some circumstances. These values are 
+close, but the car and the driver should be the final 
+element in choosing spring rates at any given track . 
+
+
+Chart 5-2 
+
+
+% Increase 
+
+in Spring Rate 
+
+
+Bank Angle of Track 
+(in degrees) 
+
+
+Spring Rates for the Street 
+
+The purpose of suspension springs is to hold the 
+car steady while allowing the wheels to follow road 
+irregularities. In general, the softest possible 
+springs will do this job best. Softer springs will 
+
+allow each individual wheel to move in relation to 
+the chassis while having the minimum effect on the 
+driver's compartment. This translates into a soft 
+ride, noise isolation and good handling. 
+
+All stiffer springs do is make the car have a stiff 
+ride. They have no capability to make a significant 
+
+
+0 
+
+5 
+
+10 
+
+15 
+
+20 
+
+25 
+
+
+0% 
+
+10% 
+
+23% 
+
+41% 
+
+67% 
+
+106% 
+
+
+32 
+
+
+the spring with an acetylene torch to lower the car 
+slightly (see sidebar p. 35). 
+
+Most front spring rates range between 300 and 350 
+lbs-in. Trimming the coils as we've recommended 
+will increase the rate approximately 10%. But the 
+true purpose of trimming the front springs is to 
+lower the car for improved aerodynamics and better 
+handling, not to increase the spring rate. 
+
+Several cars, like the Corvette with F-41 suspen­
+sion, the WS-6 Trans Am and the later model Camaro 
+Z-28's, are equipped with very high rate springs . We 
+
+have found that the ride can be greatly improved by 
+installing softer springs, with no effect on the han­
+dling capabilities of these cars. Many enthusiasts 
+buy the standard rate soft springs from their dealer 
+
+for these cars and cut 1/2 coil for the proper ride 
+height. 
+
+
+the spring load back to normal using several meth­
+ods. For coil springs , the usual procedure is to place 
+a rubber shim on top of the spring to increase the 
+load. (These spring shims are available through car 
+dealership parts departments and from auto parts 
+stores.) A leaf spring 's load height can be increased 
+by using different shackle lengths or, in extreme 
+cases, by re-arching the spring. 
+Lowering-Before you invest in springs to lower 
+your car, you should be aware that your chances of 
+success are much better if you simply cut your exist­
+ing springs . All springs take a certain amount of per­
+manent set after they are installed . (Note that new 
+cars sitting in the showroom are higher than the 
+
+same models with only a few thousand miles on 
+thern .) This change in height is caused by the 
+inevitable loss in load that any new spring experi­
+
+ences. If you put new springs on your car, they will 
+settle as much as an inch within the first few 
+months. Obviously, if your car was the correct 
+height when you installed the new springs , it will be 
+too low after a few months. 
+
+This is why I recommend you cut your existing 
+
+springs and save the cost of new springs. The 
+results will almost certainly be better . Your car's 
+existing springs have already taken a permanent set , 
+so you know where they will end up. If you want to 
+lower your car, you can cut your existing springs to 
+
+
+ADJUSTING RIDE HEIGHT 
+
+Although the spring rate will not change during 
+
+the life of a spring , the spring load can change . This 
+
+is commonly called spring sag. Loss of load, or 
+spring sag, can be caused by a variety of reasons, 
+
+including poor metallurgy, overloading and even 
+
+fatigue due to high mileage. If a spring has lost load, 
+
+this problem should not be corrected by changing 
+
+the spring rate. If a spring has sagged, you can get 
+
+
+Unli ke circl e track cars, which use more spring rate and load on the right side of the car, road-racing and street cars usually use the same 
+spring rates and loads on both sides, because they will be turning right and left. Photo by Michael Lutty 
+
+
+33 
+
+
+achieve the ride height you want with one operation. 
+See the sidebar nearby for details. 
+
+Springs don't wear out, so you can save the cost of 
+
+new springs if you trim your existing ones. If you 
+want to feel like you bought new springs, paint your 
+old ones. We have found that most coil springs 
+should be cut 1/2 coil to lower the car and still keep 
+adequate ride height. If your springs have sagged, 
+you don't even have to cut them because the car is 
+already at a lower ride height. 
+
+
+SHOCK DAMPENING r CURVES 
+
+INSUFFICIENT 
+~ DAMPENING 
+
+\ 
+
+
+CRITICAL
+DAMPENING 
+
+
+/
+
+
+I­
+
+Z 
+
+W 
+
+~ 
+
+>o W 
+
+~ 
+
+z 
+
+Q 
+
+z 
+
+w 
+o, 
+
+(f) 
+
+:J 
+
+(f) 
+
+
+/ 
+
+
+SHOCK ABSORBERS 
+
+The purpose of shock absorbers is to control the 
+
+velocity of the suspension. If the shocks don't have 
+
+enough resistance, the spring will move the suspen­
+
+sion ·too fast and it will have an underdampened 
+
+motion. If the shocks are too firm, the motion will be 
+
+overdampened. It is important to have just the right 
+amount of dampening to control the spring action of 
+
+the suspension. 
+
+Proper Dampening-Extra firm shocks have the 
+
+same negative effects on ride and handling as extra 
+
+stiff springs. The tires cannot follow the road irreg­
+
+ularities unless they are free to move in relation to 
+the chassis. The relative motion must be as free as 
+possible, but it also must be controlled. Shocks are 
+
+used for control. If the shocks are too firm, the sus­
+
+pension will be over-dampened and the tires will not 
+
+be able to keep in contact with the road. If there is 
+
+no dampening, the suspension will cycle up and 
+down at its natural frequency and again the tires will 
+not keep in contact with the road. What is needed is 
+critical-dampening, which means just enough control 
+to keep the suspension from cycling. We have found 
+
+that adjustable shocks allow each car to be tuned 
+
+for critical dampening . Run your shocks as soft as 
+possible-just enough so the car doesn't wallow 
+over bumps (Figure 5-6). 
+
+Mounting Shocks 
+
+A shock absorber's ability to control the suspen­
+
+sion is dependent on how it is mounted. For street­
+driven cars, rubber-insulated mounting points are 
+preferred because they help to dampen road noise. 
+For race cars, rod-end type mounts are preferred 
+because they prevent the suspension from moving 
+without moving the shock piston. 
+
+Front Shocks-The same consideration for mount­
+ing the front springs should be used for mounting 
+
+
+OVER DAMPENING 
+
+
+/ 
+
+
+TIME 
+
+
+Figure 5-6. In order to provide the correct amount ofdampening for 
+the spring in a suspension system, it is necessary to have the criti­
+
+cal amount . Overdampening will restrict the free movement of the 
+suspension and insufficient dampening will allow the suspension 
+to cycle freely without control. 
+
+
+the front shocks . Basically, this means placing them 
+
+as close to the ball joint as possible. This location 
+
+increases their effectiveness. You can mount them 
+further from the ball joint and then increase their 
+dampening rate to get the same control. This proce­
+dure, however, magnifies any clearances or loose-
+
+
+Most production shocks come with rubber insulators to provide a 
+better ride and lower suspension noise. However, during high per­
+
+formance use, these rubber components can deflect. 
+
+
+34 
+
+
+CUTTING COIL SPRINGS  
+
+
+2. Most stock spri ngs can be trimm ed a 
+half coil to provide the proper rid e 
+height for improved handlin g. Mark the 
+sp ri ng directly across from the original 
+
+end as shown. 
+
+
+3. Cut the spring with an acetylene torch. 
+
+
+I . Carefully remove the coi l sp rings following 
+the pro cedure outlined in yo ur car 's shop 
+manual. Note how the end coils of this stock 
+
+front spring are bent slightly so that it seats 
+properly in the fram e and A-arm. 
+
+
+-
+5. Quick ly tum the spri ng upside down and 
+
+bend the top coil by pushing down on the 
+
+spri ng. DO NOT quench the spri ng wi th 
+
+water; allow it to air-cool slow ly. 
+
+
+6. Paint the sp ri ng and reinstall it accord­
+ing to the directions in yo ur shop manu­
+al . Realign the front suspension. 
+
+
+4. Heat the half coi l below your cut so yo u 
+can bend it to match the spri ng's original 
+
+shape. 
+
+
+35 
+
+=================================================================
+SOURCE: FRT_Technical_Documentation_Ch7_ANSYS | FILE: Suspension_Updated_Technical_Documentation.pdf
+=================================================================
+
+--- [PDF p.24] ---
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+Geometriai Ackermann-kormányzás (Milliken vs. OptimumG Definíció)
+
+
+Nyomtáv T
+
+
+Ideális belső szög:
+
+δ  = atan( L / (L / tan(δ ) − T) )
+ideal out
+
+
+δ
+out
+
+
+δ
+in
+
+
+Milliken (fő  képlet):
+
+Ack% = (δ  − δ ) / (δ  − δ ) · 100
+in out ideal out
+
+
+Tengelytáv L
+
+
+OptimumG (tájékoztató):
+
+Ack % = (δ  / δ ) · 100
+OptG in ideal
+
+
+Fordulópont (IC)
+
+
+5.1. ábra: Az ideális geometriai Ackermann-kormányzás (
+
+
+) és a két skálázási definíció (Milliken vs. OptimumG).
+
+
+EGYENLET (5.2) — MILLIKEN (FŐ ) ÉS OPTIMUMKINEMATICS (TÁJÉKOZTATÓ) ACKERMANN-SZÁZALÉK (O5)
+
+
+A Suspension Updated  rendszerben az opt_math_utils.m  mindkét értéket visszaadja: az optimalizálók és az alapértelmezett -os célok a Milliken-
+képletet használják (  = párhuzamos kormányzás,  = tiszta geometriai Ackermann,  = anti-Ackermann), míg az OptimumG arány tájékoztató
+referenciaként jelenik meg az eredménygrafikonon ( opt_results_panel.m ) a külső szoftverrel való azonnali összevethetőség érdekében.
+
+
+5.2. ábra: A opt_eval_state.m  által számított bal/jobb Toe görbék (bal) és a Milliken vs. OptimumG Ackermann görbék ( jobb) 
+
+
+ kormányléc-elmozdulásnál.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+24 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+Az 5.1. és 5.2. ábra mérnöki kiértékelése: A bal oldali diagramon látható a jobb oldali előjelhiba javítása: -es balra mozdított
+
+kormánylécnél a bal kerék  (toe in), a jobb kerék pedig helyesen  (toe out) szöget vesz fel (a régi piros
+szaggatott görbe tévesen -ot adott). A jobb oldali diagramon ugyanezen geometria -es pontjában , így a
+
+Milliken-skála szerint  (enyhe pro-Ackermann a párhuzamoshoz képest), míg az OptimumG referencia
+
+
+.
+
+
+5.3 Első fázis: Rudazat-optimalizálás és Pro ablakozott/holtsávos mód
+
+
+Az első fázisban a standard ( opt_run_linkage.m ) vagy Pro ( opt_pro_run_linkage.m ) optimalizáló a váz- és upright-bekötési pontok koordinátáit
+módosítja a megadott határokon belül, hogy a futómű kövesse a heave, steer és roll célgörbéket. A Pro változat két versenymérnöki finomítást
+vezet be:
+
+
+Ablakozott súlyozás: A -es aktív vezetési tartományban 
+tartományokban ( )  súlyra csökkenti a prioritást.
+
+Holtsáv (Deadband) és ütközési kényszer: A tűréshatáron ( ) belüli hibákat 
+opt_collision_check.m  segítségével bünteti a felni- vagy lengőkar-ütközést.
+
+Statikus Roll Center körüli dőlés (O6 javítás): A roll sweep során a program már nem a talajon ( ) lévő fiktív tengely körül, hanem a
+valódi statikus  körül dönti a vázat, és minden roll lépésben újraértékeli a dinamikus  pályát.
+
+
+ súllyal bünteti a célktól való eltérést, míg a szélső
+
+
+ módon lenullázza, és az
+
+
+5.4 Második és harmadik fázis: 9D Rocker és 2D ARB droplink
+
+
+A rögzített, optimalizált rudazatra épül a második fázis ( opt_run_rocker.m ), amely a himbakar 9 koordinátáját (Pushrod–Rocker, Rocker–Center,
+
+Damper–Rocker) hangolja úgy, hogy a kerékút menti  görbe pontosan illeszkedjen a Suspension 2027 által előírt célhoz, opcionális
+síkban tartási kényszerrel ( ). A harmadik fázis ( opt_run_arb.m ) a rocker síkjában felvett ortonormális 2D bázisban ( )
+
+optimalizálja az ARB droplink himbakari csomópontját az  célgörbére.
+
+
+Régi kód hibája a körív–sík metszésnél (O1 audit pont): A himbakar elfordulási szögét meghatározó körív–sík metszőfüggvény
+
+( opt_math_utils.m ) korábban a megvalósíthatatlan  háromszög-geometriák esetén csendben  közé vágta a koszinusz-
+értéket, ami hamis, fizikailag nem létező rocker-szöget adott az optimalizálónak. A javított függvény  esetén érvénytelen
+
+( ) értékkel jelzi a kényszer sérülését.
+
+
+5.5 Hybrid Racing megoldómotor (Gauss–Newton QP + SQP)
+
+
+Mindhárom fázis numerikus motorja az opt_hybrid_racing.m , amely a nemlineáris legkisebb négyzetek problémát (
+egymást finomító lépcsőben oldja meg:
+
+
+) három
+
+
+EGYENLET (5.3) — GAUSS–NEWTON KVADRATIKUS PROGRAMOZÁSI (QP) ALPROBLÉMA
+
+
+é
+
+
+A több strukturált indulópontból indított durva szűrést követően a legjobb jelölteken a quadprog  Gauss–Newton QP gyorsan közelíti a minimumot, végül az
+fmincon  centrális véges differenciás SQP biztosítja a nemlineáris kényszerek pontos kielégítését.
+
+
+Többlépcsős  Optimalizálási Folyamatábra (Suspension 2027 & Optimalization)
+
+
+Suspension 2027 — Pro SQP
+
+
+Optimalization — 1. Fázis: Rudazat
+
+
+Optimalization — 2–3. Fázis: Rocker & ARB
+
+
+0. 2D A  LUT elős zámítás (~0.04 s)
+RMS
+
+1. Analitikus elős zűrés (ride & aero korlátok)
+
+
+• Bemenet: DAA (12D) vagy 5-linkes ML (5D)
+
+
+• 2. Fázis: 9D Rocker pontok optimalizálása
+
+
+• Heave, Steer és Roll warm-start sweep
+
+
+(Pushrod, Rocker közép, Damper pontok)
+
+
+2. 1. kör: Gyors SQP + Softmin simítás
+
+
+• Milliken Ackermann + 6×6 ML csavar-Jakobi
+
+
+• Síkban tartási kényszer (Rocker sík)
+
+
+3. 2. kör: Finom centrális FD SQP
+
+
+• Pro mód: ablakozott súly + holtsáv
+
+
+• 3. Fázis: 2D ARB Droplink a rocker síkban
+
+
+4. LUT nélküli pontos diszkrét klikk-értékelés
+
+
+• Felni/lengők ar ütközési kényszer
+
+
+• Célgörbe: MR (z) és MR (z)
+sp arb
+
+
+Kimenet: MRsp(x), MRarb(x), KARB, Kheave
+
+
+Kimenet: Optimalizált váz/upright pontok
+
+
+Kimenet: Verziózott Rocker & ARB Excel
+
+
+Közös Megoldómotor: opt_hybrid_racing.m (Gauss–Newton QP + fmincon SQP)
+
+
+1. Strukturált multi-start durva szűrés → 2. Gauss–Newton quadprog finomítás → 3. Centrális FD SQP
+
+
+Megszakítható bármikor GUI Stop gombbal vagy stop_opt.txt fájllal az aktuális legjobb pontkészlet megtartásával
+
+
+5.3. ábra: A Suspension 2027 Pro SQP és az Optimalization  3-fázisú Hybrid Racing folyamatábrája.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+25 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+Az 5.3. ábra mérnöki kiértékelése: A folyamatábra jól mutatja a két szintű optimalizálás szigorú szétválasztását: míg a Suspension 2027 a
+
+rendszer-szintű rugó–csillapító–stabilizátor egyensúlyt teremti meg, addig az Optimalization  1–3. fázisai szekvenciálisan (először a 3D
+kinematikai rudazat, majd a rocker, végül az ARB droplink) biztosítják, hogy a fázisok ne zavarják egymás konvergenciáját, és minden fázis
+
+végén tiszta, verziózott Excel ponttáblázat készüljön a KinematicTools  számára.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+26 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+6. Fizikai és Matematikai Audit — Régi vs. Új Összehasonlítás
+
+
+A Könyvek/ könyvtárban elhelyezett járműdinamikai és futómű-kinematikai szakirodalom alapján elvégzett teljes körű kódaudit tizennyolc
+konkrét fizikai, matematikai és numerikus hibát tárt fel. Minden javítás kizárólag a Suspension Updated/ mappában került implementálásra, és
+
+mind a huszonhárom módosított MATLAB fájl checkcode  szintaktikai ellenőrzése hibátlanul lefutott.
+
+
+6.1 Teljes audit összesítő táblázat és relatív változások kiértékelése
+
+
+Azon.
+
+
+Modul
+
+
+Feltárt hiba és javítás lényege
+
+
+Régi érték
+
+
+Új érték
+
+
+S1
+
+
+Suspension
+
+2027
+
+
+Soros gumiabroncs dőlési merevség (
+
+
+) beépítése a roll-egyensúlyba
+
+
+S2
+
+
+Suspension
+
+2027
+
+
+Jacking-modell javítása (
+
+
+ és 
+
+
+ a korábbi 
+
+
+ helyett)
+
+
+S3
+
+
+Suspension
+
+2027
+
+
+Aerodinamikai gumiabroncs-squat (
+
+
+) hozzáadása a hasmagassághoz
+
+
+S4
+
+
+Suspension
+
+2027
+
+
+Tömeg-, súlypont- és roll-inercia konzisztencia (
+)
+
+
+, 
+
+
+,
+
+
+S5
+
+
+Suspension
+
+2027
+
+
+Szlalom átviteli függvény számlálója: csillapító azonnali terhelésátadása (
+)
+
+
+S6
+
+
+Suspension
+
+2027
+
+
+RK4 tranziens valós 
+
+
+-tal és 
+
+
+-vel; standalone damper-löket
+
+
+fiktív 
+
+
+valós 
+
+
+K1
+
+
+KinematicTools
+
+
+Chalmers (2018) 3D Roll Center (világ-koordinátás kerékközéppont-sebesség 
+dőlésnél)
+
+
+ML
+
+
+ML
+
+
+K2
+
+
+KinematicTools
+
+
+Virtuális munka szerinti droplink-erő (
+
+
+)
+
+
+fordított arány
+
+
+pontos arány
+
+
+K3
+
+
+KinematicTools
+
+
+Multilink pontos 3D camber (
+
+)
+
+
+) és jobb oldali kormányzási előjel (
+
+
+K4
+
+
+KinematicTools
+
+
+Ericson-féle újraprojektáló szakasztávolság párhuzamos/kitérő rudakhoz
+
+
+ (
+
+
+)
+
+
+K5
+
+
+KinematicTools
+
+
+DAA kormányléc 
+
+
+ elmozdulása a váz saját tengelye mentén dőléskor
+
+
+világ-  eltolás
+
+
+váz-
+
+
+K6
+
+
+KinematicTools
+
+
+Kerék-koordinátás Scrub/Trail (
+mértékegység
+
+
+ steernél) és helyes ARB áttétel
+
+
+Scrub: 
+
+
+Scrub: 
+
+
+O1
+
+
+Optimalization
+
+
+Lehetetlen körív–sík metszésnél 
+
+
+ visszaadása néma vágás helyett
+
+
+O2
+
+
+Optimalization
+
+
+Jobb oldali kerék (
+)
+
+
+) felismerése és egységes 
+
+
+ előjel (
+
+
+O3
+
+
+Optimalization
+
+
+Multilink 
+
+
+ csavar-Jakobi a középponti közelítés helyett (KPI és statikus 
+
+
+)
+
+
+O4
+
+
+Optimalization
+
+
+Dőléskori kormányléc váz-koordinátás eltolása DAA és Multilink esetén is
+
+
+világ-  eltolás
+
+
+váz-
+
+
+O5
+
+
+Optimalization
+
+
+Ackermann%: Milliken fő képlet és OptimumG tájékoztató referencia (
+
+
+)
+
+
+ (OptG)
+
+
+ / 
+
+
+O6
+
+
+Optimalization
+
+
+Roll sweep a statikus Roll Center körül és dinamikus 
+
+
+ pálya számítása
+
+
+, fix RC
+
+
+statikus 
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+27 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+6.1. ábra: A javított fizikai és kinematikai modellek relatív változása a régi kódhoz képest (Régi kód 
+
+
+).
+
+
+A 6.1. ábra mérnöki kiértékelése: Az oszlopdiagram átfogó képet ad arról, hogy az audit nem kozmetikai jellegű volt, hanem nagyságrendi
+fizikai torzulásokat szüntetett meg: a roll-sajátfrekvencia ( ), a jacking-emelkedés ( ), a szlalom fáziskésés ( ) és a Multilink
+
+oldalsó Roll Center elmozdulás ( ) drasztikusan módosult, míg az aerodinamikai lesüllyedés ( ) rávilágított a korábban rejtve
+maradt gumiabroncs-kompresszióra.
+
+
+6.2 A Suspension 2027 javításainak részletes fizikai mérlege
+
+
+A járműdinamikai alrendszerben az S1–S6 javítások megszüntették a merev gumiabroncs és a hibás tömeg-összetétel miatti túlzott merevségi
+
+optimizmust. A soros gumiabroncs-rugalmasság beépítése roll-irányban ( ) és az aerodinamikai lesüllyedésben (
+
+) közvetlenül megóvja a csapatot attól, hogy a megépített autó a pályán alultervezett dőlésgátlással vagy leérő padlólemezzel (
+) szembesüljön. A szlalom fáziskésésnél és az RK4 tranziensnél a lengéscsillapító azonnali nyomatékátvitelének
+
+figyelembevétele helyreállította a fizikai trendet: a keményebb kis sebességű csillapítás gyorsabb terhelésátadási reakciót eredményez.
+
+
+6.3 A KinematicTools  és az Optimalization  javításainak összegzése
+
+
+A két kinematikai modul közötti teljes összhang megteremtése volt a K1–K6 és O1–O6 javítások legfőbb eredménye. Korábban a Multilink futómű
+statikus  értéke -rel tért el az Optimalization  és a KinematicTools  között a középponti közelítés miatt, dőléskor pedig a régi
+
+KinematicTools  több mint négyszeresére túlbecsülte az  eltolódást ( ). A Chalmers 3D Roll Center és a  csavar-Jakobi
+bevezetésével ma már mind a DAA, mind a Multilink geometria -en belüli konzisztenciát mutat mindkét modulban.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+28 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+7. Validációs Terv — OptimumKinematics és ANSYS Workbench
+
+
+7.1 OptimumKinematics kereszt-validációs protokoll
+
+
+A KinematicTools  és az Optimalization  számítási motorjainak független szoftveres hitelesítéséhez az alábbi lépéseket kell elvégezni az
+OptimumKinematics környezetben:
+
+
+1. Geometria exportálása: A DAA_Front_Points.xlsx  és Multilink_Front_Points.xlsx  táblák 3D bekötési koordinátáinak bevitele az
+OptimumKinematics projektbe (bal és jobb oldal szimmetrikus tükrözésével, az ISO járműkoordináta-rendszer tengelyirányainak
+egyeztetésével).
+
+2. Szimulációs tartományok beállítása: Heave 
+ ( -os lépéssel).
+
+3. Görbék összevetése és elfogadási határok:
+
+Kerékdőlés ( ), kerékösszetartás ( ), KPI és Caster szögek: a maximális megengedett eltérés 
+
+3D Roll Center ( ), Scrub Radius és Mechanical Trail: a maximális eltérés .
+
+Ackermann-százalék: az OptimumKinematics által számított görbét a Suspension Updated  által szolgáltatott tájékoztató 
+görbével kell összevetni ( ).
+
+
+ (
+
+
+-es lépéssel), Steer 
+
+
+ (
+
+
+-es lépéssel), Roll
+
+
+.
+
+
+7.2 ANSYS Workbench ARB-merevség és droplink-erő iteráció
+
+
+Mivel az ANSYS Workbench végeselemes környezetében a teljes futómű-kinematikai áttétel ( ) nem modellezhető közvetlenül a torziós
+rúd és a blade szerkezeti tervezése során, a két szoftver közötti iterációt a handover_table  szorzói és a KinematicTools  droplink-erő számítása
+
+köti össze:
+
+
+1. Célértékek átvétele: A Suspension 2027 kimenetéből kiolvassuk az elvárt stabilizátor-merevséget (az alapkonfigurációban
+), valamint a két ANSYS tesztterheléshez tartozó célértéket: antiszimmetrikus ( ) droplink terhelésnél
+, míg egyik oldalon rögzített droplink esetén .
+
+2. Nemlineáris végeselemes szimuláció: Az ANSYS Workbench-ben a torziós rúd és a két blade 3D CAD modelljén nagyelmozdulásos (Large
+Deflection) analízist futtatunk -os blade-elfordulásig, rögzítve a droplink-végen ébredő  erő–elmozdulás görbét.
+
+3. Visszacsatolás és szilárdsági ellenőrzés: Ha a blade hajlítása vagy a csapágyházak rugalmassága miatt a mért  eltér a céltól, a
+tényleges merevséget vissza kell írni a Suspension 2027 bemenetébe, az ANSYS terhelési erőket pedig össze kell vetni a kt_side_post.m  által
+számított  görbével.
+
+
+7.3 Gyakorlati validációs ellenőrzőlista
+
+
+Lépés
+
+
+Ellenőrző eszköz
+
+
+Vizsgált mennyiség / kimenet
+
+
+Elfogadási kritérium
+
+
+1
+
+
+MATLAB checkcode
+
+
+Mind a 23 módosított .m  fájl
+
+
+ szintaktikai hiba
+
+
+2
+
+
+OptimumKinematics
+
+
+, , KPI, Caster görbék
+
+
+3
+
+
+OptimumKinematics
+
+
+, 
+
+
+, Scrub, Trail
+
+
+4
+
+
+ANSYS Workbench
+
+
+, 
+
+
+, 
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+29 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+8. Fájl- és Függvénykatalógus, Irodalomjegyzék
+
+
+8.1 A Suspension 2027 modul fő fájljai
+
+
+Fájlnév
+
+
+Műszaki feladat és fő függvények
+
+
+Suspension 2027/lib/sd_core_model.m
+
+
+Roll egyensúly, soros gumiabroncs 
+tábla
+
+
+, jacking, aero squat, 2-DOF 
+
+
+, szlalom fáziskésés, handover
+
+
+Suspension 2027/lib/sd_run_calc.m
+
+
+Teljes analitikai futtatás, RK4 tranziens, 16 fülhöz tartozó görbekészlet
+
+
+Suspension 2027/lib/sd_run_optim.m
+
+
+3-lépcsős Pro SQP optimalizáló, 2D 
+
+
+ LUT, hárompilléres célfüggvény
+
+
+Suspension 2027/lib/sd_params_io.m
+
+
+Alapértelmezett járműparaméterek és verziózott Excel I/O
+
+
+Suspension 2027/SpringDamper_Calc.m
+
+
+Önálló analitikai számító szkript (S1–S6 javításokkal szinkronizálva)
+
+
+Suspension
+
+2027/SpringDamper_Optimalization.m
+
+
+Önálló optimalizáló szkript (S1–S6 javításokkal szinkronizálva)
+
+
+8.2 A KinematicTools  modul fő fájljai
+
+
+Fájlnév
+
+
+Műszaki feladat és fő függvények
+
+
+KinematicTools/lib/kt_daa_axle.m
+
+
+Teljes DAA tengely megoldó (heave, kormányzás, dőlés)
+
+
+KinematicTools/lib/kt_ml_axle.m
+
+
+Teljes 5-linkes Multilink tengely megoldó
+
+
+KinematicTools/lib/kt_rc_3d.m
+
+
+Chalmers (2018) 3D Roll Center és Screw Axis Offset számítás
+
+
+KinematicTools/lib/kt_wc_in_current_chassis.m
+
+
+Kerékközéppont világ-koordinátás sebességvektorának transzformációja
+
+
+KinematicTools/lib/kt_ml_wheel_params.m
+
+
+Multilink 
+
+
+ csavar-Jakobi, 3D camber, jobb oldali scrub/trail
+
+
+KinematicTools/lib/kt_daa_wheel_params.m
+
+
+DAA kerék-koordinátás scrub/trail és érintkezési pont
+
+
+KinematicTools/lib/kt_side_post.m
+
+
+Damper/Pushrod/ARB áttételek és virtuális munka szerinti droplink-erő
+
+
+KinematicTools/lib/kt_segment_distance.m
+
+
+Ericson-féle pontos 3D szakasz–szakasz távolság
+
+
+8.3 Az Optimalization  modul fő fájljai
+
+
+Fájlnév
+
+
+Műszaki feladat és fő függvények
+
+
+Optimalization/lib/opt_eval_state.m
+
+
+DAA & Multilink 
+
+
+ csavar-Jakobi állapotkiértékelő, egységes előjelek
+
+
+Optimalization/lib/opt_math_utils.m
+
+
+Rodrigues, Kabsch, körív-metszés (
+
+
+), Milliken és OptimumG Ackermann
+
+
+Optimalization/lib/opt_run_linkage.m
+
+
+1. fázisú standard rudazat-optimalizáló
+
+
+Optimalization/lib/opt_pro_run_linkage.m
+
+
+1. fázisú Pro rudazat-optimalizáló (ablakozás, holtsáv, ütközési kényszer)
+
+
+Optimalization/lib/opt_run_rocker.m
+
+
+2. fázisú 9D Rocker optimalizáló (opcionális sík-kényszerrel)
+
+
+Optimalization/lib/opt_run_arb.m
+
+
+3. fázisú 2D ARB droplink optimalizáló a rocker síkjában
+
+
+Optimalization/lib/opt_hybrid_racing.m
+
+
+Többlépcsős Gauss–Newton QP + centrális FD SQP megoldómotor
+
+
+8.4 Felhasznált szakirodalom ( Könyvek/)
+
+
+Milliken, W. F. & Milliken, D. L.: Race Car Vehicle Dynamics (RCVD), SAE International, 1995 — soros gumiabroncs dőlési merevség,
+terhelésátadási elmélet és Milliken Ackermann-százalék.
+
+Mitchell, W. C.: Asymmetric Roll Center and Jacking Analysis, SAE Technical Paper 2006-01-3617 — aszimmetrikus dőlési erőegyensúly és
+jacking-modell.
+
+Chalmers University of Technology (2018): 3D Suspension Kinematics and Screw Axis Offset Moment Center — 3D pillanatnyi forgástengely
+és Roll Center meghatározás.
+
+Szűcs, A. (2018): Formula Student futómű-kinematikai és járműdinamikai modellezés — DAA/Multilink kényszer-egyenletrendszerek és
+járműdinamikai alapok.
+
+Ericson, C. (2004): Real-Time Collision Detection, Morgan Kaufmann — véges 3D szakaszok közötti pontos újraprojektáló távolságszámítás.
+
+Simionescu, P. A. & Beale, D. (2002); Lee, D. & Ahn, H. (SAE 930262); Heo et al. (2009); Veneri & Massaro (2020): 5-linkes multilink
+csavar-Jakobi, 2-DOF negyedautó  optimalizálás és geometriai szintézis.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+30 / 30 . oldal

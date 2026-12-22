@@ -1,0 +1,21 @@
+=== KINEMATICTOOLS VALOS MERESEK (DAA Front & Rear) ===
+  Front: h_RC = 78.05 mm, k_RC = 1.5431, damper_MR(0) = 0.9998, arb_MR_dl(0) = 2.1235
+  Rear : h_RC = 118.20 mm, k_RC = 1.7442, damper_MR(0) = 1.0005, arb_MR_dl(0) = 1.5591
+
+=== ZART ITERACIOS KONVERGENCIA-TABLAZAT ===
+
+--- Iter 0 (Elso becsles - sd_params_io) ---
+  Inputs : h_RC_F=40.0 mm, h_RC_R=60.0 mm, k_RC_F=1.05, k_RC_R=1.05, MR_F0=1.000, MR_R0=1.000, MR_arbF0=1.633, MR_arbR0=1.433, K_ARB_F=130.8, K_ARB_R=107.5 kN/m
+  Outputs: phiF=1.030 deg (grad=0.515 deg/g) | TLTD=47.45 % | MN=48.50 % | GeoShare=26.33 % | Jack=2.21 mm | f_rF=3.529 Hz | f_rR=3.685 Hz | AeroDropF=31.88 mm | AeroDropR=29.24 mm | ARMS_F=113.7 N/mm
+
+--- Iter 1 (Valos KinematicTools visszacsatolas) ---
+  Inputs : h_RC_F=78.1 mm, h_RC_R=118.2 mm, k_RC_F=1.54, k_RC_R=1.74, MR_F0=1.000, MR_R0=1.000, MR_arbF0=2.124, MR_arbR0=1.559, K_ARB_F=130.8, K_ARB_R=107.5 kN/m
+  Outputs: phiF=0.891 deg (grad=0.446 deg/g) | TLTD=44.97 % | MN=46.49 % | GeoShare=41.86 % | Jack=4.60 mm | f_rF=3.529 Hz | f_rR=3.684 Hz | AeroDropF=31.88 mm | AeroDropR=29.26 mm | ARMS_F=113.7 N/mm
+
+--- Iter 2 (Optimalizalt rudazat + ANSYS ARB kompenzacio) ---
+  Inputs : h_RC_F=38.0 mm, h_RC_R=55.0 mm, k_RC_F=0.95, k_RC_R=0.98, MR_F0=1.000, MR_R0=1.000, MR_arbF0=1.600, MR_arbR0=1.450, K_ARB_F=138.0, K_ARB_R=104.0 kN/m
+  Outputs: phiF=1.027 deg (grad=0.513 deg/g) | TLTD=48.36 % | MN=49.49 % | GeoShare=25.25 % | Jack=2.05 mm | f_rF=3.529 Hz | f_rR=3.685 Hz | AeroDropF=30.80 mm | AeroDropR=28.38 mm | ARMS_F=113.8 N/mm
+
+--- Iter 3 (Vegso konvergencia-ellenorzes) ---
+  Inputs : h_RC_F=38.8 mm, h_RC_R=55.6 mm, k_RC_F=0.95, k_RC_R=0.98, MR_F0=0.996, MR_R0=0.998, MR_arbF0=1.592, MR_arbR0=1.445, K_ARB_F=136.4, K_ARB_R=105.1 kN/m
+  Outputs: phiF=1.020 deg (grad=0.510 deg/g) | TLTD=48.34 % | MN=49.43 % | GeoShare=25.48 % | Jack=2.08 mm | f_rF=3.539 Hz | f_rR=3.690 Hz | AeroDropF=30.58 mm | AeroDropR=28.34 mm | ARMS_F=113.8 N/mm

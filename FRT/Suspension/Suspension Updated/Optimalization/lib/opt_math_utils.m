@@ -223,14 +223,28 @@ function d = segment_rim_distance(P1, P2, WC, R_in, R_out, W_rim, y_off)
     d = d_min;
 end
 
-function [ack_milliken, ack_optg] = calc_ackermann_pct(toeL_deg, toeR_deg, wheelbase, trackwidth)
-    dL = abs(toeL_deg);
-    dR = abs(toeR_deg);
-    if dL > dR
-        din = dL; dout = dR;
+function [ack_milliken, ack_optg] = calc_ackermann_pct(toeL_deg, toeR_deg, wheelbase, trackwidth, toeL0_deg, toeR0_deg)
+%CALC_ACKERMANN_PCT Ackermann szazalek szamitasa ket definicioval:
+%   ack_milliken : Elojeles (szokasos / Milliken): 100 * (d_in - d_out) / (d_ideal - d_out)
+%                  0% = parhuzamos, 100% = idealis Ackermann, <0% = anti-Ackermann.
+%   ack_optg     : OptimumKinematics (Help File 7.3.3.22, Fig. 61): 100 * (d_in / d_ideal)
+%                  ahol d_ideal = atan(wheelbase / (wheelbase / tan(d_out) - trackwidth)).
+    if nargin < 5 || isempty(toeL0_deg), toeL0_deg = 0; end
+    if nargin < 6 || isempty(toeR0_deg), toeR0_deg = 0; end
+
+    % Relativ kerek-elkormanyzasi szogek (+toe a bal kereken = jobb kanyar -> jobb a belso)
+    steerL =  (toeL_deg - toeL0_deg);
+    steerR = -(toeR_deg - toeR0_deg);
+    delta_avg = 0.5 * (steerL + steerR);
+
+    if delta_avg >= 0
+        din  = abs(steerR);
+        dout = abs(steerL);
     else
-        din = dR; dout = dL;
+        din  = abs(steerL);
+        dout = abs(steerR);
     end
+
     if dout <= 1e-6
         ack_milliken = 100;
         ack_optg = 100;
@@ -242,7 +256,7 @@ function [ack_milliken, ack_optg] = calc_ackermann_pct(toeL_deg, toeR_deg, wheel
         ack_optg = 100;
         return;
     end
-    ideal_in = rad2deg(atan(wheelbase / denom_turn));
+    ideal_in = atand(wheelbase / denom_turn);
     denom = ideal_in - dout;
     if abs(denom) > 1e-6
         ack_milliken = ((din - dout) / denom) * 100;

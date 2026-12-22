@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="240.242mm" height="95.25mm"
+ viewBox="0 0 681 270"
+ xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1">
+<title>Qt SVG Document</title>
+<desc>MATLAB, The MathWorks, Inc. Version 26.1.0.3203278 R2026a</desc>
+<defs>
+</defs>
+<g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="9" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M0,0 L1589,0 L1589,630 L0,630 L0,0"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(4.28571e-05,0,0,4.28571e-05,0,0)"
+font-family="Segoe UI" font-size="9" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.03e+06,470000 L1.03e+06,5.45e+06 L7.46e+06,5.45e+06 L7.46e+06,470000 L1.03e+06,470000"/>
+</g>
+
+<g fill="#d1dae3" fill-opacity="0.74902" stroke="#d1dae3" stroke-opacity="0.74902" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="9" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="103,47 103,545 " />
+<polyline fill="none" vector-effect="none" points="210.167,47 210.167,545 " />
+<polyline fill="none" vector-effect="none" points="317.333,47 317.333,545 " />
+<polyline fill="none" vector-effect="none" points="424.5,47 424.5,545 " />
+<polyline fill="none" vector-effect="none" points="531.667,47 531.667,545 " />
+<polyline fill="none" vector-effect="none" points="638.833,47 638.833,545 " />
+<polyline fill="none" vector-effect="none" points="746,47 746,545 " />
+<polyline fill="none" vector-effect="none" points="103,545 746,545 " />
+<polyline fill="none" vector-effect="none" points="103,462 746,462 " />
+<polyline fill="none" vector-effect="none" points="103,379 746,379 " />
+<polyline fill="none" vector-effect="none" points="103,296 746,296 " />
+<polyline fill="none" vector-effect="none" points="103,213 746,213 " />
+<polyline fill="none" vector-effect="none" points="103,130 746,130 " />
+<polyline fill="none" vector-effect="none" points="103,47 746,47 " />
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,129.857,259.286)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >Kerékút z</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,160.714,263.143)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >w</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,165,259.286)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ > [mm] (+ berugózás)</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="103,545 746,545 " />
+<polyline fill="none" vector-effect="none" points="103,47 746,47 " />
+<polyline fill="none" vector-effect="none" points="103,545 103,538.57 " />
+<polyline fill="none" vector-effect="none" points="103,53.43 103,47 " />
+<polyline fill="none" vector-effect="none" points="210.167,545 210.167,538.57 " />
+<polyline fill="none" vector-effect="none" points="210.167,53.43 210.167,47 " />
+<polyline fill="none" vector-effect="none" points="317.333,545 317.333,538.57 " />
+<polyline fill="none" vector-effect="none" points="317.333,53.43 317.333,47 " />
+<polyline fill="none" vector-effect="none" points="424.5,545 424.5,538.57 " />
+<polyline fill="none" vector-effect="none" points="424.5,53.43 424.5,47 " />
+<polyline fill="none" vector-effect="none" points="531.667,545 531.667,538.57 " />
+<polyline fill="none" vector-effect="none" points="531.667,53.43 531.667,47 " />
+<polyline fill="none" vector-effect="none" points="638.833,545 638.833,538.57 " />
+<polyline fill="none" vector-effect="none" points="638.833,53.43 638.833,47 " />
+<polyline fill="none" vector-effect="none" points="746,545 746,538.57 " />
+<polyline fill="none" vector-effect="none" points="746,53.43 746,47 " />
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,37.0714,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >-30</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,83,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >-20</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,128.929,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >-10</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,179.357,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >0</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,222.714,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >10</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,268.643,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >20</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,314.571,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >30</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,13.2857,180.857)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >Motion Ratio MR = dz</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,17.1429,105)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >w</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,13.2857,100.714)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ > / dx</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,17.1429,85.2857)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >s</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,13.2857,82.7143)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ > [-]</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="103,545 103,47 " />
+<polyline fill="none" vector-effect="none" points="746,545 746,47 " />
+<polyline fill="none" vector-effect="none" points="103,545 109.43,545 " />
+<polyline fill="none" vector-effect="none" points="739.57,545 746,545 " />
+<polyline fill="none" vector-effect="none" points="103,462 109.43,462 " />
+<polyline fill="none" vector-effect="none" points="739.57,462 746,462 " />
+<polyline fill="none" vector-effect="none" points="103,379 109.43,379 " />
+<polyline fill="none" vector-effect="none" points="739.57,379 746,379 " />
+<polyline fill="none" vector-effect="none" points="103,296 109.43,296 " />
+<polyline fill="none" vector-effect="none" points="739.57,296 746,296 " />
+<polyline fill="none" vector-effect="none" points="103,213 109.43,213 " />
+<polyline fill="none" vector-effect="none" points="739.57,213 746,213 " />
+<polyline fill="none" vector-effect="none" points="103,130 109.43,130 " />
+<polyline fill="none" vector-effect="none" points="739.57,130 746,130 " />
+<polyline fill="none" vector-effect="none" points="103,47 109.43,47 " />
+<polyline fill="none" vector-effect="none" points="739.57,47 746,47 " />
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,22.6714,237.429)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >0.85</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,27.8143,201.857)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >0.9</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,22.6714,166.286)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >0.95</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,35.1,130.714)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >1</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,22.6714,95.1429)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >1.05</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,27.8143,59.5714)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >1.1</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,22.6714,24)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >1.15</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,124.286,13.2857)"
+font-family="Segoe UI" font-size="18" font-weight="700" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="700" font-style="normal" 
+ >a) Áttételi görbeformák MR(z</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,232.286,17.1429)"
+font-family="Segoe UI" font-size="14" font-weight="700" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="700" font-style="normal" 
+ >w</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,237,13.2857)"
+font-family="Segoe UI" font-size="18" font-weight="700" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="700" font-style="normal" 
+ >)</text>
+</g>
+
+<g fill="none" stroke="#007a53" stroke-opacity="1" stroke-width="5.13333" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="156.583,109.25 159.276,111.127 161.969,113.004 164.661,114.881 167.354,116.758 170.046,118.634 172.739,120.511 175.432,122.388 178.124,124.265 180.817,126.142 183.51,128.019 186.202,129.896 188.895,131.773 191.588,133.649 194.28,135.526 196.973,137.403 199.665,139.28 202.358,141.157 205.051,143.034 207.743,144.911 210.436,146.788 213.129,148.665 215.821,150.541 218.514,152.418 221.206,154.295 223.899,156.172 226.592,158.049 229.284,159.926 231.977,161.803 234.67,163.68 237.362,165.557 240.055,167.433 242.747,169.31 245.44,171.187 248.133,173.064 250.825,174.941 253.518,176.818 256.211,178.695 258.903,180.572 261.596,182.448 264.289,184.325 266.981,186.202 269.674,188.079 272.366,189.956 275.059,191.833 277.752,193.71 280.444,195.587 283.137,197.464 285.83,199.34 288.522,201.217 291.215,203.094 293.907,204.971 296.6,206.848 299.293,208.725 301.985,210.602 304.678,212.479 307.371,214.356 310.063,216.232 312.756,218.109 315.448,219.986 318.141,221.863 320.834,223.74 323.526,225.617 326.219,227.494 328.912,229.371 331.604,231.247 334.297,233.124 336.99,235.001 339.682,236.878 342.375,238.755 345.067,240.632 347.76,242.509 350.453,244.386 353.145,246.263 355.838,248.14 358.531,250.016 361.223,251.893 363.916,253.77 366.608,255.647 369.301,257.524 371.994,259.401 374.686,261.278 377.379,263.154 380.072,265.031 382.764,266.908 385.457,268.785 388.15,270.662 390.842,272.539 393.535,274.416 396.227,276.293 398.92,278.17 401.613,280.047 404.305,281.923 406.998,283.8 409.691,285.677 412.383,287.554 415.076,289.431 417.768,291.308 420.461,293.185 423.154,295.062 425.846,296.938 428.539,298.815 431.232,300.692 433.924,302.569 436.617,304.446 439.309,306.323 442.002,308.2 444.695,310.077 447.387,311.953 450.08,313.83 452.773,315.707 455.465,317.584 458.158,319.461 460.85,321.338 463.543,323.215 466.236,325.092 468.928,326.969 471.621,328.845 474.314,330.722 477.006,332.599 479.699,334.476 482.392,336.353 485.084,338.23 487.777,340.107 490.469,341.984 493.162,343.861 495.855,345.737 498.547,347.614 501.24,349.491 503.933,351.368 506.625,353.245 509.318,355.122 512.01,356.999 514.703,358.876 517.396,360.753 520.088,362.629 522.781,364.506 525.474,366.383 528.166,368.26 530.859,370.137 533.552,372.014 536.244,373.891 538.937,375.768 541.629,377.645 544.322,379.521 547.015,381.398 549.707,383.275 552.4,385.152 555.093,387.029 557.785,388.906 560.478,390.783 563.17,392.66 565.863,394.536 568.556,396.413 571.248,398.29 573.941,400.167 576.634,402.044 579.326,403.921 582.019,405.798 584.711,407.675 587.404,409.551 590.097,411.428 592.789,413.305 595.482,415.182 598.175,417.059 600.867,418.936 603.56,420.813 606.253,422.69 608.945,424.567 611.638,426.443 614.33,428.32 617.023,430.197 619.716,432.074 622.408,433.951 625.101,435.828 627.794,437.705 630.486,439.582 633.179,441.459 635.871,443.335 638.564,445.212 641.257,447.089 643.949,448.966 646.642,450.843 649.335,452.72 652.027,454.597 654.72,456.474 657.412,458.35 660.105,460.227 662.798,462.104 665.49,463.981 668.183,465.858 670.876,467.735 673.568,469.612 676.261,471.489 678.954,473.366 681.646,475.242 684.339,477.119 687.031,478.996 689.724,480.873 692.417,482.75 " />
+</g>
+
+<g fill="none" stroke="#1b365d" stroke-opacity="1" stroke-dasharray="16,16" stroke-dashoffset="0" stroke-width="4.2" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="156.583,296 159.276,296 161.969,296 164.661,296 167.354,296 170.046,296 172.739,296 175.432,296 178.124,296 180.817,296 183.51,296 186.202,296 188.895,296 191.588,296 194.28,296 196.973,296 199.665,296 202.358,296 205.051,296 207.743,296 210.436,296 213.129,296 215.821,296 218.514,296 221.206,296 223.899,296 226.592,296 229.284,296 231.977,296 234.67,296 237.362,296 240.055,296 242.747,296 245.44,296 248.133,296 250.825,296 253.518,296 256.211,296 258.903,296 261.596,296 264.289,296 266.981,296 269.674,296 272.366,296 275.059,296 277.752,296 280.444,296 283.137,296 285.83,296 288.522,296 291.215,296 293.907,296 296.6,296 299.293,296 301.985,296 304.678,296 307.371,296 310.063,296 312.756,296 315.448,296 318.141,296 320.834,296 323.526,296 326.219,296 328.912,296 331.604,296 334.297,296 336.99,296 339.682,296 342.375,296 345.067,296 347.76,296 350.453,296 353.145,296 355.838,296 358.531,296 361.223,296 363.916,296 366.608,296 369.301,296 371.994,296 374.686,296 377.379,296 380.072,296 382.764,296 385.457,296 388.15,296 390.842,296 393.535,296 396.227,296 398.92,296 401.613,296 404.305,296 406.998,296 409.691,296 412.383,296 415.076,296 417.768,296 420.461,296 423.154,296 425.846,296 428.539,296 431.232,296 433.924,296 436.617,296 439.309,296 442.002,296 444.695,296 447.387,296 450.08,296 452.773,296 455.465,296 458.158,296 460.85,296 463.543,296 466.236,296 468.928,296 471.621,296 474.314,296 477.006,296 479.699,296 482.392,296 485.084,296 487.777,296 490.469,296 493.162,296 495.855,296 498.547,296 501.24,296 503.933,296 506.625,296 509.318,296 512.01,296 514.703,296 517.396,296 520.088,296 522.781,296 525.474,296 528.166,296 530.859,296 533.552,296 536.244,296 538.937,296 541.629,296 544.322,296 547.015,296 549.707,296 552.4,296 555.093,296 557.785,296 560.478,296 563.17,296 565.863,296 568.556,296 571.248,296 573.941,296 576.634,296 579.326,296 582.019,296 584.711,296 587.404,296 590.097,296 592.789,296 595.482,296 598.175,296 600.867,296 603.56,296 606.253,296 608.945,296 611.638,296 614.33,296 617.023,296 619.716,296 622.408,296 625.101,296 627.794,296 630.486,296 633.179,296 635.871,296 638.564,296 641.257,296 643.949,296 646.642,296 649.335,296 652.027,296 654.72,296 657.412,296 660.105,296 662.798,296 665.49,296 668.183,296 670.876,296 673.568,296 676.261,296 678.954,296 681.646,296 684.339,296 687.031,296 689.724,296 692.417,296 " />
+</g>
+
+<g fill="none" stroke="#c8102e" stroke-opacity="1" stroke-dasharray="16,4,8,4" stroke-dashoffset="0" stroke-width="4.66667" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="156.583,482.75 159.276,480.873 161.969,478.996 164.661,477.119 167.354,475.242 170.046,473.366 172.739,471.489 175.432,469.612 178.124,467.735 180.817,465.858 183.51,463.981 186.202,462.104 188.895,460.227 191.588,458.35 194.28,456.474 196.973,454.597 199.665,452.72 202.358,450.843 205.051,448.966 207.743,447.089 210.436,445.212 213.129,443.335 215.821,441.459 218.514,439.582 221.206,437.705 223.899,435.828 226.592,433.951 229.284,432.074 231.977,430.197 234.67,428.32 237.362,426.443 240.055,424.567 242.747,422.69 245.44,420.813 248.133,418.936 250.825,417.059 253.518,415.182 256.211,413.305 258.903,411.428 261.596,409.551 264.289,407.675 266.981,405.798 269.674,403.921 272.366,402.044 275.059,400.167 277.752,398.29 280.444,396.413 283.137,394.536 285.83,392.66 288.522,390.783 291.215,388.906 293.907,387.029 296.6,385.152 299.293,383.275 301.985,381.398 304.678,379.521 307.371,377.645 310.063,375.768 312.756,373.891 315.448,372.014 318.141,370.137 320.834,368.26 323.526,366.383 326.219,364.506 328.912,362.629 331.604,360.753 334.297,358.876 336.99,356.999 339.682,355.122 342.375,353.245 345.067,351.368 347.76,349.491 350.453,347.614 353.145,345.737 355.838,343.861 358.531,341.984 361.223,340.107 363.916,338.23 366.608,336.353 369.301,334.476 371.994,332.599 374.686,330.722 377.379,328.845 380.072,326.969 382.764,325.092 385.457,323.215 388.15,321.338 390.842,319.461 393.535,317.584 396.227,315.707 398.92,313.83 401.613,311.953 404.305,310.077 406.998,308.2 409.691,306.323 412.383,304.446 415.076,302.569 417.768,300.692 420.461,298.815 423.154,296.938 425.846,295.062 428.539,293.185 431.232,291.308 433.924,289.431 436.617,287.554 439.309,285.677 442.002,283.8 444.695,281.923 447.387,280.047 450.08,278.17 452.773,276.293 455.465,274.416 458.158,272.539 460.85,270.662 463.543,268.785 466.236,266.908 468.928,265.031 471.621,263.154 474.314,261.278 477.006,259.401 479.699,257.524 482.392,255.647 485.084,253.77 487.777,251.893 490.469,250.016 493.162,248.14 495.855,246.263 498.547,244.386 501.24,242.509 503.933,240.632 506.625,238.755 509.318,236.878 512.01,235.001 514.703,233.124 517.396,231.247 520.088,229.371 522.781,227.494 525.474,225.617 528.166,223.74 530.859,221.863 533.552,219.986 536.244,218.109 538.937,216.232 541.629,214.356 544.322,212.479 547.015,210.602 549.707,208.725 552.4,206.848 555.093,204.971 557.785,203.094 560.478,201.217 563.17,199.34 565.863,197.464 568.556,195.587 571.248,193.71 573.941,191.833 576.634,189.956 579.326,188.079 582.019,186.202 584.711,184.325 587.404,182.448 590.097,180.572 592.789,178.695 595.482,176.818 598.175,174.941 600.867,173.064 603.56,171.187 606.253,169.31 608.945,167.433 611.638,165.557 614.33,163.68 617.023,161.803 619.716,159.926 622.408,158.049 625.101,156.172 627.794,154.295 630.486,152.418 633.179,150.541 635.871,148.665 638.564,146.788 641.257,144.911 643.949,143.034 646.642,141.157 649.335,139.28 652.027,137.403 654.72,135.526 657.412,133.649 660.105,131.773 662.798,129.896 665.49,128.019 668.183,126.142 670.876,124.265 673.568,122.388 676.261,120.511 678.954,118.634 681.646,116.758 684.339,114.881 687.031,113.004 689.724,111.127 692.417,109.25 " />
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(4.28571e-05,0,0,4.28571e-05,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="700" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.22e+06,4.4e+06 L1.22e+06,5.27e+06 L5.03e+06,5.27e+06 L5.03e+06,4.4e+06 L1.22e+06,4.4e+06"/>
+</g>
+
+<g fill="#007a53" fill-opacity="1" stroke="#007a53" stroke-opacity="1" stroke-width="5.13333" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="128.995,456.548 198.95,456.548 " />
+</g>
+
+<g fill="#1b365d" fill-opacity="1" stroke="#1b365d" stroke-opacity="1" stroke-dasharray="16,16" stroke-dashoffset="0" stroke-width="4.2" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="128.995,483.5 198.95,483.5 " />
+</g>
+
+<g fill="#c8102e" fill-opacity="1" stroke="#c8102e" stroke-opacity="1" stroke-dasharray="16,4,8,4" stroke-dashoffset="0" stroke-width="4.66667" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="128.995,510.452 198.95,510.452 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,87.5126,199.092)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ >Progresszív (Rising Rate: MR' &lt; 0)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,87.5126,210.643)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ >Lineáris (MR = 1.00)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,87.5126,222.194)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ >Degresszív (Falling Rate: MR' &gt; 0)</text>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M122,527 L122,440 L503,440 L503,527 L122,527"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(4.28571e-05,0,0,4.28571e-05,0,0)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M8.57e+06,470000 L8.57e+06,5.45e+06 L1.5e+07,5.45e+06 L1.5e+07,470000 L8.57e+06,470000"/>
+</g>
+
+<g fill="#d1dae3" fill-opacity="0.74902" stroke="#d1dae3" stroke-opacity="0.74902" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="857,47 857,545 " />
+<polyline fill="none" vector-effect="none" points="964.167,47 964.167,545 " />
+<polyline fill="none" vector-effect="none" points="1071.33,47 1071.33,545 " />
+<polyline fill="none" vector-effect="none" points="1178.5,47 1178.5,545 " />
+<polyline fill="none" vector-effect="none" points="1285.67,47 1285.67,545 " />
+<polyline fill="none" vector-effect="none" points="1392.83,47 1392.83,545 " />
+<polyline fill="none" vector-effect="none" points="1500,47 1500,545 " />
+<polyline fill="none" vector-effect="none" points="857,545 1500,545 " />
+<polyline fill="none" vector-effect="none" points="857,473.857 1500,473.857 " />
+<polyline fill="none" vector-effect="none" points="857,402.714 1500,402.714 " />
+<polyline fill="none" vector-effect="none" points="857,331.571 1500,331.571 " />
+<polyline fill="none" vector-effect="none" points="857,260.429 1500,260.429 " />
+<polyline fill="none" vector-effect="none" points="857,189.286 1500,189.286 " />
+<polyline fill="none" vector-effect="none" points="857,118.143 1500,118.143 " />
+<polyline fill="none" vector-effect="none" points="857,47 1500,47 " />
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,453,259.286)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >Kerékút z</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,483.857,263.143)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >w</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,488.143,259.286)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ > [mm] (+ berugózás)</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="857,545 1500,545 " />
+<polyline fill="none" vector-effect="none" points="857,47 1500,47 " />
+<polyline fill="none" vector-effect="none" points="857,545 857,538.57 " />
+<polyline fill="none" vector-effect="none" points="857,53.43 857,47 " />
+<polyline fill="none" vector-effect="none" points="964.167,545 964.167,538.57 " />
+<polyline fill="none" vector-effect="none" points="964.167,53.43 964.167,47 " />
+<polyline fill="none" vector-effect="none" points="1071.33,545 1071.33,538.57 " />
+<polyline fill="none" vector-effect="none" points="1071.33,53.43 1071.33,47 " />
+<polyline fill="none" vector-effect="none" points="1178.5,545 1178.5,538.57 " />
+<polyline fill="none" vector-effect="none" points="1178.5,53.43 1178.5,47 " />
+<polyline fill="none" vector-effect="none" points="1285.67,545 1285.67,538.57 " />
+<polyline fill="none" vector-effect="none" points="1285.67,53.43 1285.67,47 " />
+<polyline fill="none" vector-effect="none" points="1392.83,545 1392.83,538.57 " />
+<polyline fill="none" vector-effect="none" points="1392.83,53.43 1392.83,47 " />
+<polyline fill="none" vector-effect="none" points="1500,545 1500,538.57 " />
+<polyline fill="none" vector-effect="none" points="1500,53.43 1500,47 " />
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,360.214,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >-30</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,406.143,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >-20</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,452.071,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >-10</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,502.5,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >0</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,545.857,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >10</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,591.786,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >20</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,637.714,247.757)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >30</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,344.143,191.571)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >Effektív kerékmerevség K</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,348,107.143)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >w</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,344.143,102.857)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >(z</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,348,97.2857)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >w</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,344.143,93)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >) [N/mm]</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="857,545 857,47 " />
+<polyline fill="none" vector-effect="none" points="1500,545 1500,47 " />
+<polyline fill="none" vector-effect="none" points="857,545 863.43,545 " />
+<polyline fill="none" vector-effect="none" points="1493.57,545 1500,545 " />
+<polyline fill="none" vector-effect="none" points="857,473.857 863.43,473.857 " />
+<polyline fill="none" vector-effect="none" points="1493.57,473.857 1500,473.857 " />
+<polyline fill="none" vector-effect="none" points="857,402.714 863.43,402.714 " />
+<polyline fill="none" vector-effect="none" points="1493.57,402.714 1500,402.714 " />
+<polyline fill="none" vector-effect="none" points="857,331.571 863.43,331.571 " />
+<polyline fill="none" vector-effect="none" points="1493.57,331.571 1500,331.571 " />
+<polyline fill="none" vector-effect="none" points="857,260.429 863.43,260.429 " />
+<polyline fill="none" vector-effect="none" points="1493.57,260.429 1500,260.429 " />
+<polyline fill="none" vector-effect="none" points="857,189.286 863.43,189.286 " />
+<polyline fill="none" vector-effect="none" points="1493.57,189.286 1500,189.286 " />
+<polyline fill="none" vector-effect="none" points="857,118.143 863.43,118.143 " />
+<polyline fill="none" vector-effect="none" points="1493.57,118.143 1500,118.143 " />
+<polyline fill="none" vector-effect="none" points="857,47 863.43,47 " />
+<polyline fill="none" vector-effect="none" points="1493.57,47 1500,47 " />
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,353.1,237.429)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >20</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,353.1,206.939)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >25</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,353.1,176.449)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >30</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,353.1,145.959)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >35</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,353.1,115.469)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >40</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,353.1,84.9796)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >45</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,353.1,54.4898)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >50</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,353.1,24)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >55</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,373.286,16.4518)"
+font-family="Segoe UI" font-size="24" font-weight="700" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="24" font-weight="700" font-style="normal" 
+ >b) Kerékmerevség-változás és a geometriai tag hatása</text>
+</g>
+
+<g fill="none" stroke="#007a53" stroke-opacity="1" stroke-width="5.36667" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="24" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="910.583,433.546 913.276,432.415 915.969,431.278 918.661,430.136 921.354,428.989 924.046,427.837 926.739,426.68 929.432,425.517 932.124,424.349 934.817,423.176 937.51,421.997 940.202,420.813 942.895,419.623 945.588,418.428 948.28,417.227 950.973,416.021 953.665,414.809 956.358,413.592 959.051,412.369 961.743,411.14 964.436,409.906 967.129,408.665 969.821,407.419 972.514,406.168 975.206,404.91 977.899,403.646 980.592,402.377 983.284,401.101 985.977,399.82 988.67,398.533 991.362,397.239 994.055,395.939 996.747,394.633 999.44,393.321 1002.13,392.003 1004.83,390.679 1007.52,389.348 1010.21,388.011 1012.9,386.667 1015.6,385.317 1018.29,383.961 1020.98,382.598 1023.67,381.228 1026.37,379.852 1029.06,378.47 1031.75,377.08 1034.44,375.684 1037.14,374.281 1039.83,372.872 1042.52,371.455 1045.21,370.032 1047.91,368.602 1050.6,367.165 1053.29,365.72 1055.99,364.269 1058.68,362.811 1061.37,361.345 1064.06,359.872 1066.76,358.393 1069.45,356.905 1072.14,355.411 1074.83,353.909 1077.53,352.399 1080.22,350.883 1082.91,349.358 1085.6,347.826 1088.3,346.287 1090.99,344.74 1093.68,343.185 1096.37,341.622 1099.07,340.051 1101.76,338.473 1104.45,336.887 1107.15,335.292 1109.84,333.69 1112.53,332.08 1115.22,330.461 1117.92,328.835 1120.61,327.2 1123.3,325.557 1125.99,323.905 1128.69,322.245 1131.38,320.577 1134.07,318.9 1136.76,317.215 1139.46,315.521 1142.15,313.818 1144.84,312.107 1147.53,310.386 1150.23,308.657 1152.92,306.919 1155.61,305.172 1158.31,303.416 1161,301.651 1163.69,299.877 1166.38,298.094 1169.08,296.301 1171.77,294.499 1174.46,292.688 1177.15,290.867 1179.85,289.036 1182.54,287.197 1185.23,285.347 1187.92,283.488 1190.62,281.619 1193.31,279.74 1196,277.851 1198.69,275.952 1201.39,274.043 1204.08,272.124 1206.77,270.195 1209.47,268.255 1212.16,266.306 1214.85,264.346 1217.54,262.375 1220.24,260.394 1222.93,258.402 1225.62,256.4 1228.31,254.386 1231.01,252.362 1233.7,250.327 1236.39,248.282 1239.08,246.225 1241.78,244.157 1244.47,242.077 1247.16,239.987 1249.85,237.885 1252.55,235.771 1255.24,233.646 1257.93,231.51 1260.63,229.362 1263.32,227.202 1266.01,225.03 1268.7,222.846 1271.4,220.65 1274.09,218.442 1276.78,216.222 1279.47,213.99 1282.17,211.745 1284.86,209.488 1287.55,207.218 1290.24,204.936 1292.94,202.641 1295.63,200.333 1298.32,198.012 1301.01,195.679 1303.71,193.332 1306.4,190.972 1309.09,188.599 1311.79,186.212 1314.48,183.812 1317.17,181.398 1319.86,178.971 1322.56,176.53 1325.25,174.075 1327.94,171.606 1330.63,169.123 1333.33,166.626 1336.02,164.115 1338.71,161.589 1341.4,159.049 1344.1,156.494 1346.79,153.925 1349.48,151.341 1352.17,148.742 1354.87,146.128 1357.56,143.498 1360.25,140.854 1362.95,138.194 1365.64,135.519 1368.33,132.828 1371.02,130.122 1373.72,127.4 1376.41,124.661 1379.1,121.907 1381.79,119.137 1384.49,116.35 1387.18,113.547 1389.87,110.728 1392.56,107.892 1395.26,105.039 1397.95,102.169 1400.64,99.2822 1403.33,96.3783 1406.03,93.4571 1408.72,90.5185 1411.41,87.5623 1414.11,84.5885 1416.8,81.5969 1419.49,78.5874 1422.18,75.5598 1424.88,72.514 1427.57,69.4499 1430.26,66.3672 1432.95,63.2659 1435.65,60.146 1438.34,57.007 1441.03,53.849 1443.72,50.6718 1446.42,47.4753 " />
+</g>
+
+<g fill="none" stroke="#007a53" stroke-opacity="1" stroke-dasharray="3,3" stroke-dashoffset="0" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="24" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="910.583,427.198 913.276,426.379 915.969,425.557 918.661,424.733 921.354,423.906 924.046,423.077 926.739,422.245 929.432,421.411 932.124,420.574 934.817,419.735 937.51,418.893 940.202,418.048 942.895,417.201 945.588,416.351 948.28,415.499 950.973,414.643 953.665,413.786 956.358,412.925 959.051,412.062 961.743,411.196 964.436,410.328 967.129,409.457 969.821,408.583 972.514,407.706 975.206,406.827 977.899,405.944 980.592,405.06 983.284,404.172 985.977,403.281 988.67,402.388 991.362,401.492 994.055,400.593 996.747,399.691 999.44,398.787 1002.13,397.879 1004.83,396.969 1007.52,396.056 1010.21,395.14 1012.9,394.221 1015.6,393.299 1018.29,392.374 1020.98,391.446 1023.67,390.515 1026.37,389.582 1029.06,388.645 1031.75,387.705 1034.44,386.763 1037.14,385.817 1039.83,384.868 1042.52,383.916 1045.21,382.961 1047.91,382.004 1050.6,381.043 1053.29,380.078 1055.99,379.111 1058.68,378.141 1061.37,377.167 1064.06,376.191 1066.76,375.211 1069.45,374.228 1072.14,373.242 1074.83,372.252 1077.53,371.26 1080.22,370.264 1082.91,369.265 1085.6,368.262 1088.3,367.257 1090.99,366.248 1093.68,365.236 1096.37,364.22 1099.07,363.201 1101.76,362.179 1104.45,361.153 1107.15,360.124 1109.84,359.092 1112.53,358.056 1115.22,357.017 1117.92,355.974 1120.61,354.928 1123.3,353.879 1125.99,352.826 1128.69,351.769 1131.38,350.709 1134.07,349.645 1136.76,348.578 1139.46,347.507 1142.15,346.433 1144.84,345.355 1147.53,344.274 1150.23,343.189 1152.92,342.1 1155.61,341.007 1158.31,339.911 1161,338.811 1163.69,337.708 1166.38,336.601 1169.08,335.49 1171.77,334.375 1174.46,333.256 1177.15,332.134 1179.85,331.008 1182.54,329.878 1185.23,328.744 1187.92,327.606 1190.62,326.465 1193.31,325.319 1196,324.17 1198.69,323.017 1201.39,321.86 1204.08,320.698 1206.77,319.533 1209.47,318.364 1212.16,317.191 1214.85,316.013 1217.54,314.832 1220.24,313.647 1222.93,312.457 1225.62,311.263 1228.31,310.066 1231.01,308.864 1233.7,307.658 1236.39,306.447 1239.08,305.233 1241.78,304.014 1244.47,302.791 1247.16,301.564 1249.85,300.332 1252.55,299.096 1255.24,297.856 1257.93,296.611 1260.63,295.362 1263.32,294.109 1266.01,292.851 1268.7,291.589 1271.4,290.322 1274.09,289.051 1276.78,287.776 1279.47,286.495 1282.17,285.211 1284.86,283.921 1287.55,282.628 1290.24,281.329 1292.94,280.026 1295.63,278.718 1298.32,277.406 1301.01,276.089 1303.71,274.767 1306.4,273.44 1309.09,272.109 1311.79,270.773 1314.48,269.432 1317.17,268.086 1319.86,266.736 1322.56,265.38 1325.25,264.02 1327.94,262.654 1330.63,261.284 1333.33,259.909 1336.02,258.528 1338.71,257.143 1341.4,255.753 1344.1,254.357 1346.79,252.957 1349.48,251.551 1352.17,250.141 1354.87,248.725 1357.56,247.304 1360.25,245.877 1362.95,244.446 1365.64,243.009 1368.33,241.567 1371.02,240.119 1373.72,238.666 1376.41,237.208 1379.1,235.744 1381.79,234.275 1384.49,232.801 1387.18,231.321 1389.87,229.835 1392.56,228.344 1395.26,226.848 1397.95,225.345 1400.64,223.838 1403.33,222.324 1406.03,220.805 1408.72,219.28 1411.41,217.749 1414.11,216.213 1416.8,214.671 1419.49,213.123 1422.18,211.569 1424.88,210.009 1427.57,208.444 1430.26,206.872 1432.95,205.294 1435.65,203.711 1438.34,202.121 1441.03,200.526 1443.72,198.924 1446.42,197.316 " />
+</g>
+
+<g fill="none" stroke="#1b365d" stroke-opacity="1" stroke-dasharray="16,16" stroke-dashoffset="0" stroke-width="4.2" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="24" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="910.583,331.571 913.276,331.571 915.969,331.571 918.661,331.571 921.354,331.571 924.046,331.571 926.739,331.571 929.432,331.571 932.124,331.571 934.817,331.571 937.51,331.571 940.202,331.571 942.895,331.571 945.588,331.571 948.28,331.571 950.973,331.571 953.665,331.571 956.358,331.571 959.051,331.571 961.743,331.571 964.436,331.571 967.129,331.571 969.821,331.571 972.514,331.571 975.206,331.571 977.899,331.571 980.592,331.571 983.284,331.571 985.977,331.571 988.67,331.571 991.362,331.571 994.055,331.571 996.747,331.571 999.44,331.571 1002.13,331.571 1004.83,331.571 1007.52,331.571 1010.21,331.571 1012.9,331.571 1015.6,331.571 1018.29,331.571 1020.98,331.571 1023.67,331.571 1026.37,331.571 1029.06,331.571 1031.75,331.571 1034.44,331.571 1037.14,331.571 1039.83,331.571 1042.52,331.571 1045.21,331.571 1047.91,331.571 1050.6,331.571 1053.29,331.571 1055.99,331.571 1058.68,331.571 1061.37,331.571 1064.06,331.571 1066.76,331.571 1069.45,331.571 1072.14,331.571 1074.83,331.571 1077.53,331.571 1080.22,331.571 1082.91,331.571 1085.6,331.571 1088.3,331.571 1090.99,331.571 1093.68,331.571 1096.37,331.571 1099.07,331.571 1101.76,331.571 1104.45,331.571 1107.15,331.571 1109.84,331.571 1112.53,331.571 1115.22,331.571 1117.92,331.571 1120.61,331.571 1123.3,331.571 1125.99,331.571 1128.69,331.571 1131.38,331.571 1134.07,331.571 1136.76,331.571 1139.46,331.571 1142.15,331.571 1144.84,331.571 1147.53,331.571 1150.23,331.571 1152.92,331.571 1155.61,331.571 1158.31,331.571 1161,331.571 1163.69,331.571 1166.38,331.571 1169.08,331.571 1171.77,331.571 1174.46,331.571 1177.15,331.571 1179.85,331.571 1182.54,331.571 1185.23,331.571 1187.92,331.571 1190.62,331.571 1193.31,331.571 1196,331.571 1198.69,331.571 1201.39,331.571 1204.08,331.571 1206.77,331.571 1209.47,331.571 1212.16,331.571 1214.85,331.571 1217.54,331.571 1220.24,331.571 1222.93,331.571 1225.62,331.571 1228.31,331.571 1231.01,331.571 1233.7,331.571 1236.39,331.571 1239.08,331.571 1241.78,331.571 1244.47,331.571 1247.16,331.571 1249.85,331.571 1252.55,331.571 1255.24,331.571 1257.93,331.571 1260.63,331.571 1263.32,331.571 1266.01,331.571 1268.7,331.571 1271.4,331.571 1274.09,331.571 1276.78,331.571 1279.47,331.571 1282.17,331.571 1284.86,331.571 1287.55,331.571 1290.24,331.571 1292.94,331.571 1295.63,331.571 1298.32,331.571 1301.01,331.571 1303.71,331.571 1306.4,331.571 1309.09,331.571 1311.79,331.571 1314.48,331.571 1317.17,331.571 1319.86,331.571 1322.56,331.571 1325.25,331.571 1327.94,331.571 1330.63,331.571 1333.33,331.571 1336.02,331.571 1338.71,331.571 1341.4,331.571 1344.1,331.571 1346.79,331.571 1349.48,331.571 1352.17,331.571 1354.87,331.571 1357.56,331.571 1360.25,331.571 1362.95,331.571 1365.64,331.571 1368.33,331.571 1371.02,331.571 1373.72,331.571 1376.41,331.571 1379.1,331.571 1381.79,331.571 1384.49,331.571 1387.18,331.571 1389.87,331.571 1392.56,331.571 1395.26,331.571 1397.95,331.571 1400.64,331.571 1403.33,331.571 1406.03,331.571 1408.72,331.571 1411.41,331.571 1414.11,331.571 1416.8,331.571 1419.49,331.571 1422.18,331.571 1424.88,331.571 1427.57,331.571 1430.26,331.571 1432.95,331.571 1435.65,331.571 1438.34,331.571 1441.03,331.571 1443.72,331.571 1446.42,331.571 " />
+</g>
+
+<g fill="none" stroke="#c8102e" stroke-opacity="1" stroke-dasharray="16,4,8,4" stroke-dashoffset="0" stroke-width="4.66667" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="24" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="910.583,166.548 913.276,169.291 915.969,172.016 918.661,174.725 921.354,177.417 924.046,180.092 926.739,182.751 929.432,185.393 932.124,188.019 934.817,190.629 937.51,193.223 940.202,195.801 942.895,198.363 945.588,200.91 948.28,203.441 950.973,205.956 953.665,208.457 956.358,210.942 959.051,213.412 961.743,215.867 964.436,218.308 967.129,220.733 969.821,223.144 972.514,225.541 975.206,227.923 977.899,230.291 980.592,232.645 983.284,234.984 985.977,237.31 988.67,239.622 991.362,241.92 994.055,244.204 996.747,246.475 999.44,248.733 1002.13,250.977 1004.83,253.208 1007.52,255.426 1010.21,257.63 1012.9,259.822 1015.6,262.001 1018.29,264.167 1020.98,266.321 1023.67,268.462 1026.37,270.59 1029.06,272.707 1031.75,274.81 1034.44,276.902 1037.14,278.982 1039.83,281.049 1042.52,283.105 1045.21,285.148 1047.91,287.18 1050.6,289.201 1053.29,291.209 1055.99,293.207 1058.68,295.192 1061.37,297.167 1064.06,299.13 1066.76,301.082 1069.45,303.023 1072.14,304.953 1074.83,306.872 1077.53,308.78 1080.22,310.678 1082.91,312.564 1085.6,314.44 1088.3,316.306 1090.99,318.161 1093.68,320.006 1096.37,321.84 1099.07,323.664 1101.76,325.478 1104.45,327.282 1107.15,329.076 1109.84,330.859 1112.53,332.633 1115.22,334.397 1117.92,336.152 1120.61,337.897 1123.3,339.632 1125.99,341.357 1128.69,343.073 1131.38,344.78 1134.07,346.477 1136.76,348.165 1139.46,349.844 1142.15,351.514 1144.84,353.174 1147.53,354.826 1150.23,356.468 1152.92,358.102 1155.61,359.727 1158.31,361.343 1161,362.95 1163.69,364.549 1166.38,366.139 1169.08,367.721 1171.77,369.294 1174.46,370.859 1177.15,372.415 1179.85,373.963 1182.54,375.503 1185.23,377.034 1187.92,378.558 1190.62,380.073 1193.31,381.581 1196,383.08 1198.69,384.571 1201.39,386.055 1204.08,387.531 1206.77,388.999 1209.47,390.459 1212.16,391.912 1214.85,393.357 1217.54,394.795 1220.24,396.225 1222.93,397.647 1225.62,399.062 1228.31,400.47 1231.01,401.871 1233.7,403.264 1236.39,404.65 1239.08,406.029 1241.78,407.401 1244.47,408.766 1247.16,410.124 1249.85,411.475 1252.55,412.819 1255.24,414.156 1257.93,415.486 1260.63,416.809 1263.32,418.126 1266.01,419.436 1268.7,420.739 1271.4,422.036 1274.09,423.326 1276.78,424.61 1279.47,425.887 1282.17,427.158 1284.86,428.422 1287.55,429.68 1290.24,430.932 1292.94,432.177 1295.63,433.417 1298.32,434.65 1301.01,435.876 1303.71,437.097 1306.4,438.312 1309.09,439.521 1311.79,440.723 1314.48,441.92 1317.17,443.111 1319.86,444.296 1322.56,445.475 1325.25,446.648 1327.94,447.816 1330.63,448.978 1333.33,450.134 1336.02,451.284 1338.71,452.429 1341.4,453.568 1344.1,454.702 1346.79,455.83 1349.48,456.953 1352.17,458.07 1354.87,459.182 1357.56,460.289 1360.25,461.39 1362.95,462.486 1365.64,463.577 1368.33,464.662 1371.02,465.742 1373.72,466.817 1376.41,467.887 1379.1,468.952 1381.79,470.011 1384.49,471.066 1387.18,472.116 1389.87,473.16 1392.56,474.2 1395.26,475.235 1397.95,476.264 1400.64,477.289 1403.33,478.31 1406.03,479.325 1408.72,480.336 1411.41,481.342 1414.11,482.343 1416.8,483.339 1419.49,484.331 1422.18,485.318 1424.88,486.301 1427.57,487.279 1430.26,488.252 1432.95,489.221 1435.65,490.186 1438.34,491.146 1441.03,492.101 1443.72,493.052 1446.42,493.999 " />
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(4.28571e-05,0,0,4.28571e-05,0,0)"
+font-family="Segoe UI" font-size="24" font-weight="700" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M8.76e+06,660000 L8.76e+06,1.73e+06 L1.343e+07,1.73e+06 L1.343e+07,660000 L8.76e+06,660000"/>
+</g>
+
+<g fill="#007a53" fill-opacity="1" stroke="#007a53" stroke-opacity="1" stroke-width="5.36667" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="24" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="882.992,81.3666 952.913,81.3666 " />
+</g>
+
+<g fill="#007a53" fill-opacity="1" stroke="#007a53" stroke-opacity="1" stroke-dasharray="3,3" stroke-dashoffset="0" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="24" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="882.992,107.193 952.913,107.193 " />
+</g>
+
+<g fill="#1b365d" fill-opacity="1" stroke="#1b365d" stroke-opacity="1" stroke-dasharray="16,16" stroke-dashoffset="0" stroke-width="4.2" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="24" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="882.992,133.02 952.913,133.02 " />
+</g>
+
+<g fill="#c8102e" fill-opacity="1" stroke="#c8102e" stroke-opacity="1" stroke-dasharray="16,4,8,4" stroke-dashoffset="0" stroke-width="4.66667" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="24" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="882.992,157.633 952.913,157.633 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,410.571,36)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >Progresszív K</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,455.571,39.8571)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >w</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,459.857,36)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ > (teljes, geometriai taggal)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,410.571,48.4286)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >Progresszív csak K</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,472.286,52.2857)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >s</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,474.857,48.4286)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >/MR</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,489.429,44.5714)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >2</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,492.857,48.4286)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ > (geometriai tag nélkül)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,410.571,58.2857)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >Lineáris K</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,441.857,62.1429)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >w</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,446.143,58.2857)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ > = 35.0 N/mm</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,410.571,69)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >Degresszív K</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,453.429,72.8571)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >w</text>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M876,173 L876,66 L1343,66 L1343,173 L876,173"/>
+</g>
+</g>
+</svg>

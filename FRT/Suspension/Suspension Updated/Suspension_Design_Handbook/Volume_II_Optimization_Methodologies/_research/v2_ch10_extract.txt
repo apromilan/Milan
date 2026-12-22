@@ -1,0 +1,1684 @@
+
+=================================================================
+SOURCE: Adams_1993_Ch16_TestingTuning | PDF PAGES: [116 117 118 119 120 121 122 123 124]
+=================================================================
+
+--- [PDF p.116] ---
+to be a 13-inch diameter steel disk of constant sec­
+tion mounted on the crankshaft flange. 
+
+Another way to put numbers on the effect of 
+reducing rotating inertia is to compare the horse­
+power equivalents as shown in Chart 15-1. The 
+important thing that this Chart shows is that it is 15 
+times as important to reduce the weight of compo­
+nents that rotate at engine speed than it is to reduce 
+the weight of other components of the car. 
+Components that rotate at axle speed are 3 times as 
+effective as non-rotating components . • 
+
+
+example car by 15 Ibs., it would allow the car to 
+accelerate to 115.70mph under the same test condi­
+tions for a 3.0 mph improvement. This shows that 
+the effect of reducing rotational inertia on driveline 
+parts has 15 times the benefit of just reducing the 
+weight of the car. These examples show why there is 
+so much emphasis by race car component manufac­
+turers on reducing the rotational inertia of driveline 
+parts. Actual racing experience has proven the ben­
+efits suggested by the above examples. The IS-lb. 
+reduction in driveline rotating weight was assumed 
+
+
+Chart 15-1 
+
+
+Less 15 Ibs. 
+
+Rotating Weight. 
+
+@AxleSpeed 
+
+
+Less 151bs. 
+
+Rotating Weight 
+
+@ Engine Speed 
+
+
+Baseline 
+
+Car Weight 
+
+
+Less 15 Ibs. 
+
+Total Weight 
+
+
+Weight 
+
+
+2985 
+
+
+2985 
+
+
+30001bs. 
+
+
+2985 
+
+
+.474 
+
+
+Acceleration Force 
+
+
+.444 g's 
+
+
+.446 
+
+
+.450 
+
+
+Speed @ 
+
+start of straightaway 
+
+
+64.0 mph 
+
+
+64.0 
+
+
+64.0 
+
+
+64.0 
+
+
+Speed @ 
+
+end of straightaway 
+
+
+115.70 
+
+
+112.74 mph 
+
+
+112.95 
+
+
+113.34 
+
+
+-
+
+
+.20 
+
+
+.60 
+
+
+3.00 
+
+
+Speed Change 
+
+
+Equivalent Horsepower 
+
+
+460.51 
+
+
+428.41 
+
+
+430.55 
+
+
+434.83 
+
+
+32.10 
+
+
+6.42 
+
+
+Horsepower Change 
+
+
+2.14 
+
+
+-
+
+
+-
+
+
+3 
+
+
+15 
+
+
+1 
+
+
+Improvement Factor 
+
+
+109 
+
+
+VEHICLE TESTING & 
+TUNING 
+A ll of have the available design is {nbased d build on informmany ation years we of 
+
+testing by thousands of racers , engi­
+
+neers and car enthusiasts. Testing shows 
+us what works and what doesn't. As the testing of a 
+particular aspect of chassis design indicates what is 
+
+the best configuration , this information is then con­
+
+sidered as the best approach. Over time , the best 
+approach changes from one design to another. We 
+call this progress . This changing base of knowledge 
+tells us there is no right or wrong way to design a 
+chassis. Each car, and its use , is a specific problem 
+
+that needs a specific solution. Regardless of the 
+design approach taken , the final judgment is based 
+on how well the car performs. 
+
+The initial testing of any car often indicates areas 
+that can be improved with modifications to the 
+basic design. The development of these test­
+inspired ideas is called chassis tuning. Experience 
+has shown that testing and tuning is more important 
+to the overall performance of a car than the design 
+
+
+direction that was taken . The following techniques 
+are often used to test and tune a high-performance 
+
+car. 
+
+
+WHEEL ALIGNMENT 
+
+It is impossible to do any meaningful testing or 
+tuning unless you know that the front and rear 
+wheels are aligned correctly . Here are some tips on 
+how to align your car's wheels. 
+
+
+Setting Front-End Alignment 
+
+Many car enthusiasts regard alignment as a black 
+art. The truth is, setting alignment is nothing more 
+than pointing the wheels in the right direction . If 
+you happen to have a mega-dollar rack at your dis­
+posal, you're home-free. But if you're like most 
+enthusiasts, you have to improvise. Since you're 
+doing the work yourself, on your own car, the results 
+can be superior to the flat-rate workmanship some­
+times encountered at uninspired alignment shops. 
+
+
+Figure 16-1. Now that the design and manufa cture of yo ur chassis is comp lete, yo u need to test it to mak e sure it wo rks! It's an ongoing pro­
+cess that requires pati ence and careful analysis of the data . 
+
+
+110 
+
+
+Figure 16-2. You can use a protractor-level to get a fairly accurate measurement ofyour car's camber and caster. Measure the front wheels 
+and the rear wheels to determine the camber angles of each wheel. Be sure the car is on level ground. 
+
+
+So how do you set your car to our specs when the 
+alignment shop wants to use the factory setting? 
+Simple. Do it yourself. Perfectly satisfactory results 
+can be achieved with quite ordinary equipment . 
+
+Camber-To measure camber, a protractor level 
+
+(available at any Sears store) works well. With the 
+car parked on level ground and the front wheels 
+straight ahead, place the level against the tire side­
+wall, avoiding raised lettering and other sidewall 
+irregularities. Centering the level's air bubble will 
+indicate the camber angle. For the negative camber, 
+both front tires should tilt in toward the center of 
+the car at the top (Figure 16-2). 
+
+Caster-Caster is the inclination of the front spindle. 
+Positive caster-the rearward tilt of the top of the 
+spindle-is essential for high-speed stability. A fair­
+ly accurate measurement of caster can be made by 
+taking two camber readings. First, record the cam­
+ber when the wheels are turning full right, then 
+
+
+repeat the measurement with the wheel turning full 
+left. The difference between the two readings close­
+ly approximates the caster angle. For the left-front 
+
+wheel , positive caster is indicated when more nega­
+tive camber is produced when the wheels are turned 
+
+right. For the right-front wheel, positive caster is 
+
+indicated when more negative camber is produced 
+when the wheels are turned left. To increase caster, 
+tilt the upper control arm rearward in the car. 
+Toe-In-Measuring toe-in is a snap. Two blocks of 
+wood or oil cans, an 8-foot length of rectangular tub­
+ing, and a tape measure are all that 's required. In a 
+
+pinch, you can even substitute a straight 2 x 4 for the 
+tubing . Set the tubing on top of the two oil cans as 
+shown in Figure 16-3, with the tubing just touching 
+the front tire sidewalls. Again, avoid raised letters 
+which may disrupt the measurement . The oil cans 
+are there to raise the straightedge above the tire 
+
+bulge. Make sure the steering wheel is pointed 
+
+
+111 
+
+
+straight ahead and be certain that the door is closed 
+firmly. Sight or measure between the rocker panel 
+and the straightedge . If the rocker panel and the 
+tubing are parallel, the front wheels have zero toe-in. 
+If the straightedge is closer at the front of the rocker 
+panel than at the back, the front wheels are toed-in. 
+Since the rocker is about three times as long as the 
+tire diameter, the offset should be three times as 
+great as the recommended toe-in specifications. 
+Thus, if the front wheel has the desired 1/16-inch 
+toe-in, the difference between your measurements 
+from the straightedge to the front and rear of the 
+rocker panel will be 3/16-inch. Toe-in is adjusted by 
+turning the threaded sleeves which connect the 
+
+inner and outer tie-rods ends. 
+
+Setting Rear End Alignment 
+IRS-The techniques for measuring rear-wheel 
+
+alignment are the same as those for measuring front­
+wheel alignment. Experience has shown that cars 
+with independent rear suspension work best with 
+between 1 and 2 degrees of negative rear-wheel cam­
+ber. They also need between 1/16-in. and 1/8-in. of 
+
+rear-wheel toe-in. The procedure for setting rear­
+wheel camber and toe-in can be obtained by con­
+sulting the service manual for your car. When set­
+ting toe-in, it is best to compare each wheel inde­
+pendently to the car rocker panel or door rather 
+than to the other wheel. Using this procedure will 
+prevent setting the car up with a "dog track" condi­
+
+tion where the rear wheels won't follow in line with 
+the front wheels . 
+
+Live Rear Axle-Rear-wheel camber and toe are as 
+important on a car with a live-rear axle as they are 
+on a car with an independent rear suspension. Since 
+the rear axle is fairly rigid, it must be bent to change 
+
+the rear-wheel camber and toe. One way to do this 
+is to heat the axle tube red-hot so that it shrinks 
+when it cools. This procedure , shown on page 81, 
+can produce up to about 1 degree of negative cam­
+ber and toe-in, which is what we recommend for 
+most applications. 
+
+When setting the rear-wheel alignment on a car 
+with a live rear axle , it is very important to be sure 
+that the rear axle is in the car at 90 degrees to the car 
+centerline. An easy way to determine this is to mea­
+sure the toe-in of each rear wheel in reference to the 
+car's door or rocker panels. If both of these mea­
+surements are the same, you know your rear axle is 
+in the car squarely. 
+
+
+Figure / 6-3. A straight piece of tubing on a couple of oil cans can 
+be used to get an accurate measurement of your car 's front and 
+
+rear toe-in. The cans are used to raise the straightedge above the 
+
+tire bulge. Comparing the straightedge to the rocker pan el eli mi­
+
+nates the possibility of having the rear axle crooked in the car. 
+
+
+112 
+
+
+Tire temp eratures can help determine the correct tire pressure, camber setting and give an indication on tire survival. 
+
+
+All of the temper atures are recorded as if the view­
+er is looking at the car from above and from the 
+driver's seat. The right front tire 's temperature is 
+logically at the right front and equally important, the 
+outside tire temp is recorded at the outside edge of 
+the tire. This procedure must be strictly followed, 
+or you won't be able to make any sense of the data. 
+
+
+READING TIRE TEMPERATURES  
+
+Unless you understand how it's done , reading tire 
+temperatures is a black art. The information that 
+
+you can determine from reading tire temperatures 
+includes: 
+
+Optimum tire pressure 
+
+Optimum camber setting 
+
+If the tire will survive 
+
+To a limited extent, the chassis set-up 
+
+The key to understanding tire temperatures is to 
+
+recognize that if one section of the tire is working 
+harder, its temperature will be higher. Tire tempera­
+
+tures are usually read on the inside , the middle and 
+the outside of the tread. Readings should be made 
+as soon as the car comes off the track, since the vari­
+ations in temperature will normalize the longer the 
+
+car sits still. Tire temperatures are measured with a 
+pyrometer. When interpreting tire temperatures, 
+
+you have to also take into consideration factors 
+such as a banked track vs. a flat track; a long straight 
+vs. a short straight; track temperature and driver 
+skill. It is best to write down each temperature for 
+each tire as shown in Figure 16-4. 
+
+
+463C ·6 (2 ·84)<: 
+
+
+GOOO/yEAR 
+
+
+CAR __ TIME 
+
+
+DATE 
+
+DRIVER 
+
+
+I 190 I 230 I 195 
+LF 
+
+
+190 I 220 I 240 I 
+
+RF 
+
+
+I 200 I 210 I 210 
+LR 
+
+
+250 I 220 I 260 I 
+
+RR 
+
+
+Figure 164. Tire temperatures and pressures must be taken as 
+
+soon as the car comes off the track. Be careful to record each tem­
+perature in its correct location because a mix-up can lead to the 
+
+wrong analysis. Goodyear Tire & Rubber will provide temp shee ts 
+
+like this, as long as you ron their tires, of course. Courtesy 
+
+Goodyear. 
+
+
+113 
+
+
+·  
+Here is a brief explanation of how you can use tire 
+temperatures to optimize suspension settings. 
+
+Optimum Tire Pressure-If we accept that the sec­
+tion of the tire that works the hardest will run the 
+hottest, too high an inflation pressure will be indi­
+cated by the center temperature being significantly 
+hotter than the edge. 
+
+A significant temperature variation is usually 
+above 10 F. On the example data sheet (Figure 16-4), 
+the left front tire is obviously running at too high a 
+pressure since the middle temperature is consider­
+ably hotter than either edge. Tire temperature dis­
+tribution is not the only way to determine optimum 
+tire pressure, but it is an important factor to consid­
+er. If we dropped the pressure in the left front of our 
+
+example car, I would expect to see a more equal tem­
+perature distribution similar to 210-220-220 degrees. 
+This type of analysis is the same for oval track cars 
+as it is for road-racing cars. 
+Optimum Camber Setting-Tire temperatures can 
+be used to optimize camber settings using the same 
+logic as was used to optimize tire pressure. If the 
+
+tire temperature for the right front tire is as shown 
+on the sample data sheet, the car does not have 
+enough negative camber. This can be seen by the 
+fact that the outside edge is running much hotter 
+than the inside or the middle. If the outside is run­
+ning hotter, it's working harder, so there is not 
+enough negative camber. If more negative camber 
+was adjusted into the right front, all of the tire would 
+share the load equally, and the tire temperature dis­
+tribution would look more like 210-230-230 degrees. 
+This change in camber setting would also probably 
+result in faster lap times, and less push, since the 
+right front tire would be working at a higher efficien­
+cy. A similar analysis is used to set up a road-racing 
+car or an oval track car. In either case, the tempera­
+tures of the tires on the outside of the turn are most 
+important. 
+Tire Survival-Most racing tires work best in the 
+200-250 F. range. If a tire sees temperatures above 
+this level in practice , they are sure to fail under the 
+continued loads that are seen during the race. Ifwe 
+observed tire temperature, as shown in Figure 16-4, 
+at the right rear of the example car, something 
+would have to be changed to prevent burning up the 
+tire . Chances are the tire is already gone if it has 
+seen this level of temperature, even for a few laps. 
+Chassis Set-Up---Since the right rear on the car is 
+running hot,Iwould ask ifthe driver has noticed ifit 
+
+
+was spinning coming off the corners. This can be a 
+problem on short tracks with very lightweight and 
+powerful cars. If there is no other remedy, such as a 
+larger tire or a harder compound, the driver might 
+have to modulate the throttle a little to keep from 
+smoking the right rear tire. An overly hot right rear 
+tire can also be caused by an oversteering chassis 
+set-up. If too much of the car's cornering force is 
+being generated by the right rear tire, it will run hot. 
+The driver should obviously notice this condition to 
+
+confirm the analysis of the chassis set-up . Ifyou set 
+up the car for more understeer, the rear tire temper­
+ature will drop and lap times should improve. 
+
+The left rear tire on the sample tire data sheet 
+shows the type of temperature distribution that is 
+
+normal and desired. The inside edge is slightly cool­
+er because the car never leans on it. The outside is 
+
+at the same temperature as the middle so the tire is 
+working near its maximum efficiency. 
+
+
+Portable scales can help you determin e individual wheel weights 
+to determine static loads, which will help you balanc e the tires' 
+vertical loads during cornering . 
+
+
+BALANCING UNDERSTEER & 
+OVERSTEER 
+
+
+We know from our understanding of a tire's cor­
+
+nering efficiency (Chapter 1) that its cornering 
+power can be changed by adjusting how much verti ­
+
+cal load it sees during cornering. Making a car cor­
+ner at the highest possible speed requires that all 
+the tires work at their highest efficiency. This means 
+then that you need to balance the tire's vertical 
+loads during cornering. From prior chapters, we 
+know that the following chassis elements can be 
+adjusted to accomplish this. 
+
+
+114 
+
+
+Achi eving an acceptable balan ce between oversteer and understeer can only come from hours of testing and tunin g. Experimenting with 
+di fferent front and rear stabilize r bars, and different spring rates, is the first step. Photo by Michael Lutfy. 
+
+
+of th e later al weight tran sfer from co rne ring to be 
+absorb ed by the outs ide front tires . The amount of 
+lateral weight tran sfer absorbed by the front tire 
+was th en more than it would see from just the weight 
+on th e front of the car. Changing the roll stiffness of 
+the front and /or rear of th e car can be used to alter 
+
+
+Stabilizer Bars 
+
+In Chapter 3, we showed how using a front and/or 
+
+rear stabilizer bar can affect the front-to-rear distri­
+
+buti on of the lateral weight transfer during corner­
+
+ing. When a front stabilizer bar was added to the 
+
+example car, its resistance to body roll caused more 
+
+
+If the drive r comes in and says the car is understeering going int o a corner, you can try to add a more effectiv e rear stabilize r bar and/or 
+lower the front spring rate. Photo by M ichael Lutfy. 
+
+
+115 
+
+
+·  
+how much of the total lateral weight transfer can be 
+distributed between the front and the rear outside 
+
+tires . 
+
+Because front and/or rear stabilizer bars can be 
+used to change the roll stiffness of the front and/or 
+rear of a car, they are quite effective in changing the 
+understeer/oversteer characteristics. A more effec­
+tive front stabilizer bar will cause more understeer, 
+
+because it causes the outside front tire to absorb 
+
+more of the total lateral weight transfer. If the out­
+
+side front tire carries more vertical load, its corner­
+
+ing efficiency will be reduced and the front-end will 
+lose cornering power. 
+
+
+absorb more of the total lateral weight transfer. 
+When the rear tires are asked to carry more weight, 
+
+their cornering efficiency goes down and the car will 
+have more oversteer. Since the tires' cornering effi­
+ciency is very sensitive to vertical loading, even 
+small changes in front or rear spring rates can have 
+a significant effect on whether a car understeers or 
+oversteers . 
+
+
+Front & Rear Roll Center Height 
+
+If the roll center of the front suspension is raised, 
+
+it has the same effect as increasing the front roll stiff­
+
+ness. This means that more of the lateral weight 
+
+transfer will be absorbed by the outside front tire 
+
+and the car will understeer more . Raising the front 
+
+roll center height also reduces the amount of cam­
+
+ber gain, which causes even more understeer . The 
+
+combined effects of more roll stiffness, and less 
+
+camber gain, can cause a considerable loss in front­
+
+end cornering power. 
+
+
+Spring Rates 
+
+In addition to front and/or rear stabilizer bars, 
+changing spring rates can also be used to alter the 
+understeer/oversteer characteristics. Higher spring 
+rates at the front will increase the front roll stiffness 
+vs. the rear roll stiffness . As was the case with the 
+front stabilizer bar, more front roll stiffness causes 
+more of the lateral weight transfer to be absorbed 
+by the outside front tire, which results in more 
+
+understeer. Stiffer rear springs have the opposite 
+effect, because they make the rear outside tire 
+
+
+Frame Stiffness 
+
+If you want to alter the roll force distribution of 
+
+your car to fine-tune its understeer/oversteer char­
+
+acteristics, you can do it most easily by changing 
+
+
+If the car overstee rs coming out of a turn, the driver won 'tbe able to get on the throttle as quickly, which is especially important when com­
+
+ing onto a straightaway. To reduce corner exit overste er, start by using a less e ffective rear stabiliz er bar, and/or use higher front or lower 
+rear spring rates. More anti-squat is a good solution to this problem . Photo by Michael Lutfy. 
+
+
+116 
+
+
+More Effective Rear Stabilizer Bar-Since we want 
+to transfer some of the cornering load from the front 
+
+outside tire to the rear outside tire , a more effective 
+rear stabilizer bar will help. A less effective front 
+stabilizer bar will also help, but this will cause an 
+increase in roll angle, which leads to more under­
+steer. This is obviously not the preferred option. 
+Lower Rate Front Springs-Since the front springs 
+contribute to the roll stiffness, and therefore , the 
+amount of roll force the front tires absorb, a lower 
+rate front spring will result in less understeer . Many 
+people have trouble with this recommendation, 
+because they think a 400 lbs-in. spring will handle 
+more load than a 300 lbs-in. spring. With our under­
+
+standing of tire characteristics and vertical loading, 
+we know this is a false concept. Another option is to 
+
+increase the rear spring rate, which will also 
+
+decrease understeer. 
+
+
+the diameter and/or swing-arm lengths of the front 
+and/or rear stabilizer bars. In order for these 
+changes to have a significant effect on your car's 
+handling, the frame stiffness must be good enough 
+to transmit the load from the front of the car to the 
+rear of the car. This requirement is called torsional 
+stiffness, which is discussed in Chapter 12. If you 
+find little change in handling when you change sta­
+bilizer bars, the likely problem is inadequate tor­
+sional frame stiffness. 
+
+
+APPLICATIONS 
+
+All of the above information can be applied to any 
+given car to determine how best to improve its han­
+dling and cornering speed. Because the application 
+of all of these elements can become complex, here 
+are some examples of applying the information to a 
+real car with real handling problems . 
+
+
+Corner Exit Oversteer 
+
+Another common complaint from race car drivers 
+
+is, "The car oversteers at the exit of a turn. What 
+
+can I do to improve this condition?" 
+
+Experienced racers know that how well a race car 
+
+hooks up on turn exit is th e key to better lap times . 
+The sooner the driver can get the throttle wide 
+
+open, the faster the car will get around the track. 
+Because of lateral weight transfer during cornering , 
+
+the outside rear tire is the primary element in get­
+
+ting off a corner quickly. 
+
+An analysis of why race cars want to oversteer on 
+corner exit might be a good way to find ways to 
+
+solve this problem. When a race car exits a corner 
+there is weight shifted from the front of the car to 
+the rear of the car because of accel eration . Since 
+
+there is also weight transfer from the inside tires to 
+
+the outside tires , the outside rear tire will see more 
+weight than it would und er static co nditions. 
+
+From the tire performan ce curve, you know that 
+an increase in loading will cause a reduction in cor­
+nering efficiency. And from the Circle of Traction 
+concept, we know that if some of the rear tire's total 
+
+traction capability is used to accelerate the car, 
+
+there will be less availabl e for corner ing loads . Both 
+of these effects result in less cornering power avail­
+able from the right rear tire, so the car will oversteer . 
+If you reduce the dynamic weight on the outside rear 
+tire, it will improve its cornering efficiency, and 
+there will be more rear cornering power, so the car 
+will not oversteer as much during corner exit. 
+
+
+Corner Entry Understeer 
+
+A common complaint from race car drivers is, 
+
+"The car understeers at the entrance of a turn. What 
+
+can I do to improve this condition?" 
+
+Before getting into the specific things that can be 
+done to improve corner entry, it is best to try and 
+
+analyze why a car wants to understeer on corner 
+entry. When a car enters a corner, there is some 
+
+weight transfer from the rear of the car to the front 
+
+ofthe car. Even if the brakes aren'tused, just back­
+
+ing off the throttle causes deceleration, which trans­
+fers weight forward. The transfer of weight forward 
+
+and the transferring of weight from the inside tires 
+to the outside tires (due to the cornering loads) 
+causes an increase in the outside front tire loading. 
+
+As shown by the tire curve in Chapter 1, increased 
+
+tire loading causes a loss in tire cornering efficiency, 
+so the front-end of the car will have less cornering 
+power than the rear-end of the car. Less cornering 
+power at the front causes understeer. Also, if the 
+driver uses the brakes on corner entry , some of the 
+
+tire's total traction will be used to decelerate the car. 
+Since this leaves less traction for cornering, there 
+
+will be even less cornering power available and the 
+car will want to understeer even more. 
+
+From the above analysis, you can see that a car's 
+turn-in performance will improve if the weight on 
+
+the outside front tire is reduced during cornering . 
+Here are some ways to reduce the load on the out­
+side front tire during cornering. 
+
+
+117 
+
+=================================================================
+SOURCE: Crahan_1994_SAE942505_Methodology | PDF PAGES: [179 180 181 182 183 184]
+=================================================================
+
+--- [PDF p.179] ---
+164
+
+
+Squat 
+200 
+
+
+Squat 
+2.00 
+
+
+-2.00 
+
+Dive 
+-1.5 
+
+
+-2.00 
+
+Dive 
+-1.5 
+
+
+1.00 
+
+j 
+
+;, .50 
+
+! 
+
+G l>l .00 f--o--..-"--~+-----Braking 
+
+z 
+
+:: -.50 
+
+8 
+iS: -1.00 
+
+
+1.50 
+
+I .. .. 1.00 .50 
+:;!. 
+
+" ..J l>l z .00 Braking 
+
+a < ,.. ·.50 
+
+iS: -1.00 
+
+
+FIGURE 2-14C 
+
+FORMULA FORD # 1 PITCH ANGLE DURING BRAKING & ACCELERATION 
+
+
+-1.50 
+
+
+-1.50 
+
+
+1.50 
+
+
+FIGURE 2-14A 
+
+INDY CAR PITCH ANGLE DURING BRAKING & ACCELERATION 
+
+
+-1.0 
+
+
+-1.0 
+
+
+Chassis Pitch Angle Vs. Longitudinal Accelemtion 
+
+
+Chassis Pitch Angle Vs. Longitudinal Accelemtion 
+
+
+--------· 
+
+
+,............-+ 
+
+
+± 
+-.5 .0 
+
+WNGIIlJDINALACOLERATION 
+
+
+t 
+-.5 .0 
+
+WNGIIlJDINALACOLERA110N 
+
+
+1 
+
+
+f 
+
+
+.5 
+
+(g's) 
+
+
+.5 
+
+(g's) 
+
+
+:Joo;..-~ ~ 
+
+
+1.0 
+
+
+1.0 
+
+
+Accel. 1 
+
+
+Accel. 
+
+
+1.5 
+
+
+1.5 
+
+
+Mid. 1.00 0.00 0.00 
+
+
+Mas:.t.QO 0.00 l.SO 
+
+
+Accel. Parameters 
+
+Vert. Lat. Long. 
+
+Min.I.OO 0.00 ·l.SO Squat 
+2.00 
+
+
+---Pitch 
+
+
+Ac.c:.el. Parameters 
+
+Vert. Lat. Long. 
+
+Squat 
+Mia. 1.00 0.00 ·1.50 
+
+2.00 
+
+Mid. 1.00 0.00 0.00 
+
+Mas:.l.OO 0.00 I.SO 
+
+
+---Pitch 
+
+
+-2.00 
+
+Dive 
+-1.5 
+
+
+-200 
+
+Dive 
+-1.5 
+
+
+1.00 
+
+I 
+
+.50 
+
+~ 
+
+:;!. 
+
+" ..J l>l z .00 
+
+= < -.50 
+
+u l2 
+-1.00 
+
+
+1.00 
+
+1 .. .. .50 
+
+:;!. 
+
+Braking 
+
+" z ~ .00 
+
+= < -.50 
+
+u l2 
+-1.00 
+
+
+FIGURE 2-14D 
+
+FORMULA FORD #2 PITCH ANGLE DURING BRAKING & ACCELERATION 
+
+
+-1.50 
+
+
+-1.50 
+
+
+1.50 
+
+
+1.50 
+
+
+FIGURE 2-14B 
+
+IMSA GTS PITCH ANGLE DURING BRAKING & ACCELERATION 
+
+
+-1.0 
+
+
+-1.0 
+
+
+Chassis Pitch Angle Vs. Longitudinal Accelemtion 
+
+
+Chassis Pitch Angle Vs. Lo!!!:itudinal Accelemtion 
+
+
+-.5 .0 .5 
+
+WNGIIlJDINALACCELIRATION(g's) 
+
+
+-.5 .0 
+
+WNGII1JDINALACCIURATION 
+
+
+T 
+
+
+.5 
+
+(g's) 
+
+
+1.0 
+
+
+1.0 
+
+
+Accel. 
+
+
+1.5 
+
+
+1.5 
+
+
+Max. 1.00 0.00 I. SO 
+
+
+Mid. 1.00 0.00 0.00 
+
+
+Accel. Parameters 
+Vert. Lat. Long. 
+
+Min.l,OO 0.00 -1.50 
+
+
+---Pitch 
+
+
+Mid. 1.00 0.00 0.00 
+
+Max.t.oo o.oo 1.50 
+
+
+Accel. Parameters 
+
+Vert. Lat. Long. 
+
+Min.t.OO 0.00 -1.50 
+
+
+---Pitch 
+
+
+165
+
+
+Bump/Droop Simulation Indy Car IMSAGTSCar Optimized Formula Ford #1 Non-Optimized Formula Ford#2 
+
+Roll Center Height Vs. Ride The small chassis displacements Front & rear slopes maintain The linearity between the front · Roll center slope changes do not 
+Height due to the high spring rates and symmetry throughout range. and rear roll center movement occur at the same chassis 
+wings generate very little Front to rear roll axis approaches within the bump/droop displacement. This shows an 
+
+vertical roll center movement in mass axis motion to maintain operational envelope produces a unwanted diagonal load transfer 
+Ref. Figure 2-1 bump or droop. equal roll moments. stable vehicle. during bump/droop. 
+
+Wheel Camber Vs. Displacement The offset of the curves is due to Rear generates less camber than Both front and rear tires have little The front camber curves become 
+
+the large aero downforce which front because this racing class is camber change in droop, and positive in bump. 
+
+compresses the suspension at biased towards acceleration and change gently. The level slope in droop is due to 
+speed. The small change in needs a flatter contact patch. Droop limiting stops camber droop limiting. 
+camber is a result of the small Front generates more camber to change after one inch of droop The rear camber curves change 
+Ref. Figure 2-2 bump/droop motions. induce camber thrust. in both the front & rear. too quickly. 
+
+Longitudinal Change in Tire Load Designers try to reduce the change The rearward bias of the e.g. The slight rearward bias of the e.g. The dramatic slope of the pitch 
+Vs. Vertical Accel. in longitudinal tire load during causes the car to transfer causes the car to transfer a small curve shows a large front to rear 
+bump/droop in cars that depend additional load rearward during amount of load rearward during wheel rate imbalance. The non-
+strongly on aerodynamic bump, and during longitudinal bump. The change in pitch linearity of the pitch change is a 
+downforce. The small change in acceleration. The negligible angle shows a difference result of combining a rising rate 
+
+pitch angle keeps the wings in change in pitch is required to between the front and rear rise in rear with a falling rate front. 
+their optimum attack angle, & maintain the proper attack angle wheel rates. The front The pitch curve peaks as the front 
+minimizes any change in the of the critical rear wing. suspension rate rises more suspension bottoms out and then 
+Ref. Figure 2-3 center of pressure. quickly than the rear in bump. levels off as the rear bottoms. 
+
+Chassis Displacement Vs. The chassis deflection present at The equal front & rear chassis The non-linearity of the curves The extreme divergence of the 
+Vertical Accel. 1 G. is due to the consideration displacements show a good shows the rising wheel rate front and rear displacements in 
+of aerodynamic downforce wheel rate balance and an possible with push-rod bump & droop show a poor 
+
+during the simulation. Ideally, elimination of pitch angle suspensions. balance of front to rear wheel 
+the front and rear displacements change during bump/droop. The divergence of the curves rates. 
+
+should be equal throughout the The larger rear displacement seen shows that the front wheel rate The non-linear front deflection 
+displacement range. The at 1 G. is due to the greater rear rises more quickly in bump, and curve bending downward shows 
+
+convergence of the curves aero. downforce at speed. This falls more quickly in droop. an undesirable decreasing wheel 
+accounts for the slight change in aero. downforce reduces the rear Front wheel rates typically rise rate in bump. 
+Ref. Figure 2-4 pitch angle during bump/droop. ride height from static. more quickly than the rear rates. 
+
+Spring Deflection V s. The offset of both curves is due to The similar front & rear spring The similar front to rear spring The different front to rear spring 
+
+Chassis Displacement aerodynamic downforce. deflections ease damper tuning. deflections ease damper tuning. deflections make damper tuning 
+The greater rear spring deflection The slight front/rear offset is due The flatting of the spring difficult. The flatting of the 
+
+at 1.0 G shows the rear to the different aerodynamic displacement in droop is due to spring displacement in droop is 
+
+Ref. Figure 2-5 aerodynamic downforce bias. downforce induced deflections. the droop limiters front & rear. due to the droop limiting. 
+
+Motion Ratio Vs. The large change in rate in the Similar front and rear motion The front MR. rises more quickly This design suffers from a bad 
+
+Chassis Displacement front suspension is only possible ratios make spring & damper than the rear. The rear MR. combination of a decreasing 
+with an inboard suspension tuning easier. Packaging slope decrease near max bump. front motion ratio & rising rear 
+which uses bell-cranks. Front limitations did not allow for a The convergence of front & rear ratio. This makes controlling 
+
+wheel rates typically rise more greater rising rate in the front motion ratios produces the pitch angle using reasonable 
+quickly than the rear rates. suspension. nonlin~ar pi~h chan~ in bump._ L_ wheel rates difficult. 
+
+
+Ref. Figure 2-6 
+
+
+2.20 SIMULATION OBSERVATIONS-
+
+
+166
+
+
+Ref. Figure 2-12 
+
+
+Roll Simulation Indy Car IMSAGTSCar Optimized Formula Ford #1 Non-Optimized Formula Ford#2 
+
+Roll Center Vs. Roll Angle The very small lateral The front & rear roll center lateral The narrow lateral displacement of The unusually low front roll center 
+displacements during roll is a displacements are quite large. the roll centers during roll generates large rollover 
+
+result of both small roll angles This compromise was made to results in greater camber change moments relative to the rear, and 
+
+under large lateral accelerations, limit camber change in a vehicle in bump/droop. therefore requires a large front 
+
+and a design optimized for this biased toward acceleration The front and rear roll centers also roll resistance bias. 
+characteristic. The parallel performance move vertically away from each The front and rear roll centers also 
+
+relationship between the front The lower front roll center other during roll. This change in move vertically away from each 
+
+and rear curves shows that the produces similar slopes for the roll axis during cornering other during roll. This change in 
+
+car maintains a constant roll axis mass & roll axes. slightly reduces stability. roll axis during cornering causes 
+Ref. Figure 2-7 slope when cornering. instability: 
+
+Wheel Camber Vs. Roll Angle The rate of camber change is The one degree of camber change This design actually produces two Front and rear camber curves 
+
+relatively large so that the per degree of roll angle might be deg. of camber at l.OG when change too quickly in roll. 
+
+required camber angles are excessive for a GTS car that uses combined with a one deg. Rear suspension generates positive 
+
+generated when cornering under wide tire & rim combinations. negative static camber. This is camber for the unladen tire, 
+such small roll angles. excessive for a car biased reducing the contact patch. 
+
+Ref. Figure 2-8 towards cornering performance. 
+
+Total Lateral Load Transfer Vs. The greater front load transfer The linear rear biased lateral load The slight linear rear bias of Load is laterally transferred more 
+
+Lateral Accel. under lateral acceleration is due transfer allows the car to be lateral load transfer will allow quickly in the rear. This leads to 
+to the higher front roll stiffness. easily steered through sharp throttle steer but will not cause oversteer. 
+
+This produces the desired mild corners using oversteer. stability problems due to the The rate of divergence increases 
+
+understeer under high speed This characteristic is not dramatic larger rear tire contact patch. after+/- 0.6G. This generates a 
+cornering. enough at the limit to cause a ' diagonal load transfer in high 
+
+Ref. Figure 2-9 handling balance problem. speed medium G comers. 
+
+Lateral Load Transfer Due to The front suspension carries 67% The stiffer rear wheel rate is While the front bar & spring pair The unusually large front rollover-
+
+Springs & Anti-Roll Bars Vs. of the total roll resistance in this needed to control pitch during transfer more load than the rear moment requires a stiff front bar, 
+Lateral Acceleration design. The rear has no anti-roll bump/droop and maintain the pair, the rear non-rollover reducing independence. 
+
+bar and relies on its stiff springs proper airflow to the rear wing. moment contribution is large The large rear non-rollover 
+
+to provide the necessary rear roll The rear anti-roll bar stiffness is enough to overwhelm this bias moment also overwhelms the 
+
+stiffness. Stiff rear springs are therefore reduced to produce a and produce an oversteering car. front roll resistance bias to 
+required to maintain pitch angle roll resistance which is biased produce an oversteering car. 
+
+Ref. Figure 2-10 with large aero. load 52% to the rear. 
+
+Tire Load V s. Roll Angle The large tire forces result from The large difference between the The understeer/oversteer The divergence of the tire load 
+
+both lateral load transfer and the front and rear tire forces is due relationship will be maintained curves during lateral 
+
+constant additional tire load due to the extreme rearward location throughout the operational acceleration produces more 
+
+to aerodynamic downforce. of the center of aerodynamic envelope. This improves driver oversteer as the lateral 
+
+The slow convergence of the pressure. The nearly parallel confidence when cornering. acceleration increases. 
+curves in roll show the larger relationship shows that the The slight non-linearity of the The non-linearity of the unladen 
+
+front load transfer and the understeer/oversteer relationship unladen front is due to the front is due to the position of the 
+
+tendency for mild understeer as should be constant from comer position of the front roll center front roll center well below 
+Ref. Figure 2-11 the lateral acceleration increases entry to comer exit. below ground. ground. 
+
+Roll Angle Vs. Lateral Accel. The high total roll resistance limits A roll angle of0.60 degrees per The higher front roll center (WRT Roll angles greater than 1 deg/lG 
+
+roll to a very small 0.21 degrees 1. 0 G of lateral acceleration is F. Ford #2) reduces the front are generated even with a great 
+
+at a lateral1.5 G. acceptabl~~-- rollover moment and roll angle. front to rear roll resistance bias. 
+
+
+----
+
+
+I 
+! 
+
+
+167
+
+
+Ref. Figure 2-14 
+
+
+Braking/Accel. Simulation Indy Car IMSAGTSCar 
+
+Longitudinal Load Transfer Vs. The effect of the 300 lb The high e.g. and the large mass 
+
+Longitudinal Accel. longitudinal load transfer is combine to produce large 
+reduced because of the high tire longitudinal load transfers. 
+
+forces generated by the These large transfers are offset 
+Ref. Figure 2-13 aerodynamics at high speed. by the rear aero. down-forces 
+
+Chassis Pitch Angle V s. Pitch angle under braking is The wheel rates were chosen to 
+
+Longitudinal Accel. minimal due to the already large control pitch during 
+aerodynamic down-forces bump/droop. While they 
+present at high speed. eliminate pitch change in bump, 
+
+they allow for 0.5 degree of 
+pitch change in a 1.5 G braking 
+maneuver. 
+'-
+
+
+-
+
+
+' 
+
+
+--
+
+
+------
+
+
+---
+
+
+-- --
+
+
+The larger change in pitch angle 
+
+shows the relatively soft wheel 
+
+rates in ride and therefore the 
+
+increased responsibility carried 
+
+by the anti-roll bars to reduce 
+
+roll. 
+
+
+Optimized Formula Ford #1 
+
+Longitudinal load transfer is a 
+
+function of e.g. height and 
+
+wheelbase. It is independent of 
+
+suspension kinematics. 
+
+
+-
+
+
+-
+
+
+--
+
+
+-------
+
+
+Non-Optimized Formula Ford#2 
+
+Identical longitudinal load transfer 
+
+curves are shown for both 
+
+Formula Ford designs because of 
+
+the identical e.g. & wheelbase 
+
+parameters. 
+
+The severe pitch change shows a 
+
+lack of wheel rates especially at 
+
+the rear. 
+
+
+---
+
+
+SAE Vehicle Dynamics Committee. Vehicle Dynamics 
+Terminology. SAE J670e. Warrendale, PA: Society 
+of Automotive Engineers, Inc. 1978 
+
+
+REFERENCES 
+
+
+Bastow, Donald. Car Suspension and Handling. London, 
+England: Pentech Press Limited. 1990. 
+
+
+Smith, Carroll. Prepare To Win. Fallbrook, CA: Aero 
+Publishers, Inc, 1975. 
+
+
+Campbell, Colin. New Directions in Suspension Design. 
+Cambridge, MA: Robert Bently, Inc. 1986. 
+
+
+Smith, Carroll. Tune To Win. Fallbrook, CA: Aero 
+Publishers, Inc, 1978. 
+
+
+Cole, D. Elementary Vehicle Dynamics: course notes in 
+Mechanical Engineering. Ann Arbor, MI: University 
+
+of Michigan. 1972 
+
+
+Staniforth, Allan. Competition Car Suspension: Design. 
+Construction. Tuning. Somerset, England: Haynes 
+
+Publishing Group. 1988 
+
+
+Costin, Michael, and David Phipps. Racing and Sports Car 
+Chassis Design. Cambridge, MA: Robert Bently, Inc. 
+1965. 
+
+
+Terry, Len, and Alan Baker. Racing Car Design and 
+Development. Cambridge, MA: Robert Bently, Inc. 
+1973. 
+
+
+Craban, Thomas. Modeling Steady-state Suspension 
+Kinematics & Vehicle Dynamics ill Road Racing 
+Cars: Part t Theory & Methodology (SAE Paper 
+#942505). Warrendale, PA: Society of Automotive 
+Engineers, Inc. 1994. 
+
+
+VanValkenburgh, Paul. Race Car Engineering&. Mechanics 
+2nd. Ed. Seal Beach, CA: Van Valkenburgh, Co. 
+1986. 
+
+
+ACKNOWLEDGMENTS 
+
+
+Dixon, John C. Tyres. Suspension and Handling. Cambridge, 
+England: Cambridge University Press. 1991. 
+
+
+This paper is dedicated to my wife Laura; without 
+whose unwavering support and endless patience, this work 
+
+would not have been possible. 
+
+
+Gillespie, Thomas D. Fundamentals of Vehicle Dynamics. 
+Warrendale, PA: Society of Automotive Engineers, 
+
+Inc. 1992. 
+
+
+I would like to express my sincere thanks to Alec 
+Purdy for providing these four sample designs. I would also 
+like to thank Bruce Eklund, Dean Case, Marcus Crahan III, 
+Ross Iwamoto, Matthew Bornyasz, and Alec Purdy for their 
+
+diligence in reviewing this work. 
+
+
+Howard, Geoffrey. Chassis & Suspension Engineering. 
+London, England: Osprey Publishing Limited. 1987. 
+
+
+Iacovoni, D. H. Fundamentals ill Automobile Handling 
+Analysis. Warrendale, PA: Society of Automotive 
+
+Engineers, Inc. 1969. 
+
+
+Incandela, Sal. ~ Anatomy and Development of the 
+Formula One Racing Car from 1975. Newbury Park, 
+CA: Haynes Publications, Inc. 1986. 
+
+
+Mola, Simone. Fut;tdamentals ill Vehicle Dynamics. Detroit, 
+MI: General Motors Institute. 1978. 
+
+
+Olley, Maurice. Suspension and Handling (Olley's Bible). 
+Detroit, MI: Chevrolet Engineering Center. 1937. 
+
+
+Olley, Maurice. Notes on Suspensions. Detroit, MI: 
+Chevrolet Engineering Center. 1961. 
+
+
+Olley, Maurice. Suspensions~ II. Detroit, MI: Chevrolet 
+Engineering Center. 1966. 
+
+
+Puhn, Fred. How To Make Your Car Handle. Tucson, AZ: 
+H.P. Books. 1981. 
+
+
+Purdy, Alec. Discussions with. Los Angeles, CA: Ferret Inc. 
+1993,1994 
+
+
+168
+
+
+942505 
+
+Modeling Steady-State Suspension Kinematics 
+and Vehicle Dynamics of Road Racing Cars -
+Part 1: Theory and Methodology 
+
+
+Thomas C. Crahan 
+
+
+COPYRIGHT 
+/9CZcf 
+
+SOCIETY OF AUTOMOTIVE 
+
+ENGINEERS, INC. 
+
+
+ABSTRACT 
+
+
+II) SUSPENSION BASICS 
+
+
+This paper presents basic suspension kinematics & 
+vehicle dynamics concepts along with the equations necessary 
+to model the steady-state handling behavior of road racing 
+
+cars on a personal computer. Definitions for roll center, the 
+
+roll resistance contribution of springs & anti roll bars, and 
+instantaneous motion ratios are refined. These refined 
+definitions correct several assumptions present in the classic 
+
+design methods which lead to erroneous modeling results. 
+
+These design methods and modeling equations are valid for 
+the unequal length non-parallel type passive suspensions 
+
+commonly found in competition vehicles. 
+
+
+2.10 TIRE OPERATIONAL PARAMETERS -
+While tire theory is outside the scope of this paper, a brief 
+explanation of tire operational parameters will be discussed 
+
+due to their significance on handling. 
+
+
+A principal g.,::) of ::!IIY competit:lm ~uspension is to 
+maintain a f>n>per !i . .: attitude · .. "th r~···,:·. to th!! .ground, 
+while dealing with the comple\ ~:xternal influences f!·om 
+
+chassis motion and load transfer. Another impmtant goal 
+which can dominate suspension design (depending on class 
+rules) is to optimize aerodynamic performance by maintaining 
+a constant vehicle attitude. Aerodyanamic requirements were 
+a driving force for the development of active suspensions, 
+however these suspensions will not be covered here. 
+
+
+This paper is part one in a two part series. The 
+second paper (SAE Paper #942506) includes the design 
+
+specifications and modeling results for a CART Indy car, 
+IMSA GTS car and two Formula Fords. The computer model 
+used to study the handling behavior of these cars was created 
+with the methods and equations described in part one. 
+
+
+Tires take on many non-cylindrical shapes as they are 
+deformed by external and internal loads. Suspension systems 
+are designed to compensate for these loads and deformations 
+to maximize a tire's adhesion. 
+
+
+I) INTRODUCTION 
+
+
+Tires are limited in the amount of total adhesion they 
+can develop in any one direction. The balance between the 
+longitudinal and lateral forces which they generate is 
+commonly depicted with a Coefficient of Friction Circle 
+
+(Figure 2.1 ). As Figure 2.1 shows, any adhesion used in one 
+direction of operation, is reduced in the other direction. Tires 
+are generally capable of generating more force longitudinally 
+than laterally, therefore the Coefficient of Friction Circle is 
+not truly circular, but elliptical. The radius of the ellipse 
+defines the maximum adhesion force the tire is capable of. 
+generating in any one direction. To maximize the possible 
+adhesion in both directions, it is critical that the tire operates 
+in its optimum state. The primary factors which define this 
+optimum state follow. 
+
+
+This paper provides the reader with a basic 
+
+understanding of road racing car suspension design using 
+computer modeling as a learning tool. The information gap 
+
+which currently exists between the classic texts on this 
+
+subject, and modem computational methods is addressed by 
+
+providing the reader with a step-by-step design process. This 
+includes basic suspension kinematics and vehicle dynamics 
+
+theory and the equations necessary to model the steady-state 
+
+handling behavior of a road race car on a personal computer. 
+
+
+This paper does not attempt to cover the entire 
+subject of racing car handling performance. It is rather a 
+presentation of the essential concepts, related mathematics, 
+and modeling examples which provide the engineer with a 
+baseline data set for three popular racing classes that use 
+passive suspensions. 
+
+
+169

@@ -1,0 +1,98 @@
+=== V3_Ch01_modal_foundations_taxonomy.md ===
+[FIGURE V3-1.1: Kétpaneles MATLAB szakmai ábra a négy-sarkos futómű matematikai korlátairól.
+  Bal panel: (K_h, K_phi_susp) sík [N/mm vs. Nm/deg]
+---
+[FIGURE V3-1.2: Rendszerszintű elvi architektúra-fa / összehasonlító kapcsolási vázlat (4 alpanel):
+  (a) 4-sarkos + ARB; (b) 2-módusú aszimmetrikus bellcrank + anti-tension (Peixoto/Ventura) és stepped-shaft (Xu);
+  (c) Roll-síkú Kinetic H2 kétkörös hidraulikus séma; (d) 4-módusú AMZ / hibrid központi úszókaros HIS.
+  Minden panelen színkóddal jelölve a Heave (kék), Roll (piros), Pitch (zöld) és Warp (szaggatott szürke) erőfolyamok.]
+---
+=== V3_Ch02_mechanical_decoupled_kinematics.md ===
+[FIGURE V3-2.2: Négy-paneles MATLAB kinematikai elemzési ábra mechanikus szétválasztott futóműre:
+  (a) Heave és roll Motion Ratio görbék (MR_h(z), MR_r(phi)) és egyéni roll-MR (MR_r,L, MR_r,R) görbeformálás
+      a teljes [-15, +40]
+---
+[FIGURE V3-2.3: Hárompaneles MATLAB mechanikai mélyelemző ábra (3D megoldó, Anti-Tension & Roll-MR Shaping):
+  (a) A 2-lépcsős Newton-Raphson pushrod-kényszer konvergenciája (log10 |f(phi_bc)| 1..5 iterációban < 1e-10-re);
+  (b) Külső anti-tension szerkezet nulla-átmeneti erő–elmozdulás görbéje: ideális zéró-hézag vs. delta_clear = 0.5 mm
+      holtsáv (deadband) vs. F_pre = 150 N lépcsős erőugrás, valamint tanh(phi/phi_eps) szimulációs simítás;
+  (c) Egyéni roll-MR görbeformálás (alpha_MR > 0 vs. konvencionális alpha_MR < 0) hatása a külső/belső kerék
+      elasztikus jacking-emelkedésére (Delta z_jack,el) és a fékezési dinamikus LLTD-eltolásra.]
+---
+=== V3_Ch03_modal_dynamics_compliance.md ===
+[FIGURE V3-3.1: Kétpaneles MATLAB 7-DOF modális dinamikai ábra (Peixoto 2026 modelljének reprodukációja):
+  Bal panel: Modális csillapítási tényezők (zeta_heave, zeta_pitch, zeta_hop_max) a kerékre redukált c_h,F [Ns/m]
+---
+[FIGURE V3-3.2: Kétpaneles MATLAB szerkezeti Compliance Budget ábra (Peixoto 2026 Ch. 7.3 alapján):
+  Bal panel: Effektív első ride-rate (K_r,eff [N/mm]
+---
+=== V3_Ch04_hydraulic_circuits_fluid_thermo.md ===
+[FIGURE V3-4.1: Kétpaneles hidraulikus kapcsolási és impedancia-ábra:
+  Bal panel: A Carlomagno (2020) hibrid folyadék-mechanikai rendszer (4 kerék-henger + 4 kompenzációs
+  akkumulátor/fojtás + 2 központi kettős működésű henger + úszó AB emelőkar + roll rugóstag) és a
+  Kinetic H2 roll-síkú körtopológia összehasonlító hidraulikus kapcsolási rajza.
+  Jobb panel: Az R-I-C hidraulikus-elektromos impedancia-analógia (R_H, I_H, C_H) blokkdiagramja és
+  frekvenciafüggő |Z_H(f)| görbéje.]
+---
+[FIGURE V3-4.2: Hárompaneles MATLAB folyadékmechanikai és termodinamikai ábra:
+  (a) Nitrogén gázakkumulátor nemlineáris erő–elmozdulás és K_acc(x) görbéje (izotermikus n = 1.0 vs.
+      adiabatikus n = 1.4, FS skála: P_sys = 30 bar, V_stat = 50 cm^3, A_p = 2.5 cm^2);
+  (b) Effektív kompressziós modulus beta_eff(P) zuhanása alpha_air = 0%, 0.5%, 1%, 3% bezárt levegő és
+      gumi vs. acélfonatos PTFE tömlő mellett;
+  (c) Kerékvető-ütés tranziens kamranyomás-lefutása: 250-370 bar nyomáscsúcs (nyomóág) és kavitációs
+      nyomáspadló (P_min -> P_vap a húzóágban) túl alacsony vs. megfelelő P_0 előtöltésnél.]
+---
+=== V3_Ch05_modal_damping_transient.md ===
+[FIGURE V3-5.1: Kétpaneles MATLAB tranziens dinamikai ábra (Peixoto 2026 & Ventura Lecha 2025 alapján):
+  Bal panel: Tranziens első LLTD(t) görbe kanyarbejáraton és szlalom-átmeneten 3 roll-damper elosztásra
+  (30/70, 50/50, 70/30 — 0.70%/1% érzékenységgel) és a C3 R8 szlalom erőcsúcs vs. C3 R3 / C8 R8 simított válasz.
+  Jobb panel: Fékezési bólintási szög theta(t) és hosszirányú terhelésátadás Delta F_z,x(t) 600 Nm lépcsőre
+  (induló C5 R10 túllövés vs. optimált Elöl C7 R9 / Hátul C7 R10 csillapított válasz).]
+---
+[FIGURE V3-5.2: Kétpaneles MATLAB frekvencia- és időtartománybeli warp-rezonancia ábra:
+  Bal panel: Warp-módusú kerék-normálerő átviteli függvény |G_Fz,warp(f)| 1-30 Hz között:
+  csillapítatlan HIS éles rezonanciacsúcsa (~10 Hz sportautó / ~17 Hz FS skálán) vs.
+  rotációs warp-damperrel (zeta_warp = 0.30) elfojtott görbe.
+  Jobb panel: Egykerekes kerékvető-ütés utáni F_z(t) lecsengés (rotációs warp-damper nélkül vs. vele).]
+---
+=== V3_Ch06_aero_warp_packaging_fs.md ===
+[FIGURE V3-6.1: Kétpaneles MATLAB elemző ábra (Peixoto 2026, Ventura Lecha 2025 & Carlomagno 2020 alapján):
+  Bal panel: Skidpad roll-aerotérkép platója (Delta C_L*A [%]
+---
+=== V3_Ch07_modal_sweetspot_selection.md ===
+[FIGURE V3-7.1: Hárompaneles MATLAB modális sweet-spot és Pareto ábra (Peixoto 2026 & Ventura Lecha 2025 alapján):
+  Bal panel: Elérhető (K_h, K_phi) merevségi sík — 4-sarkos határvonal (K_phi = 0.25*K_h*T^2), negatív ARB tartomány
+  (FS aero munkapont: -139 / -230 Nm/deg) vs. 3-elemű, 2-módusú decoupled és HIS teljes síknegyede.
+  Középső panel: Elérhető (zeta_h, zeta_phi) csillapítási sík — 4-sarkos 1D görbe (zeta_phi = 0.17, zeta_hop = 1.74 csapda)
+  vs. 3-elemű félsík vs. decoupled/HIS 2D régió a zeta_hop < 1 határral és az aero/grip optimumokkal ((0.41,0.92) ill. (0.24,0.37)).
+  Jobb panel: (sigma_h_ride, sigma_DeltaFz) Pareto-frontok ISO A és ISO B útspektrumon 4-sarkos, 2-módusú decoupled és 4-módusú HIS esetén.]
+---
+[FIGURE V3-7.2: Kétpaneles MATLAB nettó köridő-egyenleg (Delta t_net) hőtérkép (FS ~250 kg modell):
+  Bal panel: Delta t_net [s/kör]
+---
+=== V3_Ch08_stiffness_accumulator_opt.md ===
+[FIGURE V3-8.1: Kétpaneles MATLAB hidraulikus és mechanikus tervezési ablak ábra (FS ~250 kg skálán):
+  Bal panel: (P_0 [bar]
+---
+=== V3_Ch09_damping_rocker_topology_opt.md ===
+[FIGURE V3-9.1: Kétpaneles MATLAB EUSAMA csillapítás-optimalizálási ábra (Ventura Lecha 2025 & Peixoto 2026 alapján):
+  Bal panel: Roll EUSAMA Pareto-burkoló (RMS(phi) [deg]
+---
+[FIGURE V3-9.2: Kétpaneles MATLAB kinematikai optimalizálási ábra (Ventura Lecha 2025 & Peixoto 2026 alapján):
+  Bal panel: 16-változós DEFT-Funnel aszimmetrikus bellcrank-optimalizálás konvergenciája (parazita keresztcsatolás
+  epsilon_xtalk [mm]
+---
+=== V3_Ch10_closed_loop_verification_validation.md ===
+[FIGURE V3-10.1: Paraméteres zárt hurkú V-modell folyamatábra (MATLAB/Graphviz stílusú blokkdiagram):
+  Bal ág (Tervezés — lefelé): Központi paraméter-adatbázis (CFD, gumi, inercia) -> 7. fej. Architektúra-kapu (Delta t_net) ->
+  8. fej. Merevség/Akkumulátor NLP -> 9. fej. DEFT-Funnel 16D Bellcrank & 2-lépcsős EUSAMA/LLTD.
+  Alsó csúcs: Gyártás (CNC 7075-T6 / Additív bellcrank, DSSV/KW szelepek, HIS blokk & PTFE csövezés).
+  Jobb ág (Verifikáció & Validáció — felfelé): Abaqus VEM + Brown-Miller fáradás -> ADAMS/Car MBS (<=4%, eta_dec>98%) &
+  Simscape-VI-CRT ko-szimuláció -> Próbapad (dyno, HIS bleed/nyomás, 4-post) -> FS Pályateszt (CLT, Laser Toe, Skidpad, Szlalom) ->
+  Zárt visszacsatolási hurok a központi adatbázisba + Monte Carlo robusztussági kapu.]
+---
+[FIGURE V3-10.2: Kétpaneles MATLAB robusztussági és pályateszt-validációs ábra (Peixoto 2026 & Xu et al. 2025 alapján):
+  Bal panel: Monte Carlo (N = 1000) robusztussági hisztogram az első hasmagasság-tartalékra (delta_h,F^br vs. delta_clr = 30 mm)
+  és a HIS kavitációs nyomáspadlóra (P_min vs. 4 bar), bejelölve a 95%-os konfidencia-határt.
+  Jobb panel: 10 m bójatávolságú szlalom (45 km/h) szimulált vs. szűrt IMU/MPU-6050 legyezési szögsebesség r(t) [deg/s]
+---

@@ -1,0 +1,2191 @@
+
+=================================================================
+SOURCE: OptimumG_2015_Ch3_SuspensionLayout_Actuation | FILE: OptimumKinematics_Case_Study_Generic_Formula_Student_Car.pdf | PDF PAGES: 21..36
+=================================================================
+
+--- [PDF p.21] ---
+3. Suspension Layout
+
+
+OptimumG –Vehicle Dynamics Solutions 21
+
+
+Front Suspension: Isometric View
+Reference Points 
+representing lower 
+extremes of side 
+monocoque skid plate
+
+
+Reference Points 
+representing lower 
+extremes of front wing
+
+
+OptimumG –Vehicle Dynamics Solutions 22
+
+
+Front Suspension: Front View
+
+
+OptimumG –Vehicle Dynamics Solutions 23
+
+
+Front Suspension: Top View
+
+
+OptimumG –Vehicle Dynamics Solutions 24
+
+
+Front Suspension: Left Side View
+
+
+Reference Points 
+representing lower 
+extremes of side 
+monocoque skid plate
+
+
+Reference point 
+representing lower 
+extreme of front splitter
+
+
+OptimumG –Vehicle Dynamics Solutions 25
+
+
+Front Suspension: Points 
+Coordinates
+
+
+Left
+
+Y
+210.000
+210.000
+245.000
+245.000
+476.000
+464.000
+131.000
+476.590
+
+
+Right
+
+Y
+-210.000
+-210.000
+-245.000
+-245.000
+-476.000
+-464.000
+-131.000
+-476.590
+
+
+Point Name
+
+CHAS_LowFor
+CHAS_LowAft
+CHAS_UppFor
+CHAS_UppAft
+UPRI_LowPnt
+UPRI_UppPnt
+CHAS_TiePnt
+UPRI_TiePnt
+
+
+X
+114.500
+-125.500
+119.500
+-130.500
+8.500
+-9.500
+65.000
+72.500
+
+
+Z
+120.000
+125.000
+255.000
+250.000
+153.000
+323.000
+150.000
+200.840
+
+
+X
+114.500
+-125.500
+119.500
+-130.500
+8.500
+-9.500
+65.000
+72.500
+
+
+Z
+120.000
+125.000
+255.000
+250.000
+153.000
+323.000
+150.000
+200.840
+
+
+Double A-Arm
+
+
+Left
+
+Y
+423.730
+141.000
+204.090
+228.710
+220.850
+145.230
+
+
+Right
+
+Y
+-423.730
+-141.000
+-204.090
+-228.710
+-220.850
+-145.230
+
+
+Point Name
+
+NSMA_PPAttPnt_L
+
+CHAS_AttPnt_L
+CHAS_RocAxi_L
+CHAS_RocPiv_L
+ROCK_RodPnt_L
+ROCK_CoiPnt_L
+
+
+X
+-28.610
+-222.000
+-50.000
+-50.000
+-87.570
+-55.500
+
+
+Z
+287.210
+65.520
+137.880
+106.360
+125.600
+68.940
+
+
+X
+-28.610
+-222.000
+-50.000
+-50.000
+-87.570
+-55.500
+
+
+Z
+287.210
+65.520
+137.880
+106.360
+125.600
+68.940
+
+
+Push Pull
+
+
+Left
+
+Y
+
+185.430
+
+171.820
+
+141.000
+
+
+Right
+
+Y
+
+-185.430
+
+-171.820
+
+-141.000
+
+
+Point Name
+
+NSMA_UBarAttPnt_L
+
+UBAR_AttPnt_L
+
+CHAS_PivPnt_L
+
+
+X
+-57.440
+-234.620
+-245.010
+
+
+Z
+97.930
+90.530
+55.020
+
+
+X
+-57.440
+-234.620
+-245.010
+
+
+Z
+97.930
+90.530
+55.020
+
+
+U-Bar
+
+
+Rack Pinion
+
+
+Steering Ratio
+
+
+85.788
+
+
+Point Name
+
+Half Track
+
+Longitudinal Offset
+
+Lateral Offset
+
+Vertical Offset
+
+Static Camber
+
+Static Toe
+
+Rim Diameter
+
+Tire Diameter
+
+Tire Width
+
+
+Left
+525.000
+0.000
+0.000
+0.000
+-2.000
+0.000
+254.000
+0.000
+240.000
+
+
+Right
+525.000
+0.000
+0.000
+0.000
+-2.000
+0.000
+254.000
+0.000
+240.000
+
+
+Wheels
+
+
+OptimumG –Vehicle Dynamics Solutions 26
+
+
+Front Suspension
+
+
+Static Values, Front View
+
+
+Static Values, Side View
+
+
+Parameter Name Value Units
+Track Width 1,050.0 mm
+Scrub Radius 38.2 mm
+Roll Center Height 28.3 mm
+Swing Arm Length 921.3 mm
+Camber -2.0 degrees
+Toe 0.0 degrees
+King PinInclination 4.0 degrees
+
+
+Parameter Name Value Units
+
+Wheel Base 1,550.0 mm
+
+Mechanical Trail 24.7 mm
+Swing Arm Length 4,247.7 mm
+
+CasterAngle 6.0 degrees
+
+
+OptimumG –Vehicle Dynamics Solutions 27
+
+
+Front Suspension: Comments
+
+
+• ARB attachment to lower A-arm should be considered carefully as it 
+induces bending moments in the A-arm 
+
+
+• Since a rocker is used for the coilover, it should also be considered to 
+attach the ARB to the rocker. Will result in higher structural efficiency.
+
+
+• Care should be taken with the Pushrod attachment to the lower A-arm. 
+Lower outboard A-arm pivot, pushrod, rocker and damper should be in 
+line and in same plane to avoid bending moments.
+
+
+• Mechanical trail very high leading to high steering system loads
+
+
+OptimumG –Vehicle Dynamics Solutions 28
+
+
+Rear Suspension: Isometric View
+
+Reference Points 
+representing lower 
+extremes of rear 
+monocoque skid plate
+
+
+OptimumG –Vehicle Dynamics Solutions 29
+
+
+Rear Suspension: Front View
+
+
+OptimumG –Vehicle Dynamics Solutions 30
+
+
+Rear Suspension: Top View
+
+
+OptimumG –Vehicle Dynamics Solutions 31
+
+
+Rear Suspension: Left Side View
+
+
+Reference Points 
+representing lower 
+extremes of rear 
+monocoque skid plate
+
+
+OptimumG –Vehicle Dynamics Solutions 32
+
+
+Rear Suspension: Points 
+Coordinates
+
+
+Left
+
+Y
+185.000
+185.000
+215.000
+215.000
+464.000
+464.000
+185.000
+464.000
+
+
+Right
+
+Y
+-185.000
+-185.000
+-215.000
+-215.000
+-464.000
+-464.000
+-185.000
+-464.000
+
+
+Point Name
+
+CHAS_LowFor
+CHAS_LowAft
+CHAS_UppFor
+CHAS_UppAft
+UPRI_LowPnt
+UPRI_UppPnt
+CHAS_TiePnt
+UPRI_TiePnt
+
+
+X
+156.500
+-103.500
+176.500
+-93.500
+31.500
+-3.500
+-128.500
+-68.500
+
+
+Z
+130.000
+125.000
+250.000
+255.000
+153.000
+323.000
+125.000
+153.000
+
+
+X
+156.500
+-103.500
+176.500
+-93.500
+31.500
+-3.500
+-128.500
+-68.500
+
+
+Z
+130.000
+125.000
+250.000
+255.000
+153.000
+323.000
+125.000
+153.000
+
+
+Double A-Arm
+
+
+Left
+
+Y
+425.400
+191.810
+177.960
+208.710
+203.450
+242.670
+
+
+Right
+
+Y
+-425.400
+-191.810
+-177.960
+-208.710
+-203.450
+-242.670
+
+
+Point Name
+
+NSMA_AttPnt_L
+CHAS_AttPnt_L
+CHAS_RocAxi_L
+CHAS_RocPiv_L
+ROCK_RodPnt_L
+ROCK_CoiPnt_L
+
+
+X
+-10.960
+147.730
+-37.890
+-45.740
+-56.550
+-1.610
+
+
+Z
+289.830
+81.500
+142.920
+101.730
+133.440
+151.490
+
+
+X
+-10.960
+147.730
+-37.890
+-45.740
+-56.550
+-1.610
+
+
+Z
+289.830
+81.500
+142.920
+101.730
+133.440
+151.490
+
+
+Push Pull
+
+
+Left
+
+Y
+200.350
+
+211.310
+
+199.990
+
+
+Right
+
+Y
+-200.350
+
+-211.310
+
+-199.990
+
+
+Point Name
+
+NSMA_UBarAttPnt_L
+
+UBAR_AttPnt_L
+
+CHAS_PivPnt_L
+
+
+X
+-24.600
+
+-165.080
+
+-172.880
+
+
+Z
+153.940
+
+190.210
+
+152.670
+
+
+X
+-24.600
+
+-165.080
+
+-172.880
+
+
+Z
+153.940
+
+190.210
+
+152.670
+
+
+U-Bar
+
+
+Point Name
+
+Half Track
+Longitudinal Offset
+
+Lateral Offset
+
+Vertical Offset
+
+Static Camber
+
+Static Toe
+
+Rim Diameter
+
+Tire Diameter
+
+Tire Width
+
+
+Left
+525.000
+0.000
+0.000
+0.000
+-1.000
+0.000
+254.000
+0.000
+240.000
+
+
+Right
+525.000
+0.000
+0.000
+0.000
+-1.000
+0.000
+254.000
+0.000
+240.000
+
+
+Wheels
+
+
+OptimumG –Vehicle Dynamics Solutions 33
+
+
+Rear Suspension
+
+
+Static Values, Front View
+
+
+Static Values, Side View
+
+
+Parameter Name Value Units
+Track Width 1,050.0 mm
+Scrub Radius 61.0 mm
+Roll Center Height 37.2 mm
+Swing Arm Length 972.5 mm
+Camber -1.0 degrees
+Toe 0.0 degrees
+King PinInclination 0 degrees
+
+
+Parameter Name Value Units
+
+Wheel Base 1,550.0 mm
+
+Mechanical Trail 63.0 mm
+Swing Arm Length 4,816.5 mm
+
+Caster Angle 11.6 degrees
+
+
+OptimumG –Vehicle Dynamics Solutions 34
+
+
+Rear Suspension: Comments
+
+
+• ARB connection to the lower A-arm induces bending 
+moments in A-arm as in the front suspension
+
+
+• Coilover attachment to the lower A-arm should be 
+aligned with axis formed by coilover attachment to the 
+chassis and the lower A-arm outboard pickup point to 
+minimize compliance.
+
+
+• Mechanical trail high which will induce high loads into 
+toe link
+
+
+OptimumG –Vehicle Dynamics Solutions 35
+
+
+Overall Suspension Comments
+
+
+• Front view Swing Arm much smaller at the front than rear. 
+This means front suspension will have much more camber 
+variation in roll. When added to the steering-induced camber, 
+this will probably lead to excessive camber angles.
+
+
+• Suggest considering revisiting suspension design to reduce 
+induced bending loads. Rearranging load paths will result in 
+improved structural efficiency.
+
+
+OptimumG –Vehicle Dynamics Solutions 36
+
+=================================================================
+SOURCE: OptimumG_2015_NonLinearSuspension_MR | FILE: OptimumDynamics_Documentation.pdf | PDF PAGES: 62..68
+=================================================================
+
+--- [PDF p.62] ---
+      
+
+
+Designing a Non-Linear Suspension 
+
+
+If you are familiar with OptimumKinematics then you should have no issues with designing or 
+importing a 3D geometric suspension design. For those unfamiliar with the process the 
+following sections describe in additional detail what is required. 
+
+
+ Additional Information 
+
+
+Creating a suspension 
+
+After a non-linear suspension has been added to the project you will be presented with the 
+following screen that is used to define the particular suspension type that is being created. 
+
+
+ 
+
+
+ABOVE - Creating a Suspension 
+
+
+ 
+
+
+OptimumKinematics has many premade front and rear suspension setups to choose from. 
+Within the suspension setups you maintain the ability to modify any of the existing setups or 
+create a suspension setup from scratch. The following options are available to specify the 
+suspension type and combination when made from scratch. 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+62  
+
+
+      
+
+
+Input Name 
+Axle 
+
+Geometry 
+ 
+
+
+Description  
+
+Is the suspension design for the front or rear of the vehicle? 
+
+The type of suspension geometry, including 
+ Double A-Arm  Live Axle, 2 A-Arms [Rear Only] 
+ MacPherson  Five Links [Rear Only] 
+ MacPherson Pivot Arm [Front Only] 
+ Live Axle, 2 Trailing Arms with Panhard Bar [Rear Only] 
+ Live Axle, 4 Trailing Arms with Watts Linkage [Rear Only] 
+
+The type of steering system [Front Only] 
+ Rack and Pinion  Recirculating Ball 
+
+The type of actuation system including: 
+ Direct CoilOver  MonoShock Rotational 
+
+ Separate Springs/Dampers  MonoShock Slider 
+ Push/Pull  Push/Pull w/ 3rd Spring 
+ Torsion Bar  
+
+Select the number of coilovers (Usually this is just 1) 
+
+The attachment point for the actuation system 
+
+
+ 
+ 
+ 
+
+Steering 
+ 
+
+Actuation 
+ 
+
+
+Number of Coilovers 
+
+Actuation 
+Attachment 
+ 
+
+
+ Upright 
+ Lower A-Arm 
+ Upper A-Arm 
+
+Select the type of ARB 
+ U-Bar. 
+ U-Bar Rocker. 
+
+
+ Chassis [Rear Only] 
+ Axle [Rear Only] 
+ 
+
+ 
+ T-Bar. 
+ T-Bar w/ 3rd Spring 
+
+ Designing a Non-Linear Suspension 
+
+
+Anti-Roll Bar 
+ 
+
+
+Input Data 
+
+After a suspension has been created, additional suspension parameters can be entered in the 
+Suspension Input Data pane. This pane defines all of the input parameters for a given 
+suspension, including the location of the end points for all suspension members, steering 
+geometry properties, wheel and rim information and any non-suspension reference points of 
+your choice, such as center of gravity or lowest bodywork points. 
+
+
+The following figure shows how points are highlighted in ‘red’ in the 3D Visualization when you 
+select a point in the Input Data window. 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+63  
+
+
+      
+
+
+ 
+
+
+ABOVE - Highlighting points in the visualization window 
+
+
+The location of each point can either be given as a list of semicolon (;) separated x, y, z points (IE 
+– x,y,z) or the input item may be expanded and each x, y, z point entered individually. The values 
+for all points should reflect their location when the car is at static. 
+
+
+NOTE - If you hold down the ‘CTRL’ key and click and hold on a point you are able to drag it in 
+the 3D visualization window. While dragging the point you can also notice that the coordinates 
+in the Input Window will be instantaneously changing with your mouse movement. 
+
+
+Alternatively, a suspension point may be 
+double clicked upon in the 3d visualization 
+window – allowing the x, y, z coordinates to 
+be adjusted directly from the visualization 
+pane. The following figure shows this pane. 
+
+
+ LEFT – The 3D 
+View Point 
+
+ Editor 
+
+  
+
+
+ 
+
+
+ 
+
+
+ Designing a Non-Linear Suspension 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+64  
+
+
+      
+
+
+Output Data 
+
+After the information on the input tab has been completed, the corresponding information 
+regarding the newly create suspension is available under the output tab. 
+
+
+Output channels can be quickly sorted through, via the quick search box. Search results will be 
+displayed if a channel contains the search string anywhere inside the channel name. 
+
+
+ 
+
+
+Figure 1 Output Data (Quick Search) 
+
+
+Output items of interest may be ‘pinned’ to the top of the list, ensuring that they are easier to 
+find at all times. 
+
+
+ 
+
+
+Figure 2 Output Data (Pinned) 
+
+
+ Designing a Non-Linear Suspension 
+
+
+ 
+
+
+ 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+65  
+
+
+      
+
+
+Modify Suspension 
+
+Modifying suspension geometry allows you to ensure that the geometry created matches that of 
+your car.  
+
+
+ 
+
+
+Figure 3 Modifying a Suspension 
+
+
+ Additional Information 
+
+
+ 
+
+
+ 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+66  
+
+
+      
+
+
+3D Visualization (3D View) 
+
+At multiple points during the design, simulation and analysis process a 3D visualization is 
+possible. This is possible for the following: 
+
+
+ Design - Tire Stiffness 
+ Design - Tires 
+ Design - Chassis 
+ Design - Springs 
+ Design - Bump Stops 
+ Design - Coilovers 
+
+
+ Design - Suspensions 
+ Design - Brakes 
+ Design - Drivetrain 
+ Simulation - Vehicle Setup 
+ Results – Result Files 
+
+
+ 
+
+
+ 
+
+
+ABOVE – The 3D View is selectable in the bottom left of the graphic display area 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+67  
+
+
+      
+
+
+The 3D view is selectable in the document manager and will enable the display of a 3D 
+visualization of the object. The following shortcuts are possible for navigating the object. 
+
+
+Shortcut Key 
+Left Click + Drag 
+Middle Click + Drag 
+Mouse Wheel 
+Right Click + Drag 
+Right Click 
+
+ 
+
+
+Description 
+Rotates the view 
+Zooms the view 
+Zooms the view 
+Pans the view 
+Opens the shortcut men u
+
+
+ 
+
+
+ 
+
+
+The following visualization options are accessible from the mi-toniolbar at the top of the 
+visualization window or from the 3D view shortcut menu (click the right mouse button in the 
+window)
+
+
+Input Name 
+Background Color 
+
+Projection 
+
+Predefined Views 
+ 
+
+
+Description   
+Select a background color for the 3D vie w
+You can change between parallel and perspective projecti on
+You can switch to a predefined viewing position: 
+ Isomet ric Left  Top 
+ Front  Right  Bott om
+ Bac k   
+You can specify between point fill, wireframe or solid  fill
+Copies an image of the visualization area to the clipboard 
+Fits the suspension zoom level to fill the visualization window 
+
+ Designing a Non-Linear Suspension 
+
+
+Fill Mode 
+Copy To Clipboard 
+Fit To Window 
+
+
+Importing and Exporting 
+
+Suspension configurations can be imported and exported from the Ribbon Control Bar. Both 
+OptimumKinematics projects and Excel files can be imported – allowing OptimumK v1 files to be 
+imported into OptimumKinematics through excel file exports from v1. 
+
+
+ Designing a Non-Linear Suspension 
+
+
+Creating a Vehicle Setup 
+
+Once you have the suspension setup of your choice the next step is to create a vehicle setup. 
+With Setup highlighted within the Design Tree you are able to Create a new vehicle setup. 
+
+
+  Designing a Non-Linear Suspension 
+
+
+ 
+
+
+ 
+
+
+ OptimumDynamics - Help                                                                                  
+
+
+68  
+
+=================================================================
+SOURCE: Deakin_SAE983020_SingleSeaterSuspension | FILE: racing-chassis-and-suspension-design-pt-90-0768011205-9780768011203_compress.pdf | PDF PAGES: 130..137
+=================================================================
+
+--- [PDF p.130] ---
+983020 
+
+
+Design of a Single Seater Racing Car Suspension System 
+
+
+Andrew Deakin, Andrew Shovlin, Peter Brooks and David Crolla 
+The University of Leeds, UK 
+
+
+Copyright© 1998 Society of Automotive Engineers, Inc. 
+
+
+terms of their handling ability, ride quality being generally 
+sacrificed. Springs are therefore made stiff which when 
+coupled to a low centre of gravity give highly controlled 
+body motions with damping rates set to optimise transient 
+vehicle response and dynamic tyre load. Vehicle dynam­
+ics can be used to select appropriate spring and damper 
+rates as seen at the wheel, which promote the required 
+vehicle dynamic properties. 
+
+Once the desired wheel rates in terms of stiffness and 
+damping are established, a suspension system has to be 
+designed to exhibit those rates. Kinematics and compli­
+ance analysis allows the movement of suspension com­
+ponents to be studied so that actual wheel rates, effective 
+spring and damper rates and suspension geometry can 
+be determined [5]. Accurate control of the suspension 
+can provide significant performance benefits and an 
+understanding of how individual wheels move relative to 
+the vehicle body. 
+
+Comparing the dynamic and static analysis with physical 
+vehicle tests allows validation of the design to be con­
+ducted. The vehicle dynamic analysis can be validated 
+through the application of data logging [6]. Following val­
+idation, the vehicle dynamics can subsequently be used 
+to assist in the development of the vehicle's performance 
+on the track. It enables quick assessment of the effect of 
+suspension setting changes on the vehicles ability to 
+negotiate handling manoeuvres. The data logging itself 
+can also be used to improve the vehicles performance by 
+accurately observing events and subsequently making 
+intelligent changes to promote improvements in vehicle 
+behaviour [7]. 
+
+Similar validation of the kinematics and compliance anal­
+
+ysis can be performed using pseudo static tests that eval­
+uate how the suspension moves on a real vehicle [8]. 
+Not only does it produce information on suspension 
+rates, and vehicle geometry but hysteresis and slack in 
+systems can be identified. This allows aspects of the 
+suspension, which exhibit poor characteristics to be 
+improved. 
+
+Bringing together all of these aspects of suspension 
+design enables a comprehensive understanding of the 
+role played by the suspension system, with the tech­
+niques complementing each other and providing sub­
+stantial information about a design. One technique alone 
+
+
+ABSTRACT 
+
+
+This paper describes the integration of a selection of 
+techniques which can be used to design complex 
+mechanical systems such as racing car suspensions. It 
+covers aspects of their dynamic and static design with 
+particular reference to system analysis, the theory of 
+which is described within. Furthermore, the designs are 
+evaluated using sophisticated data logging and kinemat­
+ics and compliance rig tests to assess the manufactured 
+design's performance. The optimisation of racetrack 
+behaviour is then described using vehicle dynamics sim­
+ulation to predict how performance improvements can be 
+achieved quickly. The examples given relate to on going 
+work on the University of Leeds Formula SAE Racing 
+Car. 
+
+
+INTRODUCTION 
+
+
+Engineers design mechanical systems using a variety of 
+techniques. Each technique can be shown to have cer­
+
+tain qualities, which assist in the process. Actual suspen­
+sion systems are complicated mechanisms, which 
+require engineering compromise to be made in the selec­
+tion of their performance attributes. The performance of 
+a suspension can generally be defined in terms of its ride 
+and handling. Several techniques are used by different 
+authors in the selection of the compromise, namely 
+dynamic and static simulation and physical test. In prac­
+tice, many engineers combine these techniques. The 
+integration of them to optimise a dynamic system's 
+design with maximum efficiency is rarely described in the 
+
+literature. 
+
+Vehicle dynamics is extensively used in the development 
+of vehicle suspensions from cars, and trucks to off-road 
+vehicles and Formula 1 racing cars [1 ,2,3,4]. The desired 
+characteristics of each vehicle type depend upon its 
+operating requirements. For a passenger car, comfort 
+and therefore vehicle ride will be the priority, as long as 
+the vehicle is stable and exhibits at least adequate han­
+
+dling performance. It can be shown that such designs 
+require suspensions incorporating springs that promote 
+reasonably controlled roll and pitch angles with dampers 
+selected to minimise whole body motions. Racing cars 
+on the other hand need only exhibit high performance in 
+
+
+115 
+
+
+resenting the suspension arms, body and upright as the 
+wheel moves through its range of travel. There is also a 
+steering rod joining the body to the upright and the rota­
+tional motion of the upright is calculated concurrently. 
+This is achieved through the application of trigonometry 
+to one wheel station at a time. Subsequently the push­
+rods motion, suspension cam and spring deflections are 
+calculated. This information allows suspension charac­
+
+teristics such as bump steer, scrub, roll centre height and 
+wheel rates to be analysed. 
+
+A suspension can then be designed so that all its charac­
+teristics fall within specified limits, giving desirable rates 
+and motions. An example of the type of output, the 
+amount of lateral tyre motion or scrub as the wheel 
+moves up and down is shown in figure 2. 
+
+
+does not allow all aspects of a design to be assessed 
+
+however integration of several methods goes some way 
+towards this. 
+
+
+THEORY 
+
+
+VEHICLE DYNAMICS- Early predictions of vehicle han­
+
+dling behaviour are an important aspect of the design 
+process. This necessitates a model that can reliably sim­
+ulate vehicle responses, while only requiring a limited 
+quantity of data [9]. 
+
+The model used in the analysis, consists of eight degrees 
+of freedom and was developed using the VDAS toolkit 
+[1 0]. These include vehicle roll, yaw and lateral motions, 
+steering compliance and tyre vertical compliance. 
+
+For the analysis of passenger vehicles, it is often 
+assumed that the vehicle operates within the linear 
+regime (< 0.3g lateral acceleration). A racing car how­
+ever, will be driven at the limits of its performance, mak­
+ing such assumptions invalid. This requires that non­
+linear components, such as tyres, are accurately repre­
+sented. To enable this, a multi-variable tyre model was 
+developed where lateral force is a function of slip angle, 
+camber angle and vertical load. 
+
+To simulate manoeuvres, the vehicle model is run at a 
+constant forward velocity, and a handwheel angle input 
+as a function of time. Figure 1 describes such an input 
+and the lateral acceleration response. By changing the 
+appropriate parameters within the model, it is possible to 
+predict the effect of changes in the vehicle's kinematics 
+and compliance properties. 
+
+2.00.--------------------, J-Tum manouvre, steering input against modelled latacc response 
+
+1.80 
+
+1.60 ... .~········ 
+
+~ ......... .......__ _____ --1 
+
+0.80 
+1.00J·-1.20 1.40 :···· 
+
+0.60 
+
+0.40 
+
+
+Tyre scrub due to vertical wheel movement 
+
+
+E 
+E 
+
+
+-1.5 
+
+
+-1 
+
+
+-0.5 
+
+
+05 
+
+
+-10 
+
+
+-15 
+
+
+-20 
+
+
+Scrub,mm 
+
+
+Figure 2. Predicted suspension scrub rate. 
+
+
+Presently a full vehicle kinematics and compliance tool is 
+being developed. This new package will facilitate full 
+vehicle analysis. 
+
+
+VEHICLE EVALUATION 
+
+
+OBJECTIVE VEHICLE TESTING- Standard tests are 
+used by the automobile industry to evaluate vehicle han­
+dling performance, these are documented in ISO and BS 
+standards [12, 13, 14, 15]. The tests are generally applica­
+ble to passenger car assessment, however adaptation of 
+them allowed the racing car to be evaluated using 
+manoeuvres similar to those experienced in competition. 
+
+The lane change test is a manoeuvre where the vehicle is 
+driven so that it moves from one lane to another parallel 
+lane, similar to negotiating a chicane on the racetrack. 
+The test was performed at constant speed; the steering 
+wheel input being approximately sinusoidal was made as 
+quickly as possible and performed in a similar manner to 
+
+that described in [12]. 
+
+The J-turn test is a manoeuvre where the vehicle is ini­
+
+tially travelling in a straight line, a steering input is then 
+suddenly put into the steering wheel, the input being 
+maintained until steady state conditions are reached. 
+Essentially this is a step input and was performed as in 
+[12]. This would be similar to entering a long corner fol-
+
+
+la1acc, g 
+I 
+
+----steer, ra~ 
+
+
+0.20 
+
+0.00 +-""---+--+----+---+-----+-----1 
+0.00 0.10 0.20 0.30 0.40 0.50 
+
+Tlme,sec 
+
+
+0.60 
+
+
+Figure 1. Simulated vehicle J-turn response 
+
+
+SUSPENSION KINEMATICS AND COMPLIANCE 
+MODELLING - Understanding the kinematics and com­
+pliance of a suspension is crucial to producing an effec­
+tive design with the desired characteristics. These 
+characteristics can be analysed through the application 
+of kinematics and compliance modelling. 
+
+A tool to analyse double wishbone suspensions was 
+recently developed at the University of Leeds [11]. This 
+tool calculates the displacement of a four bar linkage rep-
+
+
+116 
+
+
+lowing a long straight on the racing track, however the 
+racecar driver would generally try to execute the 
+manoeuvre as smoothly as possible. The test was again 
+performed at constant speed. 
+
+The steady state test requires the vehicle to be driven 
+round a constant radius circle whilst the speed is gradu­
+ally increased. The test is described in [13] which gener­
+ally suggests a minimum radius of 30m. A 30m radius 
+corner is bigger than the largest corner likely to be 
+encountered at the Formula SAE competition therefore, it 
+was decided to adapt the standards and use a circle with 
+approximately a 1Om radius. 
+
+In order to measure the vehicles response to the 
+manoeuvres, the racing car was equipped with a Pi 
+Research System 1. data logger. This was used to 
+record among other things, speed, lateral and longitudi­
+nal acceleration and steering position. Some of the mea­
+surements for lateral acceleration for the different 
+manoeuvres are shown in figures 3 & 4. 
+
+
+MIRA's K&C rig shown in figure 5, is a suitable machine 
+to carry out tests to evaluate the kinematics and compli­
+ance of a vehicle. This machine can move the body in 
+bounce, pitch and roll whilst being able to move and force 
+each tyre contact patch in a horizontal plane. 
+
+
+Figure 5. MIRA K&C Rig Schematic & Axis System 
+
+
+The suspension can be analysed in several ways as the 
+wheels are moved. When moving the body vertically, the 
+motion derivatives of bump steer, scrub, and camber can 
+be measured. Similarly, the forces exerted at the tyre 
+contact patch can be measured to give spring rates and 
+stiffnesses of motions. Hysteresis in the plot indicates 
+how much friction is present in the system. 
+
+
+"' 
+8 o+---~~~~--~--+-~----~~~~~ 
+
+~ 
+
+
+Hysteresis Height 
+HysteresW Width 
+
+
+4.489E-o-1 kN 
+= l.BB2E-03 mm 
+
+
+/ 
+
+
+Tlme,sec 
+
+
+Figure 3. Lane change manoeuvre lateral acceleration 
+
+
+0.4 
+
+
+/ 
+
+
+/ 
+
+
+Rebound 
+
+
+Bump 
+
+
+-10 
+
+
+-40 
+
+
+20 30 40 
+W'-B Displacement lmm.l 
+
+Figure 6. Measured vertical rate of front wheel 
+
+
+-30 
+
+
+-20 
+
+
+10 
+
+
+"' -0.2 +--------+------------------------------4 
+8 
+
+~ -0.4 +-----------\---------------------------1 
+
+
+Figure 6 shows a typical result that can be derived from 
+the rig tests. This result was obtained from testing of the 
+
+Formula SAE racing car. The graph is produced by mov­
+ing the vehicle in the vertical direction and recording the 
+resulting tyre contact forces. As can be seen, the effec­
+tive wheel rate can be measured, the hysteresis in the 
+suspension is clearly evident and the slack between the 
+point where the friction acts and the spring starts to be 
+compressed can be measured. Such detail of results can 
+rapidly point to design changes that can improve suspen­
+sion properties, and can assess whether the design stiff­
+nesses where achieved in the realisation. 
+
+
+Time, sec 
+
+
+Figure 4. J-turn manoeuvre lateral acceleration, g 
+
+
+KINEMATICS AND COMPLIANCE TESTING- By mov­
+
+ing a vehicles wheels relative to the body and measuring 
+
+the forces and displacements in each direction, the rates 
+
+and derivatives of each component of motion can be 
+derived. 
+
+
+117 
+
+
+CORRELATION 
+
+
+J. Tum, predicted lateral acceleration against measured 
+
+
+1.20.--------------------, 
+
+
+VEHICLE DYNAMICS/OBJECTIVE RESULTS - Using 
+the developed vehicle model and the recorded vehicle 
+speed and steering input, a comparison can be made 
+between the recorded test results and simulation. In this 
+respect, the three dynamic tests performed where com­
+pared to vehicle simulation. 
+
+Figures 7, 8 & 9 show a comparison of the simulated and 
+measured test results. Looking at the steady state 
+results, although there is some noise in the measured 
+results, the average appears to be very similar to the sim­
+ulated results. With the sinusoidal response or lane 
+change results, the magnitude of actual response is simi­
+lar to that simulated, however there is a slight difference 
+in phase. Good correlation is also obtained with the com­
+
+parison of the j-turn manoeuvre. This time however, 
+there appears to be no lag between the responses. 
+
+
+.•·--.. 
+
+
+1.00 
+
+
+m 0.80 
+
+c 
+
+8 
+
+1! '"060 . 
+
+~ 
+...1 0.40 
+
+
+·-......... -
+
+
+0.20 
+
+
+0.1 
+
+
+0.2 
+
+
+0.3 0.4 
+
+Time, sec 
+
+
+0.5 
+
+
+0.6 
+
+
+0.7 
+
+
+Figure 9. Correlation of J-turn lateral acceleration 
+
+
+KINEMATICS ANALYSIS/K&C RIG TEST- The results 
+
+from both the rig testing and the computational analysis 
+
+were brought together for validation. An example of this 
+can be seen in figure 1 0 where the derived and experi­
+
+mental wheel rates are compared. 
+
+
+Steady state lateral acceleration, predicted against actual 
+
+
+1.40..---------------------, 
+
+...... ~·· ........... 
+
+
+1.20 
+
+
+_ ...... . 
+
+
+Wheel force against deflection for calculated and measured results 
+
+
+1.00 : 
+
+g 0.80 "' c 
+
+1! 
+~ 0.60 
+
+
+0.40 
+
+
+-measured 
+------calculated 
+
+
+0.20 
+
+
+0.00 +---+----+----+-----+----
+0.5 1.5 
+
+Tlme,sec 
+
+
+2.5 
+
+
+0.2 
+
+
+Figure 7. Correlation of steady state lateral acceleration. 
+
+
+-15 
+
+
+-10 
+
+
+-5 
+
+
+10 
+
+
+15 
+
+
+20 
+
+
+Wheel deflecton, mm 
+
+
+Lane change manouvre, predicted against actual 
+
+
+Figure 1 0. Comparison of rig and computationally 
+derived K&C results 
+
+
+It can clearly be seen that the gradient of the graphs is 
+very similar, however there is a difference in the two plots 
+due to the levels of friction present in the actual design. 
+
+From such comparisons, flaws in the design can be 
+readily seen and in this case, it was identified that low 
+friction suspension cams were required to improve the 
+
+suspension response. Similar correlations, such as with 
+the graph showing tyre scrub figure 2, were found 
+between calculated and measured characteristics, it was 
+therefore assumed that the suspension analysis tool was 
+an accurate method of predicting performance. 
+
+
+-1.50 _L_ _____________ 
+
+
+___, 
+
+
+time, sec 
+
+
+Figure 8. Correlation of lane change manoeuvre lateral 
+acceleration 
+
+
+FURTHER USES OF VEHICLE DYNAMIC 
+SIMULATION 
+
+
+The results appear to correlate well, and it was therefore 
+assumed that simulated results would be representative 
+of what would happen to the actual vehicle. Similar 
+results were obtained for the same manoeuvres with dif­
+
+ferent speeds and suspension roll rates. 
+
+
+Validation of the correlation between simulation and 
+
+objective results allows vehicle dynamics to be used to 
+rapidly improve a vehicle's suspension performance by 
+
+
+118 
+
+
+analysing the effect of changes in suspension parame­
+ters. 
+
+Figure 11 shows the change in vehicle roll response with 
+different levels of damping in the vehicle suspension. It 
+can be seen that the vehicle with the low damping rate 
+exhibits some overshoot in the vehicle roll response. 
+Conversely, the highly damped vehicle exhibits what 
+appears to be an over-damped response. The medium 
+
+damped vehicle appears to exhibit the best response in 
+transient roll. 
+
+If similar results are produced with respect to other 
+attributes of vehicle response then a better vehicle set up 
+can be identified. As correlation with actual results 
+exists, simulation of new set ups is a method by which 
+new configurations can quickly be developed without 
+extensive on track testing. 
+
+
+ACKNOWLEDGEMENTS 
+
+
+MIRA- Use of their K&C test rig 
+
+PI Research - Use of System 1. Datalogger 
+
+
+REFERENCES 
+
+
+1. MacAdam, C.C.: 'The Interaction of Aerodynamic Proper­
+
+ties and Steering System Characteristics of a Passenger 
+
+Car' IAVSD, Aug 26-30 1991, pp.26-30. 
+2. Bevan, B.G.: 'The Development and Application of a Novel 
+
+Hydropneumatic Suspension for Commercial Vehicles' 
+
+Smart Vehicles. pub. Swets & Zeitlinger, 1995. 
+3. Quirt, R.C.; Anderson, R.J.: 'Comparison of a Linear with a 
+
+Non-Linear Multibody Simulation of an Off-Road Vehicle' 
+
+IAVSD, Aug 21-25 1989, pp 391-404. 
+4. Milliken, W.F.; Milliken, D.L.: 'Race Car Vehicle Dynamics' 
+
+pub. SAE 
+
+5. Sohn, H.; Shin, H.; Lee, H.: 'The Improvement of Handling 
+
+Performance Through the Sensitivity Analysis Validated by 
+
+the K&C Test' SAE 980898 
+6. Chen, D.: 'Subjective and Objective Vehicle Handling 
+
+Behaviour' Ph.D. Thesis, The University of Leeds, Sept. 
+
+1997. 
+
+7. Fey, B.: 'Data Power: Using Race Car Data Acquisition' 
+
+Towery Publishing inc 1993. 
+
+8. Best, T.; et.al: 'Design and Operation of a New Vehicle 
+
+Suspension Kinematics and Compliance Facility' SAE 
+
+970096 
+
+9. Anderson, R.J.; Hanna, D.M.: 'Comparison of Three Vehi­
+
+cle Simulation Methodologies' IAVSD, Aug 21-23 1989, pp . 
+
+21-
+
+10. Horton, D.N.L.: 'Vehicle Dynamics Analysis Software' Ver­
+
+sion 3.4, The University of Leeds, Feb 1992. 
+11. King, R.: 'Design and Analysis of a Racing Car Suspeni­
+
+son' MSc project, The University of Leeds, 1996 
+
+12. Anon: 'Road Vehicles- Lateral -Transient Response Test 
+
+Methods' ISO 7401, First edition 1988-05-01. 
+
+13. Anon: 'Road Vehicles -Steady State Circular Test Proce­
+
+dure' ISO 4138 - 1982(E) 
+14. Anon: 'Road Vehicles- Test Procedure for a Severe Lane­
+
+Change Manoeuvre' ISO 3888, 1975-09-01. 
+
+15. Anon: 'Road Vehicles - Transient Open-Loop Response 
+
+Test Method with Pseudo-Random Steering Input' ISO 
+
+8726 : 1988 (E) 
+
+
+Body roll angle with different suspension damping 
+
+1.0,.-----------------------, 
+
+
+-Soft 
+············Medium 
+
+······Hard 
+
+
+0.5 
+
+
+.0.5 
+
+
+-1.0_.__ ________________ 
+
+
+___J 
+
+
+Time, sec 
+
+Figure 11. Using vehicle dynamics to improve response 
+
+
+CONCLUSIONS 
+
+
+Vehicle dynamics has been successfully used to produce 
+a suspension design through parametric analysis of 
+design parameters. 
+
+Kinematics analysis has subsequently been used to 
+achieve the desired suspension design parameters. 
+
+Both the vehicle dynamics and kinematics analysis have 
+been validated through the use of objective testing and 
+kinematics rig testing. 
+
+It has been shown that vehicle dynamic analysis can be 
+used as a development tool when optimising a vehicles 
+performance. 
+
+
+119 
+
+
+983053 
+
+
+Design of a Winston Cup Chassis for Torsional Stiffness 
+
+
+Lonny L. Thompson, Srikanth Raju and E. Harry Law 
+Department of Mechanical Engineering, Clemson Univ. 
+
+
+Copyright© 1998 Society of Automotive Engineers, Inc. 
+
+
+deflection, a minimum level of chassis stiffness must be 
+achieved, while at the same time keeping the chassis 
+weight and center-of-gravity low. 
+
+So far only very few attempts have been made to model a 
+chassis of a Winston Cup race car in a way that torsional 
+stiffness prediction can be made [2]. Structural design of 
+these chassis have been done by trial and error method, 
+possibly accompanied by some simple measurements of 
+torsional stiffness. 
+
+The main objective of this study is to develop an 
+improved design for a Winston Cup chassis structure with 
+increased torsional stiffness based on simple modifica­
+tions to a baseline Hopkins chassis. The goal is to design 
+a new chassis design with at least three times the tor­
+sional stiffness of a Hopkins chassis with a minimal 
+increase in weight and low center-of-gravity placement. 
+In order to achieve this goal, a sensitivity analysis will be 
+performed on a baseline Hopkins finite element model to 
+help identify the structural members with the most influ­
+ence on the torsional stiffness. Based on this information, 
+the torsional stiffness for several different chassis config­
+urations will be computed using finite element analysis. 
+Results from the sensitivity analysis are used as a guide 
+for strategic placement of members with the greatest 
+impact on increased torsional stiffness. In addition, the 
+twist angle and rate of change in twist angle along the 
+side rails due to torsion will be calculated to help identify 
+flexible areas of the competing chassis designs. A Physi­
+cal1/20 scale rapid prototype (RP) model was built to aid 
+in visualization and to check for chassis/component pack­
+aging clearances. Finally, a sensitivity analysis of the final 
+design is used to identify areas which may be further 
+modified to increase chassis torsional stiffness. 
+
+
+ABSTRACT 
+
+
+Race teams are interested in understanding the influence 
+of the various structural members on the torsional stiff­
+
+ness of a NASCAR Winston Cup race car chassis. In this 
+work we identify the sensitivity of individual structural 
+members on the torsional stiffness of a baseline chassis. 
+A high sensitivity value indicates a strong influence on 
+the torsional stiffness of the overall chassis. Results from 
+the sensitivity analysis are used as a guide to modify the 
+baseline chassis with the goal of increased torsional stiff­
+ness with minimum increase in weight and low center-of­
+
+gravity placement. The torsional stiffness of the chassis 
+with various combinations of added members in the front 
+clip area, engine bay, roof area, front window and the 
+area behind the roll cage was predicted using finite ele­
+ment analysis. Torsional stiffness increases and weight 
+from several competing chassis designs are reported. 
+Twist angle and the rate of change in twist angle under 
+torsion is calculated at several locations along the frame. 
+With strategic placement of structural members to a 
+baseline chassis, the torsional stiffness can be more than 
+tripled with only a 40 lb increase in weight. 
+
+
+INTRODUCTION 
+
+
+Increased torsional stiffness of a race car chassis 
+improves vehicle handling by allowing the suspension 
+components to control a larger percentage of a vehicle's 
+kinematics, i.e., predictable handling can best be 
+achieved if the chassis is stiff enough so that roll stiffness 
+acting between the sprung mass and the unsprung mass 
+
+is due almost entirely to the suspension [1 ]. In addition, a 
+race car chassis must have adequate torsional stiffness 
+so that chassis structural dynamic modes do not 
+adversely couple with the suspension dynamic modes. 
+
+Winston cup racing teams typically purchase their basic 
+chassis from two different manufacturers -- Hopkins or 
+Laughlin. These baseline chassis are called 'roller chas­
+sis', and are typically modified by adding structural mem­
+bers for increased strength or stiffness. While designing a 
+new chassis or modifying a roller baseline chassis, struc­
+tural members must be strategically located in order to 
+reduce twist of the frame and minimize local deflections 
+of suspension support points. In order to reduce twist and 
+
+
+CHASSIS DESCRIPTION AND DESIGN 
+CONSTRAINTS 
+
+
+The main components of a Winston Cup race car are the 
+chassis and the front and rear suspension. The chassis 
+consists of the front clip, main cage, and the rear clip (see 
+Figures 1 and 2). The front clip includes frame members 
+and tubing forward of the firewall, the main cage houses 
+the driver, while the rear clip consists of all members 
+behind the main cage. The function of the chassis is to 
+provide safety for the driver and a stable platform for 
+
+
+121 
+
+
+mounting engine, transmission, and suspension compo­
+nents. The members of the chassis are constructed pri­
+marily of rectangular box beam members, and circular 
+cross-sectioned tubular members, many of which are 
+specified by the National Association of Stock Car Auto 
+Racing (NASCAR)[3]. The dimensions of a Winston Cup 
+race car with body shell is approximately 175 inches 
+long, 56 inches wide with 44 inches height. The chassis 
+material is primarily mild carbon steel. All frame joints 
+use continuous welds. 
+
+The basic roll cage consists of tube members with a 
+specified outside diameter of 1.75 inch and a minimum 
+wall thickness of 0.090 inches. Figure 3 shows the basic 
+frame rail of the chassis structure. The side rails consist 
+of rectangular box beam members with a minimum of 3 
+inches width and 4 inches height, and wall thickness of 
+0.120 inches. 
+
+Figure 4 shows the sheet metal in the fire wall and the 
+floor pan regions of the chassis. The sheet metal thick­
+ness varies over the chassis. The thickest part is the floor 
+pan with a thickness of 0.065 in while the thickness of the 
+firewall and the sheet metal in the rear is 0.04 in. All 
+sheet metal is tack-welded onto the frame rails and the 
+roll cage. 
+
+
+Figure 2. Isometric view of Finite Element Model (FEM) 
+of a Baseline Hopkins Chassis 
+
+
+Figure 1. Side View of the Chassis: Front Clip, Main Roll 
+Cage and Rear Clip. 
+
+
+Figure 3. Frame Rail of the Chassis 
+
+
+NASCAR rules specify several constraints on the design 
+of a Winston Cup race car. These rules are based on 
+ensuring safety, limiting cost for race teams and fair com­
+petition. The most important rules restricting the chassis 
+design are: 
+
+• A minimum of weight of 3,400 lbs (with a minimum 
+right side weight of 1 ,600 lbs) 
+
+• Construction of the engine firewall of at least 22 
+gauge steel. 
+
+• Parallel side frame rails with minimum length 65 
+inches, minimum wall thickness 0.120 inches. 
+
+• Front and rear sub frames minimum wall thickness 
+equals 0.083 inches. 
+
+• 11 0 inch wheel base, minimum roof height of 51 
+inches. 
+
+• Maximum allowable width between outer edges of 
+the frame rails is 60 inches. 
+
+Even with these NASCAR design constraints, there is 
+considerable flexibility in the structural configuration 
+options of the chassis, especially in the front and rear 
+clip. 
+
+
+y 
+
+
+Figure 4. Sheet Metal in the Fire wall, Floor Pan Region 
+and Rear Clip of the Chassis 
+
+
+122 

@@ -1,0 +1,1679 @@
+
+====================================================================
+SOURCE: Ventura Lecha (2025) Ch. 8 (Transient Vehicle Dynamics & DSSV Valves) | PDF Pages: [83 84 85 86 87 88 89 90 91 92 93 94 95 96 97]
+====================================================================
+
+--- PDF p.83 ---
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 81
+
+
+8
+
+
+Transient Vehicle Dynamics
+
+
+The nal step in suspension design is dening the desired transient vehicle dynamics by ne-
+tuning the damper behavior. This step is addressed last because damper tuning is a complex
+process heavily inuenced by other vehicle parameters and driver preferences. Since damper
+conguration is easily adjustable, on-track testing is highly recommended to rene the setup.
+Nonetheless, an initial conguration for both the roll and heave dampers is proposed, alongside
+a study on the eects of rebound and compression settings to provide insights that facilitate
+on-track tuning.
+
+
+8.1 Damper Model
+
+Until now, damper forces have been modeled as directly proportional to damper speed. While
+this simplication provides a baseline understanding, it fails to accurately represent real-world
+damper performance. In practice, dampers exhibit a regressive force-velocity relationship, since
+lower speeds require greater damping forces than higher speeds.
+
+
+A more representative damper model is necessary for accurate transient vehicle behavior simu-
+lation. This section examines the Damper Force-Velocity Relationship and describes its imple-
+mentation within the previously developed 7-DOF Simulink model introduced in Section 3.2.3.
+
+
+8.1.1 Damper Force-Velocity Relationship
+
+Figure 71 shows the force-velocity curves for Multimatic's heave damper under dierent settings.
+These curves highlight how, for a given conguration, the slope changes signicantly beyond a
+certain speed. This behavior distinguishes low-speed damping, associated with controlling chassis
+movements, from high-speed damping, which manages vertical load uctuations on the contact
+patch when traveling over kerbs or bumps. Additionally, Multimatic dampers feature indepen-
+dent adjustment of compression and rebound settings, referred to as CX and RX, respectively,
+where X ranges from 0 (soft) to 11 (hard), depending on the setting.
+
+
+Figure 71: Multimatic heave damper force-velocity curves for dierent settings
+
+
+To obtain damper force-velocity curves, two main approaches can be employed:
+
+
+page 82
+
+
+Report
+
+
+1. Empirical Testing Using a Dynamometer: This approach involves directly measuring
+the force-velocity relationship using a physical damper mounted on a dynamometer. While
+straightforward, this method has several drawbacks:
+
+
+ The physical dampers must be available, which may not always be the case.
+
+
+ Measurement errors due to damper heating, device inaccuracies, or internal damper
+
+variability can make the results non-deterministic.
+
+
+ Specialized adapters would be required to test the multimatic roll damper on conven-
+
+tional dynamometers.
+
+
+2. Simulation-Based Modeling: An alternative approach, and the one utilized in this
+study, involves simulating the damper's behavior using hydraulic equations to model the
+damper behavior. This method addresses the limitations of dynamometer testing:
+
+
+ It eliminates the need for physical dampers, enabling analysis using only a computer.
+
+
+ The simulations are deterministic, avoiding uncertainties from physical testing.
+
+
+ Time and cost savings are signicant, as there is no need for extensive dynamometer
+
+testing.
+
+
+The simulation approach, however, is not feasible for external users of the damper, as it requires
+detailed information about the hardware to accurately model its behavior. However, as discussed
+in Section 6.2.3, Multimatic oers the Specnder software, which provides visualization of the
+force-velocity curves for their dampers.
+
+
+Additionally, Multimatic oers various valve congurations for their dampers, which inuence the
+force-velocity characteristics. Valve selection is a manufacturing decision and cannot be adjusted
+once the dampers are produced. However, Specnder enables visualization of the behavior for
+dierent valving options, facilitating the selection of the optimal conguration.
+
+
+One limitation of using Specnder is that the graphs generated do not represent the exact physical
+dampers that will be installed in the vehicle, which may lead to minor discrepancies. However,
+since the dampers will be new, and Multimatic guarantees accuracy within a 2% margin, this
+limitation is considered negligible.
+
+
+8.1.2 Simulink Modelization of the Dampers
+
+To incorporate the damper's force-velocity curves into the Simulink model, lookup tables have
+been created for all damper settings and valve congurations. Additionally, several adjustments
+were required to the previously developed 7-DOF Simulink model of the car.
+
+
+Initially, damping forces were modeled as acting directly on the wheels. The new approach
+requires modeling the dampers with the appropriate motion ratios. This involves converting the
+wheel velocities into damper velocities using the motion ratios, determining the damper force via
+a lookup table, and then converting the force back to the wheels by reapplying the motion ratio.
+For the heave damper, this process is straightforward, and the resulting Simulink implementation
+is illustrated in Figure 72.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 83
+
+
+For the roll damper, the anti-tension device adds complexity. Specically, the damper velocity
+and force must be inverted when negative roll occurs. Figure 73 illustrates the resulting Simulink
+implementation for the roll damper.
+
+
+Figure 72: Heave Damper Simulink Implementation
+
+
+Figure 73: Roll Damper Simulink Implementation
+
+
+8.2 Roll Damper
+
+The roll dampers feature a total of four adjustable settings bump and rebound for each axle
+that allow ne-tuning of the vehicle's behavior. Additionally, the dampers are available in three
+distinct valving architectures, as shown in Figure 74. Since the valving architecture is a xed
+characteristic once the dampers are purchased, selecting the appropriate valving is crucial to
+ensure an optimal vehicle performance.
+
+
+Analyzing all possible damper setting combinations, including the various valving options, is
+extremely complex due to the sheer number of variables involved. While the DEFT-Funnel
+algorithm could potentially be used to optimize the system, the objective and constraint functions
+required would be highly subjective. This is because the dampers need to achive a balance
+between maximizing tire grip and controlling chassis movements, and determining the exact
+weight each factor carries in lap time is dicult. Moreover, this approach would not provide
+much insight into how damping specically aects the car's dynamics.
+
+
+For these reasons, a more conventional two-step approach will be adopted. First, a frequency-
+based analysis, following a method similar to the EUSAMA approach, will be conducted. In
+this step, both axles will use the same valving architecture and damper setting, and all possible
+bump-rebound combinations will be tested for the three valve options. The objective during
+this phase is to select the optimal valving architecture for the roll damper, alongside an initial
+damper setup.
+
+
+Next, the car's transient response to lateral acceleration inputs will be analyzed. In this step, the
+initial conguration chosen in the rst phase will be ne-tuned to optimize lateral load transfer
+distribution when the vehicle enters and exits a corner.
+
+
+page 84
+
+
+Report
+
+
+Figure 74: Roll Damper force-velocity curves for dierent valving options
+
+
+8.2.1 Roll Frequential Analysis
+
+Two dierent roll frequential analysis are performed, depending on whether chassis roll displace-
+ments (θ) or contact patch vertical load uctuations (∆ F z ) are to be analyzed.
+
+
+ Chassis displacements Analysis: To analyze chassis displacements, a moment, x ,
+simulating the roll moment caused by lateral acceleration is input into the model. This
+input is a sine wave that increases its frequency linearly from 0 to 20 Hz with an amplitude
+of 800 Nm. The roll moment can be described as:
+
+
+x = 800 ·sin(2ˇt2)
+
+
+(48)
+
+
+Where 0 ≤ t≤ 20 seconds.
+
+
+ Vertical Load Fluctuations Analysis: For analyzing load uctuations, road irregular-
+ities are simulated by applying a sinusoidal input to the contact patches such that the left
+and right inputs are 180 degrees out of phase. In this case, the frequency increases linearly
+from 0 to 30 Hz with an amplitude of 3 mm. The input can be described as:
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 85
+
+
+zt|FL = zt|RL = 3 ·sin (3ˇt 2 )
+
+zt|FR = zt|RR = 3 ·sin (3ˇt2 + ˇ )
+
+
+(49)
+
+
+where 0 ≤ t ≤ 20 seconds. To calculate the load uctuations, ∆ F z is taken as:
+
+
+∆ F z = F z|FL + F z|RL
+
+
+F z|F R
+
+
+F z |RR
+
+
+(50)
+
+
+Figure 75 illustrates the response of θ, while Figure 76 shows the response of ∆ F z for a single
+conguration and valving.
+
+
+Figure 75: θ over time for VC03, C5 R5 damper Figure 76: ∆ F z over time for VC03, C5 R5 damper
+conguration conguration
+
+
+If the envelope of the previously shown graph is plotted and the x-axis is converted from time
+to the input frequency, a graph resembling a Bode plot can be obtained. Figures 77 and 78
+illustrate the amplitude of θ and ∆ Fz for various congurations of the VC03 valve.
+
+
+Figure 77: Envelope of θ vs frequency for dierent Figure 78: Envelope of ∆ F z vs frequency for dier-
+roll damper settings ent roll damper settings
+
+
+page 86
+
+
+Report
+
+
+To evaluate and compare dierent congurations and valving options, the root mean squared
+(RMS) values of θ and ∆ F z over the simulation time are used as performance metrics, with
+the objective of minimizing them. Figure 79 illustrates the performance envelope achievable for
+each valve by plotting these metrics across all damper setting combinations. For this analysis,
+identical damping settings and architectures are applied to both the front and rear axles.
+
+
+Figure 79: Roll performance metrics achievable for each roll valving architecture
+
+
+Analyzing Figure 79, it is evident that the VC03 valve delivers superior performance metrics
+across all congurations. Consequently, this valve will be used for both the front and rear roll
+dampers.
+
+
+Figure 80 details the specic damper settings that achieve the performance metrics shown in
+Figure 79. It can be observed that the best-performing congurations typically involve a low
+compression setting combined with a high rebound setting. This aligns with standard four-
+corner suspension systems design principles, where rebound damping is generally higher than
+compression.
+
+
+Figure 80: Roll performance metrics achieved by the damping settings of valve VC03
+
+
+The initial conguration selected is C3 R8. This conguration, visualized in the performance
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 87
+
+
+envelope of Figure 81, appears to achieve a reasonable compromise between minimizing chassis
+movements and load uctuations.
+
+
+Figure 81: C3 R8 location in the performance envelope of valve VC03
+
+
+While some congurations exhibit lower load uctuations and chassis displacements, they often
+involve extreme dierences between bump and rebound damping (e.g., C1 R10 or C0 R11). Such
+disparities could restrict the car's tunability in the next step. Thus, the chosen setting provides
+a better foundation for iterative adjustments.
+
+
+8.2.2 Corner entry and Corner Exit LLTD
+
+Once the damper valve and an initial conguration have been selected, the next step involves
+tuning the car's transient behavior during cornering. This is achieved by analyzing the response
+of the 7-DOF model when a x moment is applied to the sprung mass, simulating the buildup
+of roll moment caused by lateral acceleration. Unlike the previous step, which used a sine wave
+with an increasing frequency, the input signal in this analysis features a constant period of 2
+seconds, which closely approximates the lateral acceleration buildup observed in data from the
+previous car. The input signal and the resulting roll angle are illustrated in Figure 82.
+
+
+For this step, the primary output of the simulation is the front LLTD,  ̃F , calculated as:
+
+
+ ̃F = ∆ F zF∆ F+ z∆F F zR
+
+
+(51)
+
+
+One limitation of this approach is that as ∆ F zF and ∆ F zR approach zero,  ̃F becomes less
+reliable. This limitation should be considered when interpreting the results.
+
+
+The initial congurationC3 R8 on both axlesis analyzed. Figure 83 illustrates the variation
+of  ̃F over time. The plot indicates a negative slope in the LLTD, meaning that  ̃F is higher
+during the roll moment buildup (corner entry) compared to when the roll moment decreases
+(corner exit). This behavior would contribute to a tendency of understeer on corner entry and
+oversteer on corner exit, which opposes the desired handling characteristics for the car.
+
+
+page 88
+
+
+Report
+
+
+Figure 82: Roll moment input and resulting roll angle for the LLTD analysis
+
+
+Figure 83: Front LLTD variation over time for the initial damper conguration (C3 R8 on both axles)
+
+
+Furthermore, oscillations in the LLTD can be observed. These are attributed to the signicant
+disparity between compression and rebound settings, which causes a spike in damper force during
+the transition from positive to negative roll. This occurs because, as the car exits a corner, the
+dampers extend; however, upon entering the next corner, the dampers immediately compress. If
+the transition between corners happens instantaneously, as in this simulation or during a slalom
+maneuver, it results in sharp peaks in damper force, as illustrated in Figure 84.
+
+
+To address both issues, an optimized damper conguration, detailed in Table 23 is proposed.
+
+
+Compression Setting
+3
+8
+
+
+Rebound Setting
+3
+8
+
+
+Front
+Rear
+
+
+Table 23: Optimized Roll Damper conguration
+
+
+Arriving at this conguration involved iterative adjustments. The key insights into how damper
+settings inuence transient LLTD behavior are as follows:
+
+
+ Compression settings: Increasing the compression setting on an axle speeds up the
+buildup of lateral load transfer, reducing grip on said axle while increasing grip on the
+opposite axle during corner entry.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 89
+
+
+Figure 84: Front and rear Roll Damper moments over time for the initial damper conguration
+
+
+ Rebound settings: Increasing the rebound setting on an axle accelerates the reduction
+of lateral load transfer, enhancing grip on that axle while decreasing grip on the opposite
+axle during corner exit.
+
+
+These eects occur because dampers act as dynamic springs that, unlike conventional springs,
+require velocity rather than displacement to generate force. Their inuence is therefore most
+signicant during the transient stages of a corner. This is illustrated in Figure 85 which compares
+the torque contributions of the dampers and springs throughout a cornering maneuver. The peak
+damper forces occur when the springs contribute little or no force, and vice versa.
+
+
+Figure 85: Spring and damper contribution to roll moment over time
+
+
+Figure 86 and 87 illustrate the performance of the optimized roll damper conguration, comparing
+it with the initial setup. As shown, the LLTD now follows the desired trend, and the sharp peaks
+in the damper force have been successfully addressed.
+
+
+The optimized conguration found in this section should serve as a starting point; however, on-
+track testing with driver feedback is crucial to ne-tune the suspension for optimal performance.
+
+
+8.3 Heave Damper
+
+The heave dampers are essential for controlling vertical and pitch oscillations, as well as manag-
+ing load transfer dynamics during braking. Similar to the roll dampers, they oer four adjustable
+
+
+page 90
+
+
+Report
+
+
+Figure 86:  ̃F variation over time for the optimized damper conguration
+
+
+Figure 87: Front and rear Roll Damper moments over time for the optimized damper conguration
+
+
+settingsbump and rebound for each axleand are available in three distinct valving architec-
+tures, as shown in Figure 88.
+
+
+A similar methodology to that used for the roll damper will be applied to determine the optimal
+valve and conguration. First, a frequency-domain analysis will evaluate the performance enve-
+lope achievable with each valving architecture. Once the most suitable architecture is selected,
+attention will shift to identifying a set of damper settings that minimize pitch oscillations under
+braking.
+
+
+8.3.1 Pitch Frequential Analysis
+
+The frequential analysis evaluates both the chassis pitch displacements (φ ) and tire load uctu-
+ations when the vehicle is subjected to road irregularities. This approach is similar to the one
+used in the roll damper analysis but involves displacing the contact patches of the front and rear
+axles out of phase, rather than the left and right sides. The input contact patch displacements
+are modeled as sinusoidal waves ranging from 0 to 30 Hz, dened as:
+
+
+zt|FL = zt|FR = 3 ·sin (3ˇt2)
+
+zt|RL = zt|RR = 3 ·sin (3ˇt 2 + ˇ )
+
+
+(52)
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 91
+
+
+Figure 88: Heave Damper force-velocity curves for dierent valving options
+
+
+where 0 ≤ t≤ 20 seconds. Tire load uctuations, ∆ Fz, are calculated as:
+
+
+∆ F z = F z|FL + F z|FR
+
+
+F z |RL
+
+
+F z |RR
+
+
+(53)
+
+
+For the heave damper analysis, both tire load uctuations and chassis displacements are evaluated
+using the contact patch displacement approach, as opposed to directly applying a pitch moment.
+Although results from the two approaches are comparable, the contact patch method is preferred
+for its simplicity. While pitch dynamics are the primary focus, analyzing heave yields similar
+conclusions; thus, to simplify the process, only pitch analysis is detailed here.
+
+
+Figure 89 shows the envelope of φ versus frequency for dierent damper settings with the VC01
+valve, while Figure 90 illustrates the corresponding ∆ F z envelope.
+
+
+As in the roll damper analysis, the RMS values of φ and ∆ F z are used as metrics to compare
+various congurations. Figure 91 presents the performance envelope achievable for each valve by
+plotting these metrics across all heave damper settings. Identical damping settings and valving
+architectures are applied to both the front and rear axles.
+
+
+In this case, it can be appreciated how the damper valve that achieves a better overall perfor-
+
+
+page 92
+
+
+Report
+
+
+Figure 89: Envelope of φ vs frequency for dierent Figure 90: Envelope of ∆ F z vs frequency for dier-
+heave damper settings ent heave damper settings
+
+
+Figure 91: Pitch performance metrics achievable for each heave valving architecture
+
+
+mance is the valve VC01, so this will be the one chosen for both axles. Figure 92 illustrates the
+performance metrics for each damper setting combination.
+
+
+The chosen initial Heave settings will be 5C 10R, which is illustrated on the performance enve-
+lope in Figure 93. This conguration achieves a great balance between controlling the chassis
+displacements and contact patch load uctuations, and will be a good starting point to further
+rene in the next section.
+
+
+8.3.2 Controlling Pitch Oscilations
+
+To nalize the tuning process of the heave damper, the response to a pitch moment step repre-
+senting braking is analyzed. Figure 94 illustrates the pitch angle of the car and the longitudinal
+load transfer for a step input of 600 Nm applied at t= 1 s
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 93
+
+
+Figure 92: Pitch performance metrics achieved by the damping settings of valve VC03
+
+
+Figure 93: C5 R10 location in the performance envelope of valve VC01
+
+
+Figure 94: Pitch angle and ∆ Fz for a pitch moment input
+
+
+page 94
+
+
+Report
+
+
+A new damper conguration is proposed to reduce overshoot, detailed in Table 24. Determining
+the appropriate conguration required iterative adjustments to the settings.
+
+
+Compression Setting
+7
+7
+
+
+Rebound Setting
+9
+10
+
+
+Front
+Rear
+
+
+Table 24: Optimized Heave Damper conguration
+
+
+The key takeaways from the iterative process are as follows:
+
+
+ Increasing the front bump or rear rebound setting reduces overshoot in both pitch and
+longitudinal load transfer. This can even result in an overdamped pitch response. Although
+increased damping reduces overshoot, it also accelerates the buildup of longitudinal load
+transfer, potentially leading to a loss of grip as the tires may struggle to absorb the sudden
+load increase.
+
+
+ The distinction between increasing the front bump and rear rebound lies in their eects on
+vertical axle loads. Increasing the front bump primarily accelerates the buildup of vertical
+load on the front axle. In contrast, increasing the rear rebound causes the rear axle to lose
+vertical load more quickly.
+
+
+ For acceleration scenarios, a similar principle applies. In this case, the front rebound serves
+the same role as the rear rebound, and the rear bump corresponds to the front bump.
+
+
+The responses of the optimized conguration are illustrated in Figure 95, providing a comparison
+with the initial settings.
+
+
+As with the roll damper, the damper settings chosen in this section should be regarded as initial
+guidelines. Further ne-tuning should be conducted through on-track testing to optimize the
+damper performance under real-world conditions.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 95
+
+
+Figure 95: Optimized heave damper settings responses when subjected to a Pitch moment step
+
+====================================================================
+SOURCE: Carlomagno (2020) Ch. 3.3.2 & Ch. 4.3 (Roll Damper & ~10 Hz Sine Road Resonance) | PDF Pages: [60 61 62 95 96 97 98 99 100 101 102 103 104]
+====================================================================
+
+--- PDF p.60 ---
+￿￿_￿￿￿￿= ￿+2∙ ￿￿￿=￿+∙￿￿ ￿￿￿￿￿=156.9 ￿       (3.15) 
+
+
+ 
+
+Where ￿ and ￿ ￿are the spring rate of coils springs for the standard vehicle; ￿￿￿ and ￿￿￿ ￿
+
+the stiffness of the anti-roll bars expressed in N/mm assuming as them act at coils spring level: 
+
+this choice is related to the assumption that we are interested to define four equivalent stiffness 
+
+to interact with Vi-CarRealTime.    and   are the anti-roll bar wheels rate, expressed 
+￿￿￿￿￿
+
+in Vi-CRT software; the motion ratios   ￿￿and  ￿￿of the￿ Table 3.1 are obtained from 
+
+iterative simulation tests, to bring the anti-roll forces at main spring level. 
+
+So, the roll spring stiffness is: 
+
+ 
+
+
+
+
+￿ =￿ +￿ =282.9             (3.16) 
+￿_￿￿￿￿￿￿_￿￿￿￿_￿ ￿ 
+
+
+ 
+
+Therefore, the front and rear roll stiffness distribution are 43.94% at front and 56.06 at rear axle.  
+
+ 
+
+
+3.3.2 Roll damper characteristic 
+
+
+For the roll damper characteristics it is used the same approach seen before for the spring, but 
+
+with two differences: first, the conventional vehicle has not a roll dampers, so to evaluate the 
+
+damping coefficients we have only the contribution of the traditional dampers; then, we need a 
+
+symmetric characteristics because if the roll of the car is in a direction, the damper speed is in a 
+
+direction, while if the car roll is in the other direction the damper speed is opposite; in this way 
+
+the different behaviour in bounce and rebound disappears for the roll motion and for this 
+
+reason, to evaluate a unique damper characteristics, for each axle, has been take n the mean of 
+
+damping coefficient between the bounce and the rebound evaluated in the same range of 
+
+damper rate, and then summed with which of the other axle in the same damper rate range (the 
+
+damping curves of the original dampers are divided in 12 ranges to define the parametrization 
+
+of the curves, as it possible to see looking at Fig. 3.3 and 3.5, at which correspond 12 damping 
+
+coefficients for each dampers). So, for each damper rate range, the damper coefficient for the 
+
+roll damper is obtained as: 
+
+ 
+
+
+ =′+′             (3.17) 
+
+￿￿￿￿ ￿
+
+Where ′ and ′ are the mean of damper coefficient in bounce and rebound for the front and  
+￿ ￿
+
+the rear axle. 
+
+
+60 
+
+
+ 
+
+
+Roll Damper Characteristic
+
+
+7000
+
+
+5000
+
+
+3000
+
+
+1000
+
+
+-1100
+-1000
+
+
+-600
+
+
+-100
+
+
+400
+
+
+900
+
+
+-3000
+
+
+-5000
+
+
+-7000
+
+
+Damper Rate [mm/s]
+
+
+ 
+
+
+Fig. 3.6 Roll damper curve for the interconnected vehicle model. 
+
+
+ 
+ 
+
+
+Roll damping coefficient
+
+
+21
+
+
+19
+
+
+17
+
+
+15
+
+
+13
+
+
+11
+
+
+9
+
+
+7
+
+
+5
+-1100
+
+
+-900
+
+
+-700
+
+
+-500
+
+
+-300 -100 100
+
+Damper Rate [mm/s
+
+
+300
+
+
+500
+
+
+700
+
+
+900
+
+
+1100
+
+
+ 
+
+
+ 
+
+
+Fig. 3.7 Roll damping coefficients for the roll damper curve evaluation. 
+
+
+61 
+
+
+ 
+
+
+Damping coefficients [Ns/mm
+
+
+Damper Force [N]
+
+
+3.4 Integration of Simscape model with Vi-CarRealTime 
+ 
+
+     3.4.1 Models integration 
+The integration of Simscape model and Vi-CarRealTime is done by means of Simulink 
+
+environment, where it is possible to connect the vehicle model with controls systems or external 
+
+components by means of a s-function where the car and manoeuvre data of Vi-CarRealTime are 
+
+transferred as parameters to Simulink. 
+
+The inputs and the output of the s-function can be selected by two lists and then connected to 
+
+other blocks in Simulink. 
+
+ 
+
+The s-function graphical interface connected with the Simscape model is illustrated in the Fig. 
+
+3.8.  
+
+ 
+
+
+ 
+
+
+ 
+
+
+Fig. 3.8 S-function graphical interface for the physical suspension system model. 
+
+
+62 
+
+
+ 
+
+
+4.3 Sine road excitation 
+The next test is done to analyse the ride performance of the vehicle on an acceleration test carried 
+
+out on a road that on the left side is flat while on the right side presents a sine profile with a 
+
+period equal to two time the wheelbase of the car. This manoeuvre is done to verify if the 
+
+interconnection configuration proposed can free the articulation mode, so to not propagate the 
+
+road oscillations to the body and to reduce the tire vertical oscillation increasing the grip 
+
+available for the tires. The interconnected vehicle, also in this case, have the same roll stiffness 
+
+of the previous case that is higher of the 70% with respect the roll stiffness of the standard 
+
+vehicle. 
+
+The road profile is illustrated in the Fig. 4.37; the maximum height of the sine profile is 15 mm,  
+
+that considering the typology of the vehicle is quite sever e. 
+
+ 
+
+ 
+
+
+Road elevation profile
+
+
+0,2
+
+
+right side
+
+left side
+
+
+0,15
+
+
+0,1
+
+
+0,05
+
+
+0
+
+
+-0,05
+
+
+-0,1
+
+
+-0,15
+
+
+-0,2
+0
+
+
+5
+
+
+10
+
+
+15
+x  [m]
+
+
+20
+
+
+25
+
+
+30
+
+
+ 
+
+
+Figure 4.37 Road elevation profile. 
+
+
+  
+
+The sinusoidal road profile has been created with the Vi-Road tool: the mathematical profile has 
+
+been calculated in an Excel spreadsheet and then it has been imported in Vi-Road copying the 
+
+profile in a .rdf file; then the tool automatically has generated the graphic files of the sinusoidal 
+
+road profile. 
+
+The different choice of front and left road profile has been done in Vi-CarRealTime environment, 
+
+selecting the desiderated road profile for each wheel. 
+
+
+95 
+
+
+ 
+
+
+Road height  [m]
+
+
+ 
+
+
+Figure 4.38 Graphic animation of the simulation in Vi-Animator. 
+
+
+ 
+The inputs of the virtual drivers are illustrated in Fig. 4.39. 
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+Figure 4.39 Driver inputs (interc – base).  
+ 
+
+96 
+
+
+ 
+
+
+This analysis shows two important aspects, the first is that the interconnection proposed is able 
+
+to realize a soft warp mode as assumed at beginning of the work, in fact, as it is possible to see 
+
+from the following graphs, the interconnected vehicle can follow better the road profile because 
+
+the wheels have a bigger vertical travel (Fig. 4.40) that allow to the tires to maintain the contact 
+
+with the road increasing the capabilities to generate forces : this is the effect of a reduced wheel 
+
+elasticities. Then, are significantly reduced the tire vertical forces variation (Fig.4.44) due to the 
+
+road irregularities; this effect can be seen  introducing the ‘Warp Forces’:
+
+  
+
+
+￿= (￿+￿(￿￿￿￿￿￿￿￿￿￿)(−￿+￿)) 
+
+
+ 
+Where ￿ ind￿ icate the tire vertical forces, and the subscript the wheel of reference.  
+
+ 
+
+Intuitively, the Warp forces indicate the amount of lateral load transferred between the two 
+
+diagonals of the car; in all conditions a load transfer is an undesired effects, because of the tire 
+
+sensitivity, that is the relation between the vertical forces and the lateral one: in synthesis this 
+
+relation is linear up to a value of the vertical load, but increasing the vertical load it tends to 
+
+saturate up to a value and then decreases, so it means that if the vertical load is transferred from 
+
+a wheel of an axle to another of the other axle is very likely that the latter saturates and is not 
+
+able to generate the same amount of lateral force that it would generate if it works in the l inear 
+
+region. So, generally the load transfer is a negative effect, because unload an axle to ‘overload’ 
+
+the other. On a flat road the lateral load transfer is due to the lateral acceleration, while on an 
+
+irregular road profile it is also generated by the presence of a different heights at the vehicle 
+
+corners, so in this case a suspension that it is able to generate a soft warp mode is able to reduce 
+
+the load variation (Fig. 4.45) and increase the available grip, as demonstrate by the longitudinal 
+
+acceleration in the Fig. 4.41 and the speed profile in Fig. 4.42 that for the interconnected vehicle 
+
+are clearly higher with respect the standard vehicle. The fact that the interconnected system 
+
+work as desired is confirmed also by the Fig. 4.51, where it is represented the roll spring 
+
+deformation that is practically null, sign of a not activation of the roll spring and of the reduced 
+
+stiffness contribution. 
+
+ 
+
+Furthermore, despite the interconnected vehicle has a roll stiffness bigger of the 70% with 
+
+respect the standard model, the values of the vertical acceleration are lower than the standard 
+
+vehicle such as the vertical movement of the sprung mass (Fig. 4.46) and the roll angle (Fig. 
+
+4.43). Finally, the virtual driver does lower steering corrections with the interconnected vehicle 
+
+(Fig. 4.39). 
+
+
+97 
+
+
+ 
+
+
+The second aspect to consider is that this test has brought out is the presence of oscillations in 
+
+the tire vertical forces and in the vertical wheel displacements in the frequency range of the 
+
+unsprung mass resonance peak (10 Hz);  so it is necessary to further investigate this phenomena 
+
+and eventually add some dampers at each wheel corner to damp this oscillation due to the road 
+
+irregularities.  
+
+ 
+
+ 
+
+ 
+
+
+ 
+
+
+ 
+
+
+   
+
+
+ 
+
+
+ 
+
+
+Figure 4.40 Vertical wheels’, a bove ttrheave frlont axle (interc – base). 
+
+
+ 
+ 
+
+
+98 
+
+
+ 
+
+
+ 
+
+
+Figure 4.41 Longitudinal acceleration (interc – base). 
+ 
+
+
+ 
+
+
+ 
+
+
+Figure 4.42 Speed profile (interc – base). 
+ 
+
+
+ 
+
+
+ 
+
+
+Figure 4.43 Roll angle (interc – base). 
+
+
+99 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+  
+
+
+ 
+
+
+ 
+
+
+Figure 4.44 Tire normal forces (interc – base). 
+ 
+
+
+ 
+
+
+ 
+
+
+Figure 4.45 Warp forces, alias diagonal forces variations (interc – base). 
+
+
+ 
+
+
+100 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+Figure 4.46 Vertical acceleration (above) and vertical movement of the vehicle body (below) (interc – base). 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+The graphs that follow show the dynamics of the components of the hydraulic system are shown 
+
+below. In the Fig. 4.51 it is possible to appreciate the effect of the fact that the two axles, working 
+
+in counter phase (piston of the front central cylinder and the piston of the rear central cylinder) 
+
+allow to the central lever arm of the interconnection to rotate and not compress the roll spring, 
+
+reducing the equivalent stiffness to the wheels. 
+
+
+101 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+Figure 4.47 Displacements of wheel’ [ms m]. actuators
+ 
+
+
+ 
+Figure 4.48 Pressure in the hydraulic line between the wheels’ actuators and the double acting central 
+
+cylinders [bar]. 
+
+
+102 
+
+
+ 
+
+
+ 
+Figure 4.49 Flowrates in the hydraulic line between the wheels’ actuators and the double acting central 
+
+cylinders [l/s].  
+
+
+ 
+ 
+
+
+ 
+
+
+Figure 4.50 Figure 4.33 Flowrate entering/exiting to/from the hydraulic accumulators. 
+
+
+103 
+
+
+ 
+
+
+The Fig. 4.50 shows the oil flow rate that flows through the hydraulic accumulators: comparing 
+
+this Figure with the wheel’s actuator displacements, it is possible to appreciate the volume 
+
+compensating effect of the accumulators. 
+
+ 
+
+ 
+
+
+ 
+
+
+Figure 4.51 Displacements [mm]. 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+
+104
+
+====================================================================
+SOURCE: Carlomagno (2020) App. A.3 (Interconnected Damping Matrix) | PDF Pages: [131 132 133 134 135 136]
+====================================================================
+
+--- PDF p.131 ---
+A.3 Damping subsystem 
+ 
+
+A.3.1 Damping matrix 
+
+The proposed suspension system provides the application of three dampers, divided in:  
+
+• A double acting damper on the front axle to control the pitch and the heave mode at front 
+
+(element 4 in Fig. A.5); 
+
+• A double acting damper to control the pitch and the heave on the rear axle (element 10 in 
+
+Fig. A.5) 
+
+• A single acting damper with a linear characteristic to control the roll of the whole sprung 
+
+mass (element 7). 
+
+
+ 
+
+
+                  
+Figure A.5 Overall suspension architecture with interconnection mechanism for the simplified model: 1 
+Rockers – 2 – 3 – 8 – 9 hydraulic actuators – 4 front heave spring-damper – 5 front double hydraulic 
+cylinder actuator –6 rear double hydraulic actuator – 7 roll spring-damper – 10 rear heave spring-damper. 
+ 
+ 
+The warp motion is not provided of a dedicated damper. The present configuration has the 
+
+advantage to manage the damping curve in an independent way between the pitch and the roll 
+
+mode, increasing the capability of the suspension to handle the trade -off between handling and 
+131 
+
+
+ 
+
+
+comfort, due the fact that the pitch mode is more involved in the filtering action of road 
+
+irregularities and the roll mode is more decisive for the performance in handling.  
+
+ 
+
+The damper matrix is similar to the one illustrated for the stiffness but it hig hline an important  
+
+difference: the nonlinear trend of the damping curves generally employed in the dampers 
+
+installed in automotive applications; in fact, other the nonlinearity in the bounce and rebound 
+
+working area, almost always, the curves are not symmetric, so that the behaviour in bounce and 
+
+rebound are different. 
+
+Assuming the case in which, for the damping, we use the same formulation described in the 
+
+matrix system A.5, substituting the stiffnesses for each suspension mode with the damping 
+
+coefficients; now, assuming the case in which only the right wheel of the front axle it is subjected 
+
+to a bump at high speed: the nonlinear curve of the damper gives the fact that the left wheel 
+
+work in a low damper rate’s area while the  reriggihotn , andw thheies li s thei n the high speed
+
+cause of the fact that the two damping coefficient of the front axle are different (generally the 
+
+right that impacts the obstacle at higher rate is lower than the left). If we use the formulation 
+
+A.5 for model the damping systems, because of the matrix formulation we get only one damping 
+
+coefficient for axle, that is the mean of the left and right damper: this would be wrong and not 
+
+a realistic representation of the real properties of the automotive dampers.  
+
+ 
+
+To overcame this problem, a different solution it is proposed: instead of include the damping 
+
+coefficients into the matrix system, they are considered at the exit, so that at input of the matrix 
+
+system we have the damper rate, while at exit a corrected damper rate that takes int o account 
+
+the contribution at each wheel for the suspension mode involved (Fig. A.6).  
+
+The damping forces are calculated multiplying the corrected rate exiting from the matrix system 
+
+with the damping coefficient described as function gh looof k upd tamablpee, risn’  rate throu
+
+order to obtain the same damping curves of the original dampers of the original model of Vi -
+
+CarRealTime. 
+
+ 
+
+The damping matrix is substituted by an identity matrix: 
+
+ 
+
+_￿￿1 ￿1 1 1 −11 0 0 0 1 1 1 1 ￿
+
+[_]=[￿1￿1−1 −1] [0 1 0 0] [1 1 −1 −1] []    (A.11) 
+_￿￿￿1−￿1 1 −1 0 0 1 0 1 −1 1 −1 ￿￿
+_￿￿1−￿1−1 1 0 0 0 1 1 −1 −1 1 ￿
+ 
+
+ 
+
+
+132 
+
+
+ 
+
+
+ 
+
+
+ 
+
+Figure A.6 Damping matrix system implementation in Simulink environment. 
+ 
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+133 
+
+
+ 
+
+
+A.3.2 Interconnected damping matrix 
+
+To insert the roll damper effect in the damping modelling it is decided to add its contribution 
+
+outside of the damping system: in this way the matrix system evaluate only the damping forces 
+
+due to pitch and heave mode while the roll contribution it is separated and there is no more  the 
+
+uncertainty related to the formulation of the warp damping forces, as for the stiffness.  
+
+Furthermore, the roll damping characteristic need to be symmetric so that the different 
+
+contribution in bounce and rebound in the roll mode disappears; but, it can be nonlinear yet, 
+
+reason for which it is implemented with a Look-up table as function of the rate of the point O of 
+
+the central  lever arm mechanism (Fig. A.7a). 
+
+The way in which this characteristic is evaluated for the vehicle model chosen it is explained in 
+
+the next chapter. 
+
+ 
+
+Based on what it is said above, in the damping matrix we put ‘ 0 ’ instead to ‘ 1 ’ in the roll and 
+
+warp rows: 
+
+ 
+
+_￿￿1 ￿1 1 1 −11 0 0 0 1 1 1 1 ￿
+_￿1￿1−1 −1 0 1 0 0 1 1 −1 −1 
+[ ]=[ ] [ ] [ ] []       (A.12) 
+_￿￿￿1−￿1 1 −1 0 0 ￿0 1 −1 1 −1 ￿￿
+_￿￿1−￿1−1 1 0 0 0 ￿1 −1 −1 1 ￿
+  
+
+ 
+
+And the damping force evaluation became: 
+
+ 
+
+
+￿,￿=￿+￿= ,h ￿,￿ ,h() ￿,￿￿￿∙ + %￿∙  ￿,￿()∙         (A.13) 
+
+ 
+
+￿ =￿+￿= () ∙ + %￿∙ ￿ ()∙         (A.14) 
+,￿￿ ,h ￿,￿ ,h￿￿,￿￿￿￿ ￿,￿ 
+
+ 
+
+ 
+
+With i= l, r to indicate the left or righ; t￿  ,hivse thhiec lde’ampsin g fosricdee due to pitch and 
+
+heave mode, ￿ t￿,￿he damping force associated to the roll and warp motion; ,h() t￿he damping 
+
+coefficient for pitch/heave mode, evaluated as function of the four wheels rate  ￿; ,￿￿￿ the 
+
+corrected wheels rate in pitch/heave suspension mode; ￿,￿()  the roll/warp damping 
+
+coefficient as function of  , the rate of the point O in the central lever arm; finally, the 
+
+coefficients %￿ and %￿ , indicate￿ the front and rear roll distribution that represent also 
+
+the ratio of the rates of the points A and B with respect the point O. 
+
+
+134 
+
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. A.7 a) Front and Rear axle damping force evaluation as a function of the rate of the point O, by means 
+
+of a Look-Up table that describe the roll damper curve; the subsystem 1 is used to define the front and rear 
+damping force distribution. b) Overall damping system integration: the MATLAB function include the 
+matrix system A.12, the subsystems 2 allow to calculate the pitch/heave damping forces multiplying the 
+
+corrected wheel’s rate with the pitch/heave damping coefficient and the sign to attribute at the roll damping 
+forces 
+
+
+ 
+
+ 
+ 
+
+
+135 
+
+
+ 
+
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+
+136

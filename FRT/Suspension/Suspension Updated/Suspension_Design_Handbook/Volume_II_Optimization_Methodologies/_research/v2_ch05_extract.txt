@@ -1,0 +1,1807 @@
+
+=================================================================
+SOURCE: Deakin_2000_SAE2000_01_3554_ChassisStiffness | PDF PAGES: [119 120 121 122 123 124 125 126]
+=================================================================
+
+--- [PDF p.119] ---
+In order to determine the contribution of the rear axle/ 
+truck arm assembly to roll stiffness, the springs are 
+removed from the model, and the roll stiffness is calcu­
+lated with ball joints at the truck arm/chassis connection. 
+In this way, the contribution to roll stiffness from the rear 
+axle/truck arm assembly is determined without springs. 
+The roll stiffness of this assembly is ~ = 127 ft-lb/deg, 
+which is 31 % of the total rear roll stiffness. This value is 
+consistent with an indirectly measured value of 112 ft-lb/ 
+deg reported for a "test" car given in [11]. 
+
+
+cal load inputs at the front wheel hub centers. The model 
+
+allows for small deflections only and based on linear finite 
+
+element analysis predicts changes in roll stiffness and 
+
+camber response due to changes in chassis stiffness. 
+
+Specifically, the vertical wheel travel allowed due to the 
+
+vertical inputs is small resulting in camber and toe 
+
+response due to changes in stiffness. 
+
+Major results from the study include the following: 
+
+• With the constraints used in this study, the minimum 
+torsional stiffness required so that the effective roll 
+stiffness of the front suspension is within 3 % from 
+the roll stiffness with a rigid chassis, is about 23100 
+ft-lb/deg. This level of chassis torsional stiffness is 
+sufficient to ensure that roll stiffness between sprung 
+and unsprung masses is due almost entirely to the 
+suspension. 
+
+• The change in camber follows the same trend as the 
+effective roll stiffness. For a chassis stiffness of 
+23100 ft-lb/deg, the camber angles changed by 
+approximately 11 % over the baseline chassis stiff­
+ness. The left and and right front tire camber change 
+for configurations beyond this stiffness value are 
+within 2.5 % of the the rigid chassis configuration. As 
+the chassis stiffness is increased beyond 130% of 
+nominal, both roll and camber do not change signifi­
+cantly. Thus it appears that a chassis stiffness of 
+about 130% over nominal is sufficient to control both 
+roll and camber. 
+
+• With low spring rates used in the rear suspension, 
+the effective roll stiffness of the rear changes less 
+than 2.2 % with over a 200 % increase in chassis 
+stiffness. These results show that the effective roll 
+stiffness of the rear suspension is minimally affected 
+by chassis flexibility. With the magnitude of the base­
+line chassis torsional stiffness being over 15 times 
+greater than the rear suspension roll stiffness, the 
+chassis flexibility contributes insignificantly to the 
+overall rear suspension/chassis roll stiffness. 
+
+The finite element model developed in this work is suffi­
+
+ciently accurate to determine the effects of global flexibil­
+
+ity of the chassis on roll stiffness and camber response. 
+
+However, the current stiffness model does not include 
+
+details in the suspension pick-up brackets and supports, 
+
+engine mounts and brackets, etc. In [9] a detailed model 
+
+of the front suspension pick-up brackets is used to per­
+
+form a detailed analysis of the local flexibility present at 
+
+this critical area, and it's influence on roll stiffness and 
+
+changes in camber response. 
+
+Useful future work would be to determine torsional stiff­
+
+ness of the chassis including the suspension by removing 
+
+the sway bar, modeling infinite springs and loading differ­
+
+entially thru the wheel hubs instead of at the chassis 
+
+spring mounts. Other useful measures would be to deter­
+
+mine camber and toe response to a lateral force at the 
+
+ground contact point. Using the finite element model 
+
+developed in this work as a basis, we are currently per­
+
+forming analysis of these commonly used measures and 
+
+will report results in a future manuscript. 
+
+104 
+
+
+ROLL STIFFNESS OF REAR SUSPENSION WITH 
+FLEXIBLE CHASSIS 
+
+
+Effective rear roll stiffness of the suspension with flexible 
+chassis is determined based on differential vertical load 
+inputs at the rear wheel hub centers. For the rear roll stiff­
+
+ness calculation, only the rear suspension and chassis 
+model is used while the front suspension is discon­
+nected. The two front spring mounts are constrained in all 
+
+translations and in y and Z rotation. (Ux = Uy = Uz = 0, 6z = 
+
+ey = 0, and ex= free) 
+
+Table VIII compares the effective roll stiffness for the dif­
+ferent chassis configurations. With the low spring rates 
+used in the rear, the increase in chassis torsional stiff­
+ness has little effect (less than 2 %) on the change in rear 
+suspension roll stiffness as expected. 
+
+
+Table VIII. Comparison Rear Suspension Roll Stiffness 
+
+Case KR Increase Decrease 
+
+Rear Roll over from 
+
+stiffness nominal Rigid 
+
+ft-lb/deg (%) (%) 
+
+400 0.00 1.83 
+
+401 0.26 1.57 
+
+402 0.72 1.12 
+
+406 1.59 0.27 
+
+406 1.62 0.24 
+
+407 1.86 0.00 
+
+407 1.86 0.00 
+
+407 1.86 0.00 
+
+407 1.86 0.00 
+
+
+1 
+
+2 
+
+3 
+
+4 
+
+5 
+
+6 
+7 
+
+8 
+
+9 
+
+
+CONCLUSIONS 
+
+
+Finite element models have been constructed and 
+assembled for the front and rear suspensions combined 
+with the chassis of a Winston Cup racecar. Internal con­
+straints between degrees-of-freedom at joints and inter­
+nal releases have been modeled to simulate the 
+connection between the chassis and suspension. The roll 
+stiffness for the front and rear suspension finite element 
+models were validated with a rigid-body kinematics 
+model [8]. Torsional stiffness was increased by strategic 
+modifications to the chassis structure. Effective front roll 
+stiffness and camber response of the suspension with 
+flexible chassis is determined based on differential verti-
+
+
+ACKNOWLEDGEMENT 
+
+
+We would like to thank Kent Day for providing the sus­
+pension geometry data used in this work. We would also 
+like to thank Greg Herrick and the reviewers of this manu­
+script for useful comments and suggestions. 
+
+
+REFERENCES 
+
+
+1. Martin, Gerald, "Revolution or Relic? Is Hendrick 
+Motorsports' Stiff Chassis Monte Carlo the Wave of 
+the Future of Just Another Dinosaur?", RACER Mag­
+azine, pp. 32-36, 1997. 
+
+2. Raju, Srikanth. "Design and Analysis of a Winston 
+Cup Stock Car Chassis for Torsional Stiffness using 
+the Finite Element Method", Master of Science The­
+sis, Department of Mechanical Engineering, Clem­
+son University, August 1998. 
+
+3. Keiner, Henning. "Static Structural Analysis of a Win­
+ston Cup Chassis under a Torsional Load". Report# 
+TR-95-100-ME-MSP. Department of Mechanical 
+Engineering, Clemson University, 1995. 
+
+4. John Crawford, "Finite Element Analysis of a 
+NASCAR Winston Cup Stock Car'', SAE Paper No. 
+942527, SAE Motorsports Engineering Conference, 
+Detroit, Ml, December 1994. 
+
+5. Lampert, Jon K. "Design and Analysis of a Twist Fix­
+ture to measure the Torsional Stiffness of a Winston 
+Cup Chassis", Master of Science Thesis, Depart­
+ment of Mechanical Engineering, Clemson Univer­
+sity, August 1998. 
+
+6. NASCAR Winston Cup Rule Book, 1997. 
+
+7. Integrated Design Engineering Analysis Software 
+Master Series 5, Computer Software. Structural 
+Dynamics Research Corporation, 1997. 
+
+8. Day, Kent A. Doctor of Philosophy Dissertation. 
+Department of Mechanical Engineering, Clemson 
+University, in preparation. 
+
+9. Herrick, Gregory, P. "The Effects of Spring Perch 
+Flexibility on Front Suspension Geometry and Roll 
+Stiffness of a Winston Cup Stock Car Using the Finite 
+Element Method", Master of Science Thesis. Depart­
+ment of Mechanical Engineering, Clemson Univer­
+sity, August 1998. 
+
+10. Soni, Pipasu H. "Effects of Chassis Flexibility on Roll 
+Stiffness of a Winston Cup Stock Car Using the Finite 
+Element Method". Master of Science Thesis. Depart­
+
+ment of Mechanical Engineering, Clemson Univer­
+sity, May 1998. 
+
+11. Day, Kent A., and Law, E. Harry. "Effects of Suspen­
+sion Geometry and Stiffness Asymmetries on Wheel 
+Loads During Steady Cornering for a Winston Cup 
+Car'', SAE Motorsports Engineering Conference, 
+SAE Paper No. 962531, 1996. 
+
+
+105 
+
+
+2000-01-3554 
+
+
+The Effect of Chassis Stiffness on Race 
+Car Handling Balance 
+
+
+Andrew Deakin, David Crolla, Juan Pablo Ramirez and Ray Hanley 
+School of Mech. Eng., The University of Leeds 
+
+
+Copyright© 2000 Society of Automotive Engineers, Inc. 
+
+
+ABSTRACT 
+
+
+LT= maLatacchco 
+t 
+
+
+(1) 
+
+
+It is often quoted that to be able to make a race car 
+handle 'properly' by tuning the handling balance, the 
+chassis should have a torsional stiffness of 'X times the 
+suspension stiffness' or 'X times the difference between 
+front and rear suspension stiffness' [1]. 
+
+
+where L Tis the lateral load transfer for an axle, LAT.cc is 
+
+the lateral acceleration, m. is the mass supported by that 
+
+relevant axle, hca is the centre of gravity height and t is 
+the track width. This assumes a flexible chassis. 
+
+
+This paper looks at the fundamental issues surrounding 
+
+chassis stiffness. It discusses why a chassis should be 
+
+stiff, what increasing the chassis stiffness does to the 
+
+race engineer's ability to change the handling balance of 
+the car and how much chassis stiffness is required. All 
+
+the arguments are backed up with a detailed quasi static 
+
+analysis of the problem. 
+
+
+z 2500 +------------------------=---1 
+
+~ 2000t-----------------:~"-----------j .. 
+
+~ 
+
+S 1500t------------:;7...-_ 
+
+i 
+
+E 1000t------7""------------------l 
+
+~ 
+
+I 
+500 t-----7""---------------------l 
+
+
+_______ ---j 
+
+
+Furthermore, a dynamic analysis of the vehicle's 
+handling using ADAMS Car and ADAMS Flex is 
+performed to verify the effect of chassis stiffness on a 
+
+race car's handling balance through the simulation of 
+steady state handling manoeuvres. 
+
+
+800 1000 1200 
+
+Vertical load, N 
+
+Figure - Non-linear behaviour of a typical Formula 
+SAE tyre, max. lateral force produced for a vertical load. 
+
+
+200 
+
+
+400 
+
+
+600 
+
+
+1400 
+
+
+1600 
+
+
+1800 
+
+
+2000 
+
+
+INTRODUCTION 
+
+
+Therefore a car understeers (a car that has too little grip 
+at the front), the grip can be increased at the front by 
+
+reducing the load transfer at the front and increasing the 
+
+load transfer at the rear. 
+
+
+It is well known that to make a race car handle correctly, 
+
+it must be possible to tune the handling balance. Tuning 
+the handling balance means adjusting the level of grip 
+available from either the front or the rear of the vehicle. 
+When both the front and rear axles can produce a force 
+to give the same lateral acceleration, the chassis can be 
+said to be balanced. 
+
+
+Figure 1 illustrates the non-linear behaviour of a typical 
+tyre used with Formula SAE racing cars. Figure 2 shows 
+
+the Leeds University Formula SAE car. It can clearly be 
+
+seen that if a pair of tyres on an axle had the same 
+
+vertical load, then they could both produce the same 
+
+maximum lateral force. If for example, the vehicle was 
+cornering, then the lateral acceleration would cause a 
+
+load transfer, equation 1. This lateral acceleration would 
+
+increase the vertical load on the outside tyre and 
+
+decrease the vertical load on the inside tyre by the same 
+
+quantity. The result of this load transfer is that the two 
+
+tyres combined can produce less lateral force. 
+
+
+Figure 2 - Leeds University Formula 1999 SAE car 
+
+
+Being able to control the load transfer distribution is 
+therefore the key to being able to obtain a good handling 
+balance. The lateral load transfer distribution can only 
+be controlled however, if the chassis is stiff enough to 
+transmit the torques. 
+
+
+107 
+
+
+The real vehicle is much more equivalent to that shown 
+
+in figure 5, where the mass is evenly distributed along 
+the body. As long as the chassis is equally torsionally 
+stiff at all points along the chassis then it can be shown 
+
+that the idealised model still represents the actual 
+chassis. 
+
+There The effects first are of is chassis two a simple sections torsional static of modelling stiffness analysis on within to determine being this able paper. the to LLLLLLLI 
+
+maintain the desired lateral load transfer distribution. 
+The second is a dynamic analysis of the effect of a 
+flexible chassis using the ADAMS and ADAMS Flex. 
+
+Figure 5 - Chassis model with uniformly distributed 
+STATIC ANALYSIS OF CHASSIS STIFFNESS - A 
+mass 
+model calculating the static forces present in the chassis 
+under steady state conditions has been developed. This 
+considers the racing car to consist of two point masses, 
+mf and mr for the front and rear respectively, connected 
+by a torsional spring, Kch, and a suspension at each end 
+of the vehicle represented by a roll stiffness, Krollf and 
+Krollr, figure 3. 
+
+
+The question that is then raised is how stiff is stiff 
+
+enough. The objective of this work was to go some way 
+towards answering that question. 
+
+
+MODELLING 
+
+
+The real vehicle however, does not have an evenly 
+distributed mass with all mass having the same moment 
+arm and each segment of the chassis having an equal 
+torsional stiffness. In reality, figure 6 is something like 
+an actual vehicle's mass distribution. Heavier objects 
+such as the engine, the driver safety cell and the driver 
+are located close to the centre of gravity of the car. 
+Also, the torsional springs may not be along the same 
+axis as shown in figure 6. Therefore there are likely to 
+be discrepancies between results from the idealised 
+model and a real vehicle. 
+
+
+mr 
+
+
+Krollr 
+
+
+mf 
+
+
+Krollf 
+
+
+Figure 3 - Static model of the effect of chassis torsional 
+stiffness on lateral load transfer distribution 
+
+
+Figure 6 - Mass distribution of real vehicle 
+
+
+Additionally, there are compliances in the suspension, 
+commonly referred to as the installation stiffness, which 
+reduce the chassis torsional stiffness as seen at the 
+wheels. These should also be considered as possible 
+errors between the idealised model which has been 
+proposed and the real vehicle. 
+
+
+From this model, equations 2, 3 and 4 were derived. ¢1, 
+
+¢ and ¢ are the front suspension roll angle, the rear 
+2 3 
+
+suspension roll angle and the chassis torsional twist 
+
+respectively. Mf and Mr are the front and rear moments 
+
+due to the lateral acceleration of the body masses. 
+
+
+Mf = Krollf¢1 + Kch¢13 
+
+
+(2) 
+
+
+MULTI-BODY HANDLING MODEL - A model of the 
+Leeds University Formula SAE car has been developed 
+in ADAMS to understand further the effect of a flexible 
+chassis on handling. The basic model configuration with 
+
+a rigid chassis is shown in figure 7. Two extensions to 
+this model were created which included; a chassis 
+separated into a front and rear section joined by a 
+torsional spring along an axis at the wheel centre height, 
+and a flexible chassis incorporated into the ADAMS 
+model using ADAMS Flex. 
+
+
+(3) 
+
+
+Mr = Krollr¢ 2 + Kch¢ 3 
+
+
+(4) 
+
+
+These equations represents a very much idealised 
+
+model of the vehicle as shown in figure 4. 
+
+1 I 
+Figure 4 - Idealised chassis model with two masses 
+
+connected by a torsional spring 
+
+
+In theory, the model containing a torsional spring could 
+be used to validate the static model results. The results 
+from the model incorporating an ADAMS Flex, flexible 
+chassis, could be used to understand the effect on a real 
+vehicle. 
+
+
+108 
+
+
+The model with the torsional spring was developed to 
+enable evaluation of multiple chassis torsional 
+stiffnesses on the vehicle's handling performance, as 
+this just requires a single model parameter to be 
+changed. 
+
+
+Value 
+17.93 
+16.70 
+1.99 
+1.99 
+5.90 
+
+21.00 
+21.00 
+
+250.00 
+
+
+Subsystem 
+rear susp. 
+front susp. 
+rr. antiroll 
+frt. antiroll 
+steering 
+
+frt. wheels 
+rr. wheels 
+chassis with driver 
+
+Chassis Inertias 
+lxx (roll) 7.33E+06 
+
+lyy (pitch) 3.56E+07 
+lzz (yaw) 3.94E+07 
+
+Chassis C.G. Location 
+
+frt. weight 
+rr. weight 
+height 
+
+Spring Rates 
+
+frt. spring rate 61.5 [N/mm] 
+rr. spring rate 87.9 [N/mm] 
+frt. antiroll bar rate 150 [Nm/deg] 
+rr. antiroll bar rate 125 [Nm/deg] 
+
+Table 1 - Data for Formula SAE Car model 
+
+
+kg 
+kg 
+kg 
+kg 
+kg 
+
+kg 
+kg 
+kg 
+
+
+ADAMS Flex takes a modal neutral file format which is 
+produced using the finite element method in a software 
+package such as ANSYS, figure 8. This model is loaded 
+such that a torsional force is put onto the chassis at the 
+suspension rocker mounts. Ideally it should be loaded 
+such that all the suspension wishbone and track rod 
+forces load the ADAMS Flex model, however, this would 
+increase the complexity significantly. As it was, there 
+were 18 mode shapes represented in the model, eight of 
+which were rigid body modes. The nominal torsional 
+stiffness of the ADAMS Flex model was 1 ,300 Nm/deg. 
+
+
+[kg*mmA2] 
+
+[kg*mmA2] 
+[kg*mmA2] 
+
+
+46.5 
+53.5 
+300 
+
+
+% 
+% 
+mm 
+
+
+RESULTS 
+
+
+Results were produced to indicate how chassis stiffness 
+
+effects, set up of the desired lateral load transfer. This 
+
+was conducted both through static analysis and dynamic 
+analysis. 
+
+
+STATIC ANALYSIS RESULTS - The static analysis 
+results were performed for a range of vehicle, total 
+suspension roll stiffnesses representing different 
+vehicles. Dixon [2], gives a range of data values, table 
+2, for different types of racing vehicle. Total roll 
+stiffnesses for typical Formula SAE cars are also 
+included. 
+
+
+Figure 7 - ADAMS model of the Leeds University 
+Formula SAE Car. 
+
+
+Car type Total roll stiffness, Nrn/deg 
+Saloon 300-800 
+
+Sports car 2000 
+
+Sports prototype 18,000 
+
+Formula One 20,000 - 25,000 
+
+Formula SAE 500-1,500 
+
+Table 2- Typ1cal total vehicle roll stiffness, Nm/deg 
+
+
+Figures 9, 10, 11 and 12 show the difference in front to 
+rear lateral load transfer distribution for different roll 
+stiffness distributions. This is calculated for a range of 
+chassis stiffnesses and for total roll stiffnesses of 500, 
+1500, 5000 and 15000 Nrn/deg respectively. All of these 
+results assume that both the static load distribution is 
+
+50:50 and the front and rear centre of gravity heights are 
+the same. 
+
+
+Figure - 8 ADAMS Flex chassis template. 
+
+
+The overall vehicle parameter data used in the ADAMS 
+model is shown in table 1. 
+
+
+109 
+
+
+The goal is to determine a chassis stiffness that ensures 
+the vehicle's handling is sufficiently sensitive to changes 
+in the roll stiffness distribution. A large percentage of the 
+difference in front to rear roll stiffness must therefore 
+result in a difference in front to rear lateral load transfer, 
+for example 80%. 
+
+
+•o+------------------~#----1 
+
+1 sot----------------o+~SL#----1 t 
+
+b 
+
+~ mt------------~ 
+
+"' 
+
+j 60+---------------:;-rl~ 
+
+"8 
+
+1 40 ~ sot-----~~~~~~~~~~~~~~ 
+
++---------:"7""=--,:?""~\Pf'-'-----------1=Chassjs sti:ffuess 300 Nmldeg 
+
+1 b 30 =Chassjs sti:ffuess 600 Nmldeg 
+
+=Chassjs sti:ffuess 1000 Nmldeg 
+
+~ 20 • • • Chassjs sti:ffuess 2000 Nmldeg 
+
+£ 10 t-1fff'1L-------------1N N: :::::::~~~=~: 
+
+N y y 
+Chassis sti:ffuess 16000 Nmldeg 
+
+0~~--~--~~--~--~~==~==~~ 
+
+0 10 20 30 40 50 60 70 80 90 100 
+
+Front roll stiffness as o/e of total roD stiffness 
+
+Figure 1 0 - Lateral load transfer from a racing car with 
+
+roll stiffness of 1500 Nm/deg 
+
+
+Looking at figure 9, and the point where the roll stiffness 
+distribution is 30:70, the lateral load transfer distribution 
+can be anything from 30:70 to 40:60. If the difference 
+between front and rear lateral load transfer is to be 80% 
+of the difference between front and rear roll stiffness, 
+then the lateral load transfer distribution must be at least 
+34:66. 
+
+
+It is clear from figure 9 that all but the least stiff of 
+
+chassis shown, (1 OONm/deg torsional stiffness), 
+produces a load transfer distribution of 34:66 or greater 
+at the point where the roll stiffness distribution is 30:70. 
+Therefore if the criterion is that the difference between 
+front and rear lateral load transfer is to be 80% of the 
+difference between front and rear roll stiffness, then for 
+softly sprung cars, (roll stiffness <500 Nm/deg), the 
+torsional stiffness of the idealised chassis should be 
+greater than 300 Nm/deg. 
+
+
+•o+------------------~#----1 
+
+.ll ! 
+sot----------------~~SL#----1 
+
+~ mt-------------~~ 
+
+"' 
+
+j 60+--------------cc 
+
+"8 
+
+~ 50 r-------::::::::;:::;;;;;;;;;;;;:::;: 
+
+~ 40 +--~---:::?""" =Chassis sti:ffuess 300 Nmldeg 
+
+1 ~ 30 t-----,~~'?-~'------------1=Chassissti:ffuess 600Nmldeg =Chassis sti:ffuess 1000 Nmldeg 
+
+~ 20 • • • Chassis sti:ffuess 2000 Nmldeg 
+
+£ IOt-----!-fi-'"-----------------1:: ::::::::~~~=~: 
+
+y y 
+Chassis sti:ffuess 16000 Nmldeg 
+
+
+N 
+
+
+30 40 50 60 70 
+
+Front roll stiffness as o/e of total roD stiffness 
+
+Figure 11 - Lateral load transfer from a racing car with 
+roll stiffness of 5000 Nm/deg 
+
+
+10 
+
+
+20 
+
+
+80 
+
+
+90 
+
+
+100 
+
+
+30 40 50 60 70 
+
+Front roll stiffness as o/e of total roll stiffness 
+
+Figure 9 - Lateral load transfer from a racing car with roll 
+stiffness of 500 Nm/deg 
+
+
+10 
+
+
+20 
+
+
+80 
+
+
+90 
+
+
+100 
+
+
+With a total suspension roll stiffness of 1 ,500 Nm/deg, 
+the modelled chassis stiffness required to produce a 
+front to rear lateral load difference of 80%, of the roll 
+stiffness distribution difference, is approximately 1 000 -
+2,000 Nm/deg, figure 1 0. 
+
+
+Front roll stiffness as o/e of total roD stiffness 
+
+Figure 12 - Lateral load transfer from a racing car with 
+roll stiffness of 15000 Nm/deg 
+
+
+Similarly, when the roll stiffness is increased to 5,000 
+
+Nm/deg, a modelled chassis torsional stiffness greater 
+than approximately 6000 Nm/deg is required, figure 11. 
+
+
+Figures 13 and 14 explore what happens if the static 
+load distribution is changed so more mass is supported 
+by the rear suspension. The load distributions chosen 
+were 45:55 and 40:60. 
+
+
+For the vehicle with a roll stiffness of 15,000 Nm/deg, 
+using the same 80% guideline, a modelled chassis 
+stiffness of greater than 10,000 Nm/deg is required, 
+figure 12. 
+
+
+In both cases, the point at which chassis stiffness has no 
+effect on the lateral load transfer distribution is where the 
+ratio of front to rear roll stiffness is the same as front to 
+rear weight distribution. 
+
+
+When the weight is moved more to the rear and the roll 
+rate at the front is higher than the rear, less lateral load 
+transfer difference between front and rear is achieved for 
+
+
+110 
+
+
+the same roll stiffness distribution. Therefore a stiffer 
+chassis is required. 
+
+
+known, then this enables an approximate measure of 
+
+how sensitive the vehicle's handling balance will be to 
+changes in roll stiffness distribution. 
+
+
+. 100 
+
+o! 
+
+] sot-----------------------------~~~~ 
+
+] 7ot-------------------------~~~~~~ 
+
+j 60+---------------------~~~~~~~~ 
+
+"s 
+
+~ .. 50t==========~;;~~~====r::~~::~~~ -Chas&s sti:ffuess 100 Nmldeg 
+-! 40 =Chas&s sti:ffuess 300 Nmldeg 
+
+] 30 +------..£----=""" =Chassis sti:ffuess 600 Nmldeg 
+
+] =Chas&s sti:ffuess 1000 Nmldeg 
+
+""= 20 +-~~¢;+ii..:_ ______________ ---j. • · Chas&s sti:ffuess 2000 Nmldeg 
+
+~ ~ » ~ Chassis sti:ffuess 4000 Nmldeg 
+
+10 » ~ ~Chassis sti:ffuess 8000 Nmldeg 
+
+~ ~ ~Chassis sti:ffuess 16000 Nmldeg 
+
+
+4.5 
+
+~ 4 / 
+
+L.s 2 3.5 ·~ s 3 / / 
+
+s / 
+i ~ ~ 2 / 
+
+"s ~ 0.5 j 1.5 I ----~ ------
+
+0 
+
+0 5 10 15 20 25 30 35 40 
+
+Roll stiffness difference not turned into lateral load transfer difference, ~. 
+
+F1gure 15 - Percent difference between lateral load 
+
+transfer distribution and roll stiffness distribution for 
+
+different ratios of roll to chassis stiffness 
+
+
+30 40 50 60 70 
+
+Front roll stiffness as o/e of total roD stHfness 
+
+Figure 13 - Lateral load transfer from a racing car with 
+roll stiffness of 1500 Nrn/deg with 45:55 load distribution 
+
+
+10 
+
+
+20 
+
+
+80 
+
+
+90 
+
+
+100 
+
+
+45 
+
+
+50 
+
+
+100 
+
+
+90 t---------------------------------~i+------1 
+
+~ sot-----------------------------~~~~ 
+
+] 70+-------------------------~~~~~~ 
+
+j 60~--------------------~~ 
+
+"s 
+
+i t ; 40 sot----------------~~~~~~~~~~~ t----::::::;:::;:;~~::::::::::=r 
+...!:! 30 =Chassis sti:ffuess 600 Nmldeg 
+
+] =Chassis sti:ffuess 1000 Nmldeg 
+
+! .... 20 • • • Chassis sti:ffuess 2000 Nmldeg 
+
+Chassis sti:ffuess 4000 Nmldeg 
+
+10 t-?lff$.:.----------------------J~ Chassis sti:ffuess 8000 Nmldeg 
+
+0-t-~-~~--~~--~--~--~~·=·~~==·~,~=="=l~~O=N=w&~g 
+
+0 10 20 30 40 50 60 70 80 90 100 
+
+Front roll stiffness as o/e of total roD stHfness 
+
+Figure 14 - Lateral load transfer from a racing car with 
+
+roll stiffness of 1500 Nrn/deg with 40:60 load distribution 
+
+
+DYNAMIC ANALYSIS RESULTS - The dynamic 
+analysis presented uses steady state analysis features 
+contained within ADAMS. The vehicle was forced to 
+follow a constant path radius and the required steering 
+wheel angle and lateral acceleration generated for 
+different speeds were determined . 
+
+
+Figure 16 shows the lateral acceleration vs. steering 
+wheel angle for the vehicle configurations considered. 
+These configurations include a stiff chassis, a chassis 
+with torsional stiffness of 250, 1300 and 2500 Nm/deg 
+
+and the chassis from the ADAMS Flex model. All these 
+results were generated with the same suspension roll 
+stiffness distribution. 
+
+
+Figure 15 summarises the results from figures 9, 1 0, 11 
+and 12 for a suspension roll stiffness distribution of 
+60:40. From the graph it can be seen, for example, that 
+if it is acceptable for the lateral load transfer difference to 
+be only 80% of the roll stiffness difference, (lateral load 
+
+transfer distribution difference is 20% less than the roll 
+stiffness difference), then the ratio of total suspension 
+roll stiffness to chassis torsional stiffness should be 
+
+approximately 1. 
+
+
+For the chassis containing torsional springs to represent 
+chassis stiffness, it is clear that the more flexible a 
+
+chassis is, the more the vehicle tends to understeer. 
+
+
+Subsequently, the roll stiffness distributions were tuned 
+such that each of the vehicle models with a flexible 
+chassis had the same total roll stiffness and achieved 
+the same handling balance. The increase in the front to 
+
+rear roll stiffness difference to give this same handling 
+balance for each vehicle is shown in figure 17. This 
+shows that the roll stiffness difference has to be 
+
+increased for more flexible chassis in order to generate 
+the same lateral load transfer distribution. An attempt 
+was made to correlate these results with those obtained 
+from the static analysis. This was not found to be 
+possible, the likely cause was attributed to large castor 
+angles on the front suspension which affect the height of 
+
+the tyre contact patch centre when a significant steering 
+angle is applied. The result of this kinematic effect was 
+to change the front roll stiffness compared to that 
+
+calculated from conventional theory. This will be the 
+subject of future investigations. 
+
+
+If the ratio of front to rear roll stiffness is reduced so that 
+it is closer to 50:50, then the chassis torsional stiffness is 
+
+required to be slightly higher (up to 4% higher). 
+Conversely, if the front to rear roll stiffness is increased 
+above 60:40, a more flexible chassis can be used. 
+
+
+If the engineer desires a loss of no more than X% of roll 
+stiffness distribution ratio into lateral load transfer 
+distribution, then as a rule of thumb, equation 5 can be 
+used. 
+
+
+X/20 =Ratio 
+
+
+(5) 
+
+
+where Ratio is the ratio of total chassis roll stiffness 
+distribution to chassis torsional stiffness. If chassis 
+
+torsional stiffness and suspension roll stiffness are 
+
+
+The ADAMS Flex model shows an oversteering 
+characteristic, figure 16. Looking closely at the torsional 
+
+
+111 
+
+=================================================================
+SOURCE: Thompson_1998_SAE983032_LocalFlexibility | PDF PAGES: [89 90 91 92 93 94 95]
+=================================================================
+
+--- [PDF p.89] ---
+2200 2400 '-,. '- ...,. .,.. Right Fr ntTire 
+
+..c -2000 K. 
+
+-g ~ 1800 
+
+.3 ~ 
+
+~ 1600 
+
+~ 
+z 0 1400 
+
+~ 
+
+~ 1200 
+
+e 
+
+LL 1000 
+
+
+LeftFron Tire 
+..... 
+
+"~ 
+
+
+800 
+
+r-
+
+600 
+-2 
+
+
+-1.8 
+
+
+-1.6 -1.4 -12 
+Centripetal Acceleration (g) 
+
+
+-1 
+
+
+-0.8 
+
+
+a) Front Tire Loads for Various Front Spring Splits. 
+
+
+1900 
+
+..c ~ ..,...Right R ~ar Tire 
+
+-1700 1800 ~ ' a=,.. 
+
+~1600 CIS X 
+
+.3 z F e 14oo !?: 0 CIS m 1200 1500 1300 '"" ' ' ~ "" 
+
+0::: 
+
+1100 
+
+.......-LeftR ~rTire 
+
+1000 
+Ml' 
+
+900 
+
+-2 -1.6 -1.4 -12 
+
+Centripetal Acceleration (g) 
+
+
+-1.8 
+
+
+-1 
+
+
+-0.8 
+
+
+b) Rear Tire Loads for Various Front Spring Splits. 
+
+
+Figure 10. Tire Nonnal Loads for Various Spring Splits. 
+
+
+74 
+
+
+a ""-., ~~ 
+
+1.4 1.6 12 ""' ' ""'" !'-.. ..,......I ;,00/160) 
+3!. .!R. <( e 2' 0.6 0.8 ~ -0-. ~ -ll 00/lt«J! 
+
+0 Q:: 0.4 / ......... ~ 
+
+02 
+
+12 Xl/2000 ~ ~ 
+
+0 
+
+~ 
+
+-02 -....; 
+
+-0.4 
+
+-2 
+
+
+-0.8 
+
+
+-1.8 
+
+
+-1.6 -1.4 -1.2 
+Cermpeta.l Acceleration (g) 
+
+
+-1 
+
+
+a) Roll Angle for Various Spring Splits. 
+
+
+-0.~~--~-----r----~----.-----.----, 
+
+
+~.8 
+
+
+~~ ~A ~2 
+Cermpeta.l Acceleration (g) 
+
+
+-1 
+
+
+-0.8 
+
+
+b) Pitch Angle for Various Spring Splits. 
+
+
+0.4 '-------L------'------'------'------'------' 
+-2 -1.8 -1.6 -1.4 -1.2 -1 
+
+Centripetal Acceleration (g) 
+
+c) Vertical Displacement for Various Spring Splits. 
+
+
+-0.8 
+
+
+Figure II. Chassis Attitude for Various Spring Splits. 
+
+
+75 
+
+
+2600~----~----~----~----~------.---~ 
+
+
+1i' 
+
+~2000~----~--~~~~~4------4------4-----~ 
+
+CG 
+
+s18oo~----~----~~--~~~~-4--~~~----_, 
+
+iii 
+
+§1600~----+-----+-----~--~-.~~-r----_, 
+
+z 
+
+~1400r-----+-----+-----;------r----~~~_, 
+
+F 
+
+51200~----~----~------4------4------4-----~ 
+
+..... 
+
+I.L 
+
+1000r-~~+-~~~--=r~--~~------r---~ 
+
+8oo~~c:r=J 
+600~ 
+
+-2 -1.8 -1.6 -1.4 -12 -1 -0.8 
+
+Centripetal Acceleration (g) 
+
+
+a) Front Tire Loads for Cross Weight Study. 
+
+
+2000.-----.-----.------.-----.------.-----. 
+
+
+~ 1600r------+----~~~~~------;-----~r-----~ s 
+
+iii 
+
+§1400~-----+------+------4~~~~~--~r-----~ 
+
+z 
+
+e 
+
+~ 1200r------+------+------4------;-----~r-~--~ Right 
+CG 
+
+~ SO% 
+
+
+48% 
+
+
+49% 
+
+
+800L-----~----~----~----~~----~--~ 
+
+-2 -1.8 -1.6 -1.4 -12 -1 -0.8 
+Centripetal Acceleration (g) 
+
+
+b) Rear Tire Loads for Cross Weight Study. 
+
+
+Figure 12. Tire Normal Loads for Various Cross Weight Percentages. 
+
+
+76 
+
+
+983032 
+
+
+The Effects of Local Spring Perch Flexibility on Suspension 
+Geometry of a Winston Cup Race Car 
+
+
+Lonny L. Thompson, Gregory P. Herrick and E. Harry Law 
+Clemson Univ. 
+
+
+Copyright© 1998 Society of Automotive Engineers, Inc. 
+
+
+global behavior of the chassis and the local behavior of 
+the suspension attachment points. A stiffer chassis 
+deflects less at these load-bearing suspension attach­
+ment points, and in turn improves vehicle handling by 
+allowing the suspension components to control a larger 
+percentage of a vehicle's kinematics. Race teams have 
+found that if they can reduce chassis deformation at the 
+suspension attachment points, they can better control the 
+handling of the car. This study will address the impor­
+tance of local spring perch rigidity with regard to chassis 
+torsional stiffness, front suspension roll stiffness, and 
+camber and steer angles, due to differential load inputs. 
+
+In order to analyze the effects of local spring perch flexi­
+bility on chassis and suspension behavior, a structural 
+finite element model has been constructed. The finite ele­
+
+ment models were constructed using I-DEAS software 
+from SDRC [1]. Structural finite element models of 
+Laughlin, Hopkins, and other modified Winston Cup 
+chassis have previously been developed in [2,3]. These 
+models employ beam elements for the tubular and box 
+beam frame members and thin shell elements for the 
+floor pan and firewall sheet metal. These models have 
+been used to evaluate torsional stiffness of several com­
+
+peting chassis designs [4], and have aided in the design 
+of a twist fixture used to measure torsional stiffness [5]. 
+For this project, the Hopkins chassis model developed in 
+[2] has been modified to contain a detailed thin shell 
+model of the front suspension spring perches; this facili­
+tates the analysis of local spring perch flexibility, impossi­
+ble with previous models. This model will enable us to 
+quantify the effects of local spring perch flexibility on 
+chassis torsional stiffness and front suspension geome­
+try. Parametric studies are performed to investigate the 
+influence of front suspension spring perch surface thick­
+ness on the torsional stiffness of the chassis, as well as 
+the effective roll stiffness of the flexible chassis in combi­
+nation with the suspension components. The finite ele­
+ment model (FEM) will be used to determine the: 
+
+• local deflections present in the spring perch, 
+
+• torsional stiffness of the unsuspended chassis, 
+
+• roll stiffness of the chassis with attached front sus­
+
+pension, 
+
+
+ABSTRACT 
+
+
+In order to achieve predictable handling of a race car, 
+local mounts connecting suspension components to the 
+chassis should be sufficiently rigid to minimize unwanted 
+local deflection which may adversely affect suspension 
+geometry. In this work, the effects of local chassis flexibil­
+ity of the spring perch on roll stiffness, tire camber 
+change, and steer angle change are determined from a 
+finite element model (FEM) of a Winston Cup race car. 
+Details such as side gussets, supporting brackets, and 
+local curvature of the frame rail spring pocket are 
+included in a shell model of the spring perch. The local 
+shell model of the spring perch is integrated with the glo­
+bal finite element stiffness model of the chassis and sus­
+
+pension consisting of an assembly of beam and shell 
+elements. 
+
+A parametric study on the effects of thickness changes 
+for seven different areas of the spring perch has been 
+performed. Tire camber change, steer angle change, and 
+chassis roll stiffness are plotted as a function of thickness 
+variation for each of the seven perch areas. Results indi­
+cate that the surface with the most adverse affects on tor­
+
+sional stiffness, roll stiffness, and camber changes, 
+resulting from reduced thickness, is the principal spring 
+support plate. Stiffness increases may be achieved by 
+increasing the thickness of the spring plate, spring 
+pocket, and frame rail box beam, but the greatest benefits 
+result from otherwise fortifying the spring pocket and box 
+beam. The frame rail box beam and spring pocket exert 
+tremendous influence on steer angle behavior, and can 
+increase roll stiffness and minimize camber change if 
+properly reinforced. 
+
+
+INTRODUCTION 
+
+
+Chassis stiffness is critical to the handling performance 
+of NASCAR Winston Cup Race Cars. One parameter fre­
+quently used to quantify chassis stiffness is torsional stiff­
+ness: In this work, torsional stiffness relates the 
+differential load inputs applied at the suspension attach­
+ment points to the overall deflection of these points. The 
+overall deflection of these points is a summation of the 
+
+
+77 
+
+
+• wheel camber and steer angle changes in the front 
+suspension. 
+
+Results from the finite element analysis will help deter­
+mine which surfaces of the spring perch must be robust, 
+regardless of desires to reduce weight. 
+
+
+The spring perches consist of seven principal steel plate 
+members; see Figure 2. The thickness of the various sur­
+faces of the spring perches is given in Table I. The geom­
+etry and thickness of the spring perches were measured 
+from a typical Winston Cup chassis [7]. To aid in visual­
+ization of the spring perch, a rapid prototype model was 
+built using a stereolithography process in the Clemson 
+Rapid Prototyping Lab, see Figure 3. 
+
+
+Table I. 
+
+
+Nominal thickness of front suspension spring 
+perch surfaces. 
+
+
+Nominal 
+
+Thickness, in 
+
+Frame Rail Box Beam Wall 0.12 
+
+Principal Spring Support 0.39 
+Plate 
+
+Side Gussets 
+
+Frame Rail Spring Pocket 
+
+Upper A-arm Attachment 
+
+Plate Base 
+
+Upper A-arm Attachment 
+
+Plate Support Bracket 
+
+Upper A-arm Attachment 
+
+Plate Ear/ Shim Assembly 
+
+
+Spring Perch Surface 
+
+
+0.15 
+
+0.15 
+
+0.39 
+
+
+Figure 1. Isometric view of a Hopkins Winston Cup 
+chassis highlighting the front spring perches. 
+
+
+0.27 
+
+
+FRONT SUSPENSION SPRING PERCHES 
+
+
+1.00 
+
+
+The focus of this study is the flexibility of the front spring 
+perches located on the frame rails of the front clip, see 
+Figures 1 and 2. Compression springs are mounted 
+between the lower A-arms and the spring perches inte­
+grated with the frame rails of the chassis. On the top sur­
+faces of the spring perch assemblies are the upper A-arm 
+attachment plates and their supporting brackets. This 
+upper A-arm attachment plate has a constant thickness; 
+however, at the ears, the upper A-arms attach through a 
+series of shims in order to adjust the A-arm position. The 
+
+shims also serve to reinforce this load-bearing area. The 
+upper spring perch allows for vertical adjustment of the 
+springs using a threaded rod. By adjusting the upper 
+spring perches, the amount of the vehicle's total weight 
+supported by each tire can be controlled [6]. 
+
+
+Figure 3. Stereolithography rapid prototype model of left 
+spring perch. 
+
+
+(0.27in) 
+
+
+In general, for Winston Cup chassis the driver side spring 
+perch is considerably more robust than the passenger 
+side. Projecting outward from the top surface of the frame 
+rail is the principal spring support plate. Supporting this 
+plate from the sides and from beneath are the side gus­
+sets. These side gussets also flank the concave frame 
+rail spring pocket surface; this surface is made concave 
+to accommodate the front suspension coil springs. The 
+principal spring support plate projects outward less on 
+the right side than the left side, and the upper A-arm 
+attachment plate is shorter on the right side than the left 
+side. Excessive deflection of the spring support plates 
+and the upper A-arm attachment plates can adversely 
+affect chassis torsional stiffness, roll stiffness, and tire 
+camber and steer angle response. 
+
+
+Principal 
+Spring 
+
+Support 
+Plate 
+(0.39 in) 
+
+
+(0.15in) 
+
+
+Figure 2. Description of areas of study on the front 
+
+suspension spring perch (Numbers in 
+
+parenthesis denote nominal thickness of the 
+surface. 
+
+
+78 
+
+
+FINITE ELEMENT MODEL OF CHASSIS AND SPRING 
+PERCHES- Because the front suspension spring perch 
+(with integrated frame rail) consists of thin plates and box 
+beam surfaces, the finite element model employs thin 
+shell elements, see Figures 4 and 5. A thin shell model 
+provides for accurate prediction of the local deflections of 
+the front suspension spring perch surfaces. To quantify 
+the effects of local spring perch flexibility on roll stiffness 
+and front suspension geometry, the thickness of each 
+surface present in the front suspension spring perch is 
+varied in a parametric study. 
+
+
+INTEGRATION OF LOCAL SPRING PERCH WITH 
+GLOBAL CHASSIS MODEL - One approach to integrat­
+ing the detailed shell model of the spring perch with the 
+global chassis model is to mesh the entire box-beam 
+frame assembly with similar shell elements as shown in 
+Figure 6. 
+
+
+Upper A-ann 
+
+Attachment 
+Plate Support 
+
+Bracket 
+
+
+Figure 6. Full Shell Model for Frame Rails 
+
+
+In order to generate thin shell elements on each surface 
+of the chassis box beams, a full solid/surface model of 
+the frame rails, spring perch, floor pan, and firewall is 
+required, as shown in Figure 7. Using this geometry, a 
+thin shell finite elements can be placed on these surfaces 
+using an automatic mesh generator available in state-of­
+the-art software, e.g. I-DEAS, see Figure 8. This model­
+ing approach allows for accurate representation of frame 
+rail geometry and ensures continuity of degrees-of-free­
+dom (DOF) between the local spring perch and the global 
+chassis model. However, it introduces difficulties in cou­
+pling beam elements representing the circular tube mem­
+bers of the roll-cage with the surfaces of the shell mesh 
+of the box-beam frame rails. In this modeling approach, 
+single node connections between beam elements and 
+shell elements result in excessive deflection. In addition, 
+an accurate mesh of shell elements representing all of 
+the frame rails, floor pan and firewall required 13,036 
+nodes and 78,216 degrees of freedom, resulting in large 
+computation times and storage requirements. 
+
+
+Figure 4. Finite Element Model of the left front 
+suspension spring perch. 
+
+
+Figure 5. Finite element model of the right front 
+suspension spring perch. 
+
+
+The geometry of the chassis model is based on mea­
+sured data taken from a Hopkins chassis supplied by one 
+of the race teams [2]. The chassis was measured by pro­
+jecting the centers of the welded joints onto a surface 
+plate to determine the x-y components of key-point posi­
+tions. The heights of the key-points above the surface 
+plate were measured to determine the z-coordinates. The 
+
+chassis model was constructed of steel with Young's 
+Modulus E = 30 x 106 psi, and oisson's Ratio v = 0.3. 
+The chassis model is constructed using beam elements 
+for the tubular members of the roll cage and front and 
+rear clips. Thin shell elements are used to model the floor 
+pan and firewall. Two alternative methods for integrating 
+the detailed shell model of the front suspension spring 
+perches with the chassis beam model are considered. 
+
+
+Figure 7. Solid/surface model of Hopkins chassis frame, 
+spring perch, floor pan, and firewall. 
+
+
+79 
+
+
+TORSIONAL STIFFNESS OF UNSUSPENDED 
+CHASSIS 
+
+
+To analyze the torsional stiffness of an unsuspended 
+chassis, the following boundary conditions are applied to 
+the model. At the two rear spring mounts, the chassis is 
+
+restrained in all three translations (ux = Uy = Uz = 0), and 
+lateral and vertical rotations (ey = 9 = 0), while the longi­
+2 
+
+tudinal rotations at these points are free (ex = free). 
+These restraints are shown in Figure 1 0. At the front sus­
+pension spring mounts, equal and opposite vertical loads 
+of 1 000 lbt are prescribed at node 1 and node 2. This 
+loading is pictured in Figure 11. Results for roll and cam­
+ber change by less than 1% using differential inputs in 
+the opposite direction. These boundary conditions are 
+representative of constraints applied by a twist fixture 
+used by several race teams to measure torsional stiffness 
+[2]. Recent studies given in [5] have shown that these 
+restraints at the rear spring perches are "over-con­
+strained" leading to torsional stiffness predictions which 
+are elevated by 9% over the minimum constraint condi­
+tion. However, for the purposes of this study, use of the 
+boundary conditions described above is sufficient to pre­
+dict relative changes in stiffness. 
+
+
+Figure 8. Full shell finite element mesh placed on 
+surfaces of chassis frame. 
+
+
+To avoid these difficulties, yet enable the study of local 
+deflections at the front suspension spring perches, an 
+alternative modeling approach was used. In this alterna­
+tive approach, beam elements are used to model all 
+tubular members of the roll cage as well as box-beam 
+frame rails away from the front suspension spring 
+perches, while thin shell elements are used to model the 
+front suspension spring perch/integrated frame rail 
+assembly, see Figure 9. This approach reduced the num­
+ber of DOF to model the chassis considerably. The local 
+thin shell model of the perch is connected to the global 
+beam model of the frame by joining dissimilar meshes of 
+shell elements and beam elements using a "wheel" of 
+rigid elements. The wheel of rigid elements is used to 
+connect shell element nodes on the surface of the box 
+beam adjacent to the spring perch with a node on the 
+neutral axis of the beam representing the connecting 
+frame rail. A study on the effectiveness of this modeling 
+approach is given in [7], where it is shown that the beam/ 
+shell model asymptotically approaches the behavior of a 
+full beam model for points sufficiently removed from the 
+beam-mesh I shell-mesh transition area. Using this 
+
+approach for joining dissimilar meshes ensures that local 
+deflections observed at the front suspension spring 
+perches are not modified by artificial local deflections at 
+the beam/shell connection. 
+
+
+Figure 10. Rear spring mount restraints for torsional and 
+roll stiffness tests. 
+
+
+Figure 9. Global beam model of chassis frame rails 
+coupled to local shell model of spring perch. 
+
+
+80 

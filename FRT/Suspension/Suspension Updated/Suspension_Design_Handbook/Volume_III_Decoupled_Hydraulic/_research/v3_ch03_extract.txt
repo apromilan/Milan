@@ -1,0 +1,2204 @@
+
+====================================================================
+SOURCE: Peixoto (2026) App. C (7-DOF Matrix Assembly) | PDF Pages: [209 210 211 212]
+====================================================================
+
+--- PDF p.209 ---
+Appendix C
+
+
+Assembly of the 7-DOF Modal
+Model Matrices
+
+
+This appendix details the assembly of the mass, damping, and stiffness matrices of the
+seven-degree-of-freedom (DOF) full-vehicle model of Section 4.6.2. The generalised coor-
+dinate vector is the one defined in Equation 4.32,
+
+
+x =  z, θ, φ, zu,F L, zu,F R, zu,RL, zu,RR T.
+
+
+(C.1)
+
+
+The matrices follow from the kinetic, potential, and dissipation functions of the system.
+
+The potential and dissipation functions are written directly in terms of the axle heave and
+
+roll deflections of Equation 4.37,
+
+  
+V = 21 2 W RF zw2 ,F + 2 W RR zw2 ,R + KφF φw2 ,F + KφR φw2 ,R + Kt zu,i2 ,
+i
+ 
+D = 21 2 chF z ̇w2 ,F + 2 chR z ̇w2 ,R + cφF φ ̇w2 ,F + cφR φ ̇w2 ,R ,
+
+
+(C.2)
+
+
+the road excitation being set to zero for the free-vibration analysis. The factor of two
+multiplying the heave terms accounts for the two wheels of each axle deflecting equally
+under an axle heave displacement: W RF , W RR, chF and chR are defined per wheel, so
+each axle stores 2 · 21 W R zw2 and dissipates 2 · 12 ch z ̇w2 . No such factor appears on the roll
+terms, because KφF , KφR, cφF and cφR are already axle-level quantities.
+
+
+The stiffness and damping matrices are then obtained as the Hessians of V and D with
+respect to the generalised coordinates and velocities, respectively, Kij = ∂2V/∂xi∂xj and
+Cij = ∂2D/∂x ̇i∂x ̇j, which guarantees that both are symmetric by construction. The mass
+matrix is diagonal,
+
+
+ 
+M = diag ms, Ip, Iyy, mu,c, mu,c, mu,c, mu,c ,
+
+
+(C.3)
+
+
+175
+
+
+176
+
+
+Assembly of the 7-DOF Modal Model Matrices
+
+
+with ms the sprung mass, Ip and Iyy the pitch and roll inertias of the sprung mass about
+its centre of gravity, and mu,c the corner unsprung mass.
+
+An equivalent and less error-prone route to the same result is to collect the four axle
+deflections of Equation 4.37 into a linear map d = Tx, with d = [ zw,F , zw,R, φw,F , φw,R ]T
+
+and  
+1 −a 0 − 1 − 1 0 0
+ 2 2 
+T = 1 b 0 0 0 − 21 − 21  ,
+0 0 1 − t1F t1F 0 0 
+
+0 0 1 0 0 − 1 1
+tR tR
+
+so that the energies become quadratic forms in d and
+
+
+(C.4)
+
+
+   
+K = TT diag 2W RF , 2W RR, KφF , KφR T + diag 0, 0, 0, Kt, Kt, Kt, Kt ,
+
+
+(C.5)
+
+
+with C following from the same expression with the damping coefficients in place of the
+stiffnesses and without the tyre term. This form is symmetric by construction and was
+the one used to generate the numerical results of Chapter 4.
+
+The block structure of K in Equation C.8 makes the decoupling property explicit. The
+heave wheel rates W RF and W RR populate the heave–pitch block of the sprung-mass
+partition (rows and columns z and θ) but leave the roll coordinate φ untouched, whereas
+the axle roll stiffnesses KφF and KφR populate the roll coordinate exclusively. The same
+separation holds in C: the heave damping coefficients chF , chR act on the symmetric (heave
+and pitch) modes and the roll damping coefficients cφF , cφR act on the antisymmetric (roll)
+mode. This is the matrix-level statement of the independence between the two elastic paths
+thatthedecoupledarchitectureisdesignedtoprovide, anditiswhatallowstheheave/pitch
+and roll damping ratios to be assigned separately, as discussed in Section 4.7.3.
+
+The separation is not confined to the sprung-mass partition. Because the roll coeffi-
+cients are the only ones entering the φ coordinate, they are also the only ones acting on
+the antisymmetric wheel modes, a consequence examined quantitatively in Chapter 4.
+
+The natural frequencies and mode shapes are obtained from the eigenvalue problem
+(K − ω 2M) u = 0. The modal damping ratios follow from Equation 4.30 once the modal
+matrix U is known, or exactly from the eigenvalues of the first-order form
+
+   
+x 0 I
+q= , A= ,
+x ̇ −M −1 K −M −1 C
+
+
+q ̇ = A q,
+
+
+(C.6)
+
+
+whose fourteen eigenvalues form seven pairs, one per mode. Denoting by λa and λb the
+pair belonging to a given mode,
+
+
+
+ωn = λaλb,
+
+
+ξ = − λa + λb ,
+2 ωn
+
+
+(C.7)
+
+
+which remains valid when a mode becomes overdamped and its two eigenvalues are real,
+
+
+Assembly of the 7-DOF Modal Model Matrices
+
+
+177
+
+
+a situation that does occur at realistic damping levels for this vehicle and which Equa-
+tion 4.30 cannot represent.
+
+
+and the damping matrix has the identical structure, with each stiffness term replaced by its damping counterpart and the tyre term omitted,
+
+ 
+
+2chF + 2chR −c hR
+
+−2ac hF0+ 2bchR −bccφRhR 
+
+ tR 
+
+C =  −c hF 0 
+
+ −c hF 0 
+
+ −c hR chR2 − ctφR2 
+
+−c hR chR2 + ctφR2R
+R
+
+
+The stiffness matrix is
+
+
+
+2W RF + 2W RR
+
+−2W R F a + 2W RRb
+
+ 0
+
+K =  −W R F
+
+ −W R F
+
+
+ −WR R
+
+−WR R
+
+
+−2W R F a + 2W RRb
+2W RF a2 + 2W RRb2
+0
+
+W RF a
+
+W RF a
+
+−W R Rb
+
+−W R Rb
+
+
+−2ac hF + 2bchR
+
+2a2chF + 2b2chR
+
+0
+
+achF
+
+achF
+
+−bc hR
+
+−bc hR
+
+
+0
+
+0
+
+KφF + KφR
+
+− KφF
+tF
+
+KφF
+
+tF
+
+− KφR
+tR
+
+KφR
+
+tR
+
+
+0
+
+0
+
+cφF + cφR
+
+− cφF
+tF
+
+cφF
+
+tF
+
+− cφR
+tR
+
+cφR
+
+tR
+
+
+−WR F
+
+W RF a
+
+− KφF
+
+tF
+
+KtφF2 + Kt + W 2RF
+
+F
+
+− KφF + W RF
+
+t2 2
+F
+
+0
+
+0
+
+
+−c hF
+
+achF
+
+− cφF
+
+chF +tFcφF
+2 t2
+
+chF − cφFF
+2 t2
+F
+
+0
+
+0
+
+
+−WR F
+
+W RF a
+
+KφF
+
+tF
+
+− KφF + W RF
+
+t2 2
+F
+
+KtφF2 + Kt + W 2RF
+
+F
+
+0
+
+0
+
+
+−c hF
+
+achF
+
+cφF
+
+chF t−F cφF
+2 t2
+
+chF + cφFF
+2 t2
+F
+
+0
+
+0
+
+
+−c hR
+
+−bc hR
+
+− cφR
+
+tR
+
+0
+
+0
+
+chR + cφR
+
+2 t2
+
+chR − cφRR
+
+2 t2
+R
+
+
+−WR R
+
+−W R Rb
+
+− KφR
+
+tR
+
+0
+
+0
+
+KtφR2 + Kt + W 2RR
+
+R
+
+− KφR + W RR
+t2 2
+
+R
+
+
+
+−WR R
+
+−W R Rb 
+
+KφR 
+
+t0R 
+
+0 
+
+
+− KtφR2 + W 2RR 
+
+R
+
+KtφR2 + Kt + W 2RR
+
+R
+
+
+(C.9)
+
+
+(C.8)
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 6.1.3 & 6.4.5-6.4.6 (Stiffness-Driven Bellcrank FEA) | PDF Pages: [151 152 153 162 163 164 165 166]
+====================================================================
+
+--- PDF p.151 ---
+6.1 Design Requirements and Design Loads
+
+
+117
+
+
+Table 6.2: Candidate design conditions for the bellcrank. Forces are axial, along the
+respective link, and negative values denote compression. The adopted condition is high-
+lighted.
+
+
+Bellcrank
+
+
+Condition
+
+
+Pushrod
+
+[N]
+
+−2406
+−2994
+−2292
+
+−3084
+−3882
+−3196
+
+
+Heave el.
+
+[N]
+
+−3304
+−2815
+−4110
+
+−3590
+−3172
+−4932
+
+
+Roll el.
+
+[N]
+
+−953
++2408
+≈ 0
+
+−1107
++2668
+≈ 0
+
+
+Front
+Front
+Front
+
+Rear
+Rear
+Rear
+
+
+Braking 1.8 g, bump on FL
+Cornering 1.6 g, bump on FR
+Heave element at end of travel
+
+Acceleration 1.6 g, bump on RL
+Cornering 1.6 g, bump on RR
+Heave element at end of travel
+
+
+as a reaction instead of an input. The load applied to the model is therefore the pair of
+pushrod and roll element forces alone.
+
+Read in those terms, the cornering case is the largest of the three in both applied
+components at once. At the front it develops 2994 N in the pushrod against 2406 and
+2292 N for the other two, and 2408 N in the roll element against 953 and zero; at the rear
+the same ordering holds, with 3882 N against 3084 and 3196 N, and 2668 N against 1107
+and zero. Neither of the remaining conditions applies a larger force in either direction, so
+neither can produce a more severe stress state, and the cornering case is adopted as the
+single design condition for the structural verification of Section 6.4.
+
+
+6.1.3
+
+
+Stiffness Requirement
+
+
+The bellcrank is not only a load-carrying member. It sits in the load path between the
+wheel and the elastic elements, so any deflection of its own adds to the deflection of
+the spring and of the tyre. The three act in series, and the quantity the vehicle actually
+experiences is their combination: the ride rate. Writing Ke for the stiffness of the bellcrank
+referred to the wheel, and defining the ride rate as 1 = 1 + 1 , the effective ride rate
+RR WR Kt
+
+considering the bellcrank compliance is given by:
+
+
+1 1 1 1 1 1
+
+= + + = +
+
+RReff WR Kt Ke RR Ke
+
+Defining the absolute loss in ride rate as ∆RR = RR−RR eff, the exact relative loss
+
+is ∆RR = RR . Assuming that the bellcrank is significantly stiffer than the suspension
+RR RR+Ke
+
+(Ke  RR), this relationship can be approximated as:
+
+
+(6.3)
+
+
+∆RR RR
+
+≈
+
+RR Ke
+
+To ensure that this relative loss does not exceed an admissible fraction p (i.e., ∆RR ≤ p),
+RR
+
+evaluating the exact mathematical condition yields the minimum stiffness requirement:
+
+
+(6.4)
+
+
+1 − p
+Ke ≥ RR p .
+
+
+(6.5)
+
+
+118
+
+
+Bellcrank Design, Structural Verification and Manufacturing Considerations
+
+
+The reference for the criterion is the ride rate because the bellcrank is in series with
+the tyre as well as with the spring, so the loss it produces is a fraction of the combined
+rate, and it is the ride rate that governs the natural frequencies and the control of the
+aerodynamic platform established in Chapter 4.
+
+Figure 6.1 shows why a requirement of this kind has to be stated as a threshold. Below
+roughly 1000 N/mm the ride rate falls away steeply, and a small change in the stiffness
+of the component produces a large change in the behaviour of the vehicle; above about
+2500 N/mm the curve has flattened, and the stiffness gained for each unit of mass added
+to the component no longer buys any change in the rate the vehicle sees. The requirement
+is placed at the knee of that curve, where the component ceases to matter, and not at a
+value chosen for its own sake.
+
+
+Figure 6.1: Ride rate of the front axle as a function of the stiffness of the bellcrank, with
+the spring, motion ratio and tyre rate of the adopted design. The dashed line marks the
+stiffness adopted as the requirement.
+
+
+The admissible loss is not the same for both paths, because the quantities they feed are
+constrained very differently. The heave path determines the ride rate and through it the
+ride-height excursion under aerodynamic load, which is the binding constraint from which
+the entire elastic design of Chapter 4 is derived. The roll path determines the roll gradient,
+whose target was itself established in Section 4.5.2 as deliberately more permissive, on the
+grounds that roll occurs at low speed and under a fraction of the aerodynamic load.
+
+The consequence of the difference can be quantified. Table 6.3 evaluates what a loss
+in the roll path costs, and the figures are small: two per cent moves the roll angle at
+the design lateral acceleration by three hundredths of a degree, which on the sensitivity
+of Table 4.9 corresponds to about two tenths of a percentage point of downforce in the
+cornering condition. Taken at its worst, with the whole of the allowance appearing at one
+axle and none at the other, the same two per cent displaces the front elastic share of the
+
+
+6.2 Pivot Bearing Selection
+
+
+119
+
+
+lateral load transfer by half a percentage point; in practice the effect is smaller, since the
+four bellcranks are of the same design and their compliances are similar.
+
+
+Table 6.3: Effect of a loss of stiffness in the roll path on the roll gradient and on the roll
+angle at the design lateral acceleration of 1.6 g.
+
+
+Loss
+[%]
+
+0
+1
+2
+
+
+Roll gradient
+[deg/g]
+
+0.938
+0.948
+0.957
+
+
+Roll at 1.6 g
+[°]
+
+1.500
+1.516
+1.531
+
+
+The admissible loss is therefore allocated as one per cent to the heave path and two
+per cent to the roll path.
+
+The threshold has to be transformed to the bellcrank, since the stiffness above is
+referred to the wheel whereas the finite element model reports a displacement at an
+attachment point of the component. The two are related by the same transformation
+that connects the wheel rate to the spring rate, so that at the pushrod attachment
+Kpr = Ke (Fpr/Fw)2, with the ratio of Table 6.1. Table 6.4 collects the thresholds in
+the form in which they are checked.
+
+
+Table 6.4: Stiffness required of the bellcrank at its allocated allowance for each path,
+referred to the wheel and to the pushrod attachment at which it is measured.
+
+
+Axle
+
+
+Path
+
+
+Allowance
+
+[%]
+
+1
+
+2
+
+1
+
+2
+
+
+At the wheel
+
+[N/mm]
+
+2656
+
+965
+
+3079
+
+965
+
+
+At the pushrod
+
+[N/mm]
+
+3979
+
+1446
+
+6199
+
+1943
+
+
+Front
+Front
+Rear
+Rear
+
+
+Heave
+Roll
+Heave
+Roll
+
+
+This requirement accounts for the bellcrank alone. The chassis attachments and the
+suspension links are further compliances in the same series chain, and their allocation
+within the overall budget is set out in Chapter 7.
+
+
+6.2
+
+
+Pivot Bearing Selection
+
+
+The pivot bearings are selected before the bellcrank body is shaped, because the bore fixes
+the diameter of the journals at the ends of the shaft and the outside diameter fixes the
+supports that carry them, and both bound the geometry that follows. Each bellcrank is
+carried on two bearings placed at −35 and 160 mm along the pivot axis, measured from
+the heave pivot point, so that all three applied loads fall inside the bearing span.
+
+Two decisions are taken here and they are not closed at the same point. The type
+of bearing follows from the duty and is settled in this section. The size within the series
+does not: every candidate carries the design load with a wide margin, so the rating does
+
+
+128
+
+
+Bellcrank Design, Structural Verification and Manufacturing Considerations
+
+
+Table 6.8: Mesh refinement on the front right bellcrank under the design case.
+
+
+Element size
+
+[mm]
+
+10
+8
+4
+3
+2
+1.5
+
+
+Elements
+
+[–]
+
+6 123
+8 781
+24 551
+39 650
+87 485
+204 164
+
+
+Nodes
+
+[–]
+
+11 538
+15 900
+41 368
+64 862
+138 147
+313 628
+
+
+Peak stress
+[MPa]
+
+143.7
+191.9
+190.6
+186.3
+184.6
+186.6
+
+
+Displacement
+[mm]
+
+0.40
+0.40
+0.41
+0.41
+0.41
+0.41
+
+
+The peak occurs at a fillet of finite radius, where the elastic solution is bounded and
+the discretised one converges to it. Between the two finest levels it changes by 1.1 per
+cent and the displacement by 0.2 per cent, which establishes that the value reported is
+a stress concentration resolved by the mesh and not an artefact of it. The coarsest level
+is the exception and is retained to show why: at 10 mm the fillet is not spanned by a
+single element, and the peak returned is a quarter below the converged value because the
+concentration is not represented at all.
+
+The 2 mm mesh, highlighted in the table, is the one used for the four models of
+Section 6.4.5; it lies within 1.1 per cent of the finest level at a tenth of its size.
+
+
+6.4.5
+
+
+Results
+
+
+Table 6.9 collects the peak von Mises stress on each of the four bellcranks under the design
+case, read in element-nodal values without averaging. The stresses do not depend on the
+alloy, since the analysis is linear elastic and the component is of a single material; the
+factors of safety they permit are established in Section 6.5, where the alloy is selected
+against them.
+
+
+Table 6.9: Peak von Mises stress on each bellcrank under the design case of Section 6.1.2.
+
+
+Bellcrank
+
+Front left
+Front right
+Rear left
+Rear right
+
+
+Peak stress [MPa]
+
+155.5
+
+184.6
+
+175.8
+
+312.6
+
+
+Three of the four fall in a narrow band between 155 and 185 MPa, and the fourth does
+not. The rear right bellcrank reaches 313 MPa, as verified in Figure 6.4, sixty-nine per
+cent above the highest of the other three, and it is the governing component of the set.
+
+The difference is not an axle effect. Were it one, the two rear bellcranks would both
+stand above the two front ones, and they do not: the rear left is the second lowest of the
+four. What separates the two sides of an axle is the attachment of the roll element, which
+is picked up at a different height on each bellcrank and is therefore the one feature of
+the four that is not mirrored. The angle between the roll element load and the pushrod
+
+
+6.4 Structural Verification by FEA
+
+
+129
+
+
+load consequently differs from one side to the other, and with it the extent to which the
+two superpose at the pushrod lug fillet. On the rear right the two act in directions close
+enough for their effects to add at that fillet, whereas on the rear left they act more nearly
+at right angles and the peak is correspondingly lower.
+
+
+Figure 6.4: Von Mises stress in the rear right bellcrank under the design case, which is
+the most highly stressed of the four.
+
+
+The peak on the governing bellcrank sets the requirement on the alloy. Sustaining
+313 MPa with the factor of 1.5 on yield of Section 6.4.1 calls for a yield strength of at
+least 469 MPa, which is the figure the selection of Section 6.5 has to meet.
+
+
+6.4.6
+
+
+Stiffness of the Two Load Paths
+
+
+The results above establish the stress. What remains is the requirement of Section 6.1.3,
+which is stated on the deflection of the bellcrank and is measured in a separate pair of
+load steps.
+
+Each path is characterised by its own load step in the same model, so that the com-
+pliance of one is not contaminated by the load applied through the other. In both steps a
+force of 1000 N is applied at the pushrod attachment, along the pushrod axis, and noth-
+ing else is applied; the two steps differ only in which element attachment is restrained.
+Restraining the heave attachment along its own axis, together with the two bearing seats,
+measures the deformation of the bellcrank between the pushrod and the heave element,
+which is the compliance the heave path sees; restraining the roll attachment instead mea-
+sures the corresponding quantity for the roll path. The stiffness follows as K = F/δ from
+the displacement of the loaded point, taken relative to the pivot axis so that rigid-body
+motion permitted by the restraints is excluded, and projected onto the pushrod axis.
+
+
+130
+
+
+Bellcrank Design, Structural Verification and Manufacturing Considerations
+
+
+Table 6.10 collects the measured values for the four bellcranks. All four satisfy their
+allowance on both paths, but by very unequal margins: the heave path is stiffer than
+required by a factor of between four and seven on every bellcrank, while the roll path uses
+most of the two per cent it has been given.
+
+
+Table 6.10: Measured stiffness of the four bellcranks, from the displacement of the pushrod
+attachment under 1000 N applied at that point, projected on the pushrod axis. The loss
+is evaluated against the allowance allocated to each path in Table 6.4: one per cent for
+heave and two per cent for roll.
+
+
+Heave path
+
+K Loss
+
+[N/mm] [%]
+
+25419 0.16
+
+26846 0.15
+
+34263 0.18
+
+26445 0.24
+
+1.00
+
+
+Roll path
+
+K
+[N/mm]
+
+1854
+
+1977
+
+2010
+
+2169
+
+2.00
+
+
+Bellcrank
+
+
+δ
+[mm]
+
+0.039
+0.037
+0.029
+0.038
+
+
+δ
+[mm]
+
+0.54
+0.51
+0.50
+0.46
+
+
+Loss
+[%]
+
+1.6
+1.5
+2.0
+1.8
+
+
+Front left
+Front right
+Rear left
+Rear right
+
+Allowance
+
+
+These are the values of the geometry as finally drawn. The sections were arrived
+at iteratively, and it was the roll allowance that drove the iterations throughout: no
+intermediate form failed the strength criterion, and every change made to the component
+was made to recover compliance on that path.
+
+The load is applied along the axis of the pushrod in the end-of-travel position.
+
+
+Figure 6.5: Displacement field of the front left bellcrank under the load used to characterise
+the heave path (left) and the roll path (right). The scales differ by an order of magnitude.
+
+
+The difference between the two figures is geometric. The paths share everything from
+the pushrod to the pivot and separate only at the end: the heave element is picked up in
+the same block as the pushrod, whereas the roll element is picked up out along the body,
+offset along the pivot axis. The roll path is therefore carried in bending and torsion of
+the body over most of its length, and the displacement field of Figure 6.5 confirms it: the
+gradient is distributed along the body instead of concentrating at the element attachment.
+
+Two things follow. The margin on the heave path is not material available to be
+removed, since almost none of the structure serves that path alone. And compliance on
+
+
+6.4 Structural Verification by FEA
+
+
+131
+
+
+the roll path is recovered only in the section of the body, whose bending and torsional
+stiffness both vary with the fourth power of its diameter.
+
+That is what makes stiffness, and not strength, the requirement that sizes this com-
+ponent. The peak stress is a local concentration at a fillet, relieved by opening its radius
+or adding material at the root of the lug, neither of which costs appreciable mass; the
+compliance of the roll path is distributed, and is bought only in material where the mass
+of the component is. The rear right bellcrank, tightest of the four on strength at a factor
+of 1.6, is no exception: the geometry that would relieve it costs nothing against the roll
+allowance.
+
+The stiffness reported here is an upper bound on that of the assembled component,
+which includes clearance in the bearings and compliance at the bolted attachments that
+the model does not represent.
+
+
+6.4.7
+
+
+Fatigue Assessment
+
+
+The bellcrank is not loaded between a working state and an unloaded one: the roll element
+reverses between cornering to one side and to the other, and the force in the pushrod follows
+the vertical load on the wheel throughout a lap. The cycle that damages the component
+is therefore not defined by the design case, and the assessment is made against a service
+history instead.
+
+A design life has to be stated, and it follows from the duty the component is expected
+to see. The distance adopted is 585 km, the target the team sets for the running of the
+vehicle, which enters the analysis as 585 repetitions of a representative autocross lap of
+about 93 s.
+
+The component is required to survive some 104 significant cycles, which places it in
+the finite-life region of the curve and well short of the 5 × 108 at which the fatigue strength
+of aluminium alloys is conventionally quoted.
+
+The history is taken from a lap simulation of the FSFEUP03, for which a model of
+an autocross lap is available. What is taken from it is the description of the manoeuvre
+— the lateral and longitudinal accelerations and the tyre forces at each wheel — and not
+the loads in its suspension, which belong to a different architecture with different motion
+ratios and cannot be transferred by scaling. Those channels are passed through the load
+model of Appendix E, the same model that produced the twenty-five load cases, so that
+the force histories obtained are those of the present vehicle throughout. The lap is not
+perfectly symmetric between left-hand and right-hand corners, as no real circuit is, so each
+bellcrank sees its own history and the four are analysed separately.
+
+The stress history at every node is assembled by superposition, and not by solving
+the structure at each instant. Because the attachment of the heave element is restrained,
+the free body carries two independent applied forces and not three, and each of the two is
+resolved into two components in the reference frame of the bellcrank itself, giving four unit
+stress fields. The decomposition is what accommodates the rotation of the component,
+
+
+132
+
+
+Bellcrank Design, Structural Verification and Manufacturing Considerations
+
+
+which sweeps close to 48° on either axle over the travel: a single unit case applied in a fixed
+direction would represent only one position of it. With the forces expressed in components
+fixed to the body, the superposition
+
+
+4
+σij (t) = σij(k) Fk(t)
+
+k=1
+
+is exact within the linear elastic model, at every node and for every component of the
+stress tensor.
+
+The assessment is carried out in fe-safe on the superposed history, using the Brown–
+Miller criterion with the Morrow correction for mean stress. A critical-plane criterion is
+appropriate here because the two force channels do not vary in proportion to one another,
+so the stress state does not remain proportional through the lap and the orientation of
+the principal directions moves; a criterion based on an equivalent scalar stress would not
+represent it. The highest peak stress of Table 6.9 is under two thirds of the yield strength
+of the alloy, so the notch correction the solver applies returns the elastic values and the
+assessment is one of high-cycle fatigue conducted with a strain-life model. That curve is
+corrected for a machined finish.
+
+Table 6.11 collects the minimum life returned on each bellcrank. Every one of them
+clears the 585 repetitions required by the design distance by at least three orders of
+magnitude.
+
+
+(6.6)
+
+
+Table 6.11: Minimum life of each bellcrank from the Brown–Miller assessment, in repeti-
+tions of the lap. The requirement is 585 repetitions.
+
+
+Bellcrank
+
+Front left
+Front right
+Rear left
+Rear right
+
+
+log10 N
+
+7.36
+
+6.13
+
+8.60
+
+9.52
+
+
+N [repetitions]
+
+2.3 × 107
+
+1.3 × 106
+
+4.0 × 108
+
+3.3 × 109
+
+
+Location of the minimum
+
+Change of section and pushrod lug fillet
+Attachment bores
+Change of section next to the bearing seat
+Body between the lugs and changes of section
+
+
+The lowest of the four is read at the attachment bores of the front right bellcrank
+(Figure 6.6), where the coupling constraints are applied and the stresses are a product of
+the idealisation, which is why they are excluded from the static results of Section 6.4.5.
+The fatigue calculation does not admit the same treatment: the life is computed at every
+node from the stress history at that node, and the minimum over the model is reported
+wherever it falls. Where it coincides with a bore it is therefore a lower bound and not an
+estimate, and the physical minimum on that component lies above the figure tabulated.
+On the remaining three the minimum falls at a change of section or at a lug fillet, which
+are physical locations, and there it is read as it stands.
+
+The order of the four is not that of the static analysis, and the reversal is informative.
+The rear right bellcrank carries the highest peak stress of the set under the design case,
+at 312.6 MPa, and returns the longest fatigue life of the four. The two are governed by
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 7.2-7.3 (Compliance Budget & Monocoque Sensitivity) | PDF Pages: [176 177 178 179 180 181 182 183]
+====================================================================
+
+--- PDF p.176 ---
+142
+
+
+Monocoque Integration and Compliance Requirements
+
+
+7.2
+
+
+Compliance Budget
+
+
+The criterion is stated on the ride rate RR and not on the wheel rate, so that it matches
+the bellcrank stiffness requirement of Section 6.1.3 and, through it, the ride frequencies
+from which the whole elastic sizing of Chapter 4 follows. The tyre is therefore already
+part of the series path, and the requirement placed on the structure is correspondingly
+less severe than it would be if referred to the wheel rate alone.
+
+For a structural path of stiffness Ke in series with a suspension of ride rate RR, the
+effective rate is
+
+
+1 1 1
+= + ,
+
+RReff RR Ke
+
+
+∆RR RR
+≈
+
+RR Ke
+
+
+for
+
+
+Ke  RR.
+
+
+(7.1)
+
+
+Fixing the admissible loss p therefore fixes the required stiffness, Ke ≥ RR (1 − p)/p. Ta-
+ble 7.3 evaluates this for the ride rates of Chapter 4, and expresses the same requirement
+as the deflection the suspension is allowed to lose at the static corner load. That deflection
+is referred to the wheel; the form in which the requirement is checked on the structure
+itself, attachment by attachment, is derived in Section 7.3.
+
+
+Table 7.3: Structural stiffness required at the wheel, and the equivalent deflection at the
+static corner load, for three levels of admissible loss in ride rate.
+
+
+Required Ke [N/mm]
+1 % 2 % 5 %
+
+2656 1315 510
+3080 1524 591
+
+
+Deflection at static load [mm]
+1 % 2 % 5 %
+
+0.194 0.392 1.011
+0.194 0.392 1.012
+
+
+Axle
+
+Front
+Rear
+
+
+The admissible deflection is the same on both axles, to three decimal places. This
+is not a coincidence: the deflection allowed at a given loss is the static deflection of the
+suspension multiplied by p/(1 − p), and the static deflection is 19.21 mm at the front
+against 19.22 mm at the rear, the two axles having been sized to nearly the same ride
+frequency. The requirement in deflection is therefore a property of the ride frequency and
+not of the axle, which is convenient for the chassis design: a single displacement target
+applies at every attachment.
+
+
+7.2.1
+
+
+Axial Compliance of the Links
+
+
+One contribution can be evaluated in closed form, without recourse to the multibody
+model. Each link is a two-force member, so under a unit vertical load at the contact
+patch it carries a force tj fixed by the geometry, and the wheel displacement that its axial
+extension produces follows from Castigliano’s theorem,
+
+
+1 =  tj2 Lj ,
+Klinks j Ej Aj
+
+
+(7.2)
+
+
+7.2 Compliance Budget
+
+
+143
+
+
+where Lj is the length of link j and Ej Aj its axial rigidity. Table 7.4 lists tj and Lj for
+both axles.
+
+
+Table 7.4: Link force per unit vertical wheel load, link length, and the resulting contribu-
+tion to the summation of Equation (7.2).
+
+
+Front
+Lj [mm]
+
+324.7
+
+324.7
+
+415.7
+
+415.6
+320.8
+487.4
+
+
+Rear
+Lj [mm]
+
+321.1
+
+321.1
+
+333.4
+
+333.4
+317.3
+451.4
+
+
+tj2Lj [mm]
+
+43.1
+
+3.1
+
+6.4
+
+67.3
+
+1.7
+
+730.5
+
+852.3
+
+
+tj2Lj [mm]
+
+46.0
+
+45.4
+
+12.7
+
+12.7
+
+0.0
+908.9
+
+1025.8
+
+
+Link
+
+Upper wishbone, fore
+Upper wishbone, aft
+Lower wishbone, fore
+Lower wishbone, aft
+Tie rod
+Pushrod
+
+Total
+
+
+tj [–]
+
++0.364
++0.098
++0.124
++0.403
+−0.074
+−1.224
+
+
+tj [–]
+
++0.379
++0.376
++0.195
++0.195
+
+0.000
+−1.419
+
+
+The summation is dominated by the pushrod, which contributes 86 % of the total at
+the front and 89 % at the rear: it is the longest member in the vertical load path and
+the only one carrying more than the applied load, at 1.22 and 1.42 times the wheel force
+respectively. The tie rod contributes nothing at the rear and almost nothing at the front,
+which is expected of a member that reacts steering and not vertical load. Any effort spent
+stiffening the links should therefore go to the pushrod.
+
+The links are pullwound carbon-fibre tubes of 14 mm bore and 16 mm outside diameter,
+giving a section of 47.12 mm2. The stack alternates high modulus and high strength fibres
+and is laid up predominantly at ±10 degrees, so the axial modulus of the laminate is
+203.7 GPa and the axial rigidity is EA = 9.60 MN. Substituting in Equation (7.2) gives
+Klinks = 11 261 N/mm at the front and 9 356 N/mm at the rear, that is a loss in ride rate
+of 0.24 % and 0.33 % respectively, of which the pushrod alone accounts for 0.20 and 0.30
+points.
+
+These figures cover the tubes only. The bonded inserts and the spherical rod ends at
+each end of a link add compliance in series that has not been quantified here, so the values
+above are a lower bound on the compliance of the assembled links. The terminations
+are therefore given an allocation of their own in Table 7.5, which converts them from an
+unknown into a requirement in the same manner as the rest of the chapter.
+
+
+7.2.2
+
+
+Allocation of the Budget
+
+
+Table 7.5 distributes the admissible loss among the contributions that make up the path.
+Each allocation is a requirement that can be verified independently of the others. The
+bellcrank is the one entry already settled: Section 6.1.3 allowed it one per cent of ride rate
+on the heave path, and the four components measured in Section 6.4.6 consume between
+0.15 and 0.24 of that. It is the consumed value, and not the allowance, that is carried into
+the budget below; the remainder of the bellcrank allowance is not reassigned.
+
+
+144
+
+
+Monocoque Integration and Compliance Requirements
+
+
+Table 7.5: Allocation of the admissible loss in ride rate along the heave load path. The
+bellcrank entry is the loss measured in Section 6.4.6; the remaining entries are requirements
+placed on parts of the path that have not yet been designed.
+
+
+Contribution
+
+Bellcrank
+Link tubes
+Link terminations
+Chassis attachments
+
+Total
+
+
+Front [%]
+
+0.25
+
+0.24
+
+0.25
+
+1.00
+
+1.74
+
+
+Rear [%]
+
+0.25
+
+0.33
+
+0.25
+
+1.00
+
+1.83
+
+
+Basis
+
+measured, 0.15 to 0.24
+calculated from EA
+requirement
+requirement
+
+
+The total is held below 2 %. At that level the front ride rate falls from 26.83 to
+26.37 N/mm and the ride frequency from 3.57 to 3.54 Hz, and the ride-height excursion
+on which the aerodynamic constraint of Section 4.2 acts grows by the same proportion,
+from 15 to 15.3 mm. That increase is absorbed by the travel reserve declared there, so
+the aerodynamic requirement is not disturbed.
+
+The allocation given to the terminations corresponds to a stiffness of 10 732 N/mm at
+the front and 12444 N/mm at the rear, referred to the wheel, or 0.048 mm of additional
+deflection at the static corner load on both axles. Expressed in a form that can be checked
+against a bonded joint, it is the compliance that a further 597 mm of pushrod tube would
+introduce at the front and 383 mm at the rear, so the four terminations of a corner have to
+be stiffer than that length of the tube they join. Should a coupon test of the terminations
+show otherwise, the deficit is taken from the chassis allocation, which is the only entry in
+the table with room to spare.
+
+The chassis allocation of 1 % is the entry carried into Table 7.3 and into the sensitivity
+study of Section 7.3. It covers the attachment points of Table 7.1 together with the
+bellcrank pivot supports, and how it divides among them is established there and not
+assumed here.
+
+
+7.3
+
+
+Sensitivity to Attachment Stiffness
+
+
+The requirement of Section 7.2 is expressed at the wheel, whereas the quantity a chassis
+designercontrols isthe stiffnessofan individualattachmentactingin aparticulardirection.
+Thissection relates the two. The partof the relation thatconcerns the ride rateis obtained
+in closed form; the part that concerns compliance steer and camber is obtained from the
+multibody model, since it has no equivalent closed form.
+
+
+7.3.1
+
+
+Ride Rate: Closed-Form Sensitivity
+
+
+An attachment that is compliant along the direction in which it carries load behaves, for
+the vertical load path, exactly as a link of finite axial rigidity does. Applying Equation (7.2)
+
+
+7.3 Sensitivity to Attachment Stiffness
+
+
+145
+
+
+with the attachment stiffness kj in place of the link rigidity gives
+
+
+1 =  tj2 ,
+Katt j kj
+
+
+(7.3)
+
+
+where tj is again the load carried by attachment j per unit vertical load at the contact
+patch. The sensitivity of the ride rate to each attachment is therefore governed by t2, and
+j
+
+not by the magnitude of the load the attachment carries in the design load cases. The two
+orderings are different: Table 7.1 shows the lower wishbone carrying the largest forces, yet
+those forces arise under longitudinal and lateral manoeuvres and correspond to a small tj .
+
+The bellcrank pivot supports enter the same summation. In heave the pushrod force
+and the heave element force act on the bellcrank at the same station along the pivot axis
+and in directions that add instead of opposing, so their resultant is 3.15 times the wheel
+load at the front and 3.38 at the rear. Because both act at the heave pivot station, and the
+two supports lie at −35 and 160 mm from it, the lever rule places 82 % of that resultant
+on the near support and the remaining 18 % on the far one.
+
+
+Table 7.6: Load carried per unit vertical wheel load at each chassis attachment, and the
+share of the ride-rate compliance for which it is responsible.
+
+
+Front
+
+tj [–] Share [%]
+
++0.364 1.8
++0.098 0.1
++0.124 0.2
++0.403 2.2
+−0.074 0.1
++2.581 91.2
++0.565 4.4
+
+7.306
+
+
+Rear
+
+tj [–] Share [%]
+
++0.379 1.7
++0.376 1.7
++0.195 0.5
++0.195 0.5
+
+0.000 0.0
++2.774 91.3
++0.607 4.4
+
+8.424
+
+
+Attachment
+
+Upper wishbone, fore
+Upper wishbone, aft
+Lower wishbone, fore
+Lower wishbone, aft
+Tie rod
+Pivot support, −35 mm
+Pivot support, 160 mm
+
+Sum tj2
+
+
+Over nine tenths of the ride-rate compliance attributable to the chassis is therefore
+concentrated in a single attachment per bellcrank, the pivot support nearest the heave
+element. The five wishbone and tie-rod pickups together account for less than five per
+cent. This is a consequence of the architecture and not of the particular geometry: the
+pivot support is the one attachment that lies within the vertical load path, and it carries
+the sum of the two forces the bellcrank develops.
+
+
+If every attachment is given the same stiffness, Equation (7.3) reduces to k ≥ Ke j tj2,
+that is 19400 N/mm at the front and 25900 N/mm at the rear for the 1 % allocation
+of Table 7.5. A single figure per axle, verifiable point by point, is the most convenient
+form in which to hand the requirement to the design of the monocoque, and it is the form
+adopted here. A designer who finds one attachment difficult to stiffen may redistribute
+using the shares in Table 7.6, at the cost of stiffening another.
+
+
+146
+
+
+Monocoque Integration and Compliance Requirements
+
+
+7.3.2
+
+
+Compliance Steer and Camber
+
+
+The closed form above accounts for the ride rate, which is a scalar displacement along the
+load path. It says nothing about the change in wheel orientation that the same compliances
+produce, because that depends on how the attachment displacements combine through the
+linkage geometry. Those effects are the ones a purely kinematic model cannot show, and
+they are evaluated in the multibody model of Chapter 5 by replacing the ideal joints at
+the chassis attachments with bushings of finite stiffness, as described in Appendix F.
+
+
+Model preparation
+
+
+The ideal joints at the wishbone and tie-rod pickups were replaced by bushings with a
+straight-line force-deflection characteristic, so that the stiffness is a value set directly and
+not the slope of a curve. The rotational stiffnesses were set to zero: the links are carried
+on spherical bearings at both ends and react no moment.
+
+With every pickup set to 108 N/mm the model reproduces the kinematic results of
+Chapter5, whichestablishesthereferenceagainstwhichevery subsequentrun ismeasured.
+Eachpickup is oriented on the vehicle axesandnotalongitslink, sothesweepappliesequal
+stiffness in the plane in which the wishbone carries load and holds the remaining direction
+rigid. Because the wishbone is modelled as one rigid body on two bushings, whereas the
+assembled suspension uses two tubes with spherical ends, the model transmits a moment
+that the hardware does not. The stiffness it demands is therefore the more severe of the
+two, and it is that value which is adopted.
+
+
+Ride rate
+
+
+All four wishbone pickups of a front corner were given the same stiffness and swept over four
+decades (Figure 7.4), with the ride rate read at the static position in each run. Table 7.7
+
+lists the results against Equation (7.3) written in its exact form, 1/RReff = 1/RR + tj2/k.
+The summation here runs over the swept pickups alone and amounts to 0.320, and not
+over the whole of Table 7.6: the pivot supports are represented in this model as ideal joints
+and are not part of the sweep.
+
+
+Table 7.7: Front ride rate against wishbone pickup stiffness, measured and predicted.
+
+
+k [N/mm]
+Rigid
+105
+
+104
+
+103
+
+102
+
+
+Measured [N/mm]
+26.918
+26.916
+26.896
+26.691
+23.924
+
+
+Predicted [N/mm]
+
+–
+26.916
+26.895
+26.688
+24.783
+
+
+Loss [%]
+
+–
+0.007
+0.082
+0.843
+11.12
+
+
+Agreement is to three decimal places over the three highest stiffnesses, and the loss
+falls with a log-log slope of −1.01 against the −1 the equation requires. The lowest
+stiffness departs from the prediction, which is expected: at a loss of 11 % the suspension
+
+
+7.3 Sensitivity to Attachment Stiffness
+
+
+147
+
+
+is well outside the range in which a structural path an order of magnitude stiffer than the
+suspension was assumed, and the rate curve loses the progression seen over the travel in
+the other runs. Within the range the requirement occupies, the closed form describes the
+behaviour, and it is on that basis that it is applied in Section 7.3.1 to the pivot supports,
+which the present model cannot sweep without altering its topology.
+
+
+Figure 7.4: Front ride rate against wishbone pickup stiffness. The closed form is Equa-
+
+
+
+tion (7.3) evaluated with t2 = 0.320 over the swept pickups; the marker is the require-
+j
+
+ment of Section 7.3.1. The departure of the lowest point from the curve is discussed in
+
+the text.
+
+
+Camber and compliance steer
+
+
+Camber and toe were obtained from static load analyses in which the wheel centre height
+is held fixed and the contact-patch force is ramped, so that the change in wheel orientation
+is compliance alone with no contribution from vertical travel. Camber was taken from the
+outer wheel under the lateral load of the 1.6 g case and toe from the braking load of the
+1.8 g case. With the pickups rigid both quantities are of the order of 10−6 degrees, so the
+values are read directly and not differenced against a reference. Figures 7.5 and 7.6 give
+both against the pickup stiffness.
+
+Both quantities go as the inverse of the pickup stiffness, as the ride rate does, but
+they compare very differently with the kinematic behaviour they perturb. At the required
+stiffness the camber compliance is 0.019 deg/kN, which under the lateral load of the case
+amounts to 0.035 degrees against roughly four degrees of kinematic camber gain over the
+travel: two orders of magnitude smaller, and of no consequence.
+
+
+148
+
+
+Monocoque Integration and Compliance Requirements
+
+
+Figure 7.5: Camber compliance of the front wheel against pickup stiffness. The marker is
+the requirement of Section 7.3.1, at which the compliance is 0.019 deg/kN.
+
+
+Figure 7.6: Toe compliance of the front wheel against pickup stiffness. The horizontal line
+is the kinematic bump steer over the full travel, referred to the same braking load so that
+the two are comparable on one axis. The marker is the requirement of Section 7.3.1, at
+which the compliance is 0.0136 deg/kN.
+
+
+7.4 Chapter Conclusions
+
+
+149
+
+
+The compliance steer does not enjoy that margin. At the same stiffness it is 0.0136 deg/kN,
+against a kinematic bump steer that is only four times larger over the whole of the travel.
+Figure 7.6 shows the two lines crossing at a little under 5000 N/mm, which is to say that
+a chassis a quarter as stiff as required would produce as much toe change through com-
+pliance as the geometry produces through travel. The reason is not that the compliance
+is large but that the bump steer is small: the tie-rod position was tailored to make it so,
+and a quantity deliberately reduced to near zero is easily matched by a secondary effect.
+Holding the compliance steer an order of magnitude below the kinematic variation would
+call for attachments near 105 N/mm, five times the requirement the ride rate sets.
+
+That is not adopted here. The requirement remains the one derived from the ride
+rate, and the compliance steer is recorded as the quantity with the least margin, to be
+revisited if the chassis design finds the requirement easy to exceed. It is also the one result
+of this chapter that the closed form could not have produced, which is what justifies the
+multibody study.
+
+Two points are worth stating explicitly. The requirement derived here is the local stiff-
+ness of the attachments; the global torsional stiffness of the chassis is a separate question
+and is outside the scope of this work. And the attachments are not required to be equally
+stiff in every direction: what matters at each point is the direction in which it carries load,
+which for the links is the axis given in Table 7.1 and for the pivot supports is the plane
+normal to the pivot axis.
+
+
+7.4
+
+
+Chapter Conclusions
+
+
+The chapter delivers one number per axle to the design of the monocoque: every at-
+tachment carrying the suspension is to be stiffer than 19400 N/mm at the front and
+25900 N/mm at the rear, along the direction in which it carries load.
+
+That requirement comes from a budget and not from a convention. The admissible loss
+in ride rate is held below two per cent in total, of which the bellcrank consumes between
+0.15 and 0.24, the link tubes 0.24 at the front and 0.33 at the rear, and one per cent
+is allocated to the chassis; the terminations of the links, which were not quantified, are
+given an allocation of their own so that they enter the budget as a requirement and not
+as an omission. At that total the front ride frequency falls from 3.57 to 3.54 Hz and the
+ride-height excursion grows from 17.5 to 17.8 mm, which the travel reserve absorbs.
+
+Where that stiffness has to be found is not evenly distributed. Over nine tenths of
+the compliance the chassis is responsible for sits at a single attachment per bellcrank, the
+pivot support nearest the heave element, because it is the one attachment lying inside the
+vertical load path and it carries the sum of the two forces the bellcrank develops. The five
+wishbone and tie-rod pickups together account for less than five per cent, and the ordering
+has nothing to do with the magnitude of the loads those pickups carry in the design cases.
+
+====================================================================
+SOURCE: Ventura Lecha (2025) Ch. 7.1.2 (Wishbone Tube Compliance) | PDF Pages: [74 75 76 77]
+====================================================================
+
+--- PDF p.74 ---
+page 72
+
+
+Report
+
+
+   
+
+ FF 21   FF x,tiry,tiree mm usus ·· aa yx 
+
+A  F 3  +  F z,tire m us ·(a z + g )  = 0
+ F 4   M x,tire + yP c · F z,tire CG y,us · m us · (a z + g ) + CG z,us ·m us ·a y 
+ F 5  M y,tire x Pc ·F z,tire CG x,us ·m us ·(az + g) CG z,us ·m us ·ax 
+F 6 M z,tire yPc ·F x,tire + CG y,us ·m us ·ax + x Pc ·F y,tire CG x,us ·m us ·ay
+
+
+(37)
+
+
+The magnitude of the forces acting on each wishbone under dierent acceleration scenarios for
+the front and rear suspension is summarized in Figure 63.
+
+
+Figure 63: Magnitude of the loads acting on the CAT17x wishbones
+
+
+7.1.2 Wishbone Tubes Sizing
+
+The wishbone tubes are constructed using Carbon Fiber Reinforced Polymer (CFRP) due to its
+exceptional strength-to-weight ratio. Since these tubes are standardized components, the cost
+dierence compared to steel or aluminum tubes is minimal while providing signicant perfor-
+mance advantages.
+
+
+Selecting the appropriate diameter and wall thickness for the tubes involves ensuring structural
+integrity under the expected load conditions. This process takes into account various potential
+failure modes and optimizes the tubes to withstand forces without compromising manufactura-
+bility or compliance.
+
+
+The primary failure modes for wishbone tubes are as follows:
+
+
+1. Tensile or Compressive Failure: The tube may fail under excessive axial forces. The
+maximum force the tube can withstand is given by:
+
+F max =  ̇t · A
+
+
+(38)
+
+
+Where  ̇t is the tensile strength of the carbon ber and A is the cross-sectional area of the
+tube.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 73
+
+
+2. Buckling Under Compressive Load: Excessive compressive forces can lead to buckling.
+The critical buckling load is determined by:
+
+
+ˇ 2 ·E ·I
+=
+
+L 2
+
+
+(39)
+
+
+F buckling
+
+
+Where E is the Young's modulus of the carbon ber, I is the second moment of inertia,
+and L is the unsupported length of the tube.
+
+
+3. Adhesive Bond Failure: The adhesive connecting the tubes to the inserts and adapters
+may fail under excessive shear stress. The maximum load the adhesive union can withstand
+is given by:
+
+
+F adhesive
+
+
+=  ̋·A adhesive
+
+
+(40)
+
+
+Where  ̋is the shear strength of the adhesive, and A adhesive
+
+
+is the adhesive contact area.
+
+
+The mechanical properties of the CFRP tubes are obtained from the manufacturer's datasheet
+and summarized in Table 21, alongside the mechanical properties of the adhesive.
+
+
+ ̇t (MPa)
+
+950
+
+
+E (GPa)
+
+73
+
+
+ ̋(MPa)
+
+10 .74
+
+
+Table 21: CFRP tubes and adhesive properties
+
+
+Adhesive properties are particularly dicult to estimate, as they depend on various external
+factors such as temperature, surface roughness, and aging. The values used in this analysis were
+based on tensile tests conducted on wishbone tubes in previous seasons, as they had proven
+reliable and showed no issues in the past.
+
+
+Before selecting the desired diameter of the tubes, it is important to study the inuence of
+tube size on the suspension compliance. A comprehensive analysis of the suspension's total
+compliance lies beyond the scope of this thesis. However a simplied study focusing solely
+on tube deformation oers valuable insights into how variations in tube dimensions aect the
+system's overall behavior.
+
+
+To perform the study, a script was developed to calculate the camber and toe angle compliance
+for various load cases. The script follows these steps:
+
+
+1. Given an initial set of points and a vehicle acceleration, calculate the length of the wishbone
+tubes and the loads they will experience.
+
+
+2. Determine the length of the deformed tubes using the formula:
+
+ 
+
+F
+L = L 0 · 1 + A ·E
+
+Where L 0 is the original tube length, F is the applied force, A is the cross-sectional area,
+
+and E is the carbon ber Young's modulus
+
+
+(41)
+
+
+3. Calculate the new positions of the points such that all lengths are consistent with the ones
+determined in the previous step, while maintaining the chassis pickup points in a xed
+position.
+
+
+page 74
+
+
+Report
+
+
+4. Compute the camber and toe angles
+
+
+The results of the camber and toe angles are plotted for a range of cross-sectional areas of the
+wishbone tubes in Figure 64 for the rear suspension, with similar trends observed for the front
+suspension.
+
+
+Figure 64: Camber and toe compliance against wishbone tube cross-sectional area
+
+
+It can be observed that once the area reaches approximately 70 mm2 , the benets of further
+increasing tube thickness diminish. To achieve this area, the most suitable options are tubes
+with a thickness of either 1.5 or 2 mm. Using a thickness of 1 mm, as was done previously by
+the team, would require an external diameter of 24 mm, which could lead to collisions with other
+suspension components and complicate the design.
+
+
+To simplify manufacturing, only two tube cross-sections were selected: 20Ö16 mm and 17Ö14
+mm, both of which exceed the 70 mm2 threshold. The safety factorscalculated based on the
+most critical failure modes and load casesare summarized in Figure 65 for both cross-sections.
+
+
+Figure 65: Safety factors for the denitive tube diameters of the CAT17x wishbones
+
+
+Although a safety factor of 1.5 was established as the standard for the suspension design, a
+higher safety factor of 2 was used in this case to account for the abrupt nature of buckling
+failure. The weight penalty for this increase is negligible, while the added margin signicantly
+improves reliability. The selected tube sizes for the CAT17x suspension are highlighted in green
+in the gure.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 75
+
+
+Although the rear lower wishbones could have used the 17Ö14 mm tubes, the 20Ö16 mm size
+was chosen for consistency with the front suspension design.
+
+
+7.1.3 Wishbone Inserts
+
+The insert concept was entirely reimagined to address multiple shortcomings of the previous
+design. Previously, the inserts consisted of threaded tubes to which rod-ends were then attached.
+However, this approach presented several issues:
+
+
+ Strength Limitation: The threaded rod-ends had a signicantly lower rated load com-
+pared to individual spherical bearings, as the thread was the failure point. This required
+the use of rod-ends with a higher metric size than the spherical bearings, increasing the
+weight of the bolts.
+
+
+ Calibration Complexity: The length of the wishbones depended on how far the rod-ends
+were threaded into the inserts, making the calibration process imprecise and inconvenient.
+The complexity of aligning the new attachments worsened this issue, as the old method
+was rendered impractical.
+
+
+ Risk of Loosening: The locking nut used on the rod-end threads posed a risk of loosening
+during operation, requiring frequent checks and maintenance.
+
+
+To overcome these challenges, a new design was introduced in which the spherical bearing is
+integrated directly into the insert, as illustrated in Figure 66. The design allows for the use
+of M6 spherical bearings across all wishbones, resulting in a signicant reduction in the overall
+weight of the assembly.
+
+
+Figure 66: Redesigned CAT17x wishbone inserts
+
+
+One concern with this new approach was the inability to adjust the length of the tubes, which
+had previously allowed for compensation of manufacturing tolerances in the carbon ber tubes.
+However, this drawback was mitigated by collaborating with the tube supplier, ClipCarbono,
+who agreed to precut the tubes to precise lengths. A test batch demonstrated a dimensional
+error of less than 0.1 mm in the tube length, which is smaller than the errors introduced by the
+previous rod-end system, where the discrete adjustment steps of threading limited its precision.
+
+
+Despite the benets of the new inserts, certain applications still require adjustability, such as
+
+====================================================================
+SOURCE: Ventura Lecha (2025) App. A (7-DOF Derivation) | PDF Pages: 108
+====================================================================
+
+--- PDF p.108 ---
+page 106
+
+
+Report
+
+
+A
+
+
+Derivation of the 7-DOF Model Equations
+
+
+From the free-body diagrams of the sprung and unsprung masses in Figures 29 and 30, the
+Newtonian equations of motion are derived as follows:
+
+
+m s ·z = F Front + F Rear
+
+Ixx ·θ = Front + Rear
+Iyy ·φ = F Front ·a + F Rear ·b
+
+
+(54)
+
+
+m us ·zus |i = kt(zt|i
+
+
+zus |i) + ct(z ̇t|i
+
+
+z ̇us |i) + F us |i
+
+
+(55)
+
+
+Expressions for F Front, F Rear,
+Section 3.1.3.
+
+
+Front, and
+
+
+Rear are obtained using the wheel rates introduced in
+
+
+F F ront = k wH |F · zw |F + cwH |F ·z ̇w |F
+
+F Rear = k wH |R · zw |R + cwH |R · z ̇w |R
+
+F ront = k wR |F · θw |F + cwR |F ·θ ̇w |F
+
+= k wR |R · θw |R + cwR |R · θ ̇w |R
+
+
+(56)
+
+
+Rear
+
+
+Here, zw |F , zw |R , θw |F , and θw |R represent the heave and roll displacements of the wheel hubs
+relative to the chassis, calculated as:
+
+
+zw |F = z a ∗ sin (φ ) (zus |FL + zus |FR )/2
+
+zw |R = z + b ∗ sin (φ ) (zus |RL + zus |RR )/2
+
+arctan (zus |FL zus |FR )
+
+T F
+arctan (zus |RL zus |RR )
+
+T R
+
+
+(57)
+
+
+θw |F = θ
+
+
+θw |R = θ
+
+
+Equations 57 can be linearized using the small-angle approximation, resulting in:
+
+
+zw |F = z a ∗ φ (zus |FL + zus |FR )/2
+
+zw |R = z + b ∗ φ (zus |RL + zus |RR )/2
+
+zus |FL zus |FR
+
+T F
+zus |RL zus |RR
+
+T R
+
+
+(58)
+
+
+θw |F = θ
+
+
+θw |R = θ
+
+
+Finally, the mass (M ), damping (C ), and stiness (K ) matrices are determined by identifying
+the coecients associated with each generalized coordinate in the equations.

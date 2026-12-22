@@ -1,0 +1,2494 @@
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 4.9 (Combined Travel & Verification) | PDF Pages: [117 118 119 120]
+====================================================================
+
+--- PDF p.117 ---
+4.8 Response at the Nominal Operating Point
+
+
+83
+
+
+peak 1.81 at 3.97 Hz
+
+
+2
+
+
+1.5
+
+
+1
+
+
+0.5
+
+
+0
+
+
+peak at 17.6 Hz
+
+
+160
+
+
+120
+
+
+80
+
+
+40
+
+
+sprung modes
+
+
+wheel hop
+
+
+0
+0.5
+
+
+1
+
+
+2
+
+
+5
+Frequency [Hz]
+
+
+10
+
+
+20
+
+
+30
+
+
+Figure 4.5: Frequency response to a road displacement applied at all four wheels, at the
+damping of Table 4.11. Ride height above, dynamic tyre load below.
+
+
+The single-wheel kerb is the case that excites the warp mode. The struck wheel sees a
+peak dynamic load of 2409 N against 744 N at the opposite wheel, and the roll disturbance
+decays in 0.34 s. Since the warp mode is reachable only through the roll damper in this
+architecture, this recovery time is controlled by cφ alone.
+
+The braking ramp gives a front ride-height loss of 13.2 mm against a rear gain of
+11.4 mm at 1.8 g. The asymmetry follows from the front axle being the softer of the two,
+so the load it gains under braking produces the larger excursion. The longitudinal input
+enters as a moment about the pitch centre, so the anti-features are represented and these
+are elastic excursions on top of the geometric reaction, not the free-suspension values.
+
+Those two excursions amount to 0.92° of pitch, a gradient of 0.51 deg/g, and they
+carry an aerodynamic consequence. A dive of θ lowers the front axle by aθ and raises the
+rear by bθ, and both displacements move the balance forward,
+
+ 
+∂ηF = −a ∂ηF + b ∂ηF = 10.2 percentage points per degree.
+∂θ ∂hF ∂hR
+
+Both the gradient above and the attitude it is applied to are read from the straight-line
+aeromap of Appendix B, and not from the separate evaluation that supplies the design-
+point loads; the two are not interchangeable, and the migration is quoted here on the map
+
+
+(4.39)
+
+
+Tyre-load gain [kN/m]
+
+
+Ride-height gain [–]
+
+
+84
+
+
+Elastic and Damping Definition
+
+
+so that the baseline and its derivative come from one dataset. On that map the balance
+at the static attitude is 56.5 %, so at maximum braking the 9.4 percentage points this
+gives carry it forward to some 66 %. No pitch target was imposed by the sizing method,
+so this is reported as an outcome; it is accepted because the migration is transient and
+acts in the favourable direction, loading the front axle at the moment the front tyres carry
+the braking effort. Bounding transient balance migration independently would require lap
+simulation, and is identified as future work.
+
+
+1.5
+
+
+1.393° steady, 4.5 % overshoot
+
+
+1
+
+
+0.5
+
+
+ramp to 1.51 g in 0.2 s
+
+
+0
+
+
+2,000
+
+1,000
+
+
+struck wheel
+opposite wheel
+
+
+0
+
+−1,000
+
+−2,000
+
+
+warp mode, reached only
+through the roll damper
+
+
+15
+10
+5
+0
+−5
+−10
+−15
+0
+
+
+ramp to 1.8 g, elastic pitch only
+
+
+front
+rear
+
+
+0.2
+
+
+0.4
+
+
+0.6
+Time [s]
+
+
+0.8
+
+
+1
+
+
+1.2
+
+
+Figure 4.6: Transient responses at the nominal damping: lateral acceleration ramp, single-
+wheel kerb strike, and braking ramp.
+
+
+4.9
+
+
+Travel, Clearance and Requirement Verification
+
+
+4.9.1
+
+
+Combined Roll and Heave Travel
+
+
+The stroke figures established above concern the heave path alone. In a four-corner layout
+that would be sufficient, since a single damper per corner sees every component of the
+wheel motion and its stroke bounds the wheel travel directly. The decoupled architecture
+
+
+Ride height [mm]
+
+
+Dynamic tyre load [N]
+
+
+Roll angle [°]
+
+
+4.9 Travel, Clearance and Requirement Verification
+
+
+85
+
+
+removes that guarantee: the heave element responds only to the symmetric component
+and the roll element only to the antisymmetric one, so neither constrains the other and a
+wheel can continue to travel through roll after the heave element has reached its limit.
+Adding the two isolated maxima is unnecessarily severe, since maximum braking and
+maximum lateral acceleration cannot occur together. The tyres are limited to a combined
+envelope, taken here as the friction ellipse [6]
+
+ 2 
+
+nx + ny
+nx,max ny,max
+
+and the aerodynamic load must be scaled with the square of the speed as the envelope
+is traversed, since the two extremes occur at very different speeds: the skidpad lateral
+acceleration corresponds to approximately 42 km/h, where the front downforce is a sixth
+of its value at 100 km/h.
+
+
+2
+
+= 1,
+
+
+(4.40)
+
+
+Table 4.16: Front loaded-corner displacement around the friction ellipse, with the aero-
+dynamic load scaled by the square of the speed compatible with each lateral acceleration.
+Element travels include the static compression and are referred to the suspension deflec-
+tion, with the tyre deflection removed. The governing case is straight-line braking.
+
+
+nx [g]
+
+1.80
+1.56
+1.16
+0.90
+0.31
+0.00
+
+
+ny [g]
+
+0.00
+0.75
+1.16
+1.31
+1.49
+1.51
+
+
+Dive [mm]
+
+30.5
+9.8
+8.7
+7.8
+5.2
+3.6
+
+
+Roll [mm]
+
+0.0
+7.4
+11.4
+12.8
+14.6
+14.8
+
+
+Corner [mm]
+
+30.5
+17.2
+20.1
+20.6
+19.8
+18.5
+
+
+Heave / roll element [mm]
+
+35.5 / 0.0
+20.7 / 7.1
+19.8 / 10.9
+19.0 / 12.4
+16.9 / 14.0
+15.6 / 14.3
+
+
+Table 4.16 shows that the governing condition is straight-line braking and not any
+combined point, because the loss of aerodynamic load in the slower combined cases more
+than offsets the roll contribution. No element approaches its stroke limit: the heave
+element reaches 35.5 mm including static compression against the 50 mm of heave stroke,
+and the roll element 14.3 mm against the ±25 mm it has in each direction. The verification
+also confirms that superimposing roll on the braking case does not worsen the clearance,
+because the two contributions peak at opposite ends of the speed range.
+
+The result depends on the speed scaling and would differ if the vehicle were to sustain
+high lateral acceleration at high speed. On the Formula Student events considered here
+the highest sustained lateral accelerations occur in slow corners, so the assumption holds;
+on a circuit with fast corners it would have to be revisited. It also identifies straight-
+line braking, and not any combined manoeuvre, as the governing case for the kinematic
+clearance study of wishbone travel, driveshaft plunge and tyre clearance.
+
+
+4.9.2
+
+
+Verification of the Derived Requirements
+
+
+The requirements derived through this chapter are collected here against the values the
+design achieves (Table 4.17). Three of them are satisfied by construction, because a design
+
+
+86
+
+
+Elastic and Damping Definition
+
+
+parameter was solved from them, and the rest are verified, because the value follows from
+a calculation that could have failed.
+
+
+Table 4.17: Requirements from which a design parameter was solved.
+
+
+Requirement
+
+Platform excursion under steady aerody-
+namic load
+Residual spring compression in rebound
+Roll angle at design lateral acceleration
+
+
+Limit
+15 mm
+
+
+Achieved
+15.0 mm
+
+
+Parameter solved
+RRF , RRR
+
+
+≥5 mm
+
+1.5°
+
+
+5.0 mm
+
+1.5°
+
+
+AL ≥4.57 %
+Kφ
+
+
+As seen in Table 4.18, only the first line does not close exactly, by the 0.53 mm
+that Section 4.4.1 attributes to the difference between the anti-dive requirement and the
+geometry implemented, and it is accepted there.
+
+The roll gradient line carries most of the positive weight. The target was derived
+from the aeromap and used to size the roll springs; the achieved value was obtained
+by integrating a lateral acceleration ramp through the seven-DOF model, a route that
+shares no intermediate quantity with the sizing. The two agree to within 1.7 %, which
+is the strongest single piece of evidence that the elastic chain of this chapter is internally
+consistent.
+
+The last two lines have least margin. The damper requirement is met only with a
+deliberate valve selection, and the in-phase wheel-hop mode reaches ξ = 0.93, close enough
+to critical that any further increase in heave damping during testing would push it past.
+
+
+Table 4.18: Requirements verified against independently computed values.
+
+
+Requirement
+
+Chassis clearance in braking
+Roll gradient, transient response
+Front heave spring compression
+Rear heave spring compression
+Roll element travel at φmax
+Rear chassis displacement in accel-
+eration
+Loaded-corner clearance, combined
+event
+Total wheel travel
+Jounce travel
+Rear anti-features against practical
+ceiling
+Damper coefficients against adjust-
+ment range
+Wheel-hop damping below critical
+
+
+Limit / target
+
+30 mm
+0.938 deg/g
+≤50 mm
+≤50 mm
+≤25 mm
+≤30 mm
+
+
+Achieved
+
+30.5 mm
+0.922 deg/g
+35.5 mm
+31.0 mm
+15.1 mm
+26.1 mm
+
+
+Verdict
+
+see above
+satisfied
+satisfied
+satisfied
+satisfied
+satisfied
+
+
+<37.5 mm
+
+
+30.5 mm
+
+
+satisfied
+
+
+≥50 mm
+≥ 25 mm
+≤20 %
+
+
+55 mm
+39.9 mm
+4.6 %
+
+
+satisfied
+satisfied
+satisfied
+
+
+KW V5 range
+
+
+covered
+
+
+satisfied, with valve selection
+
+
+< 1
+
+
+0.93
+
+
+satisfied
+
+
+4.9.3
+
+
+Outputs for the Multibody Model
+
+
+Table 4.19 collects the quantities carried forward, at the values used in the multibody
+model.
+
+====================================================================
+SOURCE: Ventura Lecha (2025) Ch. 5.1-5.2 (Steady-State Heave/Pitch/Roll Sizing & Travel) | PDF Pages: [48 49 50 51 52 53 54]
+====================================================================
+
+--- PDF p.48 ---
+page 46
+
+
+Report
+
+
+5
+
+
+Steady-State Vehicle Dynamics
+
+
+The rst step in designing a new suspension system is to establish the car's steady-state dynamic
+requirements. This stage of the design aims to determine the optimal stiness, the roll centers
+and the anti-features. The steady-state dynamics of the vehicle are divided into longitudinal
+and lateral dynamics, each following dierent optimization criteria. At this point in the design,
+the approximate inertia of the car and the CoG position must be known, as well as the tire
+compound to be used.
+
+
+For estimating the car's inertia and CoG, the previous car is a good reference. Improvements
+in the chassis and vehicle dynamics are estimated to provide around 8 kg of weight reduction
+on the sprung mass. The rotational inertia of the sprung mass will be adjusted proportionally
+to the reduction in weight. Since no signicant modications are made to the wheel assembly,
+the unsprung masses will be assumed to remain consistent with those of CAT16x. CoG Height
+and the weight distribution is estimated to be the same as CAT16x, 278 mm and 50% Front
+respectively.
+
+
+Table 8 summarizes the inertias that will be considered for CAT17x:
+
+m s|F (kg) m s|R (kg) m us (kg) Ixx (kg ·m2 ) Iyy (kg ·m2 )
+108 108 4 ·14.1 14.0 73.1
+
+
+Table 8: Inertia values for CAT17x including a 68kg driver
+
+
+The suspension has been designed around the 16 Hoosier R20 tire, as the team has accumulated
+experience and data about these tires coming all the way from CAT14x. For more information
+on them, please see [2]. Tire stiness for this compound is estimated to be k t = 125000 N/m
+
+
+The maximum forces the tire will be able to generate can be obtained from the tire model, allow-
+ing for the calculation of the car's maximum achievable accelerations. During this design stage,
+only the pure longitudinal or lateral accelerations are considered, which are 1.5G Acceleration,
+1.8G Braking and 2.2G Cornering.
+
+
+5.1 Longitudinal Dynamics
+
+Starting with the longitudinal dynamics, this subsection focuses on determining the heave wheel
+rate, the anti-features and the distribution of the heave wheel travel.
+
+
+5.1.1 Heave Wheel Rate
+
+The heave wheel rate can be calculated in order to achieve a target natural frequency. In
+road cars, the rear axle typically has a higher natural frequency than the front to avoid pitch
+oscillations when encountering road bumps, as illustrated in Figure 39. In race cars, however, the
+signicantly higher damping values result in rapid dissipation of oscillations, reducing the impact
+ofthesenaturalfrequencydierences. Furthemore, byincreasingthefrontheavewheelrate, front
+ride height variation is minimized, resulting in more consistent aerodynamic performancea
+critical requirement for race cars. Consequently, race cars tend to adopt more balanced natural
+frequencies between the front and rear axles.
+
+
+The target heave natural frequencies are 3.3 Hz Front and 3.5 Hz Rear, closely aligned with the
+CAT16x values of 3.2 Hz Front and 3.6 Hz Rear, to minimize changes to a proven and well-
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 47
+
+
+Figure 39: Impulse response of a quarter car vehicle model with the front ride frequency 10% higher than
+rear (Above) and the rear ride frequency 10% higher than front (Below) [16]
+
+
+performing design. The slightly higher front frequency is chosen to improve ground clearance for
+the front wing during heavy braking. Conversely, the rear natural frequency has been marginally
+reduced to maintain the overall heave natural frequency at a similar level to that of CAT16x.
+
+
+The required ride rates and wheel rates can be calculated using equations 26 and 27 applying
+the front and rear sprung masses from Table 8 and the target frequencies for each axle.
+
+
+k rH |F = fsH2 |F · m s|F = 46431 .36 N/m k rH |R = fsH2 |R ·m s|R = 52229 .95 N/m
+
+
+(26)
+
+
+k wH |F = k tk t ·kkrrHH |F|F / 2 = 57021 .75 N/m k wH |R = k tk t ·kkrrHH |R|R /2 = 66023 .58 N/m
+
+
+(27)
+
+
+At this stage of the design, the motion ratios are not yet determined, making it impossible to
+calculate the spring rates. In many cases, the exact required wheel rate cannot be achieved with
+the available springs, so the closest possible spring option must be selected. The dierences
+in wheel rates are typically small; however, it is good practice to recalculate all dependent
+valuessuch as ride rates and natural frequenciesonce the motion ratios and spring rates have
+been obtained.
+
+
+To avoid unnecessary repetition, the calculations in this thesis will use the nal heave wheel rates
+and ride rates implemented in CAT17x, which are summarized in Table 9, which yield a natural
+frequency of 3.33 Hz front and 3.54 Hz rear.
+
+
+5.1.2 CAT17x Anti-Features
+
+To select the anti-features, a target pitch gradient (desired degrees of pitch per G) can be
+established, from which the required anti-values can be calculated. In some cases, the anti-
+
+
+page 48
+
+
+Report
+
+
+k rH |F (N/m)
+
+47371 .44
+
+
+k rH |R (N/m)
+
+53578 .16
+
+
+k wH |F (N/m)
+
+58446 .15
+
+
+k wH |F (N/m)
+
+68192 .74
+
+
+Table 9: Denitive heave wheel rates and ride rates for CAT17x
+
+
+values can be too high, increasing jacking and worsening grip in a manner similar to excessively
+high Roll Centers. In such cases, the natural frequency or pitch gradient targets may need to be
+adjusted.
+
+
+Selecting an appropriate pitch gradient ideally involves utilizing the aeromaps of the car to ensure
+it operates within the optimal aerodynamic envelope. Unfortunately, due to resource constraints,
+aeromaps for CAT17x were unavailable. As a workaround, the Anti-Dive and Anti-Squat values
+from CAT16x were used as a baseline, and the pitch gradient was calculated accordingly. Since
+the Anti-Dive and Anti-Squat fully determine the position of the pitch center, the Anti-Lift and
+Anti-Rise values are automatically determined.
+
+
+For CAT17x, Anti-Dive values were slightly increased compared to CAT16x to further improve
+front wing ground clearance under braking. Specically, Anti-Dive was raised from 24% to 30%.
+This change is deemed sucient, as the reduction in Anti-Dive due to braking dynamics will also
+be addressed later. The Anti-Squat target was adjusted to 30%, slightly lower than the previous
+value of 34%. However, because the Anti-Squat reduction during acceleration-induced pitch will
+also be decreased, the eective Anti-Squat remains practically unchanged.
+
+
+The Anti-Dive values selected at this stage may not be nal, as other constraints during the
+kinematic design of the car could lead to minor adjustments. Similarly to the process followed
+for wheel rates, any calculations involving the anti-values must be recalculated using the nalized
+values. To avoid redundancy, this thesis will only include the calculations based on the denitive
+anti-values, which are summarized in 10.
+
+
+Anti-Dive (%)
+29 .57
+
+
+Anti-Squat (%)
+30 .13
+
+
+Anti-Rise (%)
+
+14 .26
+
+
+Anti-Lift (%)
+
+13 .41
+
+
+Table 10: Denitive anti-features for CAT17x
+
+
+Now that both the wheel rate and the anti-features have been selected, the pitch gradients
+(K φ |Brk and K φ |Acc ) and the jackings for 1G of longitudinal acceleration (zBrk and zAcc ) can be
+calculated, with ax = 1 G:
+
+
+
+K φ |Brk = arctan  m ·a xL ·2 h CoG
+
+
+# 
+
++ 1  = 0 .59◦/G
+k t
+
+
+"
+
+1
+·
+
+
+AntiLif t
+k wH |R
+
+
+1
++
+
+
+AntiDive
+k wH |F
+
+
+(28)
+
+
+
+K φ |Acc = arctan  m ·a xL ·2 h CoG
+
+
+# 
+
++ 1  = 0 .60◦/G
+k t
+
+
+"
+
+1
+·
+
+
+AntiSquat
+k wH |R
+
+
+1
++
+
+
+AntiRise
+k wH |F
+
+
+(29)
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 49
+
+
+ 
+
+1
+·
+
+
+!
+
+= 0 .16 mm/G
+
+
+zBrk = m ·a2x ··Lh CoG
+
+
+AntiLif t
+k wH |R
+
+
+1
+
+
+AntiDive
+k wH |F
+
+
+(30)
+
+
+ 
+
+1
+·
+
+
+!
+
+= 1 .08 mm/G
+
+
+zAcc = m ·a2x ··Lh CoG
+
+
+AntiRise
+k wH |F
+
+
+1
+
+
+AntiSquat
+k wH |R
+
+
+(31)
+
+
+5.1.3 Heave Wheel Travel
+
+Calculating the required wheel travel is needed, as it will serve as a constraint when designing the
+bellcrank kinematics in Section 6.2. Additionally, the distribution of heave wheel travelhow
+the total travel is allocated between bump and rebound displacementmust also be considered.
+
+
+To determine the necessary heave wheel travel, the jounce of each wheel (zu ) is calculated for
+the longitudinal load cases of 1.5G Acceleration and 1.8G Braking using Equation 32:
+
+
+m ·ax ·h CoG ·(1 AntiRise ) =
+
+kwH |R ·L
+m ·ax ·h CoG ·(1 AntiDive ) = 10 .5 mm
+
+kwH |R ·L
+= m ·ax ·hCoG ·(1 AntiLift ) = 7 .5 mm
+
+kwH |R ·L
+= m ·ax ·h CoG ·(1 AntiSquat ) =
+
+kwH |R ·L
+
+
+zu |F LAcc
+
+
+= zu |F RAcc
+
+
+=
+
+
+10.7 mm
+
+
+zu |F LBrk
+
+
+= zu |F RBrk
+
+
+=
+
+
+(32)
+
+
+zu |RLAcc
+
+
+= zu |RRAcc
+
+
+zu |RLBrk
+
+
+= zu |RRBrk
+
+
+11.1 mm
+
+
+In order to comply with the FSG rules, the car must have a usable wheel travel of at least 50
+mm and a minimum jounce of 25 mm with the driver seated. It can be appreciated in the results
+of Equation 32 that the car requires considerably less than the 50 mm of wheel travel. Since
+the dampers perform better the more displacement they have, the wheel travel allowed by the
+damper will be as close as possible to the regulatory limit. For CAT17x, the desired total wheel
+travel is set to 54 mm, providing a small margin to satisfy the regulations.
+
+
+To calculate the rebound wheel travel, a safety factor is applied to the maximum rebound dis-
+placement for each axle. This safety factor ensures that, in the event of encountering a pothole
+or other track irregularities, the wheels maintain contact with the ground. For CAT17x, a safety
+factor of 1.5 is used, resulting in rebound wheel travels of 16 mm at the front and 17 mm at the
+rear.
+
+
+The jounce wheel travel is then determined to ensure the total suspension travel meets the 54 mm
+target. For CAT17x, the calculated jounce travels are 38 mm at the front and 37 mm at the rear.
+The jounce wheel travel is signicantly higher than the rebound wheel travel to avoid running
+out of wheel travel when traveling over heavy bumps, since this could cause severe damage to
+the dampers or even the entire suspension system.
+
+
+The wheel travel caused by the aerodynamic forces must also be calculated using Equation 33.
+The speed evaluated will be 20 m/s, which is the top speed typically reached by the car on most
+
+
+page 50
+
+
+Report
+
+
+AutoX circuits. The SCL and AD values are -4.03 and 0.49 respectively, respectively, derived
+from CFD simulations conducted by the aerodynamics department. These results are necessary
+for determining the required wheel clearance, as discussed in the next section.
+
+
+1/2 ·ˆ ·SCL ·v2 ·AD
+=
+
+k wH |F
+
+1/2 ·ˆ ·SCL ·v2 ·(1
+=
+
+k wH |R
+
+
+zu |F LAero
+
+
+= zu |F RAero
+
+
+= 8 .4 mm
+
+
+(33)
+
+
+AD )
+= 7 .2 mm
+
+
+zu |RLAero
+
+
+= zu |RRAero
+
+
+5.2 Lateral Dynamics
+
+For the lateral dynamics, the roll axis position, total roll stiness and roll stiness distribution
+must be determined.
+
+
+5.2.1 Roll Axis Position
+
+The position of the roll axis is determined by connecting the front and rear Roll Centers. To
+reduce jacking eects and allow for a more gradual buildup of lateral load transfer, as was
+illustrated in Figure 11, the Roll Center heights were reduced to 15 mm at the front and 40 mm
+at the rear. This is a signicant reduction from the 45 mm front and 63 mm rear Roll Center
+heights of CAT16x.
+
+
+Additional benets of this change is that it increases the load passing through the roll dampers,
+thereby enhancing their eectiveness in tuning the vehicle's understeer-oversteer behavior, and
+the reduction of tire scrub.
+
+
+The trade-o for this change is the need to increase roll stiness by approximately 10% to
+maintain the same roll gradient. Similar to the anti-geometry features, the Roll Center heights
+specied at this stage of the design are preliminary and subject to renement based on further
+kinematic design constraints. The denitive values for CAT17x are 12.13 mm front and 42.00
+mm rear, which will be the ones used in the following calculations of the chapter.
+
+
+5.2.2 Roll Stiness
+
+Once the roll axis position is known, a target roll gradient must be selected in order to dene
+the required roll stiness. Ideally, this value would be derived from the car's aeromaps; however,
+since aeromaps were unavailable at the time of the design, the roll gradient selected is the one
+CAT16x used during its last competition, which is K θ = 0 .65 ◦ /G .
+
+
+Using this target roll gradient, the required roll wheel rate k wR
+34, with ay = 1 G .
+
+
+can be calculated with Equation
+
+
+ms
+
+
+k wR
+
+
+= = 73690 .04 Nm/rad
+
+K θ  k tLT·T 2
+
+ms = ay · m s|F ·(h CoG
+
+LT = m ·ay ·hCoG
+
+
+
+RC z |R )
+
+
+(34)
+
+
+RC z|F ) + m s|R ·(h CoG
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 51
+
+
+5.2.3 Roll Stiness Distribution
+
+Once the total required roll stiness is determined, its distribution between the front and rear
+axles must be selected. Since roll stiness distribution signicantly inuences the vehicle's steady-
+state understeer-oversteer characteristics, adjustability in the stiness of both axles is highly
+benecial. At this stage of the design process, however, a single baseline distribution is sucient.
+
+
+To select the baseline stiness distribution, both the theoretical LLTD value that maximizes
+lateral acceleration shown in Figure 17, and the LLTD value used by CAT16x in its last compe-
+tition were analyzed. During the FSG skidpad event, the CAT16x had a 44% front LLTD using
+its anti-roll bar conguration, however, analysis using the YMD model indicates that CAT17x
+could benet from slightly reducing the load transfer at the rear springs. Consequently, the
+target LLTD for CAT17x is set to 45% front.
+
+
+The required roll stiness at each axle to achieve this LLTD can be calculated using Equation 6
+while ensuring the total roll stiness remains consistent with the value determined in the previous
+section.
+
+
+Given the available roll springs, achieving the exact target roll stiness values is not feasible.
+Instead, the closest practical option provides a front roll wheel rate k wR |F of 36929.44 Nm/rad
+and rear roll wheel rate k wR |R of 40833.71 Nm/rad, resulting in a nal LLTD of 45.6% front.
+The roll gradient should also be recalculated since the total stiness value may dier slightly
+from the one determined with equation 34. In this case, the roll gradient is 0.66 ◦/G
+
+
+5.2.4 Roll Wheel Travel
+
+The wheel travel when the car undergoes a roll movement also serves as a critical constraint when
+designing the bellcrank kinematics. Once the roll stiness is dened, the roll wheel displacement
+can be calculated using Equations 35 and 36 for a lateral loadcase of 2.2G for both axles.
+
+
+ 
+
+zu |FRoll = sin m s ·a y · m s|F ·(h CoG
+
+
+!
+
+RC z|R ) ·T F /2 = 9 .6 mm
+
+
+RC z|F ) + m s|R ·(h CoG
+
+k wR |F + k wR |R
+
+
+(35)
+
+
+ 
+
+= sin m s ·ay · m s|F ·(h CoG
+
+
+!
+
+RC z|R ) ·T R /2 = 9 .2 mm
+
+
+RC z|F ) + m s|R ·(h CoG
+
+k wR |F + k wR |R
+
+
+zu |RRoll
+
+
+(36)
+
+
+5.2.5 Required Clearance
+
+Once the wheel displacements for both independent heave and roll movements are determined,
+their combination is used to calculate the maximum travel a single wheel might experience. This
+combined travel will be required for verifying the clearance of all moving suspension components.
+Table 11 summarizes the calculated displacements for dierent load cases:
+
+
+To determine the maximum theoretical jounce, the most restrictive displacements for braking,
+roll, and aero loadszu |F Brk , zu |F Roll , and zu |F Aero are summed, yielding 28.5 mm. For re-
+
+
+page 52
+
+
+Report
+
+
+zu |F Acc
+10.7 mm
+
+
+zu |RAcc
+7.5 mm
+
+
+zu |F Brk
+10.5 mm
+
+
+zu |RBrk
+11.1 mm
+
+
+zu |F Roll
+± 9.6 mm
+
+
+zu |RRoll
+± 9.2 mm
+
+
+zu |F Aero
+8.4 mm
+
+
+zu |RAero
+7.2 mm
+
+
+Table 11: Wheel displacements for CAT17x
+
+
+bound, the most restrictive displacementszu |RBrk
+mm.
+
+
+and zu |F Roll are summed, resulting in -20.7
+
+
+Although the worst-case combination of all these scenarios is highly unlikely, factoring them
+conservatively adds safety to the design. Furthermore, since road irregularities such as bumps
+are not accounted for in this analysis, additional travel is included to ensure robustness. The
+nal wheel travel for clearance verication is set to 35 mm jounce and 25 mm rebound, providing
+a robust safety margin without overly restricting the mechanical design.
+
+====================================================================
+SOURCE: Carlomagno (2020) Ch. 2.1-2.2 & Ch. 3.3.1 (HIS Layout, Cylinders, Accumulators, Roll Spring) | PDF Pages: [39 40 41 42 43 44 45 46 47 48 49 50 58 59 60 61]
+====================================================================
+
+--- PDF p.39 ---
+2 Suspension modelling 
+ 
+
+
+ 
+
+
+2.1 Interconnection Layout 
+The suspension layout proposed abandon the classical scheme with a spring-damper for each 
+
+wheel corner in favour of one spring-damper to control the pitch at each axle and another to 
+
+control the roll of the whole car. The conceptual scheme is shown in Fig. 2.1.  
+
+ 
+
+ 
+
+
+             
+
+
+ 
+
+
+ 
+Fig. 2.1 Overall suspension architecture with interconnection mechanism: 1 Rockers – 2 - 3 - 8 - 9 hydraulic 
+
+actuators – 4 front heave spring-damper – 5 front double hydraulic cylinder actuator –6 rear double 
+hydraulic actuator – 7 roll spring-damper – 10 rear heave spring-damper – 11 gas-charged accumulator and 
+orifice group 
+
+39 
+
+
+ 
+
+
+The elements 1 are simple mechanical rocker arms to transfer the vertical motion of the wheels 
+
+to the suspension components; the elements 2-3-8-9 are hydraulic actuators that allow to send 
+
+oil to the central hydraulic double acting cylinders 5 and 6 (the two chamber of each cylinder 
+
+have the same area): them in turn are able to activate the roll spring-damper 7 by a lever arm. 
+
+The elements 4 and 10 are simple spring-dampers that work as ‘-btarhi rtod  contsrpolr ing’ or Z
+
+the pitch and the heave of the axle where they are installed. The segment AB represent a  lever 
+
+arm with a fulcrum in the point O that can be subjected to a roto-translational motion. 
+
+The accumulators 11 serve as compensation volume, to allow the flow coming from actuators 
+
+2-3-8-9 to be stored during pitch motion of the suspension; at the inle t of the accumulators is 
+
+installed an orifice to improve the dynamics of the hydraulic system.  
+
+ 
+
+Depending the suspension mode, the system has a different behaviour:  
+
+• In pure pitch mode, the elements that work are 4 and 10; in fact, assuming a pure braking 
+
+motion, at front axle the symmetric wheel displacements cause that the oil in the 
+
+actuators 2 and 3 is moved in appropriate accumulators (collocated before the 5 element, 
+
+not represented in the Figure) so that the piston inside the hydraulic cylinder not 
+
+undergo any significant displacement because only a very low quantity of oil slows in it 
+
+in such a way that the 7 element is not activated. At rear, the oil inside the accumulators 
+
+flows into the actuators 8 and 9 to compensate the drop travel of the rear wheels; 
+
+• In heave mode, it is possible to see the same behaviour as pitch mode with the only 
+
+difference that front and rear axle are in phase; 
+
+• In pure roll mode, the rocker arm on the same axle rotate in the opposite direction so that 
+
+the spring and the damper in 4 and 10 are not compressed or extended; meanwhile, 
+
+assuming a roll of the sprung mass towards left, the opposite motion of the wheel on the 
+
+same axle comports that the left chamber of the elements 5 and 6 receive oil from 2-8 
+
+while the right chamber discharge oil into 3 and 9: in this way the pistons of the elements 
+
+5 and 6 move axially dragging the point O of the central lever arm that as consequence 
+
+extends the roll-spring damper 7. In case of roll toward right, the element 7 is compressed 
+
+instead of being extended. 
+
+• In pure warp mode, the roll direction is opposed between front and rear axle such as the 
+
+cylinders’ 5 and 6 pistons moves axially in opposite direction causing the rotation of the 
+
+arm AB: the point O is still and the element 7 is not compressed or extend: in this way is 
+
+realized a soft warp mode. Generally, to have a pure rotation of the AB lever arm and 
+
+not a roto-translation motion it is required that the roll stiffness distribution at wheels is 
+
+the same between front and rear axle. 
+
+40 
+
+
+ 
+
+
+• In single-wheel bump, it is possible to note a combination between the roll and the pitch 
+
+mode; in case of a conventional vehicle provided with anti-roll bars, both the coil springs 
+
+that the anti-roll bar are actuated. Instead, with this solution it is possible to reduce the 
+
+contribution of the roll element reducing the wheel’s  elasticity and consequently
+
+increasing the capability of road irregularities absorption.  
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+ 
+
+
+ 
+
+
+41 
+
+
+ 
+
+
+2.1 Simscape Model 
+
+
+To model the whole suspension system, it is chosen to use Simscape model because it can easily 
+
+interact with Vi-CarRealTime by means of Simulink environment. Also, Simscape is a very 
+
+intuitive and it is provided of considerable libraries capable to describe the physical laws of 
+
+most of basic component regarding mechanics, hydraulic, multibody, electrics and electronics 
+
+system and so on. 
+
+For this work have been used three libraries: the ‘Mechanical’ and ‘Hydraulic’ belonging to the 
+
+‘Foundation library’ and the ‘Hydraulic e Iso‘therFmlualid’  Libbrareloyn’ging  thtato  tihs one 
+
+of the Add-on of MATLAB and general not available for the basic version of the software.  
+
+The physical model can be divided in three parts: 
+
+• Hydraulic circuit (front and rear); 
+
+• Spring-damper system for the control of pitch and heave (front and rear) 
+
+• Central lever arm. 
+
+
+ 
+
+
+2.1.1 Hydraulic Circuit 
+
+
+ 
+
+
+ 
+
+
+Fig. 2.2 Front hydraulic scheme on Simscape. 
+
+
+ 
+
+The figures above represent the hydraulic scheme for the front axle, and it is composed by:  
+
+• Ideal translational velocity sources, where are connected the rockers’ rates coming from 
+
+Vi-CarRealTime that represent the input signal of the system;  
+
+
+ 
+
+• Hydraulic actuators (Actuator FL and Actuator FR subsystems in Fig. 2.2, whose detail 
+
+is shown in Fig. 2.3 a) connected mechanically to the rockers and hydraulically at front  
+
+
+42 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+Fig. 2.3 a) FR actuator subsystem detail; b) Front-cylinder subsystem detail. 
+ 
+
+
+ 
+
+
+cylinder. For this analysis it is chosen the simpler version that neglect the fluid 
+
+compressibility and the leakages, while the hard stops are assumed to be inelastic to 
+
+eliminate oscillations at end of the stoke; this solution permits to increase the numerical 
+
+computation and make available the model for real time or HIL simulations.  
+
+ 
+
+• Cylinder friction block, linked in parallel with the actuators to represent the friction in 
+
+the contact between the moving bodies in the cylinders; in particular, it allow to  describe 
+
+the friction as function of the pressure and of the relative velocity : the friction force is 
+
+calculated  as the sum of a viscous component, the Stribeck component and the Coulomb 
+
+one that consists in the pre load force generated due to the contact with seals. The 
+
+presence of this friction is useful to reduce  the flowrate’s oscillations. 
+
+
+ 
+
+
+• A double acting hydraulic cylinder (Fig. 2.3) provided with two chambers of the same 
+
+area and same volume. The chamber A is connected to the actuator FL while the chamber  
+
+B with actuator FR. The body of the cylind er is fixed to the vehicle’s chassis, 
+
+
+ 
+
+
+while the one ends of the piston is connected to the central system that is shown the next 
+
+paragraph. For this cylinder is also valid the simplifications done for t he single actuators 
+above. 
+
+
+ 
+
+
+• Two gas-charged hydraulic accumulators that work as compensation volume to store the 
+
+flow coming from actuators during the pitch motion: without them the suspension 
+
+would be locked. The accumulators also fix the pre-charge pressure level in the circuit. 
+
+The amount of flow entering inside the accumulators, depends on the pressure level of 
+
+the flow acting against the pre-charge pressure of the accumulators. The process in the 
+43 
+
+
+ 
+
+
+gas chamber is assumed as polytropic and the fluid compressibility and the separators 
+
+properties are not evaluated. 
+
+ 
+• Fixed-area orifices, that act as dynamic orifices to improve, together with the 
+
+accumulator, the dynamic of the hydraulic system reducing the amplitude of the 
+
+flowrate ripple. 
+
+ 
+• Flowrate, pressure and force sensors to control the system expressed respectively in l/s, 
+
+bar and N. 
+
+ 
+• A mechanical reference and the solver configurator block that are necessary for Simscape 
+
+coding. 
+
+ 
+
+The piston of the front hydraulic cylinder is subjected to a displacement toward left or right only 
+
+in roll condition of the axle, otherwise the oil flows into the accumulators.  
+
+The aim of this project is not to size each component rigorously, because this operation depends 
+
+on different practical issues, such as the architecture of the vehicle involved, the available space, 
+
+the desired weight or the material employed for different components. For these reasons, the 
+
+Table 2.1 at end of the chapter gives the values used for this modelling operation but t hey are 
+
+not so important for the results. What it is important it is the behaviour of the system, that can 
+
+be achieved with different parameter’s size, evaluated as function of the different practical 
+
+requirements to satisfy. 
+
+On the other side, there are some constraints to consider into the design phase: the stroke of the 
+
+wheel’s hydraulic actuator has to take into account the maximum travel of the wheel; also, the 
+
+maximum volume of the accumulator should be equal to the  maximum volume that each 
+
+actuators can displace. Furthermore, the ratio between the area of the wheel’s actuators and the 
+
+area of the central cylinder define the transmission ratio between the wheel displacement and 
+
+the which of the roll spring, so the evaluation of the spring stiffness has be done considering 
+
+this parameter; in this work it is chosen a transmission ratio equal to 1 in pure roll motion, so 
+
+the area of the central cylinder is slightly lower than which of the actuators to take in considering 
+
+the flow that goes into the accumulators. 
+
+ 
+
+ 
+
+ 
+
+
+44 
+
+
+ 
+
+
+2.1.2 Spring-damper system for controlling pitch and heave motion 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+Fig. 2.4 Mechanical system for heave and pitch on the front axle. 
+
+
+ 
+
+ 
+
+ 
+
+The model woks in parallel with one described in the previous paragraph and it is constituted 
+
+by the following components: 
+
+• Ideal translational source generations, where it is connected the rocker rate signal that is 
+
+the input of the system; 
+
+
+ 
+
+
+• Spring-damper system to control heave and pitch mode at front axle: this substitute the 
+
+conventional configuration with a spring-damper for each wheel of the axle. The damper 
+
+model is the non-linear type to emulate the same damper characteristics of the standard 
+
+vehicle model chosen as reference in Vi-CarRealTime; the nonlinear curve it is 
+
+parametrized with a lookup table. 
+
+ 
+
+• Force and motion sensors. 
+
+ 
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+45 
+
+
+ 
+
+
+2.1.3 Central lever arm 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+Fig. 2.4 Central lever arm 
+ 
+
+
+ 
+The system has been modelled with the ‘free lever’ block present in the Mechanical library: it 
+
+allows to describe the roto-translational dynamics of the lever AB with the C point as a fulcrum. 
+
+The point A is mechanically connected with the front central cylinder while the point B with the 
+
+rear. The point C is also part of an arm that activate the roll spring-damper. 
+
+The system it is described by the following equations: 
+
+ 
+
+
+￿= ￿ +￿ ￿￿+￿           (2.1) 
+
+ 
+
+  ￿=  ￿               (2.2) 
+￿ +
+
+￿
+
+
+ 
+
+
+   ￿=  ￿ ￿               (2.3)  
+ +
+
+￿
+
+
+ 
+
+
+￿=arctan (￿−  ￿￿)        (2.4) 
++￿
+
+
+ 
+
+Where ￿,￿,￿ ￿ are the lever joints displacements in points  A, B, C;  , ￿the length of the 
+
+arms AB and BC;   ￿, ￿ ￿,  ￿  the lever joints forces and ￿ the angle that represent the rotational 
+
+motion of the AB lever arm. 
+
+ 
+
+
+46 
+
+
+ 
+
+
+The length of the arm AB and BC allows to set the front-rear roll stiffness distribution:  
+
+ 
+
+
+%￿=         ()2.5 
+
++
+￿
+
+
+ 
+
+
+ 
+%= ￿       ()2.6 
+
++￿
+
+
+ 
+
+For the present work, as said in 2.2.2 paragraph, is not important the absolute values of  and 
+￿
+
+ but only their ratio: their values have been selected in order to have the same front -rear roll 
+
+
+distribution as the model selected in Vi-CarRealTime, corresponding at 43.64% at front and 
+
+56.36% at rear axle. 
+
+ 
+
+
+47 
+
+
+ 
+
+
+2.1.4 Complete model 
+
+
+ 
+
+
+ 
+
+
+Fig. 2.5 Complete suspension system model in Simscape environment. 
+
+
+ 
+
+Before to integrate this system with Vi-CarRealTime environment, it is tested with constant and 
+
+sinusoidal input to set all the parameters with the aim to obtain the desired behaviour described 
+
+in the first paragraph. 
+
+The design parameters attributed to the components are described in Table 2.1: the value of the 
+
+spring stiffnesses, damping coefficient will be explained in the fourth chapter.  
+
+
+48 
+
+
+ 
+
+
+Parameter  
+
+
+Component  
+
+
+Value 
+
+133 
+
+150 
+
+
+Unit 
+
+[cm2] 
+
+[mm] 
+
+
+piston area 
+
+
+actuators FL, FR, RL, RR 
+
+
+piston stroke 
+
+initial piston distance from cap 
+
+
+actuators FL, FR, RL, RR 
+
+actuators FL, FR, RL, RR 
+
+
+75 
+
+
+[mm] 
+
+
+  
+
+0.5 
+
+
+  
+
+[cm2] 
+
+
+pre-load force 
+
+
+cylinder friction FL, FR, RL, RR 
+
+
+orifice area 
+
+discharge coefficient 
+
+
+orifice FL, FR, RL, RR 
+
+orifice FL, FR, RL, RR 
+
+
+0.9 
+
+
+- 
+
+
+[cm2] 
+
+[cm2] 
+
+
+130 
+
+130 
+
+
+piston area A 
+
+
+front, rear double acting cylinder 
+
+
+piston area B 
+
+piston stroke 
+
+
+front, rear double acting cylinder 
+
+front, rear double acting cylinder 
+
+
+150 
+
+
+[mm] 
+
+
+75 
+
+1 
+
+5.00E-05 
+
+
+[mm] 
+
+[l] 
+
+[l] 
+
+
+piston initial distance from cap 
+
+
+front, rear double acting cylinder 
+
+
+accumulator volume 
+
+minimum gas volume 
+
+
+accumulator FL, FR, RL, RR 
+
+accumulator FL, FR, RL, RR 
+
+
+8 
+
+47.5 
+
+
+[bar] 
+
+[N/mm] 
+
+
+pre-charge pressure  
+
+
+accumulator FL, FR, RL, RR 
+
+
+spring stiffness 
+
+
+front pitch spring  
+
+
+52.5 
+
+
+[N/mm] 
+
+
+spring stiffness 
+
+spring stiffness 
+
+  
+
+Table 2.1 Description oPf aramtehete rs nopat mraemnteitoenrse’d in t his tavablleu aesr.e left  as the default 
+
+value of each block. 
+
+
+rear pitch spring 
+
+roll spring 
+
+
+282.3 
+
+
+[N/mm] 
+
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+49 
+
+
+ 
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+50 
+
+
+ 
+
+
+Rear damping curve
+
+
+2500
+
+
+1500
+
+
+500
+
+
+-500
+
+
+-1500
+
+
+-2500
+
+
+-3500
+-1100
+
+
+-900
+
+
+-700
+
+
+-500
+
+
+-300
+
+
+-100
+
+
+100
+
+
+300
+
+
+500
+
+
+700
+
+
+900
+
+
+1100
+
+
+damper velocity [mm/s]
+
+
+ 
+
+
+ 
+
+Fig. 3.4 Damping curve for rear dampers of base model in Vi-CarRealTime (positive velocity in rebound). 
+
+ 
+ 
+
+
+ 
+
+
+Fig. 3.5 Rear damping coefficient as function of the damper rate (positive velocity in rebound). 
+ 
+
+
+58 
+
+
+ 
+
+
+Damper force [N]
+
+
+3.3 Definition of roll and damping properties for interconnected vehicle 
+
+
+ 
+
+The aim of this work is to propose a comparison between the standard vehicle and the same 
+
+that it is provided with interconnected suspension, but this require to revise some parameters 
+
+such as the roll spring and damping system, that in the case of the base model are integrated in 
+
+the conventional suspension system, while now, we have to decouple the different contributions 
+
+and define a roll spring stiffness and a dedicated roll damping characteristics. Indeed, for 
+
+simplicity, for the pitch/heave suspension’s part it is decided to maintain the same properties of 
+
+the standard model in Vi-CarRealTime, that means the same values of spring stiffness and same 
+
+damping curve: this because the aim is to evaluate the effect of the interconnection without 
+
+optimize the single parameter introducing other variables.  
+
+The idea to integrate the interconnection into Vi-CarRealTime environment is to disable the 
+
+internal suspension model into the software and add them externally by means of interaction 
+
+with Simulink environment; this choice is due the fact that the proposed suspension system is 
+
+not conventional and there -CararReenal’Timte  anyin  similarVi templates to describe it. 
+
+Furthermore, also the interconnected model will be seen by Vi-CarRealTime as a vehicle 
+
+provided with four spring-dampers system for each wheel, so our aim will be to define four 
+
+equivalent stiffnesses and four equivalent damping coefficients that allows to describe the behaviour  
+
+of the interconnection as a conventional suspension system. All the stiffness and damping are 
+
+defined at spring and at damper level and not at wheels, so it means that the following 
+
+calculations do not take into account the motion ratios between the spring and the wheels, that 
+
+are still evaluated by Vi-CarRealTime environment. 
+
+ 
+
+ 
+
+
+3.3.1 Roll spring definition 
+
+
+One of the main aspects to evaluate is to define the stiffness of the roll spring, in the way that 
+
+gives the same roll stiffness contribution as the standard vehicle. In order to do that it is not 
+
+adequate to use the equation 3.12 because it is defined at wheel level (it includes the 
+
+contributions of motion ratios and of front and rear tracks), while it is necessary to define a 
+
+stiffness expressed in N/mm. 
+
+The equations that allow to get the spring stiffness are:  
+
+ 
+
+
+
+
+￿ = ￿+2∙ ￿ =￿+∙ =124       (3.14) 
+￿_￿￿ ￿￿ ￿￿￿￿
+
+
+59 
+
+
+ 
+
+
+
+￿￿_￿￿￿￿= ￿+2∙ ￿￿￿=￿+∙￿￿ ￿￿￿￿￿=156.9 ￿       (3.15) 
+
+
+ 
+
+Where ￿ and ￿ ￿are the spring rate of coils springs for the standard vehicle; ￿￿￿ and ￿￿￿ ￿
+
+the stiffness of the anti-roll bars expressed in N/mm assuming as them act at coils spring level: 
+
+this choice is related to the assumption that we are interested to define four equivalent stiffness 
+
+to interact with Vi-CarRealTime.    and   are the anti-roll bar wheels rate, expressed 
+￿￿￿￿￿
+
+in Vi-CRT software; the motion ratios   ￿￿and  ￿￿of the￿ Table 3.1 are obtained from 
+
+iterative simulation tests, to bring the anti-roll forces at main spring level. 
+
+So, the roll spring stiffness is: 
+
+ 
+
+
+
+
+￿ =￿ +￿ =282.9             (3.16) 
+￿_￿￿￿￿￿￿_￿￿￿￿_￿ ￿ 
+
+
+ 
+
+Therefore, the front and rear roll stiffness distribution are 43.94% at front and 56.06 at rear axle.  
+
+ 
+
+
+3.3.2 Roll damper characteristic 
+
+
+For the roll damper characteristics it is used the same approach seen before for the spring, but 
+
+with two differences: first, the conventional vehicle has not a roll dampers, so to evaluate the 
+
+damping coefficients we have only the contribution of the traditional dampers; then, we need a 
+
+symmetric characteristics because if the roll of the car is in a direction, the damper speed is in a 
+
+direction, while if the car roll is in the other direction the damper speed is opposite; in this way 
+
+the different behaviour in bounce and rebound disappears for the roll motion and for this 
+
+reason, to evaluate a unique damper characteristics, for each axle, has been take n the mean of 
+
+damping coefficient between the bounce and the rebound evaluated in the same range of 
+
+damper rate, and then summed with which of the other axle in the same damper rate range (the 
+
+damping curves of the original dampers are divided in 12 ranges to define the parametrization 
+
+of the curves, as it possible to see looking at Fig. 3.3 and 3.5, at which correspond 12 damping 
+
+coefficients for each dampers). So, for each damper rate range, the damper coefficient for the 
+
+roll damper is obtained as: 
+
+ 
+
+
+ =′+′             (3.17) 
+
+￿￿￿￿ ￿
+
+Where ′ and ′ are the mean of damper coefficient in bounce and rebound for the front and  
+￿ ￿
+
+the rear axle. 
+
+
+60 
+
+
+ 
+
+
+Roll Damper Characteristic
+
+
+7000
+
+
+5000
+
+
+3000
+
+
+1000
+
+
+-1100
+-1000
+
+
+-600
+
+
+-100
+
+
+400
+
+
+900
+
+
+-3000
+
+
+-5000
+
+
+-7000
+
+
+Damper Rate [mm/s]
+
+
+ 
+
+
+Fig. 3.6 Roll damper curve for the interconnected vehicle model. 
+
+
+ 
+ 
+
+
+Roll damping coefficient
+
+
+21
+
+
+19
+
+
+17
+
+
+15
+
+
+13
+
+
+11
+
+
+9
+
+
+7
+
+
+5
+-1100
+
+
+-900
+
+
+-700
+
+
+-500
+
+
+-300 -100 100
+
+Damper Rate [mm/s
+
+
+300
+
+
+500
+
+
+700
+
+
+900
+
+
+1100
+
+
+ 
+
+
+ 
+
+
+Fig. 3.7 Roll damping coefficients for the roll damper curve evaluation. 
+
+
+61 
+
+
+ 
+
+
+Damping coefficients [Ns/mm
+
+
+Damper Force [N]

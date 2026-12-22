@@ -1,0 +1,2017 @@
+
+====================================================================
+SOURCE: Ventura Lecha (2025) Ch. 6.1-6.2 (DEFT-Funnel Wishbone & 16D Bellcrank Optimization) | PDF Pages: [55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72]
+====================================================================
+
+--- PDF p.55 ---
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 53
+
+
+6
+
+
+Kinematics
+
+
+The next step in the suspension design process involves dening the suspension kinematics. At
+this stage, the goal is to determine the optimal 3D positions of the wishbone and bellcrank
+pickup points to meet the kinematic objectives outlined in earlier sections. Additional kinematic
+considerations will also be analyzed during this stage.
+
+
+As highlighted in Section 4.3, the integration of the DEFT-Funnel optimization algorithm has
+greatly enhanced the eciency of the kinematic design process. By employing rigid-body dy-
+namics to model the 3D movement of the suspension, a precise representation of the system's
+kinematic behavior is achieved, while the optimization algorithm ensures that the entire design
+space is thoroughly explored.
+
+
+Collaboration with other departments, particularly the chassis team, is crucial during this phase,
+as the placement of the pickup points directly inuences the monocoque's shape, structural
+integrity, and manufacturability.
+
+
+The kinematics section is divided into two primary subsections: Wishbone Kinematics and Bell-
+crank Kinematics. The wishbone pickup points are determined rst, as they are largely indepen-
+dent of the bellcrank design, whereas the bellcrank kinematics are inherently dependent on the
+wishbone geometry.
+
+
+6.1 Wishbone Kinematics
+
+The modeling of the wishbones is based on the algorithm introduced by Alejandro Segura in [10].
+Although this approach was developed in 2019, the complexity of the design spaceillustrated
+for a quarter of the car in Figure 40made it infeasible to fully explore all potential congura-
+tions. Recent advancements, particularly the implementation of the DEFT-Funnel optimization
+algorithm, now allow for an exhaustive search of the optimal wishbone pickup point positions.
+
+
+Figure 40: Quarter Car wishbone design space
+
+
+The DEFT-Funnel algorithm is a black-box optimization method, meaning it does not require
+derivative information for either the objective or constraint functions. This feature is particularly
+valuable since the optimization functions involve solving sets of equations numerically, often
+relying on the tire model or lookup tables. A great advantage of the DEFT-Funnel algorithm
+
+
+page 54
+
+
+Report
+
+
+over other black-box optimization algorithms is that, when derivative information is available for
+some of the constraint functions, it can be incorporated to enhance the optimization process.
+
+
+While powerful, the DEFT-Funnel algorithm's performance decreases with an excessive number
+of parameters and constraints, leading to longer computation times and potentially suboptimal
+results. One way to improve the optimization process is to divide between the front and rear
+suspensions, as their kinematics are independent, and it reduces the number of variables by half
+for each optimization run.
+
+
+Another signicant simplication arises from the observation that the wishbone kinematics are
+determined entirely by the axes dened by the chassis pickup points, making the precise position
+of the individual chassis pickup points irrelevant to the kinematics. Optimizing the axis position
+instead of the individual points reduces the number of variables per wishbone from six (x, y, z for
+the two points) to four (parameters required to dene a line in 3D space). Figure 41 illustrates
+the variables that are used to dene a single wishbone axis.
+
+
+Figure 41: Parameters used to dene a wishbone axis of rotation
+
+
+Although the axis fully denes the kinematics, an approximate positioning of the chassis pickup
+points is still required for the chassis department to ensure the monocoque design is manufac-
+turable. To address this need, an additional variable specifying the x-coordinate for each of the
+pickup points is included. While not optimized in the kinematic analysis, the variables may be
+adjusted based on optimization results to provide preliminary guidance for the chassis design.
+
+
+To avoid redesigning the uprights developed for the 20232024 season, the attachment points
+for the uprightPU, PL, and PSwill remain consistent with those from CAT16x. However,
+the y-coordinate of these points will be adjusted to accommodate the increased track width of
+CAT17x.
+
+
+Table 12 and Table 13 summarize the variables optimized during the kinematic design phase,
+along with their allowable ranges. The subscripts indicate whether the variables pertain to the
+upper or lower wishbones, while ε0 represents the initial camber angle of the wheels.
+
+
+The ranges are constrained to prevent collisions during suspension travel. Additionally, the cam-
+ber range is limited, as excessive negative camber could adversely impact the car's longitudinal
+performance and cause uneven tire wear.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 55
+
+
+Variable
+
+φ U (deg)
+
+θU (deg)
+L U (mm)
+α U (deg)
+
+X P SR (mm)
+Z P SR (mm)
+
+
+Max Value
+
+-4
+-0.4
+280
+8
+115
+118
+
+
+Min Value
+
+-7.5
+-1
+260
+2
+95
+104
+
+
+Variable
+
+φ L (deg)
+
+θL (deg)
+
+L L (mm)
+
+α L (deg)
+
+Y P SR (mm)
+ε0 (deg)
+
+
+Max Value
+
+8
+8
+430
+-1
+187
+-0.7
+
+
+Min Value
+
+-3
+-8
+370
+-6
+160
+-1.3
+
+
+Table 12: Variables used for the front wishbones optimization
+
+
+Variable
+
+φ U (deg)
+
+θU (deg)
+L U (mm)
+α U (deg)
+
+X P SR (mm)
+Z P SR (mm)
+
+
+Max Value
+
+-6
+17
+260
+5
+-1580
+190
+
+
+Min Value
+
+-10
+13
+220
+-5
+-1630
+170
+
+
+Variable
+
+φ L (deg)
+θL (deg)
+L L (mm)
+α L (deg)
+
+Y P SR (mm)
+ε0 (deg)
+
+
+Max Value
+
+6
+16
+330
+5
+240
+-0.7
+
+
+Min Value
+
+-2
+13
+290
+-5
+170
+-1.5
+
+
+Table 13: Variables used for the rear wishbones optimization
+
+
+6.1.1 Front Suspension Objectives
+
+With the variables dened, an objective function must be selected to guide the optimization
+process. The primary suspension parameter yet to be determined for CAT17x is camber and
+camber gain, which have the most signicant inuence on the maximum lateral force a wheel
+can generate. As a result, the chosen objective function is to maximize the mean lateral force
+the tires can produce during an AutoX lap, consistent with the approach used to optimize the
+CAT14x suspension [9].
+
+
+While this method focuses primarily on lateral performance, it does not directly account for
+the car's longitudinal dynamics. Although it may seem a considerable drawback, the lateral
+performance of the car is signicantly more critical to laptime than longitudinal performance.
+This relationship is illustrated in Figure 42, which compares the laptime in the FSG AutoX as
+a function of lateral and longitudinal coecients of friction using a point-mass vehicle model.
+
+
+Figure 42: Comparison of the FSG AutoX laptime (s) for dierent coecients of friction
+
+
+page 56
+
+
+Report
+
+
+To calculate the mean lateral force achievable during an AutoX lap, a MATLAB script was
+developed. The script follows these steps:
+
+
+1. Load a CSV le containing damper potentiometer, steering wheel potentiometer, and ac-
+celerometer data from an AutoX lap driven by a previous car, and lter it for high lateral
+accelerations (|a y | > 12 m/s2 ).
+
+
+2. Convert damper and steering wheel potentiometer readings into wheel jounce and steering
+rack displacement.
+
+
+3. For each ltered data point:
+
+
+ Compute the 3D position of the suspension pickup points based on the initial geom-
+
+etry, wheel jounce, and steering rack displacement.
+
+
+ Calculate the camber angle for each wheel.
+
+
+ Determine the vertical load on each wheel using load transfer equations and the ac-
+
+celerometer data.
+
+
+ Use the tire model to identify the slip angle (SA max ) that produces the maximum
+
+lateral force for each wheel.
+
+
+ Compute the average lateral force over the range SA max ± 1◦ to penalize suspension
+geometries with sharp peaks in maximum lateral force, which can reduce handling
+predictability.
+
+
+4. Calculate the average maximum lateral force across all ltered data points.
+
+
+This script provides a quantitative assessment of a suspension point conguration and serves as
+the objective function for the DEFT-Funnel optimization algorithm.
+
+
+6.1.2 Front Suspension Restrictions
+
+The constraints for the positioning of the front suspension wishbone points are as follows:
+
+
+ The Roll Center Position must be 15 ± 3 mm
+
+
+ The Roll Center migration along the y axis must exceed 70 mm for 2 degrees of roll
+
+
+ The bumpsteer must be less than 0.01 ◦ /mm
+
+
+ The Ackermann percentatge must be greater than 89% when the steering wheel is steered
+45 degrees
+
+
+ The Anti-Dive percentage for 0 mm of jounce must be 30 ± 2%
+
+
+ The reduction of the Anti-Dive percentatge when the wheels have 15 mm of jounce must
+be less than 4%
+
+
+ Additional constraints on the position of the points as required by the chassis department
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 57
+
+
+Most of these constraints were addressed in earlier sections. However, the constraints related to
+bump steer, Ackermann percentage, and Roll Center migration require further discussion. These
+were the most challenging to dene, as they often resulted in the algorithm failing to nd a
+solution that satised all the constraints simultaneously. Fine-tuning these parameters through
+iterative, progressively restrictive runs was necessary. Key insights from this process included
+the observation that Ackermann and bump steer constraints conicted with one another when
+Ackermann percentage was set too high or bump steer too low. Similarly, imposing excessively
+high limits on Roll Center migration along the Y-axis often made it impossible to nd a feasible
+solution.
+
+
+Since the upright pickup points are preserved from the previous design, constraints on scrub
+radius and mechanical trail were unnecessary. However, for future designs where upright pickup
+points might also be dened, ensuring that both scrub radius and mechanical trail remain rela-
+tively constant during heave motion is critical, since signicant variations can cause instability,
+particularly under braking.
+
+
+To avoid over-constraining the optimization problem, a small margin of exibility is allowed for
+each constraint. This approach not only prevents the algorithm from failing to nd a viable
+solution but also helps identify trends in the direction the constraints tend to shift during opti-
+mization. For instance, the Ackermann percentage consistently approached the lowest allowable
+value.
+
+
+6.1.3 Front Suspension Results
+
+Once both objectives and constraints are set, the optimization problem can be solved. Due to
+the nature of the algorithm, it is not guaranteed to nd the global minimum or maximum. As a
+result, running the algorithm multiple times with identical parameters and constraints may yield
+slightly dierent outcomes. While this might appear to be a drawback, the dierences between
+iterations in terms of objective function value are typically negligible, and all constraints are met
+in all of the solutions. This variability provides exibility, as it allows the chassis department to
+request alternative solutions if the initial set of points does not align with their requirements.
+
+
+Occasionally, running the algorithm several times does not produce signicantly dierent results,
+or some constraints cannot be satised, resulting in no viable solution. In such cases, adjustments
+to the constraints or the allowable variable ranges are necessary.
+
+
+After a series of iterations, a set of points satisfying the requirements of both the dynamics
+and chassis departments was obtained. The nal values of the optimized variables for the front
+suspension are presented in Table 14.
+
+
+Variable
+
+φ U (deg)
+
+θU (deg)
+L U (mm)
+α U (deg)
+
+X P SR (mm)
+Z P SR (mm)
+
+
+Value
+
+-5.15
+-0.4
+273.58
+3.52
+98.68
+109.67
+
+
+Variable
+
+φ L (deg)
+θL (deg)
+L L (mm)
+α L (deg)
+
+Y P SR (mm)
+ε0 (deg)
+
+
+Value
+
+-1.19
+1.51
+405.07
+-1.42
+180.49
+-1.2
+
+
+Table 14: Denitive iteration of the front wishbone parameters for CAT17x
+
+
+page 58
+
+
+Report
+
+
+The selection of the nal position of the points along the wishbone axis was an iterative process
+conducted in collaboration with the chassis department. To simplify the manufacturing process
+of the suspension, some key considerations are:
+
+
+ The angle the wishbones create should preferably be an integer.
+
+
+ Maintaining a distance of 14 mm between all pickup points and the monocoque walls.
+
+
+These constraints were not possible to be followed at the lower wishbones, and instead they had
+to be relaxed to just the chassis pickup points being an integer distance to the monocoque oor.
+The nal position of the front suspension pickup points for CAT17x is shown in Figure 43, and
+their kinematic behavior can be found in section B of the appendix.
+
+
+Figure 43: Denitive pickup points for the CAT17x front left suspension (Left) and their 3D representation
+(Right)
+
+
+Once the pickup points and monocoque walls were nalized, the orientation of the wishbone
+attachments to the monocoque was optimized to minimize the angle between the carbon ber
+tubes and the attachment walls. The goal of the optimization is to reduce compliance by mini-
+mizing bending moments in the attachment walls. Moreover, it improves clearance between the
+attachment walls and the carbon ber tubes. Previously, limited clearance required inclining by
+2 degrees the attachment walls, as illustrated in Figure 44, which complicated the manufacturing
+process.
+
+
+This optimization is straightforward, as the optimial orientation of each attachment is inde-
+pendent of the others and can be dened by a single parameter. The evaluation metric for an
+attachment's orientation is the dot product between the wishbone line and the normal to the
+attachment face (see Figure 45). To account for suspension movement, the objective function
+sums the absolute values of the dot products across various jounce positions.
+
+
+To nd the solution, the objective function was evaluated for a range of orientations spanning
+180 degrees. The program identied the one that minimized the value for each attachment,
+which was then translated into a CAD environment using a 3D sketch to dene the attachment
+positions.
+
+
+The optimization of the attachments in the front suspension was conducted exclusively for the
+upper attachments, as the lower ones can be aligned perfectly parallel to the wishbone tubes
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 59
+
+
+Figure 45: Illustration of the attachment and wis-
+bone tube axis
+
+
+Figure 44: Inclination of the CAT16x attachments
+
+
+without requiring any optimization process. The results for the attachments of the front left
+CAT17x suspension are presented in Figure 46.
+
+
+Figure 46: Results of the attachment optimization for the front left suspension of CAT17x
+
+
+6.1.4 Rear Suspension Objectives
+
+For the rear axle, where steering is not present, the optimization process can be divided into
+two distinct tasks: optimizing camber gain and optimizing bump steer. This allows the wish-
+bone pickup points to be optimized independently from the toe pickup point, as camber gain is
+minimally aected by the toe-link position.
+
+
+The division provides several advantages. Firstly, it reduces the number of variables in each
+optimization, which, as previously discussed, leads to more reliable results. Secondly, since the
+chassis walls can be dened exclusively based on the initial optimization of the wishbone pickup
+points, an additional constraint can be set on the P SR position. Specically, the toe-link pickup
+point is requried to be positioned at an integer distance from the monocoque wall, thereby
+simplifying the manufacturing process of its attachment.
+
+
+page 60
+
+
+Report
+
+
+The objective for camber gain optimization is consistent with that of the front suspension: to
+maximize the mean lateral force. The same script utilized for the front suspension is employed
+to calculate this force, however, the steering-related calculations are omitted.
+
+
+The objective for bump steer optimization is to minimize bump steer. The method used to
+quantify bump steer follows the algorithm presented in [10].
+
+
+6.1.5 Rear Suspension Restrictions
+
+The constraints applied during the optimization of the mean lateral force are as follows:
+
+
+ The Roll Center Position must be 40 ± 2 mm
+
+
+ The Roll Center migration along the y axis must exceed 70 mm for 2 degrees of roll
+
+
+ The Anti-Squat percentage for 0 mm of jounce must be 30 ± 2%
+
+
+ The reduction of the Anti-Squat percentatge when the wheels have 15 mm of jounce must
+be less than 4%
+
+
+ Additional constraints on the position of the points as required by the chassis department
+
+
+For the bump steer optimization, only a single constraint is imposed: the distance from the toe
+chassis pickup point to the monocoque wall must be strictly 14 mm.
+
+
+6.1.6 Rear Suspension Results
+
+The results of the rear suspension optimization are summarized in Table 15. As explained
+previously, the optimization process followed a sequential approach. The wishbone pickup points
+were optimized rst, followed by the denition of the monocoque walls, and nally, the bump steer
+was minimized for the given wishbone geometry. The considerations for dening the monocoque
+walls were the same as those used for the front suspension.
+
+
+Variable
+
+φ U (deg)
+
+θU (deg)
+L U (mm)
+α U (deg)
+
+X P SR (mm)
+Z P SR (mm)
+
+
+Value
+
+-10
+
+17
+237.98
+2.72
+-1602.37
+178.86
+
+
+Variable
+
+φ L (deg)
+θL (deg)
+L L (mm)
+α L (deg)
+
+Y P SR (mm)
+ε0 (deg)
+
+
+Value
+
+-0.32
+
+13
+302.11
+3.20
+216.48
+-1.1
+
+
+Table 15: Denitive iteration of the rear wishbone parameters for CAT17x
+
+
+The denitive placement of the rear suspension pickup points for CAT17x is illustrated in Figure
+47, with details of their kinematic behavior provided in Section C of the appendix.
+
+
+As with the front suspension, the orientation of the attachments was optimized to minimize
+compliance and improve clearance. This optimization was not applied to the toe attachment, as
+it needed to accommodate three vertically aligned mounting holes. Figure 48 shows the results
+of the attachment orientation optimization for the rear left suspension of CAT17x.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 61
+
+
+Figure 47: Denitive pickup points for the CAT17x rear left suspension (Left) and their 3D representation
+(Right)
+
+
+Figure 48: Results of the attachment optimization for the rear left suspension of CAT17x
+
+
+As discussed in Section 2.2.4, incorporating a small amount of roll steer can benet vehicle
+performance. To explore this eect, CAT17x includes three dierent bump steer congurations:
+
+
+ Default conguration: Minimum bump steer, as determined by the optimization process.
+
+
+ Positive bump steer conguration: Achieved by adding a mounting hole below the
+default conguration
+
+
+ Negative bump steer conguration: Achieved by adding a mounting hole above the
+default conguration
+
+
+The distinct bumpsteer characteristics of these congurations are illustrated in Figure 49, while
+the toe attachment design is shown in Figure 50.
+
+
+These congurations aim to experimentally evaluate the inuence of bump steer on vehicle dy-
+namics, as no prior testing has been conducted by the team in this area. The rear axle was
+
+
+page 62
+
+
+Report
+
+
+Figure 49: Toe vs Heave for dierent bumpsteer
+congurations
+
+
+Figure 50: Toe-link Attachment with three
+bumpsteer congurations
+
+
+chosen for this study because it is easier to modify and analyze compared to the front axle,
+where steering introduces additional complexity.
+
+
+6.2 Bellcrank Kinematics
+
+Bellcrank kinematics analyze damper displacements and motion ratios resulting from various
+chassis and wheel movements. As no existing method was available to model the bellcrank
+kinematics for a decoupled suspension system, a new approach had to be developed. This
+section outlines the denition of the design space, as well as the simulation and optimization of
+the kinematics.
+
+
+The suspension conguration chosen for both the front and rear axles is a pushrod system. While
+a pullrod conguration could potentially lower the car's center of gravity, packaging constraints
+render it impractical for the current design. Furthermore, pullrod suspensions are more dicult
+to adjust, as accessing the dampers or springs typically requires lifting the car.
+
+
+6.2.1 Design Space and Variable Denitions
+
+The design space for the bellcranks is illustrated in Figure 51, focusing on a quarter of the car.
+
+
+Similar to the kinematic optimization of the wishbones, the process for the bellcranks is divided
+into front and rear subsystems due to their independent kinematic behavior. However, because
+both subsystems share the same objectives and constraints, their optimization is addressed in
+the same sections.
+
+
+To improve the optimization process, several simplications are applied to reduce the number
+of variables. One of them comes from the alignment of the bellcrank axes. Since they must be
+parallel to the X-axis to avoid introducing axial forces at the bellcrank attachment points, the
+axis position can be fully dened using just two variables, Y and Z.
+
+
+For the pushrod and damper pickup points, their positions along the X-axis also do not inuence
+the suspension kinematics, which means only their Y and Z coordinates need to be dened.
+An exception to this is the pushrod pickup points, where the pushrod must remain parallel to
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 63
+
+
+Figure 51: Quarter Car bellcrank design space
+
+
+the Y-Z plane to avoid axial forces. This constraint is translated to the fact that P J and P JR
+must share the same X-coordinate. The position of the P J is determined based on a preliminary
+mechanical design of the upper wishbone.
+
+
+Another important consideration is the coordinate system used to dene the pushrod and damper
+pickup points. Instead of Cartesian coordinates, polar coordinates are employed relative to the
+bellcrank axis, as can be seen in Figure 52. This approach simplies dening the permissible
+range of each variable. Angles are measured following the right-hand rule about the X+ axis,
+with 0° dened as parallel to the Y-axis. To facilitate setting the constraints on the range of the
+variables, the right pickup points are dened as if it were the left bellcrank and then mirrored
+by inverting their Y coordinate.
+
+
+Figure 52: Parameters used to dene a bellcrank
+
+
+Due to the inherent asymmetry of the decoupled suspension system, the left and right bellcranks
+have independent variable sets. Tables 16 and 17 summarize the variables optimized during
+the kinematic design phase for the front and rear axles, respectively, along with their allowable
+ranges. Subscripts indicate whether a variable corresponds to the left or right bellcrank.
+
+
+page 64
+
+
+Report
+
+
+Variable
+
+α L (deg)
+
+θL (deg)
+
+φ L (deg)
+L H L (mm)
+L PL (mm)
+L R L (mm)
+YAxis L (mm)
+Z Axis L (mm)
+
+
+Max Value
+
+120
+100
+-70
+50
+50
+35
+140
+640
+
+
+Min Value
+
+25
+40
+-150
+20
+20
+20
+80
+620
+
+
+Variable
+
+α R (deg)
+
+θR (deg)
+
+φ R (deg)
+L H R (mm)
+L PR (mm)
+L R R (mm)
+YAxis R (mm)
+Z Axis R (mm)
+
+
+Max Value
+
+120
+100
+150
+50
+50
+50
+140
+620
+
+
+Min Value
+
+25
+40
+70
+20
+20
+20
+80
+600
+
+
+Table 16: Variables used for the front bellcranks optimization
+
+
+Variable
+
+α L (deg)
+
+θL (deg)
+
+φ L (deg)
+L H L (mm)
+L PL (mm)
+L R L (mm)
+YAxis L (mm)
+
+Z Axis L (mm)
+
+
+Max Value
+
+120
+100
+150
+50
+50
+50
+140
+480
+
+
+Min Value
+
+25
+40
+70
+20
+20
+20
+80
+460
+
+
+Variable
+
+α R (deg)
+
+θR (deg)
+
+φ R (deg)
+L H R (mm)
+L PR (mm)
+L R R (mm)
+YAxis R (mm)
+
+Z Axis R (mm)
+
+
+Max Value
+
+120
+100
+-70
+50
+50
+35
+140
+490
+
+
+Min Value
+
+25
+40
+-150
+20
+20
+20
+80
+480
+
+
+Table 17: Variables used for the rear bellcranks optimization
+
+
+As with the wishbones, the ranges are constrained to prevent collisions during suspension travel.
+
+
+6.2.2 Simulating the Kinematic behavior of the bellcranks
+
+Custom scripts were developed to model the kinematics of the bellcrank. To avoid the con-
+siderable computational overhead of solving the wishbone kinematics each time the bellcrank
+kinematics needed to be evaluated, a lookup table was created to relate jounce inputs to the
+P UA position based on the wishbone geometry dened in the previous sections.
+
+
+The kinematic calculations are performed independently for each side of the axle and are divided
+into two main steps:
+
+
+1. P J Position Calculation:
+
+
+(a) Calculate the upper wishbone's rotation about its axis that achieves the specied P UA
+position calculated from the lookup table. A rotation matrix is used to dene the P UA
+as a function of the rotated angle, then the Newton-Raphson method is applied on
+this function to solve for the required angle.
+
+
+(b) Use the rotation matrix with the solved angle from the previous step to compute the
+P J position.
+
+
+2. Bellcrank Points Calculation:
+
+
+(a) Calculate the pushrod length (distance between P J and P JR ) in the conguration
+with no jounce.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 65
+
+
+(b) Determine the required bellcrank rotation along its axis to maintain this length when
+the updated P J position is applied. Again, a rotation matrix and the Newton-Raphson
+method is used to solve for the angle.
+
+
+(c) Use the rotation matrix with the solved angle from the previous step to calculate the
+positions of all bellcrank points.
+
+
+This methodology enables the ecient computation of the bellcrank points' positions for a given
+jounce input. Using the updated geometry, the spring lengths can be easily determined.
+
+
+Motion ratios are calculated by applying a small jounce displacement to the wheel (0.1 mm),
+measuring the resulting change in spring length, and dividing it by the jounce displacement. For
+the roll motion ratio, the left wheel is given a jounce displacement of 0.1 mm, while the right
+wheel is displaced by -0.1 mm. The spring displacement is also divided by 0.1 mm.
+
+
+The motion ratio displayed in the graphs within this section corresponds to this calculation
+method. However, to compute a roll motion ratio suitable for spring rate calculations via Equa-
+tion 23, a correction factor of 0.1 must be applied. This adjustment modies the cal-
+arctan(0 .2/T )
+culation so that the roll spring displacement is divided by the car's roll angle at ± 0 .1 mm of
+jounce, rather than directly dividing it by 0 .1 mm.
+
+
+6.2.3 Physical Damper Selection
+
+At this stage of the design, selecting the exact damper model is required, as their specications
+inuence the constraints for the kinematics optimization. After extensive research, it was decided
+against fabricating an anti-tension device in-house, as the additional manufacturing complexity
+and reduced system reliability conicted with the primary goals of the suspension design. In-
+stead, Multimatic [18] dampers, illustrated in Figure 53 were selected, as they provided several
+advantages over other brands that aligned with the design objectives:
+
+
+ Multimatic oered mode-decoupled dampers, eliminating the need for an anti-tension de-
+vice since the roll damper already incorporated it.
+
+
+ The heave damper featured a very large travel range, which, as discussed in Section 3.1.2,
+increases exibility during the kinematics design.
+
+
+ The use of a spool valve system improves damper predictability, accuracy, and repeatability.
+
+
+ The damper's conguration could be easily veried via visual inspection, as opposed to
+manually tracking the number of clicks on CAT16x dampers.
+
+
+ The roll damper's springs could be easily swapped, simplifying adjustments to the roll
+stiness.
+
+
+ Multimatic provided detailed damping curves and software for damper behavior simulation.
+
+
+ Extensive documentation of the dampers was avaiable and Multimatic provided a strong
+customer support.
+
+
+The Multimatic dampers were not without drawbacks. The primary issues were their high
+costpriced at ¿6570 for the setand the constraint to maintain a decoupled suspension sys-
+
+
+page 66
+
+
+Report
+
+
+Figure 53: Multimatic Roll and Heave Dampers
+
+
+tem in the future cars, as these dampers were unsuitable for a four-corner system. Despite
+these concerns, the team determined that the benets outweighed the drawbacks, making the
+Multimatic dampers the nal choice.
+
+
+The damper parameters required for kinematic design are summarized in Table 18.
+
+
+Roll Damper
+Length (mm)
+
+211
+
+
+Roll Damper
+Stroke (mm)
+
+± 37
+
+
+Heave Damper
+Length (mm)
+
+229 .3
+
+
+Heave Damper
+Stroke (mm)
+
+75
+
+
+Table 18: Multimatic damper parameters
+
+
+Although the heave damper has a nominal stroke of 75 mm, a portion of this travel must be
+allocated for the bump stop. Therefore, an eective stroke of 65 mm is considered in the design
+to account for this limitation.
+
+
+6.2.4 Objectives
+
+The objective function for optimizing the bellcranks is designed to maximize system decoupling
+by minimizing the roll spring displacement under heave and vice versa. Specically, the metric
+is calculated as follows:
+
+
+ The displacement of the heave spring is measured under a roll of ± 1.5◦.
+
+
+ The length change of the roll spring is calculated under two conditions: a positive heave
+of 15 mm and a negative heave of -20 mm.
+
+
+The objective value is the sum of these two results. If necessary, a weighting factor could be
+applied to prioritize one displacement over the other. However, it was found unnecessary for
+this case. The chosen displacements reect the most common operating conditions the car is
+expected to encounter.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 67
+
+
+6.2.5 Restrictions
+
+The constraints applied for the optimization of the front and rear bellcrank points can be grouped
+into four categories, based on their intent:
+
+
+ Constraining the Maximum Travel of the Damper: These constraints ensure the
+damper operates within its optimal range while complying to the wheel travel rules:
+
+
+ The roll damper displacement for 1 degree of roll must be between 15 mm and 20
+mm.
+
+
+ The heave damper displacement for a heave ranging from -38 mm to +16 mm must
+be between 55 mm and 65 mm.
+
+
+ Constraining the Motion Ratio Variation with Suspension Travel: These con-
+straints regulate the increment of the wheel rates with the suspension displacement.
+
+
+ The roll damper MR increment for 1 degree of roll must be between a 0% and an 8%
+
+
+ The roll damper MR decrease must remain below 8% for -20 mm of heave.
+
+
+ The heave damper MR increment for -20 mm of heave must be between a 8% and an
+10%
+
+
+ Ensuring Symmetric Behavior: Although the bellcrank design and attachment points
+are asymmetric, their functional behavior must remain symmetric to ensure predictable
+vehicle handling.
+
+
+ The dierence in roll damper MR between positive and negative 1-degree rolls must
+be below 1%.
+
+
+ The dierence in heave damper MR between positive and negative 1-degree rolls must
+also be below 1%.
+
+
+ The dierence between the left and right individual motion ratios must dier by less
+than 0.5% for a jounce of 20 mm.
+
+
+ Constraining the Length of the Roll Damper: The roll damper length must align
+with the selected design, as extending it is impractical compared to the heave damper,
+which can use a longer rod-eye:
+
+
+ The roll damper length at rest must be 211 mm.
+
+
+Determining the constraint limits involved an iterative ne-tuning process through trial and
+error. Over-constraining any of the parameters could prevent the optimization algorithm from
+nding viable solutions, highlighting the need for a balanced approach.
+
+
+6.2.6 Results
+
+With the objectives and constraints established, the optimal bellcrank points can be calculated.
+Unlike the wishbones, the results were consistent across multiple iterations with the same parame-
+ters. If, due to monocoque requirements, the pickup points needed to be adjusted, modications
+
+
+page 68
+
+
+Report
+
+
+to the parameter rangesparticularly the Y and Z ranges for the axial positions of the bell-
+crankswere necessary. The nal results for the front suspension are summarized in Table 19,
+and those for the rear suspension in Table 20.
+
+
+Variable
+
+α L (deg)
+
+θL (deg)
+
+φ L (deg)
+L H L (mm)
+L PL (mm)
+L R L (mm)
+YAxis L (mm)
+Z Axis L (mm)
+
+
+Value
+
+81.67
+34.77
+-107.43
+24.37
+32.28
+34.34
+103.08
+625.00
+
+
+Variable
+
+α R (deg)
+
+θR (deg)
+
+φ R (deg)
+L H R (mm)
+L PR (mm)
+L R R (mm)
+YAxis R (mm)
+Z Axis R (mm)
+
+
+Value
+
+78.10
+38.53
+104.52
+29.92
+39.86
+42.70
+122.46
+602.00
+
+
+Table 19: Denitive iteration of the front bellcrank parameters for CAT17x
+
+
+Variable
+
+α L (deg)
+
+θL (deg)
+
+φ L (deg)
+L H L (mm)
+
+L PL (mm)
+L R L (mm)
+YAxis L (mm)
+Z Axis L (mm)
+
+
+Value
+
+77.09
+41.15
+-111.23
+26.59
+29.31
+35.00
+122.46
+460.163
+
+
+Variable
+
+α R (deg)
+
+θR (deg)
+
+φ R (deg)
+L H R (mm)
+
+L PR (mm)
+L R R (mm)
+YAxis R (mm)
+Z Axis R (mm)
+
+
+Value
+
+72.12
+42.61
+101.92
+34.87
+38.31
+46.22
+103.986
+483.163
+
+
+Table 20: Denitive iteration of the rear bellcrank parameters for CAT17x
+
+
+The positions along the X-axis were determined based on the monocoque geometry constraints
+and the physical dimensions of the dampers. Taking these factors into account, the nal positions
+for the front bellcrank points are shown in Figure 54, and the rear bellcrank points in Figure 55.
+
+
+Figure 54: Denitive pickup points for the CAT17x front bellcranks (Left) and their 3D representation
+(Right)
+
+
+Although all constraints were satised, it is good practice to conrm that the bellcrank kine-
+matics behave as expected. A comprehensive analysis was conducted for both the front and rear
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 69
+
+
+Figure 55: Denitive pickup points for the CAT17x rear bellcranks (Left) and their 3D representation
+(Right)
+
+
+suspensions. For brevity, the results for the rear suspension are detailed in Section D of the
+appendix.
+
+
+Starting with damper displacements, Figure 56 illustrates the lengths of the heave and roll
+dampers during roll motion, while Figure 57 shows the corresponding lengths during heave
+motion. The nal displacement of the heave spring for a wheel travel between -38 mm and +16
+mm is 57.4 mm, which ensures compliance with the rules.
+
+
+Figure 56: Front bellcrank spring displacements vs Figure 57: Front bellcrank spring displacements vs
+roll heave
+
+
+Regarding motion ratios, Figure 58 illustrates the heave and roll dampers' MRs as functions of
+roll angle. The MRs remain largely constant throughout the roll range. Analyzing the individual
+roll MRs with respect to roll in Figure 59 indicates that the MR on the loaded wheel side is lower
+than on the unloaded side, as expected.
+
+
+For heave motion, Figure 60 presents the motion ratios of the heave and roll dampers as functions
+of heave displacement. As expected, the roll MR exhibits a positive slope, while the heave MR
+has a negative slope.
+
+
+page 70
+
+
+Report
+
+
+Figure 58: Front bellcrank Spring Motion Ratios vs Figure 59: Front bellcrank Individual Roll Spring
+roll Motion Ratios vs roll
+
+
+Finally, Figure 61 depicts the individual MRs as a function of the wheel jounce. This graph is
+particularly useful for verifying whether the suspension exhibits symmetric behavior. In an ideal
+design, the left and right MR curves would coincide. While the MR curves for this design do not
+perfectly overlap, the dierence is minimal enough that it should not impact the car's dynamic
+behavior. Further evidence of this will be provided in Section 7.2.3.
+
+
+Figure 60: Front Bellcrank Spring Motion Ratios vs Figure 61: Front Bellcrank Individual Motion Ra-
+heave tios vs jounce
+
+====================================================================
+SOURCE: Ventura Lecha (2025) Ch. 8.2.1 & 8.3.1 (EUSAMA Frequency Chirp Optimization) | PDF Pages: [85 86 87 88 92 93 94]
+====================================================================
+
+--- PDF p.85 ---
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 83
+
+
+For the roll damper, the anti-tension device adds complexity. Specically, the damper velocity
+and force must be inverted when negative roll occurs. Figure 73 illustrates the resulting Simulink
+implementation for the roll damper.
+
+
+Figure 72: Heave Damper Simulink Implementation
+
+
+Figure 73: Roll Damper Simulink Implementation
+
+
+8.2 Roll Damper
+
+The roll dampers feature a total of four adjustable settings bump and rebound for each axle
+that allow ne-tuning of the vehicle's behavior. Additionally, the dampers are available in three
+distinct valving architectures, as shown in Figure 74. Since the valving architecture is a xed
+characteristic once the dampers are purchased, selecting the appropriate valving is crucial to
+ensure an optimal vehicle performance.
+
+
+Analyzing all possible damper setting combinations, including the various valving options, is
+extremely complex due to the sheer number of variables involved. While the DEFT-Funnel
+algorithm could potentially be used to optimize the system, the objective and constraint functions
+required would be highly subjective. This is because the dampers need to achive a balance
+between maximizing tire grip and controlling chassis movements, and determining the exact
+weight each factor carries in lap time is dicult. Moreover, this approach would not provide
+much insight into how damping specically aects the car's dynamics.
+
+
+For these reasons, a more conventional two-step approach will be adopted. First, a frequency-
+based analysis, following a method similar to the EUSAMA approach, will be conducted. In
+this step, both axles will use the same valving architecture and damper setting, and all possible
+bump-rebound combinations will be tested for the three valve options. The objective during
+this phase is to select the optimal valving architecture for the roll damper, alongside an initial
+damper setup.
+
+
+Next, the car's transient response to lateral acceleration inputs will be analyzed. In this step, the
+initial conguration chosen in the rst phase will be ne-tuned to optimize lateral load transfer
+distribution when the vehicle enters and exits a corner.
+
+
+page 84
+
+
+Report
+
+
+Figure 74: Roll Damper force-velocity curves for dierent valving options
+
+
+8.2.1 Roll Frequential Analysis
+
+Two dierent roll frequential analysis are performed, depending on whether chassis roll displace-
+ments (θ) or contact patch vertical load uctuations (∆ F z ) are to be analyzed.
+
+
+ Chassis displacements Analysis: To analyze chassis displacements, a moment, x ,
+simulating the roll moment caused by lateral acceleration is input into the model. This
+input is a sine wave that increases its frequency linearly from 0 to 20 Hz with an amplitude
+of 800 Nm. The roll moment can be described as:
+
+
+x = 800 ·sin(2ˇt2)
+
+
+(48)
+
+
+Where 0 ≤ t≤ 20 seconds.
+
+
+ Vertical Load Fluctuations Analysis: For analyzing load uctuations, road irregular-
+ities are simulated by applying a sinusoidal input to the contact patches such that the left
+and right inputs are 180 degrees out of phase. In this case, the frequency increases linearly
+from 0 to 30 Hz with an amplitude of 3 mm. The input can be described as:
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 85
+
+
+zt|FL = zt|RL = 3 ·sin (3ˇt 2 )
+
+zt|FR = zt|RR = 3 ·sin (3ˇt2 + ˇ )
+
+
+(49)
+
+
+where 0 ≤ t ≤ 20 seconds. To calculate the load uctuations, ∆ F z is taken as:
+
+
+∆ F z = F z|FL + F z|RL
+
+
+F z|F R
+
+
+F z |RR
+
+
+(50)
+
+
+Figure 75 illustrates the response of θ, while Figure 76 shows the response of ∆ F z for a single
+conguration and valving.
+
+
+Figure 75: θ over time for VC03, C5 R5 damper Figure 76: ∆ F z over time for VC03, C5 R5 damper
+conguration conguration
+
+
+If the envelope of the previously shown graph is plotted and the x-axis is converted from time
+to the input frequency, a graph resembling a Bode plot can be obtained. Figures 77 and 78
+illustrate the amplitude of θ and ∆ Fz for various congurations of the VC03 valve.
+
+
+Figure 77: Envelope of θ vs frequency for dierent Figure 78: Envelope of ∆ F z vs frequency for dier-
+roll damper settings ent roll damper settings
+
+
+page 86
+
+
+Report
+
+
+To evaluate and compare dierent congurations and valving options, the root mean squared
+(RMS) values of θ and ∆ F z over the simulation time are used as performance metrics, with
+the objective of minimizing them. Figure 79 illustrates the performance envelope achievable for
+each valve by plotting these metrics across all damper setting combinations. For this analysis,
+identical damping settings and architectures are applied to both the front and rear axles.
+
+
+Figure 79: Roll performance metrics achievable for each roll valving architecture
+
+
+Analyzing Figure 79, it is evident that the VC03 valve delivers superior performance metrics
+across all congurations. Consequently, this valve will be used for both the front and rear roll
+dampers.
+
+
+Figure 80 details the specic damper settings that achieve the performance metrics shown in
+Figure 79. It can be observed that the best-performing congurations typically involve a low
+compression setting combined with a high rebound setting. This aligns with standard four-
+corner suspension systems design principles, where rebound damping is generally higher than
+compression.
+
+
+Figure 80: Roll performance metrics achieved by the damping settings of valve VC03
+
+
+The initial conguration selected is C3 R8. This conguration, visualized in the performance
+
+
+page 90
+
+
+Report
+
+
+Figure 86:  ̃F variation over time for the optimized damper conguration
+
+
+Figure 87: Front and rear Roll Damper moments over time for the optimized damper conguration
+
+
+settingsbump and rebound for each axleand are available in three distinct valving architec-
+tures, as shown in Figure 88.
+
+
+A similar methodology to that used for the roll damper will be applied to determine the optimal
+valve and conguration. First, a frequency-domain analysis will evaluate the performance enve-
+lope achievable with each valving architecture. Once the most suitable architecture is selected,
+attention will shift to identifying a set of damper settings that minimize pitch oscillations under
+braking.
+
+
+8.3.1 Pitch Frequential Analysis
+
+The frequential analysis evaluates both the chassis pitch displacements (φ ) and tire load uctu-
+ations when the vehicle is subjected to road irregularities. This approach is similar to the one
+used in the roll damper analysis but involves displacing the contact patches of the front and rear
+axles out of phase, rather than the left and right sides. The input contact patch displacements
+are modeled as sinusoidal waves ranging from 0 to 30 Hz, dened as:
+
+
+zt|FL = zt|FR = 3 ·sin (3ˇt2)
+
+zt|RL = zt|RR = 3 ·sin (3ˇt 2 + ˇ )
+
+
+(52)
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 91
+
+
+Figure 88: Heave Damper force-velocity curves for dierent valving options
+
+
+where 0 ≤ t≤ 20 seconds. Tire load uctuations, ∆ Fz, are calculated as:
+
+
+∆ F z = F z|FL + F z|FR
+
+
+F z |RL
+
+
+F z |RR
+
+
+(53)
+
+
+For the heave damper analysis, both tire load uctuations and chassis displacements are evaluated
+using the contact patch displacement approach, as opposed to directly applying a pitch moment.
+Although results from the two approaches are comparable, the contact patch method is preferred
+for its simplicity. While pitch dynamics are the primary focus, analyzing heave yields similar
+conclusions; thus, to simplify the process, only pitch analysis is detailed here.
+
+
+Figure 89 shows the envelope of φ versus frequency for dierent damper settings with the VC01
+valve, while Figure 90 illustrates the corresponding ∆ F z envelope.
+
+
+As in the roll damper analysis, the RMS values of φ and ∆ F z are used as metrics to compare
+various congurations. Figure 91 presents the performance envelope achievable for each valve by
+plotting these metrics across all heave damper settings. Identical damping settings and valving
+architectures are applied to both the front and rear axles.
+
+
+In this case, it can be appreciated how the damper valve that achieves a better overall perfor-
+
+
+page 92
+
+
+Report
+
+
+Figure 89: Envelope of φ vs frequency for dierent Figure 90: Envelope of ∆ F z vs frequency for dier-
+heave damper settings ent heave damper settings
+
+
+Figure 91: Pitch performance metrics achievable for each heave valving architecture
+
+
+mance is the valve VC01, so this will be the one chosen for both axles. Figure 92 illustrates the
+performance metrics for each damper setting combination.
+
+
+The chosen initial Heave settings will be 5C 10R, which is illustrated on the performance enve-
+lope in Figure 93. This conguration achieves a great balance between controlling the chassis
+displacements and contact patch load uctuations, and will be a good starting point to further
+rene in the next section.
+
+
+8.3.2 Controlling Pitch Oscilations
+
+To nalize the tuning process of the heave damper, the response to a pitch moment step repre-
+senting braking is analyzed. Figure 94 illustrates the pitch angle of the car and the longitudinal
+load transfer for a step input of 600 Nm applied at t= 1 s
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 3.3.2 & Ch. 5.6 (Roll Center Strategy & RC Migration) | PDF Pages: [76 77 78 141 142 143]
+====================================================================
+
+--- PDF p.76 ---
+42
+
+
+Suspension Geometry and Mode-Decoupling Architecture
+
+
+On the rear suspension, the monocoque imposes that all side-wall planes, highlighted
+in yellow in Figure 3.5, remain parallel and near-vertical.
+
+In Figures 3.4 and 3.5 the planes are shown together with the initial hardpoints, defined
+for the tubular chassis, and therefore they do not respect the restrictions listed above. After
+the iterations presented in Section 3.6 all of them are respected, as shown in Figures 3.6
+and 3.7.
+
+
+(a) Front View
+
+
+(b) Isometric View
+
+
+Figure 3.4: Front suspension monocoque restrictions alongside the initial hardpoints.
+
+
+(a) Rear View
+
+
+(b) Isometric View
+
+
+Figure 3.5: Rear suspension monocoque restrictions alongside the initial hardpoints.
+
+
+3.3
+
+
+Vehicle Data and Dynamic Targets
+
+
+As established in Chapter 2, the tyre is the only interface through which the vehicle
+exchanges load with the track, so the purpose of the suspension geometry is to keep it
+working close to its most favourable condition under combined lateral, longitudinal and
+aerodynamic loading. Three requirements follow for the baseline kinematics:
+
+
+• Camber gain: the loaded outer wheel gains negative camber in cornering, opposing
+the inclination imposed by the body roll and keeping the wheel plane close to the
+vertical.
+
+
+3.3 Vehicle Data and Dynamic Targets
+
+
+43
+
+
+(a) Front View
+
+
+(b) Isometric View
+
+
+Figure 3.6: Front suspension monocoque restrictions alongside the final hardpoints.
+
+
+(a) Rear View
+
+
+(b) Isometric View
+
+
+Figure 3.7: Rear suspension monocoque restrictions alongside the final hardpoints.
+
+
+• Bump steer: the toe variation over the whole wheel travel is kept small, so that
+the response to a steering input does not change with the position of the suspension.
+
+
+• Roll centre migration: the movement of the roll centre through the travel is kept
+controlled, so that the geometric share of the lateral load transfer does not shift
+abruptly.
+
+
+At this stage the tyre is represented by a set of acceleration limits rather than by
+a force and moment model. The vehicle is expected to sustain 1.6g in traction, 1.8g in
+braking and 1.6g laterally. These values are not the mechanical grip limits of the tyre
+alone: they already include the load the aerodynamic package is expected to produce, and
+they are adopted here as the load cases that drive the preliminary sizing of the suspension
+and the first structural estimates. They set the magnitude of the longitudinal and lateral
+load transfers, and through them the suspension travel and the roll stiffness required to
+hold the aerodynamic platform.
+
+The vehicle dimensions and mass properties on which these targets rest, and which
+serve as inputs to the analyses of Chapter 4, are given in Tables 3.1 and 3.2.
+
+
+44
+
+
+Suspension Geometry and Mode-Decoupling Architecture
+
+
+Table 3.1: Baseline vehicle dimensions and mass properties used in the present work.
+
+
+Parameter
+Wheelbase [mm]
+Front track [mm]
+Rear track [mm]
+Front ride height [mm]
+Rear ride height [mm]
+Sprung mass (including 68 kg driver) [kg]
+Unsprung mass [kg]
+Total mass [kg]
+Sprung mass Centre of Gravity (CG), x [mm]
+Sprung mass CG, y [mm]
+Sprung mass CG, z [mm]
+Unsprung mass CG, x [mm]
+Unsprung mass CG, y [mm]
+Unsprung mass CG, z [mm]
+Total mass CG, x [mm]
+Total mass CG, y [mm]
+Total mass CG, z [mm]
+
+
+Value
+1530
+1200
+1200
+37.5
+37.5
+227
+48.6
+276
+
+0
+821.64
+296.04
+
+0
+765.00
+205.05
+
+0
+811.66
+280.00
+
+
+The total mass centre of gravity height is the measured quantity; the height of the sprung
+mass follows from it and from the unsprung mass distribution.
+
+
+Table 3.2: Inertial properties of the sprung mass adopted as inputs to Chapter 4. The
+aerodynamic conditions on which the elastic sizing rests are established in Table 4.1.
+
+
+Parameter
+
+Sprung mass roll inertia, Iyy [kg m2]
+
+Sprung mass pitch inertia, Ip [kg m2]
+Pitch centre, x [mm]
+Pitch centre, y [mm]
+Pitch centre, z [mm]
+
+
+Value
+
+22.9
+
+146.6
+
+0
+507.79
+34.97
+
+
+3.3.1
+
+
+KPI and Caster Influence on Camber Gain
+
+
+The effects described in Sections 2.2.5 and 2.2.4 can be separated and quantified. Fig-
+ures 3.8 and 3.9 show each one in isolation, with the other angle set to zero, across the
+steering range. The two behave differently with the direction of steer: the camber pro-
+duced by the KPI is an even function of the steering angle, so both wheels are taken
+towards positive camber, while the camber produced by the caster is an odd function,
+negative at the outer wheel and positive at the inner one. The two surfaces were produced
+by the Formula Student FEUP (FSFEUP) vehicle dynamics department, and the data
+behind them are reproduced in Appendix A.
+
+
+3.3.2
+
+
+Roll Centre Height Justification
+
+
+The roll centre (Roll Centre (RC)) heights set the roll moment arm and the division of
+the lateral load transfer between its geometric and elastic parts, so they are established
+
+
+5.8 Steering Kinematics
+
+
+107
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.14: Camber angle against roll angle in opposite travel.
+
+
+0.00042 deg/mm, as reported in Table 5.7. Both are well inside the qualitative requirement
+of Section 3.4, and the resulting toe excursions across the whole travel are 0.055° at
+the front and 0.022° at the rear. Figure 5.15 shows the front axle before and after the
+correction, on the same scale.
+
+
+Table 5.7: Toe variation with wheel travel and its consequences at the design condition.
+
+
+Quantity
+
+Gradient, jounce side [deg/mm]
+Gradient, rebound side [deg/mm]
+Toe excursion over the travel [°]
+Total toe change over δaero [°]
+Roll steer coefficient [deg/deg]
+
+
+Front
+
+0.00135
+−0.00063
+
+0.057
+
+0.047
+0.0060
+
+
+Rear
+
+0.00042
+0.00072
+
+0.022
+0.0040
+−0.0016
+
+
+The parity of the curve is what governs the roll steer (Figure 5.17). A curve that is
+exactly even in wheel travel, with its minimum at the static position, produces no axle
+steer at all: in roll the rising and falling wheels toe in the same rotational sense and their
+contributions cancel. Any departure from that condition introduces an odd component
+about the static position, and it is that component alone that produces roll steer.
+
+
+108
+
+
+Multibody Model and Kinematic Verification
+
+
+(a) Before the correction
+
+
+(b) After the correction
+
+
+Figure 5.15: Toe angle against wheel travel at the front axle, before and after the instant
+centres were aligned with the tie-rod axis.
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.16: Toe angle against wheel travel in parallel travel
+
+
+5.9 Steering Axis Geometry
+
+
+109
+
+
+Both values are more than an order of magnitude below what would constitute a
+deliberate handling contribution, and they are of opposite sign, so the residual effects of
+the two axles partly offset. For reference, the front roll steer coefficient before the geometry
+was revised was 0.105 deg per degree, which is comparable to the roll understeer that a
+designer would introduce intentionally.
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.17: Toe angle of each wheel against roll angle in opposite travel.
+
+
+5.9
+
+
+Steering Axis Geometry
+
+
+The inclination of the steering axis is reported last in Table 5.8.
+
+
+Table 5.8: Steering axis angles at the static position, against the preliminary targets of
+Section 3.4.
+
+
+Quantity
+
+Caster angle [°]
+Kingpin inclination [°]
+
+
+Target
+
+6
+
+3–7
+
+
+Front
+
+6.0
+5.8
+
+
+Rear
+
+0.0
+5.8
+
+
+The front caster angle of 6.0° meets its target exactly, and varies by ±0.34° across the
+travel (Figure 5.18). The rear caster is zero at the static position by construction, since
+that axle does not steer, and its variation of ±0.09° is an order of magnitude smaller.

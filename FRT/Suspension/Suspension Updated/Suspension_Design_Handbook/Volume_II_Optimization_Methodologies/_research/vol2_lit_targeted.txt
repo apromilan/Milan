@@ -1,0 +1,2839 @@
+
+=================================================================
+SOURCE: Guiggiani_2014_Ch8_ShockTuning_RoadHolding_Interconnected | PDF PAGES: [261 262 263 264 265 266 267 268 269 270 271 272 273 274 275 276 277 278 279 280 281 282]
+=================================================================
+
+--- [PDF p.261] ---
+252
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig. 8.12 Beneficial effect of the inerter in a Formula 1 car with stiffer springs
+
+
+8.4 RoadProfiles
+
+
+In probability theory, stationary ergodic process is a random process which exhibits
+both stationarity and ergodicity. In essence this implies that the random process will
+not change its statistical properties with time and that its statistical properties (such
+as the theoretical mean and variance of the process) can be deduced from a single,
+sufficientlylongsample ofthe process.
+
+Road elevation profiles are stationary ergodic processes. This allows for fairly
+simplestatistical treatment.
+
+The Fourier transform F(ω)is a very powerful tool to obtain the frequency fea-
+ture of a given function f(x)
+
+
+
++∞
+
+F(ω)= f(x)e−iωxdx
+
+−∞
+
+
+(8.42)
+
+
+The function F(ω)∈ C is precisely the frequency spectrum of f(x).
+
+We cannot apply directly the Fourier transform to a given road profile g(x) ∈ R
+
+because it does not tend to zero when x →±∞. However, we can introduce the
+
+spatial autocorrelation function Rg (τ ) defined by
+
+
+1 +L/2
+
+Rg (τ ) = L→∞lim L −L/2 g(x)g(x + τ)dx
+
+
+(8.43)
+
+
+8.4 Road Profiles
+
+
+253
+
+
+where L is the length of the road with profile g(x), and then compute its power
+
+spectral density (PSD) as its Fourier transform
+
+
++∞
+
+Sg(s) = R(τ )e−isτ dτ
+
+−∞
+
+
+(8.44)
+
+
+The power spectral density is measured in m2/(cycles/m), if g is in meters and s is
+incycles/m.Therefore, s is thespatialfrequency.
+
+If the vehicle travels at constant speed u, we can switch from the profile g(x) to
+the time history h(t) by means of the simple formula h(t) = g(ut). The PSD Sh(f ),
+measured in m/Hz, of h(t) can be obtained from Sg(s) using
+
+
+Sh(f ) = Sg (fu/u)
+
+
+(8.45)
+
+
+In general, if we know the PSD Sh(f ) of the excitation h(t) and the frequency
+gain Gz(Ω) of the linear system at hand, we can easily obtain the PSD of the system
+response z(t) as
+
+
+ 
+Sz(f ) = Gz(2πf )2Sh(f )
+
+
+(8.46)
+
+
+where, as well known, Ω =2πf.
+For instance, the PSD Sa(f ) of the vertical acceleration z ̈ of the sprung mass of
+the quartercar model is
+
+
+ 
+Sa (f ) = (2πf )2Gz(2πf )2Sh(f ),
+
+
+(8.47)
+
+
+with Gz(Ω) = Gz(2πf ) given in (8.20).
+
+There is experimental evidence that the PSD of road profiles has a typical trend:
+the amplitude diminishes rapidly with the spatial frequency s. An often employed
+empiricalformulafor this behavioris
+
+
+Sg(s) = Bs−k
+
+
+(8.48)
+
+
+Unfortunately, there is not much agreement on the value of the exponent k. Typically
+it ranges between 2 and 4, including fractional values. The constant B characterizes
+the roughness of the road profile. The smoother the profile, the lower B.Itisworth
+noting that the units to measure B are affected by the value of the exponent k.
+
+According to (8.45), the counterpart of (8.48) in terms of time frequencies is
+
+
+Sh(f ) = Buk−1f −k
+
+
+(8.49)
+
+
+which,obviously,showsthat increasing the vehiclespeed brings an incrementin the
+PSD of theexcitation.
+
+
+254
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig.8.13 Two-degree-of-freedomsystemforbounce andpitch analysis
+
+
+8.5 Free Vibrations of Road Cars
+
+
+The quarter car model looks at each axle as if it were alone. But it is not. Cars have
+two axles, and both take part in the vehicle body oscillations. Moreover, when we
+obtained the optimal value copt of the damping coefficient in (8.41) by means of
+the quarter car model, that was a function of the suspension stiffness k, beside the
+sprung mass ms and the tire vertical stiffness p. But how was the stiffness k set?
+We do not have much freedom about ms and p, and we may assume both of them
+as given for a certain kind of vehicle. But the stiffness k can be selected quite freely,
+for bothfront and rearaxles.
+
+Free oscillations are what happens right after the car has hit an isolated bump
+or hole. Since road cars usually do not employ the inerter, we use the even simpler
+two-degree-of-freedom model shown in Fig. 8.13, instead of the model of Fig. 8.3.
+As already discussed, we can safely consider the tires as rigid. The tires are indeed
+muchstiffer thanthe springs, andat lowfrequencies(1–2Hz) theunsprungmasses
+oscillate very little. Moreover, the mode with higher natural frequency decays al-
+most instantaneously, as already shown.
+
+The analysis of the model of Fig. 8.13 will provide useful hints for the selection
+and tuning of the front and rear stiffnesses k1 and k2.
+
+
+8.5.1 GoverningEquations
+
+
+To obtain all relevant equations for the two-degree-of-freedom vehicle model under
+investigation we follow the same path as in Sect. 8.1. We have (Fig. 8.13)
+
+(1) congruenceequations:
+
+
+z1 = zs + a1θ
+
+z2 = zs − a2θ
+
+
+(8.50)
+
+
+8.5 Free Vibrations of Road Cars
+
+
+255
+
+
+thatis a purely geometricallinkbetweencoordinates;
+(2) equilibriumequations:
+
+
+ms z ̈s = F1 + F2
+
+Jy θ ̈ = F1a1 − F2a2
+
+
+(8.51)
+
+
+thatis a link betweenforces or couplesand accelerations;and
+(3) constitutiveequations:
+
+
+F1 =−k1z1 − c1z ̇1
+
+F2 =−k2z2 − c2z ̇2
+
+
+(8.52)
+
+
+When combined all together, they provide the governing equations
+
+ms z ̈s =−k1(zs + a1θ) − c1(z ̇s + a1θ) ̇ − k2(zs − a2θ) − c2(z ̇s − a2θ) ̇
+
+ 
+Jy θ ̈ = −k1(zs + a1θ) − c1(z ̇s + a1θ) ̇ a1
+
+ 
+− −k2(zs − a2θ) − c2(z ̇s − a2θ) ̇ a2
+
+
+(8.53)
+
+
+that can also be written in matrix notation as
+
+
+Mw ̈ o + Cw ̇ o + Kwo = 0
+
+
+(8.54)
+
+
+where wo = (zs ,θ ). Formally, they look like (8.5), except for being homogeneous
+
+now. The 2×2 matrices are
+
+ 
+
+M = ms 0
+0 Jy
+
+
+
+C = c1 + c2
+
+c1a1 − c2a2
+
+
+(8.55)
+
+
+
+c1a1 − c2a2
+
+c1a12 + c2a22
+
+
+(8.56)
+
+
+and
+
+
+ 
+
+K = k1ak11 −+ kk22a2 kk11aa121 +− kk22aa222
+
+Quite surprisingly, it is common practice in the vehicle dynamic community to
+discard damping when studying free oscillations of a vehicle. Most books do that.
+But why?
+Actually, vehicles have a lot of damping (in the quarter car model we obtained
+damping ratios ζi in the range 0.3–0.5). Perhaps they are the most damped system
+in mechanical engineering, and a good engineer cannot discard something which is
+not negligible at all. A rationale for neglecting damping should be provided, as a
+minimum.Unfortunately,in most casesthere is just a sentencestating that damping
+willbe neglected.
+Free oscillations of undamped systems are much more predictable than those of
+a general damped system. Moreover, through modal analysis they can be treated as
+
+
+(8.57)
+
+
+256
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+a collectionof single-degree-of-freedom oscillators. But, we insist, vehiclesare not
+undamped.They are very dampedsystems.
+
+Fortunately, there is a way to have a damped system behave pretty much like an
+undampedsystem:it must haveproportionalviscousdamping (alsocalledRayleigh
+damping). Modes of proportionally damped systems preserve the simplicity of the
+real normalmodes as in the undampedcase.
+
+
+8.5.2 Proportional Viscous Damping
+
+
+The definitionof proportionalviscous damping is
+
+
+C = αM + βK
+
+
+(8.58)
+
+
+that is the damping matrix must be a linear combination of the mass and stiffness
+matrices, for suitable constants α and β.
+Systems with proportional viscous damping have exactly the same mode shapes
+as the corresponding undamped systems. This is the key property.
+The proof is quite simple. Inserting (8.58)into(8.54) and assuming, as usual,
+wo(t) = xeμt , we get
+
+
+ 
+μ2 + μα Mx + (μβ + 1)Kx = 0
+
+
+(8.59)
+
+
+that is
+
+
+ 
+μ2 + μα
+Mx =−Kx
+
+μβ +1
+
+With respect to the general case (8.31), we have only two matrices instead of three.
+
+Andit makesquite a bigdifference.
+
+Now, letting
+
+
+(8.60)
+
+
+μ2 + μα
+λ =
+
+μβ +1
+
+we end up with exactly the same eigenvalue problem as the undamped system
+
+
+and A =−M−1K
+
+
+(8.61)
+
+
+Ax=λx
+
+
+(8.62)
+
+
+which provides two real eigenvalues λ1 and λ2, and the corresponding real eigen-
+vectors x1 and x2.
+
+Solving the first equation in (8.61) with λ = λ1, we obtain μ1 and μ3 = ̄μ1.
+Similarly, solving with λ = λ2 we obtain μ2 and μ4 = ̄μ2. Therefore, we have ap-
+parently four μj and only two eigenvectors xj . The point is that the eigenvectors
+have real components, and hence coincide with their complex conjugates. Strictly
+speaking,we havetwo couplesof identicaleigenvectors.
+
+
+8.5 Free Vibrations of Road Cars
+
+
+257
+
+
+The general solution, that is the free oscillations, for proportional damping (and
+
+hence also for no damping, which is just a special case of proportional damping) is2
+
+   
+wo(t) = x1 γ1eμ1t + γ3eμ3t + x2 γ2eμ2t + γ4eμ4t
+
+
+(8.63)
+
+
+Often, this equivalent expression is more convenient, which only involves real quan-
+tities(cf. (6.179))
+
+
+wo(t) = χ1x1e−ζ1ω1t sin(ωd1 t + φ1) + χ2x2e−ζ2ω2t sin(ωd2 t + φ2)
+
+
+(8.64)
+
+
+where
+
+
+μ1 =−ζ1ω1 + iωd1 and μ2 =−ζ2ω2 + iωd2 (8.65)
+
+As usual, ζj are the damping factors and ωj arethe angular frequencies of the cor-
+
+responding undamped system, while ωdj = ωj 1 − ζj2 are the angular frequencies
+
+of the damped system. The undamped system has λ = μ2, and hence
+
+
+ωj = −λj
+
+
+and ζj = 0
+
+
+(8.66)
+
+
+The four unknownconstantsdependon the four initialconditions.
+
+The undamped and proportionally damped system share almost everything, ex-
+cept the μj ’s. The really relevant aspect is that the eigenvectors xj are exactly the
+same. This is the possible justificationfor “neglecting”the dampingwhenstudying
+the free oscillations of a vehicle. But the vehicle must be designed to have propor-
+tional viscous damping, indeed. And a good vehicle engineer should be well aware
+ofthis requirement.
+
+
+8.5.3 Vehicle withProportional Viscous Damping
+
+
+Looking at the three matrices (8.55), (8.56) and (8.57) for the case at hand, we see
+that the matrix C and the matrix K share the very same structure. Therefore, the
+only way to have proportional damping in a vehicle (without inerter) is to set α =0
+andselect springsand shock absorberssuch that
+
+β = c1 = c2
+k1 k2
+
+
+(8.67)
+
+
+thus having C = βK. This can be done fairly easily.
+
+
+2The quarter car model is a two-degree-of-freedom system whose damping is certainly not propor-
+tional. It is worth comparing (8.63) with the more general (8.34).
+
+
+258
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+From (6.161) weobtain
+
+1   
+λ1,2 =− 2Jy ms Jy (k1 + k2) + ms k1a12 + k2a22
+
+ Jy (k1 + k2) + ms k1a12 + k2a222 − 4Jy ms (a1 + a2)2k1k2 (8.68)
+
+
+and the corresponding eigenvectors
+
+ 1   
+x1,2 = 2(k1a1 − k2a2)ms Jy (k1 + k2) − ms k1a12 + k2a22
+
+ Jy (k1 + k2) + ms k1a12 + k2a222 − 4Jy ms (a1 + a2)2k1k2, 1
+
+(8.69)
+
+
+More compactly
+
+
+x1 = Z1s1 = zθs11(t(t)) and x2 = Z1s2 = zθs22(t(t))
+
+which means that the free oscillations are the linear combination of the two natural
+modes
+
+zs (t) = χ1Zs1 e−ζ1ω1t sin(ωd1 t + φ1) + χ2Zs2 e−ζ2ω2t sin(ωd2 t + φ2)
+
+= zs1 (t) + zs2 (t)
+
+θ(t)= χ1e−ζ1ω1t sin(ωd1 t + φ1) + χ2e−ζ2ω2t sin(ωd2 t + φ2)
+
+= θ1(t) + θ2(t)
+
+The time historiesfor each mode are shown in Fig. 8.14. The two coordinatesmove
+in a synchronous way.
+Each natural mode is an oscillation around a point Pi which has constantly zero
+vertical velocity. These points P1 and P2 are called nodes3 and are defined as those
+points at which no vertical motion occurs when the system oscillates according to
+only one mode. Their position can be immediately obtained from (8.70). Each node
+Pj is at a horizontal distance dj from Gs equal to Zsj , taken in the positive direction
+if Zsj is negative, and vice versa. In some sense, in a vehicle the eigenvectors can
+be visualizedwith a yardstick. This is notmagic, it suffices to solve theequation
+
+dj = z ̇θ ̇sjj(t(t)) = zθsjj(t(t)) = Zsj
+
+taking (8.70) into account. The two natural modes and the corresponding nodes
+are shown in Fig. 8.15. Typically, the first mode, that is the one with lower natural
+frequency,hasthenodebehindtherearaxle.Thismodeiscalled bounce.The second
+mode has its node located ahead of Gs , near the front seat. This mode is called pitch.
+
+
+(8.70)
+
+
+(8.71)
+
+
+0 = ̇zsj (t) + dj θ ̇j (t)
+
+
+=⇒
+
+
+(8.72)
+
+
+3Other common names are motion centers or oscillation centers.
+
+
+8.5 Free Vibrations of Road Cars
+
+
+259
+
+
+Fig. 8.14 Time histories for
+bounce (top)and pitch
+(bottom) in case of
+proportional damping
+(synchronous motion)
+
+
+We remark that fixed nodes are a prerogative of proportionally damped systems.
+More general systems still have two natural modes, but in each mode the two coor-
+dinates zsj (t) and θj (t) are no longer equal to zero simultaneously, i.e., the motion
+is not synchronous. Therefore, their ratio dj (t) is a function of time and ranges from
+−∞ to +∞. At each time instant there is a different fixed point. We will discuss
+furtherthistopic in Sect. 8.7.
+
+As already stated, the nodes also mark where the principal coordinates zb and zp
+are, as shown in Fig. 8.16. The system behaves precisely as if it were made up of
+two concentrated masses mb and mp , each one with its own spring kb and kp and
+shock absorber cb and cp , respectively.
+
+All these quantities come from the diagonalization of the matrices. Let S be the
+matrix whose columns are the two eigenvectors (8.70), that is
+
+
+S =[x1|x2]
+
+
+(8.73)
+
+
+We havethat
+
+ 
+
+mb 0 = ST MS,
+0 mp
+
+
+
+
+0 = ST CS,
+cp
+
+
+
+
+0 = ST KS
+kp
+
+
+
+cb
+
+0
+
+
+
+kb
+
+0
+
+
+(8.74)
+
+
+In case of proportionaldamping,theshape of both modes(and hencethe position
+of both nodes) depends on two nondimensional parameters. The first parameter is
+
+
+260
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig. 8.15 Nodes of the two natural modes (proportional damping)
+
+
+Fig.8.16 Principalcoordinates and equivalent system(proportionaldamping)
+
+
+the dynamicindex
+
+
+ρ = Jy
+ms a1a2
+
+Usually, in ordinary road cars ρ ranges between 0.90 and 0.97. It is a measure of
+
+howfarthevehiclemassisdistributedfromitscenterofmass.Ofcourse, ρ depends
+
+on the whole vehicle architecture and it is very difficult to change it.
+
+Another very useful parameter is the ratio η
+
+η = k1a1
+k2a2
+
+whichcharacterizeshowthe axle stiffnesses relateto each other.
+
+
+(8.75)
+
+
+(8.76)
+
+
+8.5 Free Vibrations of Road Cars
+
+
+261
+
+
+For a deeper comprehension of the possible effects of these two parameters, we
+analyzethe modelofFig. 8.13 insome specialcases, beforeaddressing howto tune
+the suspensionstiffnesses in the generalcase.
+For simplicity, we consider here the undamped system, whose governing equa-
+tions are
+
+
+ms z ̈s + (k1 + k2)zs + (k1a1 − k2a2)θ = 0
+
+ 
+Jy θ ̈ + (k1a1 − k2a2)zs + k1a12 + k2a22 θ = 0
+
+
+(8.77)
+
+
+8.5.3.1 Case 1: η = 1
+
+
+If the suspension stiffnesses are selected such that η = 1, that is
+
+
+k1a1 = k2a2
+
+
+(8.78)
+
+
+the two equations in (8.77) become uncoupled. Both matrices are diagonal, which
+means that zs and θ are the principal coordinates. The two undamped natural angular
+frequencies are
+
+
+ 
+
+ω1 = k1m+s k2 ,ω2 = k1a12 J+y k2a22
+
+Theirratio isequal,in thiscase,to the square root ofthe dynamicindex
+
+ ω1 2 = ρ
+ω2
+
+The two eigenvalues are simply (cf. (8.69))
+
+
+(8.79)
+
+
+(8.80)
+
+
+x1 = (1, 0)
+
+
+and x2 = (0, 1)
+
+
+(8.81)
+
+
+The bounce mode is a pure vertical translation and the pitch mode is a rotation
+around Gs = P2.
+
+
+8.5.3.2 Case 2: ρ = 1
+
+
+Let us assume that a vehicle has ρ = 1, that is
+
+
+Jy = ma1a2
+
+
+(8.82)
+
+
+In this case the two principal coordinates are the vertical displacements z1 and z2
+given in (8.2) and in Fig. 8.13, that is the displacements of the vehicle body at the
+two axles. After a little algebra, it is possible to rewrite the governing equations as
+
+
+ms1 z ̈1 + k1z1 = 0
+
+ms2 z ̈2 + k2z2 = 0
+
+
+(8.83)
+
+
+262
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+where
+
+
+ms1 = ms a1 a+2 a2 ,ms2 = ms a1 a+1 a2
+
+The undampednatural frequenciesare
+ 
+
+ω1 = mk1s1 ,ω2 = mk2s2
+
+
+(8.84)
+
+
+(8.85)
+
+
+Theirratiois, inthiscase,equaltothesquarerootof η
+
+ ω1 2 = k1a1 = η
+ω2 k2a2
+
+The two eigenvectors in the original coordinates zs and θ are (cf. (8.69))
+
+
+(8.86)
+
+
+x1 = (a2, 1)
+
+
+and
+
+
+x2 = (−a1, 1)
+
+
+(8.87)
+
+
+The nodes are precisely over the front axle and the rear axle, as expected. Otherwise,
+z1 and z2 would not be the principal coordinates.
+
+
+8.5.3.3 Case 3: η = 1 and ρ = 1
+
+
+But what happens if we set both η and ρ equal to one? From (8.80) and (8.86)we
+obtain that
+
+
+ ω1 2 = 1
+ω2
+
+thatis the two undampedmodeshaveexactlythesame natural frequency.
+The analysis of the shape of the two modes is more tricky. Apparently there is
+a paradox: the modes obtained for η = 1 are not consistent with those obtained for
+ρ = 1, and vice versa. Which prevails? There is only one way out. Any point can
+be a node, that is, any vector x is an eigenvector. This happens because the matrix
+A =−M−1K is like the identity matrix I, times a suitable constant.
+A vehicle designed to have η = ρ = 1 would have a very unpredictable behavior.
+As a matter of fact, a real vehicle could fulfill this condition only approximately.
+Therefore, the twonodes wouldbequite randomlylocated.Certainly, nota desirable
+behavior.
+
+
+(8.88)
+
+
+8.6 Tuning ofSuspension Stiffnesses
+
+
+So far we have obtained the following results about the vehicle free oscillations:
+
+(1) tirescan be consideredasrigid;
+
+
+8.6 Tuning ofSuspension Stiffnesses
+
+
+263
+
+
+(2) dampingshould be proportional;
+(3) the two natural frequencies of the undamped system are very close to the natural
+
+frequenciesof the proportionally dampedsystem;
+(4) the shape of the modes of the undamped system are exactly equal to the shape
+
+of the modes of the proportionallydamped system;
+(5) η=ρ =1 mustbeavoided.
+
+Now we can proceed to discus how to choose k1 and k2. There are basically two
+requirementsfor road cars:
+
+• both natural frequencies must fall in the range 1.0–1.5 Hz;
+• thepitchmodeshouldhaveitsnodelocatedataboutthefront seat.
+
+The first rule comes from the observation that oscillations at 1.0–1.5 Hz are quite
+comfortable for human beings. The second rule is an attempt to reduce the pitch
+motionofthe driver.Pitchis typicallymore annoyingthanbounce.
+
+As already stated, the value of ρ cannot be modified, unless the vehicle is com-
+pletely redesigned. Modern road cars have ρ  0.95. To locate the pitch node on the
+front seat we can act on η, that is on the relative stiffnesses. Usually, a good value is
+η  0.95. With both η and ρ slightly lower than one, the car oscillations are like in
+Fig. 8.15.
+
+
+8.6.1 OptimalityofProportional Damping
+
+
+Summing up, for a good suspension design we have found that we should fulfill
+these requirements
+
+• cj  copt;
+• proportionalviscous damping;
+• η  0.95.
+
+But do they conflict with each other or not? Let us develop this point.
+Optimal damping requires (cf. (8.41))
+
+ 
+c1  ms21 k1 and c2  ms22 k2
+
+where ms1 = ms a2/l and ms2 = ms a1/l. At the same time, proportional damping
+requires c1/k1 = c2/k2 = β, which combined with the former expression means
+
+ 
+ms1 k1 1  ms2 k2 1
+
+2 k1 2 k2
+
+
+(8.89)
+
+
+(8.90)
+
+
+that is
+
+
+ 
+ms a2  ms a1
+
+k1 k2
+
+Therefore,we see that these threerequirementsdo not conflictwitheachother.
+
+
+=⇒
+
+
+k1a1  k2a2
+
+
+=⇒
+
+
+η 1
+
+
+(8.91)
+
+
+264
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+8.6.2 A NumericalExample
+
+
+Crunchingnumbershelpsa lot to grasp what weare reallydoing.
+Let a vehiclehavethesefeatures:
+
+• sprung mass ms = 1 000 kg and moment of inertia Jy = 1 620 kg m2;
+• a1 = 1.2 m and a2 = 1.5m;
+• axle vertical stiffnesses k1 = 31 500 N/m and k2 = 28 000 N/m;
+• proportional damping with β = c1/k1 = c2/k2 = 0.0936 s.
+
+We obtain immediatelythe dynamicindex
+
+ρ = Jy = 1 620 = 0.9
+ms a1a2 1 800
+
+
+(8.92)
+
+
+andthe ratio
+
+
+η = k1a1 = 31.5 × 1.2 = 0.9
+
+k2a2 28.0 × 1.5
+
+Both ρ and η are lower than one, although k1 >k2.
+
+Thematrix A is
+
+ 
+
+59.5 −4.2
+
+A =−
+−2.592 66.89
+
+
+(8.93)
+
+
+(8.94)
+
+
+with eigenvalues
+
+
+λ1 =−58.24 s−2,λ2 =−68.15 s−2
+
+
+(8.95)
+
+
+and eigenvectors
+
+
+x1 = (3.336, 1), x2 = (−0.486, 1) (8.96)
+
+The bounce mode has its node 3.336 m behind Gs , and hence 3.33 − 1.50 =
+1.83 m behind the rear axle (Fig. 8.15). The pitch mode has its node 0.486 m ahead
+of Gs .
+Shouldthe system beundamped,the naturalfrequencieswould be
+
+√ √
+
+f1 = 2π−λ1 = 1.21 Hz,f2 = 2π−λ2 = 1.31 Hz
+
+These frequencies could be estimated by means of the simple formulæ (8.79). The
+approximate values are f1  1.23 Hz and f2  1.30 Hz, quite close to the exact
+ones although η=1.
+With proportional damping, we have to solve (8.61)
+
+
+(8.97)
+
+
+μ2 − βλi μ − λi = 0
+
+
+(8.98)
+
+
+with β = c1/k1 = c2/k2 = 0.0936 s, thus getting
+
+
+μ1,3 =−2.73458 ± i7.12481 s−1,μ2,4 =−3.19975 ± i7.60983 s−1 (8.99)
+
+
+8.7 Non-proportional Damping
+
+
+265
+
+
+From theimaginarypart we obtainthenatural frequenciesof thedampedsystem
+
+fs1 = Im(μ2π 1) = 1.13 Hz,fs2 = Im(μ2π 3) = 1.21 Hz
+
+They are about 10 % lower than those of the undamped system. Both fall within
+the acceptable range. The bounce and pitch modes have ζ1 = 0.36 and ζ2 = 0.39,
+respectively.There is quite a lot of dampingindeed.
+
+If, just to see what happens, we set Jy = 1980 kg m2, thus having ρ = 1.1, we get
+that the bounce mode has f1 = 1.24 Hz and its node located 2.93 m ahead of Gs ,
+while the pitch mode has f2 = 1.16 Hz and its node located at 0.67 m behind Gs .As
+expected, many things have been inverted, like the node positions and the frequency
+order.
+
+
+(8.100)
+
+
+8.7 Non-proportional Damping
+
+
+We have insisted many times about having a vehicle with springs and shock ab-
+sorbers tuned to have proportional damping. As shown in Fig. 8.15, fixed nodes
+are a prerogative of proportionally damped systems. This is the outcome of having
+synchronous motion of both degrees of freedom in each natural mode, as shown in
+Fig. 8.14.
+
+On the contrary, a vehicle with non-proportional damping has non-synchronous
+motion,as shownin Fig. 8.17, wherethe front dampingcoefficienthasbeenreduced
+by 10 %, while the rear damping coefficient has been increased by 10 %. Also shown
+in Fig. 8.17 are the plots of d1(t) and d2(t), that is the time-varying positions of the
+nodes w.r.t. Gs
+
+
+dj (t) = z ̇θ ̇sjj(t(t))
+
+These positions are functions of time and cycle from zero (when z ̇s = 0) to ±∞
+(when θ ̇ = 0). Therefore, the vehicle still has two modes, but their shapes are some-
+how mixedup. They are not so neatly different as theyare with proportionaldamp-
+ing.
+
+Actually, in some sense, both modes share some fundamental features. In both
+modes there are time instants in which z ̇s = 0 and hence the vehicle body is rotating
+around Gs , and other time instants in which θ ̇ = 0 and hence the vehicle body is
+havinga pure verticaltranslation.
+
+
+0 = ̇zsj (t) + dj (t)θ ̇j (t)
+
+
+=⇒
+
+
+(8.101)
+
+
+8.8 Interconnected Suspensions
+
+
+So far we have employed the model of Fig. 8.13. Implicitly, we have considered it
+tobe quitea generalmodelfor studyingthe rideof a two-axlevehicle.Butit is not.
+Letusaddress theproblemfrom afresh pointofview.
+
+
+266
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig. 8.17 Time histories for bounce (top) and pitch (bottom) in case of non-proportional damping
+(non-synchronous motion)
+
+
+Still using zs and θ as coordinates, a more general form of the equations of
+motion (8.77) for a linear two-degree-of-freedom undamped system are
+
+
+ms z ̈s + kzzzs + kzθ θ = 0
+
+Jy θ ̈ + kθzzs + kθθ θ = 0
+
+
+(8.102)
+
+
+where kzθ = kθz.
+Each stiffness has a clear physical meaning. Let us impose a pure translation zs to
+the system, that is with θ = 0. The system reacts with a force −kzzzs and a couple
+
+
+8.8 Interconnected Suspensions
+
+
+267
+
+
+Fig. 8.18 Schematic for interconnected suspensions
+
+
+−kθzzs . Similarly, imposing a pure rotation around Gs , the system reacts with a
+force −kzθ θ and a couple −kθθ θ .
+
+In general, any 2 × 2 stiffness matrix is characterized by three coefficients. But in
+the system of Fig. 8.13 we have only two parameters, namely k1 and k2. Therefore
+the followingequations
+
+
+k1 + k2 = kzz
+
+k1a1 − k2a2 = kzθ
+
+k1a12 + k2a22 = kθθ
+
+
+(8.103)
+
+
+may not all be fulfilled. As anticipated, the scheme of Fig. 8.13 is not as general as
+it may seem at first. We need a suspension layout with three springs, although we
+still haveonlytwo axles.
+
+Interconnectedsuspensions are the solution to this apparent paradox. A very ba-
+sicschemeofinterconnectedsuspensionsisshowninFig. 8.18.Itsgoalis toexplain
+the concept,not to be a solutionto be adoptedin real cars (although,it was actually
+employed manyyears ago).
+
+To understand how it works, first suppose the car bounces, as in Fig. 8.19.The
+springscontainedinthefloatingdevice F getcompressed,thusstiffeningbothaxles.
+On the other hand, if the car pitches, as in Fig. 8.20, the floating device F just
+translates longitudinally, without affecting the suspension stiffnesses. This way we
+have introduced the third independent spring k3 in our vehicle.
+
+Obviously, hydraulic interconnections are much more effective, but the principle
+is the same. We havean additionalparameterto tune the vehicleoscillatory behavior.
+
+
+268
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig.8.19 Interconnectedsuspensions activated whenbouncing
+
+
+Fig.8.20 Interconnectedsuspensions not activated whenpitching
+
+
+Although only a few cars have longitudinal interconnection, almost all cars are
+equipped with torsion (anti-roll) bars, and hence they have transversal interconnec-
+tion.Anexampleisshown in Fig. 8.21.
+Using interconnected suspensions may lead to non-proportional damping, if
+proper counteractions are not taken, that is if the floating device F adds a stiffness
+k3 without also adding a damping coefficient c3.
+
+
+8.9 Summary
+
+
+In this chapter, the ride behavior of vehicles has been investigated. To keep the
+analysis very simple, two two-degree-of-freedom models have been formulated. The
+first, called quarter car model, has been used for determining the right amount of
+damping to have good comfort and/or road holding when the vehicle travels on
+a bumpy road (forced oscillations). In this framework, the inerter has been also
+introducedand discussed.
+
+
+8.10
+
+
+Listof SomeRelevant Concepts
+
+
+269
+
+
+Fig. 8.21 Transversal interconnection by means of the anti-roll bar [6]
+
+
+Free oscillations have been studied assuming the tires are perfectly rigid. The
+importance of proportional damping has been highlighted. This analysis has given
+indicationson how to select spring stiffnesses.
+Interconnected suspensions have been mentioned to show how to have a very
+generalstiffness matrix.
+
+
+8.10 Listof Some RelevantConcepts
+
+
+p. 236 theinerterisadevicethatprovidesaforceproportionaltotherelativeaccel-
+eration betweenits attachmentpoints;
+p.241 the quarter car model is mainly used to study the vibrational behavior of a
+vehicle travelling on an uneven road;
+p. 243 the inertance acts as a spring softener at high frequencies;
+p. 247 thequartercarmodelisatoolfortheselectionofthedampingcoefficientof
+the shock absorbers;
+p.256 systems with proportional viscous damping have exactly the same mode
+shapes as thecorrespondingundampedsystems;
+p.258 only vehicles with proportional viscous damping have simple bounce and
+pitch modes.
+
+
+References
+
+
+1. Bastow D, Howard G, Whitehead JP (2004) Car suspension and handling, 4th edn. SAE Inter-
+national, Warrendale
+
+
+270
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+2. Bourcier de Carbon C (1950) Theorie mathématique et réalisation pratique de la suspension
+
+amortie des véhicules terrestres. In: 3rd Congres Technique de l’Automobile, Paris
+3. Dixon JC (1991)Tyres, suspension and handling.Cambridge UniversityPress,Cambridge
+4. Font Mezquita J, Dols Ruiz JF (2006) La Dinámica del Automóvil. Editorial de la UPV, Valen-
+
+cia
+5. Gillespie TD (1992) Fundamentals of vehicle dynamics. SAE International, Warrendale
+6. Longhurst C (2013) www.carbibles.com
+7. Popp K, Schiehlen W (2010) Ground vehicle dynamics. Springer, Berlin
+8. Smith MC (2002) Synthesis of mechanical networks: the inerter. IEEE Trans Autom Control
+
+47:1648–1662
+9. Wong JY(2001) Theory ofground vehicles.Wiley, NewYork
+
+
+Chapter 9
+Handling with Roll Motion
+
+
+So far we have investigated the handling behavior of a vehicle under the assumption
+of negligible roll. Actually, we have not completely discarded roll angles, as they
+are absolutely necessary for evaluating, e.g., lateral load transfers. But we have not
+considered, for instance, the inertial effects of roll motion.
+
+Inthischapter,therollmotionistakenintoaccount(Fig. 9.1).It ishardwork,as
+the analysis becomes more involved [7]. However, it also sheds light onto one of the
+most controversial concepts in vehicle dynamics: the roll axis [1–4, 8], in this book
+renamed no-roll axis. This concept has been already discussed in Sect. 3.8.8,but it
+willbe consideredagain here.
+
+We state from the very beginning what the outcome of our analysis will be: the
+roll axis, as that axisabout which the vehiclerolls, doesnot exist. Or, in otherwords,
+the concept of an axis about which the vehicle rolls is meaningless. We understand
+it sounds harsh, but that is the way it is. There is no such thing as an axis about
+which the vehicle rolls, albeit the vehicle rolls indeed. A similar conclusion was also
+obtained in [5]. The no-roll axis, as defined in Sect. 3.8.8, maintains its validity.
+
+
+9.1 VehiclePositionand Orientation
+
+
+Defining the position and orientation of a vehicle when roll is assumed to be zero
+is a simple matter. As shown in Fig. 3.3, the motion is two-dimensional and hence
+it suffices to know, with respect to a ground-fixed reference system, the two coordi-
+nates of the center of mass G and the yaw angle ψ.
+
+Including roll (and, perhaps, also pitch) means having to deal with a full three-
+dimensional problem. Therefore, we must employ more sophisticated tools. Quite
+paradoxically, it turns out that it is easier to define unambiguously the orientation
+of the vehicle body, rather than the position of the vehicle. The reason is that the
+concept of “position of the vehicle” is not so clear anymore. As a matter of fact,
+roll causes point G to move sideways with respect to the wheels, but this movement
+does not change the “position of the vehicle” directly. In other words, we pretend
+
+
+M.Guiggiani,The Scienceof VehicleDynamics,DOI10.1007/978-94-017-8533-4_9,
+© Springer Science+Business Media Dordrecht 2014
+
+
+271
+
+
+272
+
+
+9
+
+
+HandlingwithRoll Motion
+
+
+Fig.9.1 Vehiclebasicscheme including rollmotion φ
+
+
+that the lateral velocity v of the vehicle does not contain any roll contribution. We
+will address this important aspect shortly. First, some other concepts need to be
+introduced.
+
+
+9.2 Yaw,Pitchand Roll
+
+
+Although everybody has an intuitive notion of roll, pitch and yaw of a vehicle, we
+need a more precise definition at this stage. The goal is to know the orientation of the
+vehicle body (assumed to be a rigid body) with respect to a ground-fixed reference
+system S0. A typical approach is to give a sequence of three elemental rotations,
+that is rotations about the axes of a chain of coordinate systems.
+
+The three elemental rotations must follow a definite order. In other words, the
+same rotations in a different order provide a different orientation. This aspect can
+be appreciated by a simple example. In Fig. 9.2(a), a parallelepiped is rotated by
+90 degrees about the axis i and then by −90 degree about the axis j.InFig9.2.(b),
+the same parallelepiped is subject to the same two rotations, but in reverse order.
+The final orientation is totally different, thus confirming that finite rotations are not
+commutative.1
+
+
+1Rotation matrices are a tool to represent finite rotation. As well known, the product of matrices is
+not commutative, in general.
+
+
+9.2 Yaw, Pitch and Roll
+
+
+273
+
+
+Fig. 9.2 Rotationsarenot
+commutative (i.e.,their order
+is important)
+
+
+Human beings are comfortable with two-dimensional rotations, and Euler was,
+perhaps, no exception when he invented the technique of three elemental rotations,
+often referred to as Euler angles. The basic idea is to generate a sequence of four
+Cartesian reference systems Si , each one sharing one axis with the preceding system
+andanotheraxiswith thenextone.Therefore, wecan gofrom onesystem to thenext
+by means of a two-dimensional rotation about their common axis.2
+
+In vehicle dynamics it is convenient to use the following sequence of reference
+systems(Fig. 9.3)
+
+
+ψ θ φ
+(i0, j0, k0) −→ (i1, j1, k1) −→ (i2, j2, k2) −→ (i3, j3, k3)
+
+k0=k1 j1=j2 i2=i3
+
+
+(9.1)
+
+
+to go from the ground-fixed reference system S0, with directions (i0, j0, k0),tothe
+vehicle-fixed reference system S3, with directions (i3, j3, k3). This vehicle-fixed
+reference system has been already introduced in Fig. 1.4, although with a slightly
+different notation (no subscripts). When the vehicle is at rest, direction k3 = k is
+orthogonal to the road (hence directed like k0) and direction i3 = i is parallel to the
+road and pointing forward (hence like i1,Fig9.1.).
+
+During the vehicle motion, S3 moves accordingly. At any instant of time, the key
+step is the definition of the auxiliary direction j1 = j2
+
+j1 = j2 = |kk00 ×× ii33| = |kk11 ×× ii22|
+
+often called the line of nodes, which is orthogonal to both k0 = k1 and i2 = i3.This
+direction j1 = j2 is the link between the ground-fixed and the vehicle-fixed reference
+systems. This way, we have that we can go from S0 to S1 with an elemental rotation
+
+
+(9.2)
+
+
+2More precisely, the axis must share the same direction. The origin can be different.
+
+=================================================================
+SOURCE: Lamers_2008_DAA_Comparison_And_OptAlgorithm | PDF PAGES: [84 85 86 87 88 95 96 97 98]
+=================================================================
+
+--- [PDF p.84] ---
+Chapter 6
+
+
+Conclusions and recommendations
+
+
+6.1
+
+
+Conclusions
+
+
+The objectiveof this master’sthesis is todevelop a newmulti-link suspension suitablefor the URE04
+FSAE vehicle. Four research areas of vehicle dynamics are addressed in the thesis: tyre behaviour,
+steady state vehicle behaviour and analysis, suspension development and validation with a dynamic
+vehicle model. The tyre models are crucial for the basic understanding of vehicle dynamics. Several
+tyres are modeled to make a substantiated choice. The fit accuracy could be better but is accurate
+enough to be used in the suspension design.
+
+
+An analytic steady state vehicle model gives insight in the steady state vehicle behaviour and the sen-
+sitivity of vehicle parameters on the vehicle performance envelope. The analysis of the performance
+envelope shows that the vehicle design strategy should primary be focussed on lowering the centre of
+gravity height and secondly on vehicle mass. The model has also other applications, such as finding
+optimalsteeringangles. Themodelcertainlyhaspotentialforfurtherresearch. Thetyremodelshows
+that the optimal camber inclination angle at high side slip angles would be zero. This is question-
+ablesincethebehaviourisquitedifferentfromnormaltyres, especiallyregardingtherelativesoftside
+walls. Futureresearchshouldindicateif this is true.
+
+
+The kinematics of the multi-link suspension are based on the results from the analytic vehicle model
+and the tyre models. New design tools are developed to design the suspension kinematics. The use
+of numerical optimization techniques makes it possible to design superior kinematics even with the
+tight space boundaries, especially on the rear. The next list summarizes the improvements in the
+suspension design:
+
+
+• Harmonizationof thecamber changerate(causedbytheinstantcenterlocationandmigration),
+the camber change with steering angle (caused by the steering axis kinematics) and the static
+camberangleswhichresultsinoptimal camber angles.
+
+• Zerojackingofthechassisduring cornering trough migration of the instant centers.
+
+• Optimization of the bump steer curves which is especially difficult at the front with the given
+space boundaries.
+
+• Harmonization of the castor offset curve, scrub radius curve and steering geometry resulting
+in steering forces which gives the driver a good indication of the lateral acceleration, the brak-
+ing forces at corner entry and the reaching of the vehicles lateral limit by the saturation of the
+steering force.
+
+
+79
+
+
+6.2. Recommendations
+
+
+CHAPTER 6. Conclusions and recommendations
+
+
+• Steering geometry results in large steering angles for tight corners.
+
+• Degressive camber change rate when the suspension is steered to the left and right which pre-
+
+vents large camber angles at the maximum steering angle
+
+• Good steering returnability (results also in straight line stability) with low vertical movement of
+
+the chassis and low steering forces.
+
+• Sensitive feel for braking at corner entry trough the increase on steering force caused by the
+
+migration of the scrub radius
+
+
+Theabove listofimprovementsis possiblebyusingnumerical optimizationtechniquesfor thedesign
+ofamulti-linksuspension. Theuseofamulti-linksuspensionhasalsotheadvantagethatthereareno
+buckling forces present in the connection rods and that more space is created for the braking system.
+
+
+Most results are validated with a dynamic vehicle model. The kinematics show also an improvement
+compared with older designs. A potential problem could be that the steering forces get negative at
+large steering wheel angles because of the castor offset migration at large steering angles. Simula-
+tions do not show this behaviour during normal driving, but tests at the test rack should validate
+this. Another conclusion which that can be drawn from the analysis of the suspension kinematics is
+that changing suspension settings such as the ride height, steering rack location, suspension pick-up
+points or ackerman settings results in different than the intended suspension kinematics. These set-
+tings cannot be changed without a thoroughanalysisofthesuspensionkinematics. Thestaticcamber
+angles andstatictoeanglescanbechanged. Both have little influence on the suspension kinematics.
+
+
+The overall conclusion of the thesis is that the objective to design a multi-link suspension for the
+UREO4 vehicleisreached. Physicaltest atthe testtrack canbe used tomake moreimprovements for
+the future. Thenextsectiondiscussesrecommendations based on this thesis.
+
+
+6.2
+
+
+Recommendations
+
+
+This sectionisusedtodiscusssomerecommendations for future research.
+
+
+To develop the multi-link kinematics for future vehicles it is advisable to do thorough test at a test track
+with suitablehardware. The nextlist gives anindication of measurementswhich can beperformed to
+develop thesuspension:
+
+
+• Linear pot meters mounted on the suspension springs can be used to analyze the chassis be-
+haviour during driving. This measurement can be used to analyze the jacking behaviour of the
+vehicle. The measurement data can be used to change the migration of the instant centers to
+accommodate even less jacking. The data canalso beused totune the antifeatures suchas anti-
+dive, anti-squatandanti-lift. Togetherwiththebumpspringstiffnessitispossibletochangethe
+pitch behaviour of the vehicle, either to achieve better vertical tyre force fluctuations or to give
+the driver a move confident feel.
+
+
+• It is also advisable to purchase a steering torque sensor. These measurements can be used to
+
+adjustthecastoroffsetcurve, scrubradiuscurveandsteeringlinkageto optimizesteeringforces.
+
+• Optical sensors which measure lateral ground speed can be used to investigate the balance of
+
+thevehicle,especiallyatcornerentry and exit.
+
+• Infraredtyretemperaturesensorsplacedacrossthetreadareaontheoutside,middleandinner
+
+side can be used to analyse the contact patch pressure distribution at corner entry, apex, corner
+
+
+80
+
+
+6.2. Recommendations
+
+
+CHAPTER 6. Conclusions and recommendations
+
+
+exit and during braking and accelerating. The temperature gradient should be as constant as
+possible. This measurement can be used to adapt the suspension kinematics to optimize the
+camber angles during the mentioned maneuvers.
+
+• Theinfluenceoftyretemperatureisnotknown. Twotests,onewithcoldandonewithhottyres,
+can give information about this behaviour. Based on this information a choice can be made to
+use different tyres which perform better when cold.
+
+
+The tyre models could be improved with newly performed measurements by Calspan and with tests
+at the Technical University in Eindhoven. The tyre model of the chosen tyre shows that the tyre has
+anoptimalcamberinclination angleofzerodegreesathighslipangles. Thishastobevalidatedsince
+it plays an important roll in the kinematics of the suspension. The effect of tyre temperature is also
+very important since all the dynamic events in the competition have to be started on cold tyres. The
+regulations prohibit influencing tyre temperature with external equipment.
+
+
+The developed analytic steady state vehicle model is very suitable to be extended to analyze more
+detailed performance envelopes. A drive line model incorporating engine, and differential could be
+implemented to investigate the longitudinal performance in more detail. One interesting aspect is to
+analyzeinmoredetailthelongitudinal, lateralandcombinedrequirementsforthetracksdriveninthe
+competition. By applying weighting factors to parts of the performance envelope the design strategy
+can be finetuned.
+
+
+A tyre can be used to apply a longitudinal and lateral force to the chassis. A longitudinal force can
+obviously be applied by the braking system or the drive line system. A lateral force could be applied
+by the front steer angles resulting in tyre side slip angles. If one would have perfect control of the
+accelerationdirection andyawbehaviour ofthe vehicleitwould beveryinteresting todesigna vehicle
+capable of delivering individual longitudinal and lateral forces on every wheel. Longitudinal forces
+can be applied with ESP and active differential like systems. Current research is performed on this
+subject which is called ’torque vectoring’. Lateral forces on the rear can be applied with active rear
+wheel steering since this is allowable by regulations. Especially the latter method is very interesting
+since it is relatively easy to do. Even more interesting is when the front wheels are also individually
+steered. The development of a control algorithm is a challenge. Active (individual) steering is the
+addition to the vehicle which is of most use and can result in the largest increase in performance
+and innovativeness. The system can be used to achieve better handling, larger lateral performance
+becausethe tyre slip anglescan be optimized, loweryaw-oscillations[22]ortopreventspinningoutof
+the track.
+
+
+The dynamic vehicle model could be extended with an accurate drive line model to make it possible
+to do detailed dynamic analysis such as driving laps by a prescribed path or even more sophisticated
+with an intelligentdrivermodel.
+
+
+Thechassisandinfact everyvehiclecomponenthasastiffnesswhichis disregarded intheperformed
+simulations. A superior dynamic model could be made when finite element analysis is coupled with
+multi-body simulations. In the future software packages become available where finite element com-
+ponents, multi-bodyandtyremodelsarecombined. Thesepackagescombinedwiththecomputational
+capacity ofthesedaysmakeispossibleto do even more detailed vehicle dynamic analysis.
+
+
+81
+
+
+Bibliography
+
+
+[1] ISO 8855 Road vehicles Vehicle dynamics and road-holding ability Vocabulary.
+
+[2] University Racing Eindhoven. www.universityracing.nl,.
+
+[3] H.B. Pacejka. Tyre and vehicle dynamics. Elsevier, ISBN 0-7506-5141-5, 2002.
+
+[4] TNO Automotive. MF-Tyre and MF-Swift 6.1 equation manual, Document revision 0.1. TNO Auto-
+motive, Delft, The Netherlands, 2007.
+
+[5] FSAETireTestConsortium. http://www.millikenresearch.com/fsaettc.html.
+
+[6] TNOAutomotive. MF-ToolUserManual. TNO Automotive, Delft, The Netherlands, 2005.
+
+[7] TYDEX Tyre Data Exchange Format. www.kfzbau.uni-karlsruhe.de/de/inhalt/gruppen/kfzbau/
+forschung/tydex/TydexFrame.
+
+[8] J. de Hoogh. Implementing inflation pressure and velocity effects into the Magic Formula tyre model,
+DCT-2005.46. 2005.
+
+[9] FormuleSAERules. http://students.sae.org/competitions/formulaseries/fsae/.
+
+[10] FormulaStudentcompetitiontyres Hoosier. www.hoosiertire.com/rrtire.htm.
+
+[11] I. Besselink. Vehicle dynamics, Lecture notes course 4L150. Eindhoven University of Technology,
+2006.
+
+[12] I.Besselink. NumericaloptimizationoftheLinearDynamicBehaviourofCommercialvehicles,Vehicle
+SystemDynamics23. Butterworth-Heinemann, 1994.
+
+[13] W.F.MillikenandD.L.Milliken. Race car vehicle dynamics. SAE, ISBN 1-56091-526-9, 1995.
+
+[14] Wolfgang Matschinsky. Road Vehcile Suspensions. Professional Engineering Publishing, London,
+ISBN 1-86058-202-8, 2000.
+
+[15] the Mathworks; Matlab language for technical computing software. www.mathworks.com. Natick,
+Massachusetts.
+
+[16] NathanvandeWouw. Multibodydynamics lecture notes. 2005.
+
+[17] WilliamC.Mitchell. Force-basedroll centers and an enhanced kinematic roll center, sae. 2006.
+
+[18] PhillipMorse. Aforce-basedrollcenter model for vehicle suspensions, sae 962536. 1996.
+
+[19] M. B. Gerrad. Roll centers and jacking forces in independent suspensions - a first principles
+explanationandadesigner’stoolkit, sae 1999-01-0046. 1999.
+
+[20] Singiresu S. Rao. Engineering Optimization - Theory and Practice, 3rd ed. Wiley, ISBN 978-0-471-
+55034-1, 1996.
+
+
+82
+
+
+BIBLIOGRAPHY
+
+
+BIBLIOGRAPHY
+
+
+[21] A.J.C.Schmeitz. Asemi-empiricalthree-dimensionalmodelofthepneumatictyrerollingoverarbitrar-
+ily uneven road surfaces. 2004.
+
+[22] T. Veldhuizen. Yaw rate feedback by active rear wheel steering. DCT 2007.080.
+
+
+83
+
+
+CHAPTER B. Optimization algorithm
+
+
+Objective function values at x  and mesh points
+3
+
+
+10
+
+
+7.7351
+
+
+8
+
+
+6
+
+
+4
+
+
+2
+
+
+4.7282
+
+
+64.11
+
+
+−0.2649
+
+
+0
+
+
+4.3351
+
+
+−2
+−14
+
+
+−12
+
+
+−10
+
+
+−8
+
+
+−6 −4 −2
+optimization variable 1
+
+
+0
+
+
+2
+
+
+4
+
+
+6
+
+
+Figure B.3: Unsuccessful poll
+
+
+At this iteration, none of the mesh points has a smaller objective function value than the value at x3,
+so the poll is unsuccessful. In this case, the algorithm does not change the current point at the next
+iteration. That is, x4 = x3.
+
+
+At the next iteration, the algorithm multiplies the current mesh size by 0.5, so that the mesh size at
+the next iterationis4. Thealgorithmthen polls with a smaller mesh size.
+
+
+Thisprocescontinuestillthealgorithm is ended by the user or when a stopping criterium is reached.
+
+
+90
+
+
+optimization variable 2
+
+
+Appendix C
+
+
+Suspension coordinates
+
+
+Thementionedcoordinatesaregivenforthefrontleftandrearleftsuspension. Thevehicleissymmet-
+ricoverthex-axis. Thecoordinatesofthe rightsuspension arefound bymultiplyingthe y-coordinates
+with -1.
+
+
+Coordinates labels
+
+
+front = frontleftsuspension
+rear = rearleftsuspension
+chassis = chassiscoordinate
+upright = uprightcoordinate
+wc = wheelcentercoordinate
+
+
+The chassisanduprightcoordinatesare labeled with a number, see the next figure:
+
+
+Figure C.1: Suspension coordinates labels
+
+
+91
+
+
+CHAPTER C. Suspension coordinates
+
+
+
+d.front.chassis.p 1 = 1.3852
+
+d.front.chassis.p 2 = 1.8446
+
+d.front.chassis.p 3 = 1.8905
+
+d.front.chassis.p 4 = 1.3915
+
+d.front.chassis.p 5 = 1.7619
+
+d.front.chassis.p 6 = 1.6000
+
+
+
+0 .1079
+
+
+0 .1191
+
+
+0 .3643
+
+
+0 .2837
+
+
+0 .1613
+
+
+0 .1100
+
+
+0 .0522
+0 .1366
+0 .2315
+0 .2478
+0 .2431
+0 .1290
+
+
+ 
+d.front.upright.p 1 = 1.5595 0 .5415 0 .1405
+ 
+d.front.upright.p 2 = 1.6205 0 .5411 0 .1376
+ 
+d.front.upright.p 3 = 1.6122 0 .5415 0 .3588
+ 
+d.front.upright.p 4 = 1.5378 0 .5614 0 .3463
+ 
+d.front.upright.p 5 = 1.6495 0 .5536 0 .1762
+ 
+d.front.upright.p 6 = 1.5594 0 .5305 0 .3557
+ 
+d.front.upright.wc = 1.6000 0 .6125 0 .2550
+
+
+ 
+d.rear.chassis.p 1 = 0.1800 0 .0495 0 .1299
+
+ 
+d.rear.chassis.p 2 = 0.5117 0 .2579 0 .1820
+
+ 
+d.rear.chassis.p 3 = 0.4993 0 .2818 0 .3510
+
+ 
+d.rear.chassis.p 4 = 0.1800 0 .1902 0 .3198
+
+ 
+d.rear.chassis.p 5 = 0.1800 0 .1336 0 .2228
+
+ 
+d.rear.chassis.p 6 = 0.1805 0 .1592 0 .4104
+
+
+ 
+d.rear.upright.p 1 = 0.0473 0 .5150 0 .1600
+ 
+d.rear.upright.p 2 = 0.0634 0 .5200 0 .1600
+ 
+d.rear.upright.p 3 = 0.0156 0 .5161 0 .3595
+ 
+d.rear.upright.p 4 = 0.0537 0 .5200 0 .3600
+ 
+d.rear.upright.p 5 = 0.0715 0 .5175 0 .2580
+ 
+d.rear.upright.p 6 = 0.0000 0 .5175 0 .1600
+ 
+d.rear.upright.wc = 0.0000 0 .5875 0 .2550
+
+
+Spring stiffness’s
+Front and rear mono-shock spring: 61000 N/m
+Front anti-roll bar: 1800 N m/rad
+Rear anti-roll bar: 800 N m/rad
+
+
+Initial suspensionalignment
+Front staticcamber: -0.3deg
+Front static toe IN: 0.1deg
+
+
+92
+
+
+CHAPTER C. Suspension coordinates
+
+
+Rear static camber: -0.9deg
+Rear static toe OUT: 0.1 deg
+
+
+93
+
+=================================================================
+SOURCE: Rensen_2019_Compliance_FreePlay_Comparison | PDF PAGES: [68 69 70 71 72 73 74 75 76 77 78 79 80 81 82]
+=================================================================
+
+--- [PDF p.68] ---
+Multi-link suspension URE
+
+
+Chapter 6. Design evaluation
+
+
+Table 6.4: Suspension play due to mechanical free-play in ball-joint
+
+
+URE13 DW
+Toe Camber
+
+-1.43 -0.23
+1.48 0.23
+-1.38 -0.13
+
+-0.26 -0.07
+0.25 0.35
+0.26 0.34
+
+
+Multi-link
+Toe Camber
+
+-0.89 -0.07
+0.89 0.36
+0.11 -0.27
+
+-0.01 -0.04
+-0.02 0.28
+0.00 0.21
+
+
+Load case:
+
+Bump
+Cornering
+Braking
+
+Bump
+Cornering
+Braking
+
+
+unit
+
+[deg.]
+[deg.]
+[deg.]
+
+[deg.]
+[deg.]
+[deg.]
+
+
+Front
+
+
+Rear
+
+
+However, the camber play is slightly increased by using the multi-link design. A trade-off is made be-
+tween reduction of the toe and camber change. Toe will have much more influence on driving stability
+and cornering performance [11], therefore the choice is made to focus on reduction of the toe free-play
+as much as possible and keep the camber free-play in a feasible range.
+
+
+It is hard to determine the actual mechanical free-play of a complete suspension. Not all ball-joints
+will have the same amount of mechanical free-play, it is dependent on the applied forces and load-cycle.
+For gaining a better insight on the effects of suspension play, in Figure 6.8 and 6.9 the effect on the
+camber and toe compliance, as result of increase in mechanical free-play of the ball-joints is illustrated.
+It is assumed that all ball-joints have the same mechanical free-play. For zero mechanical free-play it
+can be seen that the camber and toe change already have some initial offset, this is a result of the
+implemented rod stiffness. The suspension free-play shows mostly a linear relation with the increase of
+ball-joint free-play.
+
+
+(a) Camber compliance and play.
+
+
+(b) Toe compliance and play.
+
+
+Figure 6.8: Rear suspension compliance and play increase over increased mechanical free-play.
+
+
+(a) Camber compliance and play.
+
+
+(b) Toe compliance and play.
+
+
+Figure 6.9: Front suspension compliance and play increase over increased mechanical free-play.
+
+
+TU/e Mechanical Engineering
+
+
+53
+
+
+Multi-link suspension URE
+
+
+Chapter 6. Design evaluation
+
+
+The suspension loads are determined by using the defined load cases. The axial forces in the suspension
+rods are measured using force sensors in the simscape simulation model. The forces are measured after
+the suspension has settled at a steady state position. The resulting forces are given in Appendix I. In
+Figure 6.10 an example of the suspension loads for the rear suspension are shown. Based on the measured
+forces it can be concluded that the forces are in general slightly reduced for the multi-link suspension.
+However, the top front and rear suspension rods are loaded with a higher force. This can be related to
+fact that a double wishbone consist of a A-arm construction with a bracket for mounting the push-rod.
+For the rear multi-link design the push rod is connected directly to the upright. As result of decoupling
+the upper suspension rods the load will increase. For the front multi-link design the push-rod is mounted
+to the top front rod, which also will increase the loaded force in the top rear suspension rod.
+
+
+800080008000
+
+
+500050005000
+
+
+150015001500
+
+
+Suspension layoutSuspension layoutSuspension layout
+
+URE13 rearURE13 rearURE13 rear
+Multi-linkMulti-linkMulti-link
+
+
+400040004000
+
+
+100010001000
+
+
+600060006000
+
+
+300030003000
+
+
+500500500
+
+
+200020002000
+
+
+400040004000
+
+
+0 00
+
+
+100010001000
+
+
+-500-500-500
+
+
+200020002000
+
+
+000
+
+
+-1000-1000-1000
+
+
+-1000-1000-1000
+
+
+000
+
+
+-1500-1500-1500
+
+
+-2000-2000-2000
+
+
+-2000-2000-2000
+
+
+-3000-3000-3000
+
+
+-2000-2000-2000
+
+
+-2500-2500-2500
+
+
+-4000-4000-4000
+
+
+-4000-4000-4000
+pushpushpush tftftf trtrtr bfbfbf brbrbr toetoetoe
+
+
+-5000-5000-5000
+pushpushpushtftftf trtrtr bfbfbf brbrbrtoetoetoe
+
+
+-3000-3000-3000
+pushpushpushtf tftf tr trtr bfbfbf brbrbrtoetoetoe
+
+
+(a) Bump
+
+
+(b) Cornering
+
+
+(c) Braking
+
+
+Figure 6.10: Rear suspension forces for three load cases (positive is compression and negative is tensile)
+
+
+6.5
+
+
+Steering moment analysis
+
+
+A steady state roll axis vehicle model is used for analyzing the steering torque. Based on the model and
+all relevant vehicle parameters, the load transfer during lateral acceleration is determined. The change
+in lateral and vertical forces acting on the tire contact patches are determined for increasing lateral
+acceleration. For this the load transfer model is used as discussed in Appendix J. The load transfer
+results are showed in Figure 6.11. Assumed that the longitudinal forces in x-direction, as result of tire
+friction, driving torque and braking forces can be neglected, only steady state cornering is assumed. At
+around 17.5 m/s2 it can be noticed that the rear left tire is lifted from the ground, as the vertical forces
+becomes zero. At this point the vertical force for the rear axle is completely concentrated at the outer
+rear tire. The remaining lateral load transfer is now accommodated by the front axle, which can be
+noticed in Figure 6.11 by the increase in vertical force for the front left and right tire between 17.5 and
+18.5 m/s2. From 18.5 m/s2 both left front and rear tires are lifted, at this point the vehicle is at the
+point of rolling over. Because, during a Formula Student event a maximal lateral acceleration of around
+16-17 m/s2 is achieved due to tire slip limitations, the steering wheel torque is analyzed up to a lateral
+acceleration of 17.5 m/s2.
+
+
+TU/e Mechanical Engineering
+
+
+54
+
+
+Suspension rod forces [N] Suspension rod forces [N] Suspension rod forces [N] 
+
+
+Suspension rod forces [N]
+Suspension rod forces [N]Suspension rod forces [N]
+
+
+Suspension rod forces [N]Suspension rod forces [N]Suspension rod forces [N]
+
+
+Multi-link suspension URE
+
+
+Chapter 6. Design evaluation
+
+
+Figure 6.11: Lateral load transfer
+
+
+The multi-body suspension model is used to calculate the force at the steering rack. Both left and right
+tire are loaded with the lateral and vertical forces. The resulting steering moment as function of lateral
+acceleration and steering angle is plotted in Figure 6.12. It can be noticed that the double wishbone
+suspension has the same steering torque for different cornering radius when the lateral acceleration is
+increased, see Figure 6.12a. The multi-link suspension shows a decrease in steering wheel torque for a
+smaller cornering radius, see Figure 6.12b. The decrease of steering wheel torque is related to change in
+suspension kinematics with steering angle for a multi-link suspension layout. The new steering torque is
+however of the same magnitude as for the URE13. For the multi-link suspension the steering rack has
+to be adapted since the ratio between steering rack motion and steering wheel angle is changed. This
+change is already taken into account for the calculated steering wheel moment as plotted in Figure 6.12.
+
+
+(a) Double wishbone URE13
+
+
+(b) Multi-link
+
+
+Figure 6.12: Driver feedback comparison
+
+
+The steering moment around the king pin axis Mkp can be quantified by three contribution, as mentioned
+in Section 4.4. The moment is induced by the longitudinal, lateral and vertical forces applied at the
+tire contact point. In figure 6.13 the induced moment around the king pin axis by applying 1 N in
+longitudinal, lateral and vertical direction is shown. The momentum arm for generating a moment
+around the kingpin axis for the longitudinal force is the scrub radius rs, for lateral forces a combination
+of the mechanical trail n and pneumatic trail tp, and the vertical force by the wheel load lever arm p.
+
+
+TU/e Mechanical Engineering
+
+
+55
+
+
+Multi-link suspension URE
+
+
+Chapter 6. Design evaluation
+
+
+It can be observed that the king pin moment for longitudinal and vertical forces depends on the steering
+angle in contrast to the double wishbone suspension. For the URE13 these moments are more constant
+of the steering range. The moment induced by the lateral force shows a similar trend for both suspension
+layouts. The steering wheel moment for zero lateral acceleration, in Figure 6.12b, can be clarified by the
+increase in king pin moment for vertical force Fz. This moment is a result of the wheel load lever arm
+p. The wheel load lever arm influences the steering wheel torque at low speed, which can be noticed as
+the slight offset of the steering torque for zero lateral acceleration.
+
+
+Figure 6.13: Left and right tire king pin steering moment comparison
+
+
+6.6
+
+
+Summary
+
+
+The multi-link suspension is compared with the existing double wishbone layout. During the design
+process some kinematic characteristics are changed, to improve suspension layout or compliance effects.
+The main difference is the variable steering axis with steering motion. The variable steering axis is taken
+in consideration when analyzing cornering performance and driver feedback. The main advantage of
+using a multi-link suspension is reduction of suspension free-play. The suspension play is analyzed by
+applying a load at the tire contact patch. Three load-case are evaluated: bump, cornering and braking.
+For the rear suspension, toe compliance is almost eliminated, whereas camber compliance is reduced. In
+respect of the front suspension, toe compliance is reduced during bump and even eliminated for braking.
+The camber compliance is slightly increased by using a multi-link suspension at the front. The suspension
+forces are analyzed. In general the forces in the suspension links are reduced.
+
+
+TU/e Mechanical Engineering
+
+
+56
+
+
+Multi-link suspension URE
+
+
+Chapter 6. Design evaluation
+
+
+Although, the reaction forces in the upper two suspension rods are increased. These increased forces
+are related to the position and connection of the push-rod. Furthermore, no collision will occur for the
+complete requirement motion range. Using the collision check in the simulation model, instead of visual
+inspection in a 3D CAD program, the overall development time will be reduced. Due to changes in the
+kinematics of the front suspension, the steering torque is affected. For this the steering torque for lateral
+acceleration and various steering angles are analyzed. The resulting steering wheel torque for the new
+multi-link suspension is kept identical with the steering torque of the URE13.
+
+
+TU/e Mechanical Engineering
+
+
+57
+
+
+Multi-link suspension URE
+
+
+Chapter 6. Design evaluation
+
+
+TU/e Mechanical Engineering
+
+
+58
+
+
+7. Conclusions and recommendations
+In this chapter the conclusions and recommendations for future research on the design and analysis of a
+
+multi-link suspension are described.
+
+
+7.1
+
+
+Conclusions
+
+
+The main objective of this research is to design a multi-link suspension for a Formula Student race-car
+and study the advantages and disadvantages in relation to a double wishbone. Based on a literature
+review, acquired knowledge, problems encountered during the design process and kinematic analysis, the
+following advantages and disadvantages of a multi-link can be noted. These are based on a comparison
+between the double wishbone of the current URE racecar and the purposed multi-link design.
+
+
+Advantages Multi-link vs. Double wishbone
+
+Optimization possibilities
+A multi-link suspension has more design freedom and overall less compromises have to be made. This
+increased design freedom, will result in more possibilities for optimization of the suspension kinematics.
+Because of the additional kinematic freedom, the multi-link layout is more flexible and the extra hard-
+points could be comprehensive adjusted to fine-tune the suspension geometry. The multi-link layout
+offers much more options for adjusting the suspension kinematics compared to double wishbones.
+
+
+Packaging and space efficiency
+For a double wishbone layout, the kinematics are to a large extend restricted by the upright geometry.
+Based on the current in-wheel packaging of the URE13 double wishbone layout, the suspension kinemat-
+ics cannot be changed much. For example the kingpin inclination angle can not be smaller than 11 deg.,
+based on the current scrub radius and packaging requirements. Because the steering axis of a multi-link
+suspension is imaginary, it can be located more freely with respect to the wheel. By using a multi-link
+the king pin inclination angle has been reduced to 5.9 [deg.] for the front suspension.
+
+
+Positive effect on compliance
+A reduction of the effects on toe and camber angle due to suspension play and compliance is achieved.
+As can be seen in the results of chapter 6.4, the toe compliance is almost reduced to zero, whereas
+the camber compliance is reduced by 35 % for the rear suspension. The toe compliance at the front
+suspension is reduced by 40 % and during braking even eliminated. However, by decreasing the toe
+compliance at the front, the camber compliance is unfortunately increased marginally. A compromise is
+made between the reduction of toe compliance and increase of camber compliance. Although, the toe
+compliance is much more sensitive with respect to the overall handling performance. By this, the slightly
+increase in camber compliance is taken for granted.
+
+
+No bending moments in suspension rods
+Because the suspension rods of a multi-link suspension can freely rotate around the attached points and
+they are not connected to each other, there are no bending moments present in the connection rods.
+This is validated with the measured forces using the simulation model. However, there is one exception
+for the front upper suspension rod of the front suspension. This rod is used to attached the push-rod,
+which result in a bending moment in this rod.
+
+
+Production and assembly
+For the multi-link layout no complex brackets have to be produced for attaching the push-rod on the
+upper suspension A-arm. At the rear the push-rod will be directly connected to the upright. At the
+front the upper front suspension rod will have a more complex design, by the connection of the push-rod.
+However, the rest of the suspension rods will only differ in length from each other and are straight rods
+with ball-joints at both ends. This will simplify the production of the suspension rods. Only the upright
+design will be more complex because of the presence of five or six connection points.
+
+
+TU/e Mechanical Engineering
+
+
+59
+
+
+Multi-link suspension URE
+
+
+Chapter 7. Conclusions and recommendations
+
+
+Disadvantages Multi-link vs. Double wishbone
+
+More complex upright design
+A disadvantage of the multi-link layout is the slightly more complex design of the upright. The hard-
+points will be placed further outside the rim. As a result, the brackets for connecting the rods to the
+upright will have an increased length and are located further away from the wheel center. Also an extra
+attachment point is needed for connection of the push rod at the rear. As result, the upright will be
+slightly heavier than for a double wishbone suspension. However, it is expected that the weight will be
+almost the same because of the absence of the A-arm bracket on the upper 2 suspension links.
+
+
+Hard-point location sensitivity
+Another disadvantage is the sensitivity of incorrect position of the hard-points. An improper design
+can result in a leverage effect or a collapsing suspension during steering motion. This may increase the
+forces in the suspension links and ball-joints. Also by improper position of the hard-points the unwanted
+compliance could increase. The multi-link suspension is therefore more sensitive to position tolerances
+of the hard-points. However, due to manufacturing tolerances the theoretical finely tuned hard-points
+may not be realized.
+
+
+Rotational stiffness
+The rotational stiffness around the longitudinal and lateral axis will slightly reduce. The overall stiffness
+depends on the compliance of the complete suspension layout. However, by placing the connection point
+further apart from each other and longer arms will result in a higher stiffness. Unfortunately, due to the
+space limitations and desired kinematics, the resulting stiffness is limited.
+
+
+7.2
+
+
+Recommendations
+
+
+During the execution of the thesis a lot of knowledge is acquired on the design of a multi-link suspension.
+Based on this knowledge a new multi-link suspension design is proposed. The new suspension design
+is evaluated using the developed suspension model. However, the current design and simulation model
+can still be improved and further redefined. Based on the current results and findings the following
+recommendations can be made.
+
+
+Simulation model improvements
+
+The developed simulation models can still be improved to give even more useful and realistic suspension
+characteristics. Possible improvements of these models are:
+
+
+Tire modelling
+More accurate tire data is needed. The current tire models could be improved by performing new mea-
+surements. Based on the new tire data a complete new study should be performed in determination
+of the suspension characteristics. This will result in optimal use of the tires and improve of overall
+performance. Using the improved tire model, the optimal position and orientation of the tire could be
+estimated. This has to be validated since the orientation of the tire is defined by the kinematic char-
+acteristics of the suspension. In last formula student events it was noticed that the tire shows a lot of
+lateral deformation during cornering. By taking this deformation and camber stiffness into account the
+optimal camber variation over steer and bump motion could be estimated. This will result in a increase
+of the lateral performance.
+
+
+Steering geometry
+For finalizing the steering geometry, Ackermann steering should be further investigated. Ackerman ge-
+ometry defines the relation between the left and right steering angle during cornering. During the design
+evaluation, Ackermann steering is not discussed. Because of time limitation and the optimal amount of
+Ackermann is not studied in detail, the choice is made to neglect this part of the suspension kinematic.
+However, the simulation model is capable of plotting both left and right steering angle over steering
+rack displacement. Using this data and by repositioning of the steering hard-point on the upright, the
+required Ackermann setting could be adjusted and optimized.
+
+
+TU/e Mechanical Engineering
+
+
+60
+
+
+Multi-link suspension URE
+
+
+Chapter 7. Conclusions and recommendations
+
+
+Compliance model
+The suspension free-play and compliance are modeled by implementing mechanical free-play at the ball-
+joints and axial stiffness of the suspension rods. Based on the ball-joint motion and deformation of the
+suspension rods, the suspension kinematics will change. Assumed is that the chassis and upright are
+rigid and cannot deform. However, in a real vehicle the complete chassis will deform as result of the
+suspension forces applied to the chassis. To implement this effect in the suspension model, each con-
+nection point on the chassis and upright should consists of a stiffness matrix. Also the complete chassis
+stiffness should be modeled. The deformation of the chassis will effect the kinematic characteristics of all
+four individual suspensions. However, the exact values for these stiffnesses are hard the determine ana-
+lytically, but could be partially quantified using compliance measurements for existing suspension layouts.
+
+
+Steering torque
+A simplified steady-state roll axis vehicle model is used to simulate lateral load transfer and determine
+forces acting on the tire contact patch during cornering. A more advanced analyses of the steering
+torque could be achieved by using the full vehicle multi-body circuit simulation model. This model
+should then be extended to include a multi-link suspension layout. Various driving maneuvers and also
+vehicle parameters like, spring settings, aerodynamics, power-train parameters can be analyzed. Addi-
+tionally, this model could be expanded by implementing suspension compliance and mechanical free-play.
+
+
+Numerical optimization
+The kinematic suspension model is able of calculating, and plotting all suspension kinematics and charac-
+teristics, based on set of input parameters and suspension hard-points. Currently the model is partially
+automated and different suspension layouts could be analyzed simultaneously during one simulation.
+This procedure can be further automated using numerical optimization techniques. The optimal sus-
+pension design could be obtained, based on a set of design targets, available space and vehicle geometric
+layout restrictions.
+
+
+Vehicle testing
+
+There is an opportunity to test the multi-link suspension on the current URE13 vehicle. New uprights
+and suspension links should be designed. The same hard-points on the chassis should be used, these can
+not be relocated because of the current composite layup of the monocoque. In order to further develop
+the multi-link suspension for a future vehicle it is advised to perform extensive tests on a test track.
+These test can be used to gain insight into the performance increase of using a multi-link suspension.
+The following list gives an indication of measurements which can be performed:
+
+1. Test of different initial suspension setups using the setup table and analyze of the vehicle handling
+
+and driver feedback.
+
+
+2. Performing compliance and free-play measurements of the suspension and compare these measure-
+ments with the results of the suspension simulation model.
+
+3. For a complete quantification of the suspension characteristics, kinematics and compliance (K&C)
+testing could be performed [43]. There are different companies which are specialized in performing
+this type of measurements for passenger or race cars. During the K&C measurement, the suspension
+characteristics are measured by applying individual or combined motions and forces to the vehicle
+body and tires. The vehicle body is fixed or displaced in heave, roll or pitch motion to simulation
+different driving maneuvers. Simultaneously cornering, braking or traction forces are applied. The
+actual suspension characteristics are determined and the results can be used to validate and further
+improve the suspension model or to redefine the suspension targets.
+
+
+TU/e Mechanical Engineering
+
+
+61
+
+
+A. Suspension Analysis Software
+Different software packages are available for designing and analyzing suspension systems. The most
+common are ADAMS Car [32], OptimumKinematics [33] and Susprog3D [34]. The suspension design
+software packages provide 3D visualization of suspension geometry and motion, see Figure A.1. They
+enable the user to change hard-points and corresponding suspension geometry. Advanced commercial
+software packages are also capable of automatically calculate hard-points based on a set of suspension
+targets and parameters.
+
+
+These software packages are very basic and calculate only the kinematic behavior of a suspension for a
+given steer or bump motion. A few software packages are more comprehensive and are also capable of
+simulating vehicle dynamics using a multi-body model, including tire models and non-linear compliance
+characteristics.
+
+
+(a) OptimumKinematics [35]
+
+
+(b) Susprog3D [36]
+
+
+Figure A.1: Commercially available suspension design software packages
+
+
+However, the problem with these packages is that they only show the user interface and are based on
+input and output data without providing any knowledge of its internal calculations. The mathematical
+equations and calculation of additional kinematics are not given and cannot be retrieved from the software
+package. Furthermore, these commercial suspension packages are not adaptable and force the user to
+work in a certain way. Some software packages do even not support a multi-link suspension and also
+the possibility of analyzing suspension play is not implemented. In conclusion, the available software
+packages are limiting the user in designing a suspension. The packages are a black box with no insight
+in the exact calculation of the suspension kinematic characteristics.
+
+
+TU/e Mechanical Engineering
+
+
+62
+
+
+B. SimScape versus SimMechanics
+simscape provides a multibody simulation environment for 3D mechanical systems, such as motion based
+constructions, robots, and vehicle suspensions, see Figure B.1. A multibody system can be created by
+connecting blocks representing bodies, joints, constraints, force elements, and sensors. simscape is able
+of formulating and solving the equations of motion for the modeled mechanical system. Also, complete
+CAD files and assemblies can be import, including all masses, inertias, joints, constraints and geometry.
+Motion animations can be generated to visualize the complete dynamics of the mechanical system. The
+simscape models can be parameterized conveniently using matlab variables and expressions, accessed
+from a matlab main file or directly in the model. Additionally, other components of matlab simulink
+can be integrated in the model [37].
+
+
+Figure B.1: matlab simscape [38]
+
+
+The simscape software contains two versions, the first generation and second generation [39]. First gen-
+eration simmechanics includes a block library and visualization possibilities found in standard simulink
+library. From matlab version 2012a the second generation simscape is introduced. The second genera-
+tion comes with a simpler modeling approach and new block library. Also the computational, visualiza-
+tion options and integration with other simulink products is improved. From matlab version 2018a,
+the first generation will be no longer supported and the library will be omitted. Table B.1 provides a
+comparison between first and second generation.
+
+
+Table B.1: Differences first and second-generation simmechanics
+
+
+1st generation
+Simmechanics
+
+Manual only
+
+No
+No
+Limited
+Limited
+No
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+
+
+2nd generation
+Simscape
+
+Automatic or manual
+
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Gears only
+No
+
+
+Feature
+
+Mass/Inertia
+Calculation
+Solid Geometry
+Animation Replay
+3-D Model Exploration
+Initial State Targets
+Simscape Logging
+Code Generation
+CAD Import
+Motion Actuation
+Force/Torque Sensing
+Complex Constraints
+Variable Mass/Gravity
+
+
+To gain experience with simscape and investigate the differences between both generations, a simple
+
+
+TU/e Mechanical Engineering
+
+
+63
+
+
+Multi-link suspension URE
+
+
+Appendix B. SimScape versus SimMechanics
+
+
+multi-link suspension model created in the first generation of simmechanics and is converted to the
+second generation simscape. This model is described at the bottom of this page.
+
+
+The main difference can be found in the usage of body frames and motion constraints. In the first
+generation, the coordinate systems of each rigid body is defined in the corresponding body element
+block. Coordinate systems can be defined relative to different frames, including a local or global world
+frame, see Figure B.2a. In the second generation, each coordinate frame is defined locally by using a
+rigid translation or rotation transformation block. All connections lines in the second generation diagram
+correspond to coordinate frames, see Figure B.2b.
+
+
+(a) simmechanics (Generation 1) [40]
+
+
+(b) simscape (Generation 2) [41]
+
+
+Figure B.2: Definition body element in simmechanics 1st and 2nd generation
+
+
+Another difference can be found in the motion constraints and joint connection between bodies. In the
+second generation, the constraints and joints have a standard convention for its degree of freedom that is
+always defined locally by the body it connects. The primitive axis of the joints or motion constraint are
+related to the standardized axis of the connected body, following the standards used in robotic systems.
+For example the standardized axis of a simple rod is related to the axial z-axis over the length of the rod.
+This local definition makes it complex to specify a motion constrains to a certain axis of the mechanical
+system. A series of rigid body rotations or translations is needed to rotate the standardized axis of the
+body to the desired motion constrained or joint axis.
+
+
+An improvement compared to the first generation is that initial condition of joints can be specified
+in the block diagram, stiffness and damping can be directly specified in the joint blocks, and joint blocks
+includes sensors for measuring displacements and forces.
+
+
+Example suspension model
+
+
+In Figure B.3 the modeled multi-link suspension using matlab simmechanics, is shown. Exercise 4 out
+of advanced vehicle dynamics course of 2014 [42] is used as example. The complete layout is reproduced
+with all prescribed dimensions and parameters. The shape and position of the bodies are based on the
+input of the suspension hard-points. The hard-points related to the chassis are joined together to one
+body, which is fixed to the world. The chassis consist of six connection points: five for the suspension
+links and one for connection of the spring/damper. The upright is constructed in the same way, con-
+sisting of six connection points: five for the suspension links and one for connection of the tire. The
+spring damper is connected between the chassis and front bottom rod. However, the damper/spring
+assembly is not visualized in figure B.3. The tire is modeled as a thin square plate and is connected to
+the upright by a revolute joint. The lowest bottom point of this plate is specified as the tire contact point.
+
+
+For the connection of the suspension links to the upright spherical joints are used. Although, it seem
+logical to also use a spherical joint to connect the link with the chassis. However, this will lead to numer-
+ical problems, because of the rotation DOF around the axial axes of the links. Due to this extra rotation
+DOF of the suspension links, the system is under constrained. Therefore, a universal joint is introduced,
+this joint has 2 rotational degrees of freedom, instead of 3. To define the rotational degrees of freedom
+for this universal joint, the vector connecting both endpoints of the link is computed and used. A body
+sensor is connected to the tire center and tire contact point to have numerical values for the position of
+the upright and tire. The output of the body sensors are saved to the matlab work-space and are used
+to calculate all relevant suspension kinematics.
+
+
+TU/e Mechanical Engineering
+
+
+64
+
+
+Multi-link suspension URE
+
+
+Appendix B. SimScape versus SimMechanics
+
+
+The chassis is fixed in space, whereas the vertical motion of the tire contact point should have the freedom
+to move in the longitudinal direction, lateral and yaw direction. It is assumed that the tire cannot slide
+with respect to the ground surface and is allowed to have a inclination angle. The distance between the
+wheel center and the tire contact point remains constant and equals the tire radius. The model is extend
+by a combination of bodies and joints to prescribe these degrees of freedom for the tire contact point.
+The vertical motion is controlled by applying a vertical force at the tire contact point.
+
+
+Figure B.3: Multi-link suspension model in simmechanics
+
+
+The model create in the second generation of matlab simmechanics, named simscape, is constructed
+in the same way, shown in Figure B.4. All prescribed dimensions and values are kept the same. The
+main difference can be found in the visualization and shapes of the body elements. The shape of each
+body element can be freely specified, whereas for the first generation of simmechanics the bodies are
+constructed by interconnection of the various hard-points. Also the the primitive axis of the joints are
+related to the standardized axis of the connected body, which result in some extra difficulties.
+
+
+Figure B.4: Multi-link suspension model in simscape
+
+
+TU/e Mechanical Engineering
+
+
+65
+
+
+Multi-link suspension URE
+
+
+Appendix B. SimScape versus SimMechanics
+
+
+The kinematics result of both the model in matlab simmechanics and simscape are shown in Figure
+B.5 below. The wheel alignment, longitudinal and lateral kinematics are plotted over vertical displace-
+ment of the tire contact patch zcp. The results of the first and second generation are compared with each
+other. There were only small differences noticeable, in order of 0.22 %. These differences are marginal
+and are not further investigated.
+
+
+Figure B.5: Multi-link wheel alignment, longitudinal and lateral kinematics using simmechanics
+generation 1 and simscape.
+
+
+TU/e Mechanical Engineering
+
+
+66
+
+
+C. Suspension design tool
+In Figure C.1 and C.2 a screen shot of the simscape suspension simulation models are shown. Two
+models are created for analyzing both the steer and bump characteristics. Because of the different
+motion constrains, it is not feasible to merge both models. Each model has there own constrains and
+actuation options. The model in Figure C.1 is actuated by applying a steering motion, for analyses of
+the steering kinematics. In this model the spring/damper is modeled as in-compressible and the tire
+contact patch can freely move in lateral, longitudinal and vertical direction.
+
+
+Figure C.1: Suspension model SimMechanics steer motion input.
+
+
+The model in Figure C.2 is used to apply a vertical motion in order to analyses the bump kinematics.
+The vertical motion is applied to the tire contact patch. Whereas, the spring/damper is able to extend
+or to be compressed.
+
+
+Figure C.2: Suspension model SimMechanics bump motion input.
+
+
+In both models the chassis is fixed to the world, so rotational and translational motions are restricted.
+The chassis includes a rocker system, which transfers the motion of the pushrod to a translational motion
+of the spring/damper.
+
+
+TU/e Mechanical Engineering
+
+
+67

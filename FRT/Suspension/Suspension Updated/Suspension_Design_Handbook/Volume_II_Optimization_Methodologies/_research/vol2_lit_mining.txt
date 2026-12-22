@@ -1,0 +1,4777 @@
+
+=================================================================
+SOURCE: Dixon_1996_Ch1_11_Roads_PSD | PDF PAGES: [60 61 62 63 64 65]
+=================================================================
+
+--- [PDF p.60] ---
+Introduction 45
+
+
+Figure 1.10.1. Imbalance: (a) static, (b) dynamic.
+
+
+to the product of lateral force and tire loaded radius, FYR1, with a typical value
+up to 1000 Nm. This gives substantial fatiguing stresses on the dish as the wheel
+rotates. The wheel must have sufficient fatigue strength to withstand these, and
+so, because the fatigue strength of light alloy is lower than that of steel, larger
+sections must be used.
+
+The applied forces also cause wheel deflections. Although there does not
+seem to have been any directly observed measurement of the influence of wheel
+flexibility on handling, there is some anecdotal evidence that it can be detectable
+in some circumstances, especially on the race track where racing tires produce
+large lateral forces, where wheels are designed for lightness, wide tires are cam-
+ber-sensitive, and vehicles are finely balanced.
+
+The maximum moment about an axis on a vertical diameter is the maximum
+self-aligning torque, about 50 Nm, much less than the moment of 1000 Nm found
+about a horizontal axis. Hence, although the tire lateral force is much more sen-
+sitive to slip angle than camber angle, the wheel deflection in camber is signifi-
+cant. Considering a wheel diametral torsional stiffness of 500 Nm/deg, 1000 Nm
+will give a camber deflection of 2°, which is not negligible. Because it is neces-
+sary to provide adequate stiffness, there is little incentive to use high-strength
+steel in wheels, because the moduli of elasticity of various steels are virtually the
+same, and so a section reduction allowable because of high-strength material
+would result in excessive flexibility unless an improved shape could be found.
+Plastic wheels, with their low modulus, are also subject to this problem even if
+they are strong enough. Fiber-reinforced plastic wheels would be expensive for
+production road vehicles, although their properties might be acceptable; how-
+ever, they have not found application so far. Plastics are generally prone to
+
+
+46 Tires, Suspension and Handling
+
+
+fatigue. The mass of a typical car wheel, using current materials, is approxi-
+mately 10 kg.
+
+Alternative wheel concepts have been proposed at various times, for example
+the now defunct Dunlop Denovo "run-flat" system. Currently in limited use are
+the Michelin/Dunlop TD system and the Pirelli/Goodyear asymmetric-hump
+tire-retention rim. Various other new systems are under development.
+
+
+1.11 Roads
+
+The ground surface is naturally a very important element in the environment
+of a vehicle. In some cases vehicles are required to be able to traverse a very wide
+range of terrain, for example military vehicles and to a lesser extent agricultural,
+construction and mining vehicles. However, a great majority of vehicles are
+designed to operate almost exclusively on specially prepared roads. As a mini-
+mum, the surface shape is controlled, basically by smoothing, and usually a
+gravel substructure (for strength) and a hard-wearing surface are provided, for
+example tarmacadam or concrete. The provision of roads is more or less as old
+as civilization itself.
+
+Road density correlates well with industrial development and population den-
+sity. The world average is about 0.14 km/km2 of land area. Assuming an average
+road width of 10 m suggests that 0.14% of the world's land surface is road. The
+figures are highest in Western Europe, with an average of about 1.2 km/km2,
+1.2% of the land surface. A road density of 2 km/km2 would be equaled by a
+square mesh of roads at 1 km intervals. Such high road densities imply a large
+number of road junctions, so vehicles must often negotiate the sharp corners that
+are characteristic of junctions.
+
+Car ownership in Europe is approximately 0.2 car per person, against a world
+average of about 0.05. This means that in Europe there are about 50 vehicles per
+kilometre of road, or the amount of road is 20 m per car. Fortunately, at any one
+time most cars are off the road, but nevertheless this low figure does mean that
+the driving environment is often characterized by the presence of other vehicles,
+which may greatly constrain a driver's maneuvering options. In a direct sense,
+the presence of the other vehicles only impinges on a vehicle when there is a col-
+lision. Happily this is relatively rare, European insurance statistics indicating that
+the average car and driver has an accident claim at intervals of about eight years.
+Adapting a concept from statistical thermodynamics, we could say that the aver-
+age car has a mean free path on the order of 108 m between significant collisions.
+
+The kinematic design of a road depends on the service that it is required to
+provide. The number of lanes depends on the traffic density; one lane can handle
+
+
+Introduction 47
+
+
+an uninterrupted flow of about 1200 vehicles per hour, although this can be influ-
+
+enced by many factors including slope, curvature, sight distances, width, fre-
+
+quency of interruptions such as junctions or bus stops, lighting, speed limits,
+
+weather, etc.
+
+The mechanical design of a road depends on the size and frequency of the
+
+imposed traffic loads. A road may be likened to a cyclically loaded metal com-
+
+ponent, having a fatigue life. For loads below some threshold the life is virtually
+
+infinite, but larger loads rapidly cause damage and consume the fatigue life. The
+
+important load is not the total vehicle weight but the individual tire loads. In prac-
+
+tice, in road design lateral load transfer is neglected, and the axle load is consid-
+
+ered as the vital parameter. Tire lateral forces certainly increase the surface wear
+
+rate, but the road structure is designed around the distribution of vertical forces
+
+to be accommodated with an acceptable life. Any undulations of the road consid-
+
+erably increase the peak dynamic vertical forces above the mean value, and this
+
+must be allowed for.
+
+From the civil engineering point of view, the basic structure of a road is con-
+sidered to be either flexible or rigid. In either case, there is a sublayer of typically
+250 mm of gravel placed over the compacted subsoil. For a so-called flexible
+pavement the top layer is about 70 mm of tarmacadam or similar tar-coated
+gravel. A rigid pavement has a top layer of about 250 mm of concrete, often rein-
+forced; this is in sections with expansion joints. The rigid type has substantial
+bending strength, and distributes the load more widely, although both types may
+accommodate heavy loads with appropriate thickness of material. Even the flex-
+ible type has only a small deflection under the actual loads, and for vehicle
+dynamic analysis on road surfaces it is usual to treat the road as completely rigid;
+this is a very helpful simplification, which would be quite inappropriate for many
+off-road analyses. There is of course a wide variety of other surfaces, rarely laid
+new today, such as cobbles and pavé.
+
+For handling analysis, the surface character of the road must be represented
+in some way, i.e., we must consider deviation of the road from the simplest pos-
+sible case of perfectly smooth, horizontal and straight. Much of the character of
+the road can be represented by considering a spectral analysis of the road surface
+deviations. Table 1.11.1 shows one possible way of partitioning the wavelengths,
+and how they bear upon handling analysis.
+
+
+48 Tires, Suspension and Handling
+
+
+Table 1.11.1. Road Spectral Analysis
+
+
+For wavelengths exceeding 50 m, i.e., hills and slopes, at an example speed
+of 20 m/s the forcing period exceeds 2.5 s, which is slow enough for the vehicle
+to be in effective equilibrium on its supension. Thus in this range the effect may
+be dealt with by a static analysis; in other words, to the vehicle a hill is essentially
+a sequence of steady-state conditions, each of constant slope.
+
+Wavelengths from 1 m to 50 m, i.e., periods of 50 ms to 2.5 s, called "undu-
+lations" here, are dealt with primarily by the suspension, and stimulate a dynamic
+response. This includes the basic sprung mass resonance at about 1 Hz, which
+must be controlled by the damping. Wavelengths of 10 mm to 1 m, with periods
+0.5 ms to 50 ms, called "roughness" here, are dealt with largely by tire deflection,
+and again require a dynamic analysis of the vehicle response. Some roads, for
+example cobbles and pavé, exhibit a large spectral peak at a wavelength corre-
+sponding to the dimension of the constructing elements, around 100 mm.
+
+For wavelengths under 10 mm there is little dynamic response from the vehi-
+cle, the forcing period being under 0.5 ms. The main effect is on the frictional
+behavior of the tire. The division into macrotexture and microtexture is a result
+of analysis of actual roads and their influence on friction, where it has been found
+that the road can be well represented by giving it roughness values on the mac-
+rotexture and microtexture scales, or simply defining it as rough or smooth on
+each scale (Figure 1.11.1). Macrotexture is described as rough or smooth,
+whereas microtexture is described as harsh or polished. Older, obsolete terms for
+macrotexture were open and closed, respectively. Macrotexture corresponds
+essentially to the size of gravel used in the tarmacadam, size range 1 to 10 mm,
+and in a sense measures the extent to which the gravel protrudes or has been
+rolled-in flat with the tar, while the microtexture corresponds to the surface finish
+of the gravel elements. Their influence on wet roads is somewhat similar to the
+influence of tire tread design, in that a rough macrotexture assists water clearance
+
+
+Introduction 49
+
+
+Figure 1.11.1. Macrotexture and microtexture of road surface.
+
+
+in the tire footprint like the tread grooves, while a rough microtexture, like sipes,
+gives high local pressures to clear the final film. In wet conditions the porosity
+of the upper layer is important in providing additional drainage paths below the
+tire, whereas on a smooth impervious surface such as concrete, tire footprint
+clearance must be achieved exclusively by the tire tread design. This topic is
+explored more extensively in Section 2.19. Attempts have been made to improve
+concrete road drainage below the tire by introducing lateral grooves in the road
+surface; this is effective but causes substantial tire noise.
+
+At a molecular scale, the actual road material has a considerable influence on
+the factional characteristics. Also, the variation of frictional coefficient with
+temperature is quite different for tarmacadam and concrete (Section 2.16).
+
+The above spectral analysis of road deviations can be performed for three
+directions, i.e., we can analyze the road shape in plan view, in lateral section and
+in longitudinal section. The comments made above are mainly concerned with
+the last of these. In plan view the analysis would be significant only for wave-
+lengths of undulation size or larger; i.e., in this case the class "slopes" corre-
+sponds to the direction of the road, and the class "undulations" corresponds to
+curves or corners. Smaller deviations are not meaningful in this case. In lateral
+section the terminology used for longitudinal sections is generally appropriate.
+However, lateral slope and undulations are normally given the special names of
+"road camber" and "road camber curvature." Lateral section roughness influ-
+ences the vehicle in a similar way to longitudinal roughness, but through tire
+camber effects. It is possible in principle for lateral section texture to be different
+from longitudinal texture, for example because of fine lateral grooves in concrete
+
+
+50 Tires, Suspension and Handling
+
+
+or because of the longitudinal rolling process in road manufacture, but in practice
+such differences are usually neglected.
+
+As far as handling analysis is concerned, road factors of type texture and
+material are dealt with as part of the tire properties for a particular surface; fric
+tional properties are always a property of the combination of surfaces, so the
+expression tire properties should really be considered as an abbreviation for tire
+road properties.
+
+Road factors of type roughness and undulations stimulate a dynamic vehicle
+response and are generally regarded as constituting part of the field of unsteady
+state response. The mean response of a cornering vehicle to a systematic form of
+roughness might, however, in some cases be considered to be an effectively
+steadystate response. Lateral undulations, i.e., successive corners, will generally
+constitute a continuous unsteady state. However, the special case of a constant
+radius corner, neglecting entry and exit transients, obviously constitutes a steady
+state, as does the true fixedradius standard test Road slopes, or direction in plan
+view, clearly constitute steadystate problems.
+
+For handling analysis it is often convenient to represent the road at a given
+point by its direction and curvature, and possibly rate of change of curvature, in
+each of its three sections (Figure 1.11.2). In plan view the road, or more precisely
+the vehicle path, has direction and corner curvature. The direction of a road is not
+significant in a handling sense, other than in the context of a wind of specified
+direction; but as stated in Section 1.3, the direction of the path, i.e., of the pro
+jected vehicle velocity, is measured from the Xaxis of an arbitrarily selected
+inertial XYZ system, clockwise positive in plan view, and represented by v (nu).
+A positive radius of corner curvature will be considered to have a center in pos
+itive y of the vehiclefixed axes in normal running, i.e., Figure 1.11.2(a) shows
+positive curvature. Positive curvature, and a positive radius, correspond to a
+righthand turn.
+
+Positive camber will be increasing height toward positive y; camber is
+expressed in radians or degrees or as a gradient, typically 2° or a gradient of
+0.035 or 3.5%. For large gradients, the distinction between the use of sinθ and
+tanθ becomes significant; sinθ will be used here. Positive camber radius will be
+with the center of curvature in positive z. Figure 1.11.2(b) shows positive camber
+slope and positive camber curvature.
+
+Positive longitudinal slope will be increasing height toward positive x, i.e.,
+uphill, expressed as radians or degrees or as a gradient. Positive longitudinal
+radius will be with the center of curvature in positive z. Thus a humpback bridge
+
+=================================================================
+SOURCE: Dixon_1996_Ch4_10_to_4_13_Springing_Dampers_Friction | PDF PAGES: [223 224 225 226 227 228 229 230 231 232 233 234 235]
+=================================================================
+
+--- [PDF p.223] ---
+208 Tires, Suspension and Handling
+
+
+by a "drop-link" – a short radius rod. In practice there are two typical installa-
+tions. First, a bottom wishbone (front suspension) will be splined directly to the
+torsion bar which lies parallel to the vehicle centerline. Second, the rod is trans-
+verse, and splined to a trailing arm (rear) or a wishbone with transverse axis
+(front).
+
+Whatever the means of providing springing, to find the effective force at the
+wheel generally requires some analysis. For coil spring or equivalent units, the
+extent of spring compression must be found from a series of position diagrams.
+The effective spring rate at the wheel for any particular position is related to the
+actual spring force by the mechanical advantage. If friction is neglected, or dealt
+with separately, then the mechanical advantage and the motion ratio are recipro-
+cal and may alternatively be found by constructing a velocity diagram. This pro-
+cess can be computerized, of course. This is reasonably easy in two dimensions,
+but a considerable task in three dimensions if general designs are to be handled.
+The analysis requires not only the solution of intersecting spheres and circles,
+and so on, but some logical process to select between alternative solutions to qua-
+dratic equations.
+
+There may be some secondary contributions to stiffness. The distortion of
+rubber bushes is one, adding perhaps 10% to the wheel rate. This can be calcu-
+lated for some cases, such as simple cylindrical bushes in rotation. Another
+source of force is the pressurized gas-filled damper. The typical pressure of 2.5
+MPa, acting on the piston-rod cross-sectional area, may exert a force of about
+200 N which will raise the suspension a few millimetres. This pressure is, how-
+ever, not highly dependent on position, so the effect on suspension stiffness is
+small.
+
+Inevitably there are limitations on the possible movement of any suspension.
+If no explicit provision has been made, then eventually there will be metal-to-
+metal contact between suspension arms and body, or the wheel will strike the
+body, or the spring will become coil-bound. In view of the harshness of such
+occurrences to both passengers and vehicle, it is normal to provide bump and
+droop stops which soften the final blow. These are usually in the form of a
+molded rubber block which is squeezed between a suspension arm and the body
+at an appropriate point.
+
+It is sometimes not possible to provide such a stop, for example for an axle in
+droop. In such a case the dampers are sometimes allowed to define the limit, or
+straps may be used.
+
+
+Suspension Components 209
+
+
+4.10 Roll and Pitch Springing
+
+The provision of stiffness has so far been examined in the context of a single
+
+wheel. However, the position of the body in relation to the road, as far as suspen-
+
+sion location is concerned, should also be considered. It is essentially one of
+
+heave, roll and pitch.
+
+Body roll is geometrically equivalent to the raising of one wheel and lowering
+of the other one, while heave is equivalent to equal motion of the two wheels in
+the same direction. Thus, for conventional suspension, springing at each wheel
+will contribute to both body heave and body roll stiffnesses. However, the result-
+ing values may not be as required; it may be desired to have more roll stiffness
+without increasing the heave stiffness, or sometimes vice versa. This can be
+achieved by appropriate spring design and coupling.
+
+A zero roll-stiffness suspension may be produced by arranging for roll to have
+no effect on the springs. Figure 4.10.1 shows one example; the spring is con-
+nected only to the two parts of the axle, not to the body. The transverse leaf spring
+can be given this characteristic if provided with a central pivot. The illustration
+shows a swing-axle type suspension, but equivalent systems for more advanced
+independent systems or for true axles are easily devised. The use of a swing-axle
+illustration is in fact appropriate, because they do generally benefit from the use
+of only a small roll stiffness to reduce load transfer which causes problems for
+this type of axle. Another possibility is the Z-bar (Figure 4.10.2). Provided that
+the two lever arms are equal and the suspensions are symmetrical, there is no roll
+stiffness. The positioning of the body pivots for the Z-bar is not critical but they
+should be well spaced and symmetrically disposed about the vehicle centerline.
+Its operation is best imagined by considering the Z-bar rotating – one wheel rises,
+the other falls; this is equivalent to body roll. Body heave causes opposed
+motions of the end levers, putting the center section into torsion. Hence the Z-bar
+gives heave stiffness with no roll stiffness. In practice a zero roll stiffness system
+is likely to be combined with conventional springing to give the desired overall
+combination of properties.
+
+It is also possible to devise elements that provide stiffness in roll only, with
+no heave stiffness. In practice, one particular type is used more-or-less exclu-
+sively – the anti-roll bar (Figure 4.10.3). It is a direct corollary to the Z-bar;
+although shaped as a U it is rarely called a U-bar. The end levers must be of equal
+length with symmetrical suspension, or a heave stiffness results. Again, in prac-
+tice the anti-roll bar is combined with conventional springs to give the desired
+overall properties.
+
+
+210 Tires, Suspension and Handling
+
+
+Figure 4.10.1. Zero roll-stiffness suspension (rear view).
+
+
+Figure 4.10.2. Z-bar of no roll stiffness (plan view).
+
+
+Figure 4.10.3. Anti-roll bar with pure roll stiffness (plan view).
+
+
+A combination of Z-bar and anti-roll bar can provide any required combina-
+tion of heave and roll stiffness. In principle either one of them, using unequal
+lever arms, could provide a required combination, although this is not done. In
+practice, the usual requirement is for the roll stiffness to exceed that obtained
+from the springing selected for heave stiffness, so the use of anti-roll bars is com-
+mon, combined with conventional springs. The opposite case, a requirement for
+particularly low roll stiffness, seems to be restricted to the virtually defunct
+swing-axle suspension, and that is where the Z-bar finds its primary evolutionary
+niche.
+
+Because of their torsion and stiffness, longitudinal leaf springs have an anti-
+roll effect which can contribute typically 40% to the total body roll stiffness. If
+
+
+Suspension Components 211
+
+
+there is extra lateral location, for example a Panhard rod at a different height from
+the leaf springs, then the consequent lateral bending of the leaf springs can give
+considerable additional roll stiffness.
+
+As will be discussed in more detail later, the distribution of roll stiffness
+between front and rear axles is used for adjustment of handling qualities. To con-
+trol the limit handling balance, it is quite common on racing cars to have the roll
+stiffness at one axle adjustable by the driver without stopping. This is typically
+done by using an anti-roll bar with one lever arm of thin wide section that can be
+rotated to change its effective bending stiffness.
+
+In contrast to roll, in pitch the basic springing tends to give rather a high stiff-
+ness for comfort, especially for small vehicles. Thus some fore-and-aft intercon-
+nection may be used in the furtherance of ride quality if not handling. The front-
+to-rear Z-bar has been used to provide basic heave springing, coupled with tor-
+sion-bar support for pitch springing, plus front and rear anti-roll bars. The trans-
+verse anti-roll bars have no effect on pitch or heave at all. Front-to-rear
+interconnection to reduce pitch stiffness is perhaps more easily achieved with
+hydraulic suspension systems.
+
+Front-to-rear connection to increase pitch stiffness, for example by longitudi-
+nal U-bars, is not used on passenger vehicles. It has, however, been suggested for
+racing vehicles to reduce the pitching and associated wheel camber changes that
+are detrimental to braking with modern wide tires, and even more importantly to
+avoid shift of aerodynamic downforce, which is very pitch-sensitive on many
+racing cars.
+
+
+4.11 Damper Types
+
+The damper is commonly known as the shock absorber, although the implica-
+tion that shocks are absorbed is misleading. Arguably, the shocks are "absorbed"
+by the deflection of the tires and springs. The purpose of dampers is to dissipate
+any energy in the vertical motion of body or wheels, such motion having arisen
+from control inputs or from disturbance by rough roads or winds. As an agglom-
+eration of masses and springs, the car with its wheels constitutes a vibrating sys-
+tem that needs dampers to optimize control behavior by preventing response
+overshoots, and to minimize the influence of some unavoidable resonances. The
+mathematical theory of vibrating systems largely uses the concept of a linear
+damper – with force proportional to extension speed – mainly because it gives
+equations for which the solutions are well understood and documented, and usu-
+ally tolerably realistic. There is no obligation on a damper to exhibit such a char-
+acteristic; nevertheless the typical modern hydraulic damper does so
+
+
+212 Tires, Suspension and Handling
+
+
+approximately. This is because the vehicle and damper manufacturers consider
+this to be desirable for good physical behavior, not for the convenience of the the-
+orist. This characteristic is achieved only by some effort from the manufacturer.
+
+Damper types, which are explained later, can be initially classified as friction
+(solid elements) or hydraulic (fluid elements), the latter being the only type fitted
+in recent times. The friction type came originally as sliding discs operated by two
+arms, and later as a wrapped belt, the "snubber." The hydraulic varieties are
+lever-arm and telescopic. The lever-arm type uses a lever to operate a vane, now
+extinct, or a pair of pistons. Telescopics, now most common, are either double-
+tube or gas-pressurized single-tube.
+
+The history of damper development is virtually as old as that of the car itself.
+Before 1900, Paris cycle engineer Truffault invented a friction disc system of
+bronze and oiled hide pressed together by conical disc springs and operated by
+two arms with a floating body. Between 1900 and 1903, he developed a version
+for cars at the instigation of Hartford in the U.S., who began quantity production
+in 1904. In 1901 Horock patented a telescopic hydraulic unit, laying the founda-
+tions of the modern type, while in 1902 Mors actually built a vehicle which used
+simple hydraulic pot dampers. In 1905, Renault patented an opposed-piston
+hydraulic type, and also patented improvements to Horock's telescopic type,
+establishing substantially the design used today. Renault used the piston type on
+his 1906 Grand Prix cars but not on his production cars. Meanwhile Houdaille
+started to develop his double-arm vane type. Caille proposed the single-lever par-
+allel-piston variety in 1907. In 1909 a single-acting Houdaille vane type was fit-
+ted as original equipment, but this was an isolated success for the hydraulic type,
+the friction-disc type remaining dominant. In 1915 Foster invented the belt
+"snubber" which had great commercial success in the U.S. The beginning of a
+turnaround to telescopics was the introduction by Lancia of the double-acting
+hydraulic unit incorporated in the front independent pillar suspension of the
+Aurelia in 1924. 1930 saw the issue of Armstrong's telescopic-type patent, and
+Monroe began manufacture of telescopics in 1934. In racing, at Indianapolis the
+hydraulic vane type arrived in the late 1920s and was considered a great step for-
+ward; the adjustable-piston hydraulic appeared in the early 1930s, but the tele-
+scopic was not used there until 1950. In 1947 Koning introduced the adjustable
+telescopic. The one remaining major advance was the gas-pressurized, single-
+tube telescopic, invented by de Carbon in the same period and manufactured
+from 1950.
+
+Each damper type has some advantage, although the hydraulic, particularly
+telescopic, now reigns supreme. The simple friction-disc was light and cheap and
+
+
+Suspension Components 213
+
+
+easily adjusted, even remotely while driving. However, its characteristic is that
+of typical Coulomb friction, reducing with speed. It was sensitive to water or oil
+contamination, and it is not easy to arrange for controlled asymmetry of force.
+Perhaps it is fanciful to suggest that materials might be developed with a contact
+friction rising in a suitable way with sliding speed, although this is not a priori
+impossible. The Coulomb friction gives poor ride and handling by present stan-
+dards, and there is little incentive to abandon fluid dampers, so the friction-disc
+damper seems to be defunct.
+
+The belt snubber was a strap wrapped around a pair of spring-loaded wooden
+blocks and fixed to one of them. Release of tension allowed the block to expand
+to take up slack. Pulling the strap gave a tension presumably governed by the
+usual exponential function for wrapping members as applied to drive belts, ropes
+on bollards and the like. Thus it was single-acting, on rebound only, although still
+not speed-dependent. SAE defines the term snubber to mean any type of damper
+using Coulomb friction. It seems unlikely that snubbers will return for basic
+wheel damping.
+
+Of the hydraulics, the vane type is seriously disadvantaged by the long seal
+length at the vane edges, giving wear problems, and seems to offer no adequate
+compensating advantages. This leaves those types based on motion of one or
+more pistons in cylinders. There are various possible configurations, since all
+that is fundamentally needed is to move the fluid through a restriction. They fall
+into two distinct categories: the lever type with two pistons, and the telescopic
+with one piston. The lever types are opposed piston, parallel piston, and parallel
+piston operated by involute cams. In practice, to provide different bump and
+rebound characteristics, two passages and two restriction control valves are gen-
+erally provided. If the fluid, after its pressure drop, passes directly into the other
+cylinder, which is the normal arrangement, the same fluid is continuously re-used
+so good heat transfer around the passages is important to keep temperatures
+under control. This problem is eased if the fluid is exhausted to the reservoir
+above the pistons, giving a general circulation, but demanding high-flow replen-
+ishment circuits. The small fluid-circuit volume means that lever dampers are
+sensitive to gas in the circuit, but fortunately the body is mounted to the vehicle
+sprung mass and the fluid circuit is normally isolated below the pistons, so aera-
+tion is minimized.
+
+The telescopic types (Figure 4.11.1) are most easily understood in reverse
+order of invention. The arrows shown indicate the fluid flow direction when the
+valve is restricting the flow in a controlled way. The emulsified type (Figure
+4.11.1(a)), is simply a piston and rod in a fixed-volume cylinder full of an emul-
+
+
+214 Tires, Suspension and Handling
+
+
+sion of oil and gas (nitrogen). The gas separates out when the car is parked, but
+re-emulsification is achieved quickly and therefore separation does not seem to
+be a problem. The piston contains two valves, one that controls the pressure dif-
+ferential across the piston during bump, and the other in rebound. These are cal-
+ibrated appropriately for the emulsion, not pure oil. During bump (compression)
+an increasing volume of the piston rod is contained in the cylinder; this causes a
+pressure rise, and is the reason why it is necessary to have some gas present. This
+pressure exerts a force on the piston-rod area, trying to expand the damper. Alter-
+natively, the anti-emulsion single-tube damper has the gas separated at one end
+by a floating piston. Otherwise the function is similar. For these single-tube types
+there is little problem of reduced effectiveness in sustained use, even on quite
+rough roads. Hence they are popular in rallying and off-road racing.
+
+
+Figure 4.11.1. Telescopic dampers.
+
+
+The remote reservoir anti-emulsion type reduces the need for a gas separator
+piston, especially if the reservoir is chassis-mounted and connected by flexible
+tubing. This may help cooling in difficult conditions. Arranging the reservoir as
+an annulus around the main working cylinder gives the double-tube type (Figure
+4.11.1(b)). This type is inherently poorer at cooling, although it is improved by
+arranging some circulation from the top of the inner tube out into the reservoir
+during rebound. All other types can be mounted upside-down with the lighter pis-
+ton-rod end on the wheel.
+
+
+Suspension Components 215
+
+
+The telescopic damper is not entirely free of problems. The double-tube type
+must be mounted with the reservoir end on the suspension; this is subject to
+severe agitation, and although baffles or an annular piston are helpful, aeration is
+generally a problem in severe conditions. This has been alleviated by anti-foam-
+ing agents and solved by the single-tube type. However, the latter type is more
+prone to damage by stone impact because the active cylinder is exposed. A
+potential problem with the pressurized type is loss of pressure which may occur
+over a period of twelve months or so. Oil sealing has been really successful only
+with the arrival of chromed piston rods of excellent finish running in synthetic
+rubber seals. Temperature effects have been alleviated by high-viscosity-index
+oils.
+
+
+4.12 Damper Characteristics
+
+Hydraulic dampers have substantial advantages in that the damping force can
+be made a function of speed and direction, and even of position. Positional
+change of damping effect has rarely been used on cars so far, although it is com-
+monly used on motorcycles to act as a bump stop for the front forks. This can be
+achieved by placing the bump valve in the side of the working cylinder so that
+the piston passes it, then forcing fluid through a smaller orifice at the bottom. An
+important advantage is absence of the bounce that occurs with a rubber stop. One
+make of damper has used a fluid bypass around the piston central position, with
+the intention of reducing the damping to improve the ride on smooth roads, while
+retaining good control of larger suspension excursions. Some positional modifi-
+cation of the damping rate, as seen at the wheel, may be achieved by the connect-
+ing linkage geometry, as for springs. Positional variation within the damper itself
+has been used in racing, but nowadays this is preferably achieved through con-
+trolled variation of the motion ratio.
+
+Some advantages may be gained by pressurizing the entire damper, typically
+to 2.5 MPa cold. This is essential for the anti-emulsion single tube to operate the
+secondary piston; it is normally done to single tubes, but not to double tubes.
+Such pressurization means that the flow return valves previously designed to
+have very low resistance can now contribute to the damping without causing the
+low pressures (below 100 kPa absolute) liable to cause cavitation. As a conse-
+quence of the pressure acting on the piston-rod area, there is a force of typically
+300 N attempting to expand the damper, even near full extension, and this
+increases at about 500 N/m as it shortens. This is at normal temperatures, and
+may double in severe use.
+
+
+216 Tires, Suspension and Handling
+
+
+In order to achieve the desired basic damping characteristic, i.e., the relation-
+ship between force and speed, it is necessary to employ a valve system – simple
+orifices are inadequate. When a fluid passes through a hole or tube there are two
+contributions to the pressure drop. One is the viscous drag at the walls, which for
+the usual turbulent flow is roughly proportional to the flow rate squared. The sec-
+ond is dissipated kinetic energy, at the entry and exit, which depends on the den-
+sity rather than viscosity, and is again proportional to the flow rate squared for a
+given hole. Use of the second effect in preference to the first would reduce sen-
+sitivity to viscosity and hence to temperature. In either case, illustrated in Figure
+4.12.1, line A shows the variation of force with velocity for a given hole. The
+addition of a larger hole B in parallel gives line A + B. By applying to B a valve
+which opens progressively, a transitional characteristic is obtained. Proper
+choice of the basic jet sizes A and B and the progressive qualities of the valve
+enable quite a good straight line, or other desired shape characteristic, to be
+achieved. These are referred to as stages: stage 1 is valve closed, stage 2 is valve
+partially open, stage 3 is valve fully open. The valve begins to open at typically
+0.1 m/s damper speed, and is completely open at several metres per second.
+
+
+Figure 4.12.1. Damper characteristic.
+
+
+The typical car damper is designed to exert only about half the force in bump
+as in rebound. A large rebound coefficient helps to stop the wheel from dropping
+into potholes. Very early dampers acted only in bump, working as a buffer to dis-
+courage bottoming of the suspension (hence the name shock absorber). Some
+later types operated only in extension. However, it is now considered that the best
+all-around behavior is achieved if, for a given total damping, 60–70% is on the
+
+
+Suspension Components 217
+
+
+rebound stroke. This is expressed as, for example, a 30/70 bump to rebound
+
+(compression to extension) ratio. The order in which the proportions are quoted
+
+is usually bump/rebound, but this is not always so. Fortunately, it is reasonably
+
+safe to assume that the larger figure is for extension. In vehicle dynamics analy
+
+sis, because of this asymmetry a bilinear damper model is frequently used: this
+
+is an asymmetric damper with a linear forcevelocity relationship but different
+
+coefficients for the two directions. With asymmetric rates, oscillating damper
+
+motion results in a nonzero mean force which slightly lowers the body, undesir
+
+able on a rough road. This is called damper jacking.
+
+Adopting a proportional model, the damper characteristic can be expressed
+simply by the slope of the force–speed curve, i.e., the damping coefficient c, typ
+ically 2 kN/m s 1 or 2 kNs/m. For a leverarm damper this is evidently dependent
+on the arm length. It is, of course, the effective force at the wheel that matters. It
+is therefore necessary to establish the motion ratio between wheel displacement
+and damper length or arm position. This motion ratio R may vary with wheel
+position – it is typically about 0.7 for a separate damper (there is less damper
+movement), and near to 1.0 for a damper incorporated in a strut. For a given
+wheel speed the damper speed and force is thereby reduced, and the damper force
+itself is further levered down as seen at the wheel; so the damping effect is pro
+portional to R2, for a linear damper at least, as was found for spring rates. The
+energy dissipating service required does not depend on R, so it is a matter of pro
+viding a largerdiameter shorterstroke unit for a bigger R.
+
+The damping forces seen at the wheel can be expressed in various ways. For
+example, dividing the total damping coefficient at the wheels in bump by the
+vehicle weight gives a characteristic speed, of order 10 m/s, representing a
+notional steady sink rate at which the car would settle on its suspension when
+resisted by its dampers without spring support. However, the optimum damping
+depends not just on the vehicle mass, but on the spring stiffness too, so it is better
+to refer to the classic vibration concept of damping ratio. This is a poor approxi
+mation to apply when damping in the two motion directions is different, but it is
+useful in a qualitative way. Figure 4.12.2 shows the behavior of a system for var
+ious damping ratios, ζ, when released from a deflected position. A damping ratio
+of 1.0 just prevents overshoot. A more lightly damped vehicle, such as the aver
+age car, will have some overshoot, e.g., ζ = 0.4. The average damping ratio for
+body motion is typically in the range 0.2 to 0.6. Opinions regarding the optimum
+damping ratio seem to vary over a range of at least 2:1, which is not surprising
+in view of the subjective nature of ride assessment. Competition vehicles are
+likely to have twice the damping ratio of a normal passenger vehicle.
+
+
+218 Tires, Suspension and Handling
+
+
+Figure 4.12.2. Free response with various damping ratios in linear damping.
+
+
+Operation of the damper results in a temperature rise of the fluid, the kinetic
+energy of motion of the body being dissipated in thermal energy in the fluid. The
+dampers must not become too hot during the rated sustained operation. Brief
+intensification of heating is not immediately dealt with by heat transfer to the air,
+but by a temporary temperature rise according to the thermal capacity of the
+dampers. Thus the fluid mass and cooling arrangements depend on the vehicle
+and service requirement. In off-road racing, probably the worst case, water cool-
+ing to a radiator with electric water pump and air fan has been used, but multiple
+dampers to reduce individual heating is the widely adopted solution. For ordinary
+road use a telescopic piston area of typically 1 to 2 mm2/per kilogram (10 to 20
+cm2/ton) of wheel load is provided, referred to the wheel, with a fluid volume of
+300 to 500 mm3/kg (300 to 500 cm3/ton). The temperature rise at a single stroke
+depends on the pressure drop, and hence speed, and thermal capacity (about 2.5
+J/gK) and will be typically in a range up to 0.5°C for the active fluid only. Thus
+high-frequency short stroking can cause problems if the fluid is not well cooled
+or circulated.
+
+Manual and automatic electrically adjustable dampers are becoming more
+common. Adjustability may be applied to any aspect of the valve, so different
+designs may respond very differently to their adjustments; for example, varia-
+tions of orifice A or of orifice B or of the valve preload force affect the force-
+velocity curve quite differently.
+
+
+Suspension Components 219
+
+
+Different makes of dampers do not have a large difference in effect in ordi-
+nary driving, although optimization is important for competition. The main dif-
+ferences are in life, adjustability, resistance to aeration, and consistency one to
+another. Like a carburetor, the damper depends on fine control of fluid in small
+orifices, and production tolerances can result in substantial variation between
+dampers of the same specification from the same manufacturer, and even greater
+variations between dampers of the same specification from different manufactur-
+ers. The best dampers have well-finished internal surfaces to minimize seal wear,
+have close tolerances and are individually calibrated, which is expensive.
+
+
+4.13 Parasitic Friction
+
+Apart from the deliberately introduced damper viscous friction, there are
+other sources of damping inherent in the system. One is the aerodynamic damp-
+ing force on the body; this appears to be insignificant for wheeled vehicles.
+Another is the residual friction in suspension pivots and sliders, driveshaft
+splines and the like. These generally behave in a Coulomb friction manner. This
+means that for small changes of vertical wheel force, the suspension remains
+locked, giving a poor ride quality, e.g., boulevard jerk, a mode where the body
+and wheels vibrate vertically as one on the tire stiffness. It is also detrimental to
+handling because it interferes with operation of the suspension and therefore
+alters the vertical force on the tires. Thus it is generally desirable to minimize
+such friction.
+
+The total parasitic friction on one wheel is typically equivalent to about ±5
+
+mm of suspension movement, for example ±200 N on a one-ton vehicle, and pos-
+
+sibly a good deal worse for a poor design or if there is inadequate lubrication of
+
+joints. The friction value of 200 N could result in a diagonal load distribution
+
+asymmetry of 400 N, a diagonal bias of about 2%.
+
+The source of this friction is the various sliding joints, including dampers and
+suspension arms, rubber bushes and especially strut sliders. The friction force
+depends on the normal forces involved at the sliding face. For example, the main
+spring may operate on the suspension arm only one-third along; the inner pivot
+must then support twice the load at the outer ball joint. Loads in the joints are
+affected by any change of wheel force, especially cornering forces. Again, the
+leverages involved often give large forces at the joints. An interesting case is the
+strut and pivot arm suspension. This must transmit, through the guide and piston
+of the strut damper, a force whose true line of action is through the top bulkhead
+joint. As a consequence it is desirable to make the strut length as great as possible
+to maximize the distance between guide and piston. The guide rod itself must be
+
+
+220 Tires, Suspension and Handling
+
+
+much larger than for an equivalent damper, to spread the load at the guide, and
+consequently the potential leakage path is also greater. Struts with angled main-
+springs have been used to align the spring force with the intersection of the tire
+and bottom link force; this can eliminate the strut side force in straight running,
+but at the cost of worse forces in cornering.
+
+The springs themselves can be a source of friction. The coil spring and the tor-
+sion bar splined directly to the arm are ideal with respect to friction. The internal
+friction of metal is entirely negligible. The multi-leaf spring, however, is usually
+replete with friction because of sliding of the leaves. In the early days this was
+considered to be useful free damping, although it tends to be rather variable espe-
+cially when wet; nowadays it is sometimes minimized by the incorporation of
+plastic spacers. Lubrication does not seem to be very helpful, since it reduces
+only the dynamic friction and not the static breakout value.
+
+Rubber springs exhibit the usual rubber hysteresis loop. This is not viscous –
+it is hardly speed-dependent for speeds of interest – but it is not entirely of a Cou-
+lomb friction nature either. Therefore, although a rubber-suspended car may
+exhibit a large friction deadband in suspension height, the ride will not necessar-
+ily be as bad as this would suggest.
+
+In order to minimize sliding friction at suspension joints, it is now normal to
+use a cylindrical rubber bush that distorts in shear as the suspension operates, so
+most suspensions have an element of rubber type friction and stiffness. A well-
+lubricated bearing might be better for handling, but rubber bushes are a practical
+compromise with low cost, low maintenance and good vibration isolation, but
+generally poorer for handling because of flexibility. In production cars modified
+for competition, bushes are replaced with harder rubber for rallying, or spherical
+joints for racing.
+
+The exact influence of all these effective friction sources is not easy to estab-
+lish, even if the total result as a suspension height deadband is measured directly,
+because of uncertainty in the influence of vibration from the engine and road
+roughness. However, since the development of effective hydraulic dampers,
+there is little to be said in favor of Coulomb friction, and there has been a contin-
+uous campaign to reduce it.
+
+A further difficulty arises in the case of the driven wheels, particularly for
+independent suspension. The suspension geometry generally requires that there
+is some ability in the driveshafts to extend and contract, usually facilitated by a
+sliding spline joint. When drive torque is transmitted, or when braking if the
+brakes are inboard, the splines are subject to considerable friction because of the
+large torque acting on the splines at a small radius. The consequent binding of
+
+=================================================================
+SOURCE: Rajamani_2006_Ch11_Suspension_Tradeoffs_PSD | PDF PAGES: [339 340 341 342 343 344 345 346 347 348 349 350 351 352 353 354 355]
+=================================================================
+
+--- [PDF p.339] ---
+10. Design and Analysis of Passive Automotive Suspensions 
+
+10.8.3 Verification of the influence of tire stiffness 
+
+
+Next the tire stifness is increased by a factor of 10. 
+
+As seen in Figure 10-18, the resulting suspension is seen to provide 
+
+significantly reduced tire deflections and hence better road holding and 
+cornering performance. However, as seen in Figure 10-16, this is obtained 
+at the cost of increased sprung mass accelerations due to roll-off of the 
+sprung mass acceleration transfer function occuring at a higher frequency. 
+The suspension deflection performance is similarly worsened at high 
+frequencies (Figure 10-17) due to the increase in unsprung mass resonant 
+
+frequency. 
+
+
+Sprung mass . . acceleration 
+. . 7 . 
+
+
+. . 
+lo2 r 
+
+
+. 
+. 
+
+
+. 
+
+
+, 
+
+
+1 o-~ 
+
+- 
+
+. . 
+..cc..l 
+
+1 o-~ 
+
+
+. . . . 
+,.,.)' , ,,,,,,' 
+
+lo-' 1 oO 1 0' 
+
+frequency (Hz) 
+
+Figure 10-16. 1 HA (J'w) I with increased tire stiffness 
+
+
+1 02 
+
+
+1 o3 
+
+
+Chapter 10 
+
+
+Suspension deflection 
+
+
+frequency (Hz) 
+
+Figure 10-1 7. 1 HRS ( j 69) I with increased tire stiffness 
+
+
+frequency (Hz) 
+Figure 10-18. ( HTD (jW) I with increased tire stiffness 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+3 15 
+
+
+Let us briefly consider the case where the tire stiffness is kept the same, 
+but significant tire damping is introduced. The increased tire damping will 
+
+reduce the resonant peak of the sprung mass acceleration transfer function at 
+the unsprung mass resonant frequency. The suspension deflection and tire 
+deflection transfer functions will also be improved at the unsprung mass 
+
+resonant frequency. While these are all desirable, increasing the tire 
+damping is non-trivial. Hence these beneficial effects cannot be physically 
+realized. 
+
+
+10.9 
+
+
+HALF-CAR AND FULL-CAR SUSPENSION 
+MODELS 
+
+
+Consider a two degree of freedom half-car model of an automotive 
+suspension system, as shown in Figure 10-19 below. The two degrees of 
+
+freedom are the pitch 8 and the heave (vertical translation) z . 
+
+
+Figure 10-19. Two-degree of freedom half car model 
+
+
+The displacements of the car body at the two suspension locations are 
+related to z and @ by 
+
+
+Chapter 10 
+
+
+(10.40) 
+
+
+z1 =z+tfq 
+
+
+and 
+
+z2 = z-!,q 
+
+
+Using Newton's laws, we have 
+
+
+mz+kl(zl -zrl)+k2(z2 
+
+
+-zr2)=0 
+
+
+and 
+
+
+I4+k1(zl -z,,)!~ +k2(z2 -zr2)tr =O 
+
+
+Substituting for zl and z, from equations (10.40) and (10.41), the 
+equations of motion turn out to be: 
+
+
+The standard procedure for decoupling the equations of motion can be 
+followed by calculating the natural frequencies and mode shapes. 
+First consider the special case where the moment of inertia is given by 
+
+
+In this special case, the natural frequencies (obtained by using 
+det(-wi2~ + K) = 0 ) turn out to be 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+cq2 = 
+
+
+k1 e, 
+
+
+and mz2 = 
+
+
+k2 
+!, 
+
+
+The mass-normalized mode shapes are 
+
+
+[:] 
+The decoupled coordinates are found using = FTM[~] to be 
+
+
+Thus, the decoupled coordinates turn out to be the vertical motion of the 
+points 1 and 2 i.e, of the front and rear of the suspension respectively. In 
+this special case the front and rear suspensions can be designed 
+independently ! 
+
+
+Let us interpret this special case I = m! l, . Consider two masses m 
+and m, on a link of length L + !, , as shown in Figure 10-20 below. 
+
+
+If the system shown in Figure 10-20 were to represent the coupled two- 
+dof system shown in Figure 10-19, then the two masses mf and m, must 
+
+satisfy 
+
+
+Chapter 10 
+
+
+Figure 10-20. Decoupled front and rear suspension systems 
+
+
+Equation (10.49) states that the total sum of the masses must be m 
+while equation (10.50) states that the two masses must be located at 
+
+distances of l and lr respectively from the c.g. 
+
+
+Solving equations (10.49) and (10.50) for m and mr , we obtain 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+Using the above defintions of m and m, , the moment of inertia can 
+be calculated as 
+
+
+Thus, the special case I = m& !, corresponds to a system where the 
+coupled 2-dof system of Figure 10-19 can be exactly represented by the 
+
+decoupled masses at the front and rear of the system. In this case the front 
+
+and rear suspensions can be designed independently. 
+
+
+It turns out that for a typical passenger sedan, the relationship 
+I = me,&, is approximately satisfied. Some typical values of parameters 
+
+for a passenger sedan are 
+
+
+m = 1460 
+
+& = 1.4 meters 
+
+& , = 1.4 meters 
+I, = 2460 kg m2 
+
+mef&,. =2862 kgm 2 
+
+
+Chapter 10 
+
+
+Since the motions at the front and rear are decoupled, independent design 
+of the front and rear suspensions is adequate to control both heave and pitch 
+motions due to road irregularities. 
+Similarly, the roll and heave vibrations of the automotive suspension can 
+also be analyzed using a half car model. The corresponding roll-heave 
+parameters for a typical passenger sedan are 
+
+
+L = 0.761 meters 
+
+
+Transfer function from road inputs to z, 
+
+
+frequency (Hz) 
+
+Figure 10-21. Transfer function from the two road inputs to 2, 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+Calculations show that mC C, = 845.5 kg m2 which is to be compared 
+with I, = 660 kg m2. 
+
+
+The approximation I = mC l , does not seem to be very accurate in this 
+case. However, as can be seen in Figure 10-21, the transfer function from 
+zr2 to Z, has a significantly smaller magnitude that the transfer function 
+from zrl to Z, . Thus, the vertical motion of points z, and z2 continue to be 
+decoupled. The vertical motion of the sprung mass at each wheel is 
+significantly influenced by the road input at that wheel.In summary, quarter 
+car models are adequate to design suspensions when the influence of road 
+irregularities is being considered. However, it must here be noted that, full 
+
+car models are needed when the influence of cornering on vehicle roll and 
+the influence of braking and longitudinal acceleration on vehicle pitch are to 
+be considered. When only the influence of road irregularities is being 
+
+considered, a quarter car model is adequate. 
+
+
+10.10 CHAPTER SUMMARY 
+
+
+In addition to providing vibration isolation for the vehicle body, an 
+automotive suspension strongly influences the cornering, traction and 
+
+handling properties as well as the rattle space requirements of the vehicle. 
+An improvement in the performance of any one function is often obtained at 
+the expense of another. A high order multi-degree-of-freedom model 
+involving many suspension parameters is typically required in order to 
+analyze the influence of suspension design on all the performance functions. 
+This chapter utilized approximate decoupling to obtain simple single degree 
+
+of freedom models from a high order automotive suspension model. Each 
+simple model involved a small number of parameters and enabled easy 
+analysis of the performance of some suspension functions. Using the 
+
+approximately decoupled models, the following conclusions on suspension 
+design were obtained 
+
+a) Decreasing suspension stiffness improves ride quality and road holding. 
+
+However, it increases rattle space requirements. 
+
+b) Increased suspension damping reduces resonant vibrations at the sprung 
+
+mass frequency. However, it also results in increased high frequency 
+
+harshness. 
+
+c) Increased tire stiffness provides better road holding but leads to harsher 
+
+ride at frequencies above the unsprung mass frequency. 
+
+
+Chapter I0 
+
+
+d) An analysis of the full car and half car models' response to road 
+irregularities indicated that the suspensions can be designed 
+
+independently at each wheel. The quarter car suspension model is 
+
+therefore adequate to study and design automotive suspension systems 
+
+for optimizing response to road irregularities. 
+
+e) To study the influence of cornering on vehicle roll and the influence of 
+braking and longitudinal acceleration on vehicle pitch, half car andlor 
+
+full car models must be used. 
+
+
+NOMENCLATURE 
+
+
+sprung mass displacement 
+
+unsprung mass displacement 
+
+road profile input 
+
+sprung mass 
+
+unsprung mass 
+
+suspension stiffness 
+
+suspension damping 
+
+tire stiffness 
+
+tire damping 
+
+active suspension actuator force 
+
+roll motion of sprung mass 
+
+pitch motion of sprung mass 
+roll moment of inertia of sprung mass 
+
+pitch moment of inertia of sprung mass 
+
+longitudinal distance from vehicle c.g. to front axle 
+
+longitudinal distance from vehicle c.g. to rear axle 
+
+Laplace transform variable 
+sprung mass acceleration transfer function 
+
+suspension deflection transfer function 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+tire deflection transfer function 
+
+matrices used in state space model of quarter car suspension 
+
+state space vector 
+
+sprung mass resonant frequency 
+
+unsprung mass resonant frequency 
+
+modal vector corresponding to sprung mass resonant 
+
+frequency 
+
+modal vector corresponding to unsprung mass resonant 
+
+frequency 
+decoupled coordinates for suspension system 
+
+mass normalized modal matrix 
+
+matrices used in the mass-stiffness-damping suspension 
+model 
+
+matrices used in the mass-stiffness-damping suspension 
+
+model 
+
+
+H, , H2, H, 
+
+
+REFERENCES 
+
+
+Bastow, D., Car Suspension and Handling, Pentech Press Limited, 2"* Edition, 072730318X, 
+1987. 
+Rajamani, R. and Hedrick, J.K., "Performance of Active Automotive Suspensions with 
+Hydraulic Actuators : Theory and Experiment ", Proceedings of the 1994 American 
+Control Conference (ACC), Baltimore, Maryland, June 29-July 1,94CH3390-2, Vol2, pp. 
+1214-1218, 1994, 
+Redfield, R.C. and Karnopp, D.C., "Performance sensitivity of an actively damped vehicle 
+
+suspension to feedback variation," Journal of Dynamic Systems, Measurement and 
+
+Control, Transactions ASME, Vol. 11 1, No. 1, p 51-60, March, 1989. 
+Sharp, R.S. and Hassan, S.A., "Evaluation of Passive Automotive Suspension Systems with 
+Variable Stiffness and Damping Parameters," Vehicle System Dynamics, Vol. 15, No. 6, 
+pp. 335-350, 1986. 
+Thompson and Dahleh, Theory of Vibration with Applications, Prentice-Hall, 5Ih Edition, 
+2001. 
+Yue, C., Butsuen, T. and Hedrick, J.K., "Alternative Control Laws for Automotive 
+Suspensions," Proceedings of the American Control Conference, pp. 2373-2378, 1988. 
+
+
+Chapter 1 1 
+
+ACTIVE AUTOMOTIVE SUSPENSIONS 
+
+
+The analysis of passive automotive suspensions in the last chapter 
+
+showed that there are significant trade-offs in performance between the ride 
+quality, rattle space and tire deflection transfer functions. Improvements in 
+any one of the three transfer functions in the case of passive suspensions is 
+often obtained at the expense of deterioration in the other two transfer 
+functions. In this chapter, we look at the use of active suspensions in which 
+
+electronically controlled actuators placed in the suspension are used to 
+provide significantly superior performance. Alternate control laws are 
+analyzed and the performance that active suspensions can provide is studied 
+and compared with that of passive suspensions. The factors that limit the 
+performance of active suspensions are studied. The analysis of "invariant 
+points" is used to understand these performance limitations. A simple 
+
+control law called sky-hook damping which needs only a few sensor 
+
+measurements and can provide most of the benefits of full state feedback 
+control laws is discussed. Finally, the chapter looks at actual experimental 
+implementation issues, including the dynamics of hydraulic actuators used to 
+provide the active force. 
+
+
+11.1 
+
+
+INTRODUCTION 
+
+
+A two-degree-of-freedom "quarter-car" automotive suspension system is 
+
+shown in Figure 11-1 below. It represents the automotive system at each 
+
+wheel i.e. the motion of the axle and of the vehicle body at any one of the 
+four wheels of the vehicle. The suspension itself is shown to consist of a 
+
+spring k, , a damper b, and an active force actuator Fa. The sprung mass 
+
+
+3 26 
+
+
+Chapter 11 
+
+
+m, represents the quarter-car equivalent of the vehicle body mass. The 
+
+unsprung mass mu represents the equivalent mass due to the axle and tire. 
+
+The vertical stiffness of the tire is represented by the spring k, . The 
+
+variables z,, z, and zr represent the vertical displacements from static 
+equilibrium of the sprung mass, unsprung mass and the road respectively. 
+
+
+Figure 11-1. Quarter-car active automotive suspension 
+
+
+The equations of motion of the two-degree-of-freedom quarter-car 
+suspension shown in Figure 1 1-1 are 
+
+
+11. Active Automotive Suspensions 
+
+
+The state space model of the quarter-car active automotive suspension 
+system can be written as (Yue, et. Al., 1988) 
+
+
+x=Ax+BFa+Lir 
+
+
+where 
+
+
+is suspension deflection (rattle space) 
+
+is the absolute velocity of sprung mass 
+
+is tire deflection 
+
+is the absolute velocity of unsprung mass 
+
+
+0 
+
+llm, 
+
+0 
+
+- limo 
+
+
+and 
+
+
+In general, there are two different approaches towards developing an 
+active vibration control system for any application - the feedforward 
+approach and the feedback approach (Hansen and Snyder, 1997). 
+Feedforward control involves feeding a signal related to the disturbance 
+input into the controller which then generates a signal to drive a control 
+
+actuator in such a way as to cancel the disturbance. On the other hand, 
+
+feedback control uses signals measured from the system response to a 
+disturbance to drive a control actuator so as to attenuate the response. 
+
+
+Chapter 11 
+
+
+Theoretically, a feedforward control system can provide superior 
+performance than feedback control. However, a major limitation with 
+feedforward control is that a signal that is well correlated with the 
+distrubance input needs to be available to the controller. Since this is often 
+impractical, feedback controllers have a much larger range of applications. 
+
+In this chapter, only feedback control strategies will be considered, since 
+obtaining a reference signal related to the road disturbance still remains 
+impractical. 
+
+
+11.2 
+
+
+ACTIVE CONTROL : TRADE-OFFS AND 
+LIMITATIONS 
+
+
+11.2.1 Transfer functions of interest 
+
+
+The following three transfer functions are of interest and their attenuation 
+will be used to judge the effectiveness of the suspension system : 
+d) Acceleration transfer function 
+
+
+e) Rattle Space transfer function 
+
+
+f) Tire deflection transfer function 
+
+
+11.2.2 Use of the LQR formulation and its Relation to H, - 
+optimal control 
+
+
+Consider the following plant 
+
+
+11. Active Automotive Suspensions 
+
+
+x=Ax+B1d+B2u 
+
+
+where d E R is a disturbance input, assumed to be zero-mean white noise of 
+
+unit intensity, u E R is the control input and the variables in z E Rm 
+constitute the ones to be minimized. In the case of the active suspension 
+
+problem, the variables in z consist of the sprung mass acceleration, the 
+
+suspension deflection and the tire deflection. Assume that the pair (A,Cl) 
+
+is detectable, the pair (A, B2) is stabilizable and that D~~~D~~ > 0 
+
+
+If the control design problem for the above system is posed as that of 
+minimizing the variance of the output z , for the input d being white noise, 
+
+then this control design problem is called the H2 optimal control problem 
+(Levine, 1 996). 
+
+
+It turns out that the solution to the H2 optimal control problem is the 
+
+same as the solution to the linear quadratic regulator (LQR) problem 
+(Levine, 1996). In the LQR problem, the controller is to be designed so that 
+
+the following performance index is minimized: 
+
+
+for all initial conditions xo = x(0). 
+
+
+The solution to the LQR problem is 
+
+=================================================================
+SOURCE: Guiggiani_2014_TOC | PDF PAGES: [10 11 12 13 14 15 16]
+=================================================================
+
+--- [PDF p.10] ---
+x
+
+
+Contents
+
+
+Inverse CongruenceEquations ..................
+Vehiclein Steady-StateConditions ................
+6.7.1 TheRoleof theSteady-StateLateralAcceleration ....
+6.7.2 Steady-StateAnalysis . ..................
+HandlingDiagram—TheClassicalApproach . . ........
+WeakConceptsinClassicalVehicleDynamics . . ........
+6.9.1 Popular Definitions of Understeer/Oversteer .......
+6.10 MapofAchievablePerformance(MAP)—A New Global
+Approach . ............................ 159
+6.10.1 MAPCurvature ρ vs SteerAngle δ ............ 161
+6.10.2 MAP:VehicleSlipAngle β vsCurvature ρ ....... 165
+6.11 VehicleinTransientConditions(StabilityandControlDerivatives) 169
+6.11.1 Steady-StateConditions(EquilibriumPoints) ...... 170
+6.11.2 LinearizationoftheEquationsof Motion ........ 171
+6.11.3 Stability .......................... 173
+6.11.4 Forced Oscillations (Driver Action) . . . ........ 173
+6.12 RelationshipBetweenSteadyStateDataandTransientBehavior 175
+6.13 New UndersteerGradient . . . .................. 179
+6.14 Stability (Again) ......................... 180
+6.15 TheSingleTrackModelRevisited ................ 180
+6.15.1 DifferentVehicleswithAlmostIdenticalHandling . . . 184
+6.16 RoadVehicleswithLockedorL186imitedSlipDifferential .....
+6.17 LinearSingleTrackModel . . .................. 186
+6.17.1 GoverningEquations ...................187
+6.17.2 Solutionfor ConstantForwardSpeed . . ........ 188
+6.17.3 CriticalSpeed ....................... 190
+6.17.4 TransientVehicleBehavio191r ................
+6.17.5 Steady-StateBehavior:SteeringPad . . . ........ 193
+6.17.6 LateralWindGust ....................194
+6.17.7 BankedRoad ....................... 198
+6.18 CompliantSteeringSystem . ...................198
+6.18.1 GoverningEquations ...................199
+6.18.2 Effects of Compliance .................. 200
+6.19 Summary ............................. 201
+6.20 List ofSomeRelevantConcepts ................. 201
+References ................................ 201
+
+Handlingof RaceCars ......................... 203
+7.1 LockedandLimitedSlipDiffere203ntials ..............
+7.2 FundamentalEquationsofRaceCar Handling . . ........ 205
+7.3 DoubleTrackRaceCar Model .................. 208
+7.4 Toolsfor HandlingAnalysis ...................209
+7.5 TheHandlingDiagramBecomestheHandlingSurface ..... 210
+7.5.1 HandlingwithLockedDiff210erential(noWings) ......
+7.6 HandlingofFormulaCars ....................221
+
+
+6.6
+6.7
+
+
+149
+150
+151
+153
+154
+158
+159
+
+
+6.8
+6.9
+
+
+7
+
+
+Contents
+
+
+xi
+
+
+7.6.1 HandlingSurface ..................... 223
+7.6.2 Mapof AchievablePerformance(MAP) . ........ 225
+7.7 Summary ............................. 231
+7.8 List ofSomeRelevantConcepts ................. 233
+References ................................ 233
+
+RideComfortandRoadHolding ................... 235
+8.1 VehicleModelsfor RideandRoadHolding . . . ........ 236
+8.2 QuarterCarModel ........................ 239
+8.2.1 The Inerter as a Spring Softener ............. 243
+8.2.2 QuarterCar NaturalFrequenciesandModes ....... 244
+ShockAbsorberTuning ...................... 247
+8.3.1 ComfortOptimization ..................247
+8.3.2 RoadHoldingOptimization248 ...............
+8.3.3 TheInerter asaToolforRo251adHoldingTuning .....
+8.4 RoadProfiles ........................... 252
+8.5 FreeVibrationsofRoadCars ...................254
+8.5.1 GoverningEquations ...................254
+8.5.2 ProportionalViscousDamping .............. 256
+8.5.3 VehiclewithProportionalViscousDamping ....... 257
+TuningofSuspensionStiffnesses ................. 262
+8.6.1 Optimalityof ProportionalDamping . . . ........ 263
+8.6.2 ANumericalExample ..................264
+8.7 Non-proportionalDamping . . .................. 265
+8.8 InterconnectedSuspensions . . .................. 265
+8.9 Summary ............................. 268
+8.10 List ofSomeRelevantConcepts ................. 269
+References ................................ 269
+
+HandlingwithRollMotion ...................... 271
+9.1 VehiclePositionandOrientation ................. 271
+9.2 Yaw,PitchandRoll ........................ 272
+9.3 Angular Velocity ......................... 275
+9.4 AngularAcceleration ....................... 277
+9.5 VehicleLateralVelocity ......................277
+9.5.1 TrackInvariantPoints . ..................277
+9.5.2 VehicleInvariantPoint(V279IP) ...............
+9.5.3 Lateral Velocity and Acceleration ............ 281
+Three-DimensionalVehicleDynamics .............. 282
+9.6.1 VelocityandAccelerationof G .............. 282
+9.6.2 Rateof ChangeoftheAngularMomentum ....... 284
+9.6.3 CompletingtheTorqueEqu285ation .............
+9.6.4 EquilibriumEquations .................. 285
+9.6.5 IncludingtheUnsprungMa286ss ...............
+9.7 HandlingwithRollMotion . ...................287
+9.7.1 EquilibriumEquations .................. 287
+
+
+8
+
+
+8.3
+
+
+8.6
+
+
+9
+
+
+9.6
+
+
+xii
+
+
+Contents
+
+
+9.7.2 LoadTransfers ...................... 287
+9.7.3 Constitutive(Tire) Equations ............... 288
+9.7.4 Congruence(Kinematic)Equations . . . ........ 288
+9.8 Steady-StateandTransientAnalysis ............... 289
+9.9 Summary ............................. 289
+9.10 List ofSomeRelevantConcepts ................. 289
+References ................................ 289
+
+10 TireModels ............................... 291
+10.1 Brush ModelDefinition ...................... 291
+10.1.1 RoadwayandRim . . .................. 292
+10.1.2 Shape of the Contact Patch ................ 292
+10.1.3 Force-CoupleResultant .................. 293
+10.1.4 Position of the Contact Patch ............... 294
+10.1.5 Pressure Distribution . ..................295
+10.1.6 Friction .......................... 297
+10.1.7 ConstitutiveRelationship ................. 297
+10.1.8 Kinematics ........................ 298
+10.2 General Governing Equations of the Brush Model ........ 300
+10.2.1 DataforNumericalExamp302les ..............
+10.3 Brush ModelSteady-StateBehavior ............... 302
+10.3.1 GoverningEquations ...................303
+10.3.2 AdhesionandSlidingZones ............... 303
+10.3.3 Force-CoupleResultant .................. 307
+10.4 Adhesion Everywhere (Linear Behavior) ............. 308
+10.5 Wheel with Pure Translational Slip (σ = 0, φ = 0) ....... 312
+10.5.1 Rectangular Contact Patch ................ 317
+10.5.2 Elliptical Contact Patch .................. 325
+10.6 Wheel with Pure Spin Slip (σ = 0, φ = 0) ............ 326
+10.7 WheelwithBothTranslationalandSpinSlips . . ........ 328
+10.7.1 Rectangular Contact Patch ................ 328
+10.7.2 Elliptical Contact Patch .................. 331
+10.8 Brush ModelTransientBehavior ................. 334
+10.8.1 TransientModelwithCarcassComplianceonly ..... 336
+10.8.2 TransientModelwithCarcassandTreadCompliance . . 338
+10.8.3 NumericalExamples ...................341
+10.9 Summary ............................. 344
+10.10 List ofSomeRelevantConcepts ................. 344
+References ................................ 345
+
+Index ..................................... 347
+
+
+Chapter 1
+Introduction
+
+
+Vehicle dynamics is a fascinating subject, but it can also be very frustrating without
+the tools to truly understand it. We can try to rely on experience, but an objective
+knowledge needs a scientific approach. Something grounded on significant math-
+ematical models, that is models complex enough to catch the essence of the phe-
+nomenaunderinvestigation,yet simple enough to be understoodby a (well trained)
+human being. This is the essence of science, and vehicle dynamics is no excep-
+tion.
+
+But the really important point is in the mental attitude we should have in ap-
+proaching a problem. We must be skeptical. We must be critical. We must be cre-
+ative. Even if something is commonly accepted as obviously true, or if it looks very
+reasonable,it may be wrong,eithertotally or partiallywrong.There mightbe room
+for some sort of improvement, for a fresh point of view, for something valuable.
+
+Vehicle dynamics can be set as a truly scientific subject, it actually needs to be
+set as such to achieve a deep comprehension of what is going on when, e.g., a race
+car negotiatesa bend.
+
+When approached with open mind, several classical concepts of vehicle dynam-
+ics, like, e.g., the roll axis, the understeer gradient, even the wheelbase, turn out to
+be very weak concepts indeed. Concepts often misunderstood, and hence misused.
+Concepts that need to be revisited and redefined, and reformulated to achieve an
+objective knowledge of vehicle dynamics. Therefore, even experienced people will
+probablybe surprised by howsome topicsare addressed anddiscussed here.
+
+To formulate vehicle dynamics on sound concepts we must rely on clear def-
+initions and model formulations, and then on a rigorous mathematical analysis.
+We must, indeed, “formulate” the problem at hand by means of mathematical for-
+mulæ [4]. There is no way out. Nothing is more practical than a good theory. How-
+ever, although we will not refrain from using formulæ, at the same time we will
+keepthe analysisas simpleas possible, tryingto explainwhateachformulatells us.
+
+To help the reader, the Index of almost all mathematical symbols is provided at
+the end of this book. We believe an Index is more useful than a Glossary because it
+showsin whichcontexteachsymbolis defined.
+
+
+M.Guiggiani,The Scienceof VehicleDynamics,DOI10.1007/978-94-017-8533-4_1,
+© Springer Science+Business Media Dordrecht 2014
+
+
+1
+
+
+2
+
+
+1
+
+
+Introduction
+
+
+Fig. 1.1 Vehicleexpected
+behavior when negotiatinga
+curve
+
+
+Fig.1.2 Acceptable
+behaviors for a road vehicle
+
+
+1.1 VehicleDefinition
+
+
+Before embarking into the development of mathematical models, it is perhaps ad-
+visable to discuss a little what ultimately is (or should be) a driveable road vehicle.
+Since a road is essentially a long, fairly narrow strip, a vehicle must be an object with
+a clear heading direction.1 For instance, a shopping kart is not a vehicle since it can
+go in any direction. Another common feature of road vehicles is that the driver is
+carried on board, thus undergoing the same dynamics (which, again, is not the case
+of a shoppingkart).
+
+Moreover, roads have curves. Therefore, a vehicle must have the capability to be
+driven in a fairly precise way. This basically amounts to controlling simultaneously
+the yaw rate and the magnitude and direction of the vehicle speed. To fulfill this task
+a car driver canact (at least) on thebrake and acceleratorpedalsandon the steering
+wheel.And here it is where vehicledynamicscomesinto play, since the outcomeof
+the driveractions stronglydepends onthe vehicledynamicfeatures and state.
+
+An example of proper turning of a road vehicle is something like in Fig. 1.1.
+Small deviations from this target behavior, like those shown in Fig. 1.2, may be
+tolerated. On the other hand, Fig. 1.3 shows two unacceptable ways to negotiate a
+bend.
+
+
+1Usually, children show to have well understood this concept when they move by hand a small toy
+car.
+
+
+1.2 Vehicle Basic Scheme
+
+
+3
+
+
+Fig.1.3 Unacceptable
+behaviors for a road vehicle
+
+
+Allroad vehicleshavewheels, in almostallcases equippedwith pneumatictires.
+Indeed, also wheels have a clear heading direction. This is why the main way to
+steer a vehicle is by turning some (or all) of its wheels.2
+
+To have good directional capability, the wheels in a vehicle are arranged such
+that their heading directions almost “agree”, that is they do not conflict too much
+with each other. However, tires do work pretty well under small slip angles and, as
+will be shown, some amount of “disagreement” is not only tolerated, but may even
+be beneficial.
+
+Wheel hubs are connectedto the chassis (vehiclebody) by meansof suspensions.
+The number of possible different suspensions is virtually endless. However, suspen-
+sion systems can be broadly classified into two main subgroups: dependent and
+independent. In a dependent suspension the two wheels of the same axle are rigidly
+connected together. In an independent suspension they are not, and each wheel is
+connectedto the chassis by a linkagewith “mainly”onedegree offreedom. Indeed,
+the linkage has some compliance which, if properly tuned, can enhance the vehicle
+behavior.
+
+
+1.2 VehicleBasic Scheme
+
+
+A mathematical model of a vehicle [5] should be simple, yet significant [1, 2]. Of
+course, there is not a unique solution. Perhaps, the main point is to state clearly the
+assumptions behind each simplification, thus making clear under which conditions
+the modelcanreliablypredict thebehaviorof a real vehicle.
+
+There are assumptions concerning the operating conditions and assumptions re-
+garding the physical model of the vehicle.
+
+Concerning the operating conditions, several options can be envisaged:
+
+performance: thevehiclegoesstraightonaflatroad,possiblybrakingoraccelerat-
+ing (nonconstantforward speed);
+handling: the vehicle makes turns on a flat road, usually with an almost constant
+forward speed;
+ride: thevehiclegoesstraightonabumpyroad,withconstantforward speed.
+
+
+2Broadly speaking, wheels location does not matter to the driver. But it matters to engineers.
+
+
+4
+
+
+1
+
+
+Introduction
+
+
+Obviously, real conditions are a mixture of all of them.
+A significant, yet simple, physical model of a car may have the following fea-
+tures:
+
+
+(1) thevehiclebodyis asinglerigidbody;
+(2) each wheel hub is connected to the vehicle body by a single degree-of-freedom
+
+linkage (independentsuspension);
+(3) the steering angle of each (front) wheel is mainly determined by the angular
+
+position δv of the steering wheel, as controlled by the driver;
+(4) the mass of the wheels (unsprung mass) is very small if compared to the mass
+
+ofthe vehiclebody(sprung mass);
+(5) the wheelshavepneumatictires;
+(6) there are springs and dampers (and, maybe, inerters) between the vehicle body
+
+and the suspensions, and, likely, between the two suspensions of the same axle
+
+(anti-roll bar). Front to rear interconnected suspensions are possible, but very
+
+unusual;
+(7) there may be aerodynamicdevices, like wings, that may significantly affect the
+
+downforce.
+
+The first two assumptions ultimately disregard the elastic compliances of the chassis
+and of the suspension linkages, respectively, while the third assumption leaves room
+for vehiclemodelswith compliantsteering systems.
+
+A vehicle basic scheme is shown in Fig. 1.4, which also serves the purpose of
+definingsome fundamentalgeometrical parameters:
+
+(1) the vehicle longitudinal axis x, and hence the vehicle heading direction i;
+(2) theheighthfromtheroadplaneofthecenterofgravity Gofthewholevehicle;
+(3) the longitudinal distances a1 and a2 of G from the front and rear axles, respec-
+
+tively;
+(4) thelateralposition b of G fromtheaxis;
+(5) the wheelbase l = a1 + a2;
+(6) the front and rear tracks t1 and t2;
+(7) thegeometryof thelinkagesofthefrontandrearsuspensions;
+(8) the positionofthe steering axisforeach wheel.
+
+All these distances are positive, except possibly b, which is usually very small and
+hencetypicallyset equaltozero,likeinFig. 1.4.
+
+It must be remarked that whenever during the vehicle motion there are suspension
+deflections, several of these geometrical parameters may undergo small changes.
+Therefore, it is common practice to take their reference value under the so called
+static conditions, which means with the vehicle moving straight on a flat road at
+constantspeed,or, equivalentlyif there are no wings, whenthe vehicleismotionless
+on a horizontalplane.
+
+Accordingly, the study of the performance and handling of vehicles is greatly
+simplifiedunder the hypothesis of small suspension deflections,much like assuming
+
+=================================================================
+SOURCE: Rensen_2019_TOC | PDF PAGES: [7 8 9 10]
+=================================================================
+
+--- [PDF p.7] ---
+Sign conventions
+For the definition of vehicle cordinates and suspension kinematics, a sign convention is required. It is
+beneficial to distinguish the movements of a vehicle and tire based on the degrees of freedom. In order
+to have a clear and explicit coordinate system the ISO 8855 [1], respectively DIN 70000, sign convention
+is used throughout this thesis report.
+
+
+0.1
+
+
+Vehicle coordinate system
+
+
+Since the motion of the wheel and the suspension links are related to the motion of vehicle body,
+most vehicle suspensions are usually designed on the assumption that the vehicle body is rigid. The
+translational motions of the vehicle are defined using a vehicle fixed and right-handed orthogonal axis
+system. The base of the body fixed x-y-z vehicle coordinate system is located at the center of gravity
+of the vehicle, see Figure 1. The x-axis is parallel to the longitudinal plane of symmetry of the vehicle,
+pointing in the driving direction. The corresponding rotation around the x-axis is defined as the roll
+angle φ. The y-axis is perpendicular to the driving direction and parallel to the road plane, pointing to
+the left. Rotation around the y-axis is defined as the pitch angle θ. The z-axis is pointing upwards and
+normal to the road surface. Rotation around the z-axis is described by the yaw angle ψ.
+
+
+z
+
+
+Driving direction ψ
+
+
+trear
+
+
+hCG
+
+
+tfront
+
+
+lwheelbase 
+
+
+y 
+
+
+θ
+
+
+φ  
+
+
+x 
+
+
+Figure 1: Vehicle coordinate system, ISO 8855 / DIN 70000 sign convention.
+
+
+The point where the tire has contact with the road surface is defined as the tire contact point. The
+wheelbase lwheelbase, front track-width tfront and rear track-width trear are prescribed by the distances
+between the four individual tire contact points. The wheelbase lwheelbase is characterized by the distance
+along the x-axis, between the front and rear axle. The front track-width tfront and rear track-width
+trear are prescribed by the distance in y-direction, between the centers of both front, or rear, tire contact
+points. The center of gravity height hCG is defined as the vertical distance normal to the road plane,
+between the road surface and center of gravity location of the vehicle.
+
+
+TU/e Mechanical Engineering
+
+
+v
+
+
+Multi-link suspension URE
+
+
+0.2
+
+
+Tire orientation definitions
+
+
+The orientation of a tire is determined by the upright geometry, vehicle setup and applied steering angle
+around the steering axis. In Figure 2 the tire axis systems and angle definitions are shown. The rotation
+of the tire around the vertical z-axis prescribes the steer or toe angle δ. The toe angle δ is defined
+as positive for a left-hand corner and negative for a right-hand corner. The tire inclination angle γ is
+defined as the rotation angle of the tire around the x-axis. The rotation angle of the tire around the spin
+or y-axis equals θ.
+
+
+Fz 
+
+
+Mz 
+
+
+γ
+
+
+δ  
+
+
+WC 
+
+
+ θ 
+
+
+Spin axis 
+
+
+CP 
+
+
+My 
+
+Fy 
+
+
+Mx 
+
+
+Fx 
+
+Tire 
+orientation
+
+V 
+
+
+α  
+
+Tire velocity 
+vector 
+
+
+Figure 2: Tire orientation definitions, ISO 8855 / DIN 70000 sign convention.
+
+
+The orientation angles of a tire are defined using a sequence of rotations. This has to be taken into
+account when calculating the orientation angles. The rotation sequence is described as:
+
+
+Table 1: Order of rotation sequence from ground to tire axis
+
+
+Order of rotation:
+First
+Second
+Third
+
+
+Tire orientation angle:
+Steer or toe angle
+Inclination or camber angle
+Tire rotation angle
+
+
+Symbol:
+δ
+γ
+θ
+
+
+The angle between the x-axis and the tire velocity vector V is defined as the side slip angle α.
+
+
+All forces F and moments M acting on the tire are expressed with respect to the tire contact point
+CP. The forces and moments are defined in a right-handed orthogonal axis system, with the tire contact
+point being the origin.
+
+
+TU/e Mechanical Engineering
+
+
+vi
+
+
+List of symbols
+
+
+Symbol
+
+α
+
+γ
+
+δ
+
+ε
+
+θ
+
+θgf
+
+θgr
+θ
+
+κ
+
+λ
+
+σ
+
+τ
+
+φ
+
+φaf
+
+φar
+ψ
+
+ωδ
+
+ωK
+
+ay
+
+Arod
+
+CM α
+
+CM γ
+
+cdamper
+d
+
+dmotor
+
+drod
+
+Erod
+
+Ff ric
+
+Frack
+
+Freact
+
+Fx
+
+Fy
+
+Fz
+
+fi
+
+fsusp.
+
+ftot
+g
+
+hCG
+
+
+Description
+
+Side slip angle tire
+
+Inclination or camber angle
+
+Steer or toe angle
+
+Mechanical free-play ball-joint
+
+Pitch angle vehicle
+
+Support angle tire contact patch front (x-z-plane)
+
+Support angle tire contact patch rear (x-z-plane)
+
+Rotation angle tire
+
+Longitudinal slip ratio
+
+Combined king pin tilt angle
+
+King pin inclination angle
+
+Caster angle
+
+Roll angle vehicle
+
+Support angle front (y-z-plane)
+
+Support angle rear (y-z-plane)
+
+Yaw angle vehicle
+
+Steering velocity around steering axis
+
+Angular velocity upright
+
+Lateral acceleration
+
+Cross section suspension rod
+
+Self aligning stiffness tire
+
+Camber torque stiffness tire
+
+Hard-stop damping constant mechanical free-play
+
+Steering axis vector
+
+Diameter motor housing
+
+Diameter suspension rod
+
+Tensile modulus suspension rod
+
+Friction force mechanical free-play region
+
+Force at steering mechanism
+
+Hard-stop reaction force
+
+Longitudinal force at tire contact patch
+
+Lateral force at tire contact patch
+
+Vertical normal force at tire contact patch
+
+Degrees of freedom spherical joint
+
+Total degrees of freedom complete suspension
+
+Degrees of freedom of all individual suspension parts
+
+Gravitational acceleration
+
+Center of gravity height
+
+
+Unit
+
+deg
+
+deg
+
+deg
+
+m
+
+deg
+
+deg
+
+deg
+
+deg
+
+−
+
+deg
+
+deg
+
+deg
+
+deg
+
+deg
+
+deg
+
+deg
+
+rad/s
+
+rad/s
+
+m/s2
+
+m2
+
+N/rad
+
+N/rad
+
+N s/m
+
+−
+
+m
+
+m
+
+N/m2
+
+N
+
+N
+
+N
+
+N
+
+N
+
+N
+
+−
+
+−
+
+−
+
+m/s2
+
+m
+
+
+TU/e Mechanical Engineering
+
+
+vii
+
+=================================================================
+KEYWORD SCAN: Rensen_2019_Multilink_vs_DAA_KeyPages | KEYWORDS: compliance, free-play, optimiz, double wishbone
+=================================================================
+Top matching pages (n=1): 1
+
+--- [PDF p.1 | hits=285] ---
+ 
+
+
+Eindhoven University of Technology
+
+
+MASTER
+
+
+Design and analysis of a multi-link suspension for a 4WD Formula Student racing car
+
+
+Rensen, B.
+
+
+Award date:
+2019
+
+
+Link to publication
+
+
+Disclaimer
+This document contains a student thesis (bachelor's or master's), as authored by a student at Eindhoven University of Technology. Student
+theses are made available in the TU/e repository upon obtaining the required degree. The grade received is not published on the document
+as presented in the repository. The required complexity or quality of research of student theses may vary by program, and the required
+minimum study period may vary in duration.
+
+
+General rights
+Copyright and moral rights for the publications made accessible in the public portal are retained by the authors and/or other copyright owners
+and it is a condition of accessing publications that users recognise and abide by the legal requirements associated with these rights.
+
+            • Users may download and print one copy of any publication from the public portal for the purpose of private study or research.
+            • You may not further distribute the material or use it for any profit-making activity or commercial gain
+
+
+Take down policy
+If you believe that this document breaches copyright please contact us providing details, and we will remove access to the work immediately
+and investigate your claim.
+
+
+Download date: 23. ápr.. 2026
+
+
+.
+
+
+Design and Analysis of a Multi-link
+Suspension for a 4WD Formula
+Student racing car
+
+
+B. (Brian) Rensen
+
+DC 2019.027
+
+
+Master’s thesis
+
+
+Thesis supervisors:
+prof. dr. H. Nijmeijer
+dr. ir. I.J.M. Besselink
+
+
+Eindhoven University of Technology
+Department of Mechanical engineering
+Dynamics and Control Research Group
+
+
+University Racing Eindhoven
+Department Vehicle Dynamics
+Suspension Design
+
+
+Eindhoven, March 26, 2019
+
+
+Acknowledgments
+I would like to express my appreciation to the people who have guided and supported me during the
+
+completion of my master research.
+
+
+This research has been performed at the Eindhoven University of Technology within the Dynamics
+and Control group of Mechanical Engineering. Much gratitude is given to my thesis supervisors. I would
+like to thank Igo Besselink for his enthusiastic encouragement, theoretical input and coaching. Also the
+supervising role of professor Henk Nijmeijer is very much appreciated, he has provided me with useful
+critiques and advice throughout this project.
+
+
+The project has been carried out in collab ... [truncated]
+
+=================================================================
+SOURCE: Lamers_2008_TOC | PDF PAGES: [5 6 7 8]
+=================================================================
+
+--- [PDF p.5] ---
+CONTENTS
+
+
+CONTENTS
+
+
+5
+
+
+Suspension design considerations and results 60
+5.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+5.2 Allowable suspension settings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+5.3 Contact patch pressure fluctuation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+5.4 Pitch attitude . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+5.5 Roll attitude . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+5.6 Tyre orientation target . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+5.7 Driver feedback . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+5.8 Suspension forces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+5.9 Initial suspension settings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 75
+5.10 Double wishbone comparison . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+
+
+6 Conclusions and recommendations
+6.1 Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.2 Recommendations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+
+79
+79
+80
+
+
+Bibliography
+
+
+82
+
+
+A Two track roll axis model equations
+
+
+84
+
+
+B Optimizationalgorithm
+
+
+87
+
+
+C Suspensioncoordinates
+
+
+91
+
+
+D Quarter car model derivation
+
+
+94
+
+
+v
+
+
+CONTENTS
+
+
+CONTENTS
+
+
+Sign conventions
+
+
+Sign conventions often cause communications problem, therefore will the ISO 8855 [1] sign conven-
+tion be used throughout this report. The most important definitions are depicted in figure 1, for a
+complete overview see [1].
+
+
+n
+
+
+c
+
+t
+i
+
+o
+
+
+g
+
+ 
+
+d
+
+i
+
+r
+
+e
+
+
+r
+
+i
+
+v
+
+i
+
+n
+
+
+Figure 1: ISO 8855 sign conventions
+
+
+ISO defines the vehicle axis system as a right-handed orthogonal axis system fixed at the center of
+gravityofthevehicle. Thex-axisisparalleltotheroadsurfaceandpointingforwards, they-axisisalso
+parallel to the road surface and pointing to the driver’s left. The z-axis is pointing upwards, normal to
+the road.
+
+
+Throughout the report several angles are used. 12 different rotations sequences can be defined. Only
+2 are used, one for the chassis rotation sequence and one for the wheel/tyre rotation sequence. Table
+1 shows therotationsequencesforthechassis and wheel starting from the world coordinate system.
+
+
+Rotation order
+
+First
+Second
+Third
+
+
+Produced chassis angle
+
+yaw (ψ )
+pitch (θ)
+roll ( ̊)
+
+
+Produced tyre angle
+
+steer angle (δ)
+
+inclination angle (γ)
+wheel rotation angle (ω )
+
+
+Table 1: Rotation sequence
+
+
+The wheelbase [l] is defined as the distance between the center of the tyre contact point of the two
+wheels onthesamesideofavehicleprojected on the x-axis.
+
+
+The track [b] is defined as the distance between the centers of tyre contact points of the two wheels of
+an axle projectedontheyz-plane.
+
+
+The steer angle is defined as the rotation of the wheel around the positive z-axis according to the axis
+definition.
+
+
+1
+
+
+D
+
+
+CONTENTS
+
+
+CONTENTS
+
+
+The tyre inclination angle [γ] is defined positive when the tyre is inclined by positive rotation around
+the x-axis of the vehicle.
+
+
+The camber angle is defined positive as an angle between the global z-axis and the wheel plane when
+the top of the wheel is inclined outward relative to the vehicle body.
+
+
+More specific definitions used in this report are given when needed.
+
+
+Symbols
+
+
+α
+
+
+tyre side slip angle [deg]
+
+
+β
+
+
+vehicle slip angle [deg]
+
+
+γ
+
+
+tyre inclination angle [deg]
+
+
+δ
+
+
+steer angle [deg]
+
+
+θ
+
+
+chassis pitch angle [deg]
+
+
+κ
+
+
+longitudinal tyre slip [-]
+
+
+
+
+
+friction coefficient [-]
+
+
+ ̆
+
+
+dimensionless damping coefficient [-]
+
+
+ ̇
+
+
+kingpin inclination angle [rad]
+
+
+ ̋
+
+
+castor angle [rad]
+
+
+ ̊
+
+
+chassis roll angle [deg]
+
+
+ψ
+
+
+vehicle yaw angle [deg]
+
+
+ψ ̇
+
+
+yaw velocity [rad/s]
+
+
+ω
+
+
+wheelrotationanglearoundthe y-axis [deg]
+
+
+ω i
+
+
+angular velocity [rad/s]
+
+
+ω δ
+
+
+steering velocity [rad/s]
+
+
+a
+
+
+vectorpointingtotheinstantcenter and anti center
+
+
+longitudinal acceleration [m/s2 ]
+
+
+a x
+
+
+lateral acceleration [m/s2 ]
+
+
+a y
+
+
+b
+
+
+track width [m]
+
+
+c ̊
+
+
+roll stiffness [Nm/rad]
+
+
+2
+
+
+CONTENTS
+
+
+CONTENTS
+
+
+d
+
+
+steering axis vector
+
+
+d s
+
+
+damping coefficient [Ns/m]
+
+
+f
+
+
+degrees of freedom [-]
+
+
+frf
+
+
+ride frequency [Hz]
+
+
+gravitational acceleration [9.81 m/s2 ]
+
+
+g
+
+
+h
+
+
+centre of gravity height [m]
+
+
+h ra
+
+
+height between the roll axis and the centre of gravity [m]
+
+
+k
+
+
+spring stiffness [N/m]
+
+
+l
+
+
+wheelbase [m]
+
+
+m
+
+
+vehicle mass [kg]
+
+
+n
+
+
+castor offset [m]
+
+
+n  ̋
+
+
+castor offset at wheel centre [m]
+
+
+p
+
+
+brake force distribution [-]
+
+
+r
+
+
+yaw rate [rad/s]
+
+
+ri
+
+
+axis vector
+
+
+rs
+
+
+scrub radius [m]
+
+
+rc
+
+
+wheel centre offset [m]
+
+
+t
+
+
+total track width [m]
+
+
+u
+
+
+longitudinal vehicle speed [m/s]
+
+
+v
+
+
+lateral vehicle speed [m/s]
+
+
+vi
+
+
+velocity vector
+
+
+w
+
+
+wheel load lever arm [m]
+
+
+A x
+
+
+longitudinal acceleration [g]
+
+
+A y
+
+
+lateral acceleration [g]
+
+
+AC f
+
+
+front anti center
+
+
+AC r
+
+
+rear anti center
+
+
+D
+
+
+pointwherethevirtualsteering axis intersects with the road
+
+
+3
+
+=================================================================
+KEYWORD SCAN: Lamers_2008_Optimization_KeyPages | KEYWORDS: objective function, optimization, pareto, constraint
+=================================================================
+Top matching pages (n=1): 1
+
+--- [PDF p.1 | hits=132] ---
+Developmentandanalysis
+ofamulti-linksuspension
+
+forracingapplications
+
+
+W. Lamers
+
+DCT 2008.077
+
+
+Master’s thesis
+
+
+Coach:
+
+
+dr. ir. I.J.M.Besselink (Tu/e)
+
+
+Supervisor:
+
+
+Prof. dr. H.Nijmeijer (Tu/e)
+
+
+Committeemembers: dr. ir. R.M.vanDruten (Tu/e)
+
+ir. H.Vun(PDE Automotive)
+
+Technische Universiteit Eindhoven
+Department Mechanical Engineering
+Dynamics and Control Group
+
+
+Eindhoven,May, 2008
+
+
+Abstract
+
+
+University teams from around the world compete in the Formula SAE competition with prototype
+formula vehicles. The vehicles have to be developed, build and tested by the teams. The University
+Racing Eindhoven team from the Eindhoven University of Technology in The Netherlands competes
+with the URE04 vehicle in the 2007-2008 season. A new multi-link suspension has to be developed
+to improve handling, driver feedback and performance.
+
+
+Tyres play a crucial role in vehicle dynamics and therefore are tyre models fitted onto tyre measure-
+mentdata suchthat theycanbe usedto chosethetyre withthe bestcharacteristics, andtodevelop the
+suspension kinematics of the vehicle.
+
+
+These tyre models are also used for an analytic vehicle model to analyse the influence of vehicle pa-
+rameters suchas itsmass and centre of gravityheighttodevelopadesignstrategy. Loweringthecentre
+of gravityheightisnecessarytoimprove performance during cornering and braking.
+
+
+The development of the suspension kinematics is done by using numerical optimization techniques.
+The suspension kinematic objectives have to be approached as close as possible by relocating the sus-
+pension coordinates. The most important improvements of the suspension kinematics are firstly the
+harmonization of camber dependant kinematics which result in the optimal camber angles of the
+tyres duringdriving. The suspensionis designed to have a steady ride height during cornering which
+causes the suspension to operate in the intended region. The driver feedback is improved by means
+of the suspension kinematicsand steering wheel forces. The vehicle characteristics are validated with
+a dynamic vehicle model.
+
+
+Reference: vehicledynamics,kinematicsuspensiondesign,tyremodels,multi-bodyvehiclemodels,numerical
+optimization
+
+
+ii
+
+
+Preface
+
+
+The last challenge of my study is the master’s thesis. After careful consideration about the thesis
+subject, I started late 2006 with the development of a racing suspension for the University Racing
+Eindhoven team. It is a real challenge to design the complete vehicle dynamic characteristics of ... [truncated]
+
+=================================================================
+SOURCE: Simionescu_Beale_2002_5Link_Synthesis | PDF PAGES: [4 5 6 7 8 9 10]
+=================================================================
+
+--- [PDF p.4] ---
+818
+
+
+P.A. Simionescu, D. Beale / Mechanism and Machine Theory 37 (2002) 815–832
+
+
+along any trajectory. If the distance between the homologous joints varies very little in these
+successive positions, the real mechanism with the five links jointed back in place will guide the
+wheel very close to the imposed path.
+
+The above considerations are the basis for formulating the synthesis of the five-link mechanism
+as an optimization problem, i.e. of finding the minimum of the following objective function of 30
+variables (Fig. 1b):
+
+
+X5 Xn h i2
+
+F ðxAi; yAi; zAi; xB0 i; yB0 i; zBi0 Þi1⁄41...5 1⁄4 li ðAiBiÞj
+i1⁄41 j1⁄41
+
+
+ð1Þ
+
+
+with j 1⁄4 1...n intermediate positions of the wheel carrier evenly spaced on the prescribed tra-
+jectory.
+In thefollowings thisimposed trajectorywill be asimple verticaltranslationof the wheelcarrier
+i.e. xN and yN are kept constant for zNj varying between a lower zN min and an upper zN max limit of
+point N attached to the wheel carrier. One should not expect that the mechanism obtained by
+synthesis to exactly generate this pure vertical motion. As will be seen later, the kinematic be-
+havior of the synthesized mechanism strongly depends on the values chosen for zN min and zN max
+(which should not necessarily be the upper and lower limits of wheel travel during jounce and
+rebound, nor even belong to the actual motion range of the wheel carrier).
+The reference lengths of the links noted l ði 1⁄4 1;5Þ in relation (1) are determined as the dis-
+i
+
+tances between the joints Ai and Bi for the wheel in its initial position, corresponding to the car
+averagely loaded and in rest. The variable distances ðA B Þ between the five homologous joints A
+i i j i
+
+and B in a current position j of the wheel carrier is given by
+i
+
+qffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffi
+
+ðA B Þ 1⁄4 ðx  x Þ2 þðy  y Þ2 þðz  z Þ2
+i i j Aij Bij Aij Bij Aij Bij
+
+
+ð2Þ
+
+
+where the coordinates x, y and z must be specified relative to the same reference frame, preferable
+
+the fixed reference frame Oxyz. Because the disposition of the ball-joint centers B is given in the
+i
+
+reference frame attached to the wheel carrier Nx0y0z0, the following transformations must be ap-
+
+plied in order to make use of Eq. (2):
+
+2 3 2 3 2 3
+
+xBij xB0 i xNj
+
+4 yBij 5 1⁄4 4 yB0 i 5 þ 4 yNj 5
+
+z z0 z
+
+Bij Bi Nj
+
+
+ð3Þ
+
+
+Nx0y0z0
+
+
+Oxyz
+
+
+Oxyz
+
+
+In the initial position, the reference frame Oxyz attached to the chassis and the frame Nx0y0z0
+
+attached to the wheel carrier are considered parallel. Knowing the coordinates (x , y , z )of
+N0 N0 N0
+
+the origin of Nx0y0z0 frame relative to the chassis reference frame, the coordinates of the same point
+
+N relative to Oxyz reference frame will be (xN0, yN0, zNj) for a current prescribed position j, where
+
+z 1⁄4 z þ Dz with Dz 1⁄4 jðz  z Þ=n.
+Nj N min Nj Nj N max N min
+
+The limitations upon the possible locations of the ball joints on the chassis and wheel carrier
+
+can be prescribed as side constraints of the form:
+
+
+P.A. Simionescu, D. Beale / Mechanism and Machine Theory 37 (2002) 815–832
+
+
+819
+
+
+x 6x 6x
+Ai min Ai Ai max
+
+y 6y 6y
+Ai min Ai Ai max
+
+z 6z 6z
+Ai min Ai Ai max
+
+
+ði 1⁄4 1 .. .5Þð4Þ
+
+
+and
+
+
+x0 6 x0 6 x0
+Bi min Bi Bi max
+
+y0 6 y0 6 y0
+Bi min Bi Bi max
+
+z0 6 z0 6 z0
+Bi min Bi Bi max
+
+
+ði 1⁄4 1 .. .5Þð5Þ
+
+
+and must necessarily be imposed in order to avoid convergence to unpractical solutions with links
+excessively long.
+
+The objective function (1) together with the constraints (4) and (5) can be minimized using a
+proper optimization subroutine. Of the maximum number of design variables (30 in total––
+irrespective of the number of intermediate positions n of the wheel carrier), some of the ball-joint
+centers can be imposed fixed values and the number of design variables further reduced.
+
+Intheoryit is possible toprescribea trajectorytothe wheel carrierthatcanbe exactlygenerated
+by a real mechanism (case in which the global minima of the objective function F will be zero). In
+practice however, there will always be a departure between the prescribed motion and the actual
+motionoftherealmechanism.Thereforeakinematicanalysisis requiredinorderto determinethe
+actual behavior of the suspension mechanism obtained by synthesis.
+
+
+3. Kinematic analysis of the five-link suspension mechanism
+
+
+Theanalysisof the five-linksuspensionmechanism hasbeentackled by a numberofresearchers
+in the past.Lee et al.[1] derivedthe velocity equationsof the wheelcarrier andapplieda step-wise
+linearization to solve the position problem. Mohamed and Attia [12] used the constrained
+equationsobtainedfrom theconditionthat the fiveconnectingrodsand thewheel carrier arerigid
+bodies. Knapzyk and Dzierzec [13] considered a modified mechanism with two of the guiding
+links disassembled andsolved an optimization problemdescribing theconditionthat thedistances
+between the homologous released joints remain equalto the lengths of the disconnected members.
+
+Following [6], Unkoo and Byeongeui [2] used 44 displacement and differential-displacement
+matricesand constraintequationsto solvetheposition andvelocityproblem offive-link andstrut-
+type multilink suspensions. The referred authors also determined the imaginary kingpin axis of
+these suspensions systems using screw-axis theory and compared the results with those obtained
+by finite-center analysis.
+
+The same approach of considering all the five connecting rods removed will be further con-
+sidered. For successive values of the input parameter zN, the position of the point N relative to the
+horizontalaxisandthe orientationanglesof thewheel carrier will betunedina searching process,
+until the distances between the released joints Ai and Bi become equal (within some error limits) to
+the lengths of the respective links AiBi.
+
+
+820
+
+
+P.A. Simionescu, D. Beale / Mechanism and Machine Theory 37 (2002) 815–832
+
+
+3.1. Position problem
+
+
+The five-link suspension mechanism has six degrees-of-freedom, of which five are trivial ro-
+
+tations of the connecting links around their own axes. Correspondingly, the position of the wheel
+
+carrier can be specified using only one independent parameter viz the coordinate z of the origin
+N
+
+of the Nx0y0z0 reference frame relative to the central reference frame Oxyz. The remaining five
+
+parameters:coordinatesx ,y andanglesa,bandcthatdefinethepositionandorientationofthe
+N N
+
+wheel carrier can be determined by solving the following equations of constraint:
+
+
+ðxAi  xBiÞ2 þðyAi  yBiÞ2 þðzAi  zBiÞ2 1⁄4 li2 ði 1⁄4 1 .. .5Þð6Þ
+
+describing the condition of the distance between joints Ai and Bi to remain constant during the
+
+working range of the mechanism. In the above Eq. (6), the coordinates x , y and z are de-
+Bi Bi Bi
+
+termined by applying the following transformation to the Nx0y0z0 reference frame:
+
+2 3 2 3 2 3
+
+x x0 x
+Bi Bi N
+
+4 y 5 1⁄41⁄2R 4 y0 5 þ 4 y 5
+
+Bi bac Bi N
+
+z z0 z
+Bi Bi N
+
+
+ð7Þ
+
+
+Nx0y0z0
+
+
+Oxyz
+
+
+Oxyz
+
+
+where 1⁄2R  is the transformation matrix that express the successive rotation of the wheel carrier
+bac
+
+relative to Oxyz by the pitch angle b, yawangle a and roll angle c [14]:
+2 3
+ca  cb sa ca  sb
+1⁄2Rbac1⁄41⁄2 Rc;x1⁄2Ra;z1⁄2Rb;y 1⁄4 4 sa  cb  cc þ sb  sc ca  cc sa  sb  cc þ cb  sc 5
+sa  cb  sc þ sb  cc ca  sc sa  sb  sc þ cb  cc
+
+
+ð8Þ
+
+
+In the above equation 1⁄2R , 1⁄2R  and 1⁄2R  are the basic rotation matrices while ca 1⁄4 cos a,
+a;z b;y c;x
+
+sa 1⁄4 sina and so forth.
+
+For a given value of the independent parameter z , the system of Eq. (6) in the unknowns a, b,
+N
+
+c, xN and yN can be very conveniently solved by minimizing the following objective function:
+
+X5
+
+F ða; b; c; x ; y Þ1⁄4 1⁄2ðx  x Þ2 þðy  y Þ2 þðz  z Þ2ð9Þ
+0 N N Ai Bi Ai Bi Ai Bi
+
+i1⁄41
+
+Inorder tofacilitate convergence,the startingpoint when minimizingF canbe takenthe position
+0
+
+of the wheel carrier (the same xN, yN and orientation angles a, b, c) imposed during synthesis for
+
+the same z . Once the displacement problem of the wheel carrier is solved, the diagram of the
+Nj
+
+wheel track, recessional wheel motion, camber and toe angle alteration can be generated.
+
+
+3.2. Linear velocity and acceleration analysis
+
+
+The velocities of points B on the wheel carrier can be determined by differentiating once with
+i
+
+respect to time the equations of constraint (6). The number of unknowns thus emerging is 15, and
+
+therefore 10 more equations must be added, like the time derivatives of following equations:
+
+ðxBj  xBk Þ2 þðyBj  yBk Þ2 þðzBj  zBk Þ2 1⁄4 const ðj 1⁄4 1 .. .4 and k 1⁄4 j þ 1 .. .5Þð10Þ
+
+
+P.A. Simionescu, D. Beale / Mechanism and Machine Theory 37 (2002) 815–832
+
+
+821
+
+
+Table 1
+
+The coefficients of the linear system of equations used to determine the linear velocity of points Bi (i 1⁄4 1 .. .5)
+
+xx_ yy_ zz_ xx_ yy_ zz_ xx_ yy_ zz_ xx_ yy_ zz_ xx_ yy_
+B1 B1 B1 B2 B2 B2 B3 B3 B3 B4 B4 B4 B5 B5
+
+x x y y z z 00000000000 0000
+A1 B1 A1 B1 A1 B1
+
+00 0x  y  z  00000000
+A2 A2 A2
+
+xB2 yB2 zB2
+
+00 0
+
+
+x  x
+B1 N
+
+
+00
+
+
+xB1 xB2
+
+
+00
+
+
+xB1 xB5
+
+
+0
+
+
+00
+
+
+x  x
+B1 B4
+
+
+0
+
+
+x  x
+B1 B3
+
+
+00
+
+
+0
+
+
+0
+
+
+00
+
+
+00
+
+
+y  y
+B1 N
+
+
+yB1 yB5
+
+
+y  y
+B1 B4
+
+
+y  y
+B1 B3
+
+
+yB1 yB2
+
+
+0
+
+
+0
+
+
+0
+
+
+0
+
+
+0x  y  z 
+B2 B2 B2
+
+xB3 yB3 zB3
+
+0x  y  z 
+B2 B2 B2
+
+x y z
+B4 B4 B4
+
+0x  y  z 
+B2 B2 B2
+
+xB5 yB5 zB5
+
+00000000000
+
+
+0xB2
+
+x
+N
+
+00
+
+
+z  z
+B1 N
+
+
+zB1 zB5
+
+
+z  z
+B1 B4
+
+
+z  z
+B1 B3
+
+
+zB1 zB2
+
+
+xB2 yB2
+
+x y
+B1 B1
+
+000
+
+
+000000000
+
+
+000000
+
+
+0
+
+
+0
+
+
+0
+
+
+0
+
+
+yB2 zB2
+
+y z
+N N
+
+0
+
+
+zB2
+
+z
+B1
+
+
+000000000
+
+
+x  y 
+A3 A3
+
+x y
+B3 B3
+
+000000
+
+
+000000000
+
+
+x  y 
+B3 B3
+
+xN yN
+
+000000
+
+
+x  y 
+B3 B3
+
+xB2 yB2
+
+000
+
+
+x 
+B3
+
+xB1
+
+
+00000000
+
+
+000000
+
+
+00000000
+
+
+0
+
+
+y 
+B3
+
+yB1
+
+
+z 
+B3
+
+zN
+
+
+z 
+B3
+
+zB2
+
+
+z 
+B3
+
+zB1
+
+
+z 
+A3
+
+z
+B3
+
+
+0
+
+
+0000
+
+
+0000
+
+
+x 
+B4
+
+x
+N
+
+
+x 
+B4
+
+x
+B2
+
+
+x 
+B4
+
+x
+B1
+
+
+xA4
+
+x
+B4
+
+
+00000
+
+
+00000
+
+
+00000
+
+
+00000
+
+
+yA4
+
+y
+B4
+
+
+y 
+B4
+
+y
+N
+
+
+y 
+B4
+
+y
+B2
+
+
+y 
+B4
+
+y
+B1
+
+
+zA4
+
+z
+B4
+
+
+z 
+B4
+
+z
+N
+
+
+z 
+B4
+
+z
+B2
+
+
+z 
+B4
+
+z
+B1
+
+
+0
+
+
+xB5 yB5
+
+x y
+B1 B1
+
+0000
+
+
+0000
+
+
+0000
+
+
+x 
+B5
+
+xN
+
+
+x 
+B5
+
+xB2
+
+
+00
+
+
+00
+
+
+00
+
+
+x 
+A5
+
+x
+B5
+
+
+00
+
+
+y 
+A5
+
+y
+B5
+
+
+y 
+B5
+
+yN
+
+
+y 
+B5
+
+yB2
+
+
+z 
+B5
+
+zN
+
+
+z 
+B5
+
+zB2
+
+
+zB5
+
+z
+B1
+
+
+z 
+A5
+
+z
+B5
+
+
+zz_
+B5
+
+
+x 
+N
+
+x
+B1
+
+xN
+
+x
+B2
+
+x 
+N
+
+xB3
+
+0x 
+N
+
+x
+B4
+
+x 
+N
+
+xB5
+
+
+0000
+
+
+0000
+
+
+0000
+
+
+000
+
+
+000
+
+
+000
+
+
+xx_
+N
+
+
+y 
+N
+
+y
+B1
+
+yN
+
+y
+B2
+
+y 
+N
+
+yB3
+
+y 
+N
+
+y
+B4
+
+y 
+N
+
+yB5
+
+
+yy_
+N
+
+
+ðz 
+B1
+
+z Þzz_
+N N
+
+ðzB2
+
+z Þzz_
+N N
+
+ðz 
+B3
+
+zNÞzz_N
+
+ðz 
+B4
+
+z Þzz_
+N N
+
+ðz 
+B5
+
+zNÞzz_N
+
+
+822
+
+
+P.A. Simionescu, D. Beale / Mechanism and Machine Theory 37 (2002) 815–832
+
+
+Table 2
+
+The coefficients of the linear system of equations used to determine the linear accelerations of points Bi (i 1⁄4 1 ... 5)a
+
+€xx €yy €zz €xx €yy €zz €xx €yy €zz €xx €yy €zz xx€ €yy €zz xx_ yy_
+B1 B1 B1 B2 B2 B2 B3 B3 B3 B4 B4 B4 B5 B5 B5 N N
+
+** *0 00 00 00 00 00 00 0xx_2 þ yy_ 2 þ zz_2
+
+B1 B1 B1
+
+00 0* ** 00 00 00 00 00 0xx_2 þ yy_ 2 þ zz_2
+
+B2 B2 B2
+
+00 00 00 ** *0 00 00 00 0xx_2 þ yy_ 2 þ zz_2
+
+B3 B3 B3
+
+00 00 00 00 0* ** 00 00 0xx_2 þ yy_ 2 þ zz_2
+
+B4 B4 B4
+
+00 00 00 00 00 00 ** *0 0xx_2 þ yy_ 2 þ zz_2
+
+B5 B5 B5
+
+** ** ** 00 00 00 00 00 0ðxx_  xx_ Þ2 ðyy_  yy_ Þ2 ðzz_  zz_ Þ2
+B1 B2 B1 B2 B1 B2
+
+** *0 00 ** *0 00 00 00 0ðxx_  xx_ Þ2 ðyy_  yy_ Þ2 ðzz_  zz_ Þ2
+B1 B3 B1 B3 B1 B3
+
+** *0 00 00 0* ** 00 00 0ðxx_  xx_ Þ2 ðyy_  yy_ Þ2 ðzz_  zz_ Þ2
+B1 B4 B1 B4 B1 B4
+
+** *0 00 00 00 00 ** *0 0ðxx_  xx_ Þ2 ðyy_  yy_ Þ2 ðzz_  zz_ Þ2
+B1 B5 B1 B5 B1 B5
+
+00 0* ** ** *0 00 00 00 0ðxx_B2  xx_B3Þ2 ðyy_B2  yy_B3Þ2 ðzz_B2  zz_B3Þ2
+
+00 0* ** 00 0* ** 00 00 0ðxx_  xx_ Þ2 ðyy_  yy_ Þ2 ðzz_  zz_ Þ2
+B2 B4 B2 B4 B2 B4
+
+00 0* ** 00 00 00 ** *0 0ðxx_  xx_ Þ2 ðyy_  yy_ Þ2 ðzz_  zz_ Þ2
+B2 B5 B2 B5 B2 B5
+
+** *0 00 00 00 00 00 0* *€zzNðzB1  zNÞð xx_B1  xx_NÞ2 ðyy_B1  yy_NÞ2 ðzz_B1  zz_NÞ2
+
+00 0* ** 00 00 00 00 0* *€zz ðz  z Þð xx_  xx_ Þ2 ðyy_  yy_ Þ2 ðzz_  zz_ Þ2
+N B2 N B2 N B2 N B2 N
+
+00 00 00 ** *0 00 00 0* *€zz ðz  z Þð xx_  xx_ Þ2 ðyy_  yy_ Þ2 ðzz_  zz_ Þ2
+N B3 N B3 N B3 N B3 N
+
+00 00 00 00 0* ** 00 0* *€zzNðzB4  zNÞð xx_B4  xx_NÞ2 ðyy_B4  yy_NÞ2 ðzz_B4  zz_NÞ2
+
+00 00 00 00 00 00 ** ** *€zz ðz  z Þð xx_  xx_ Þ2 ðyy_  yy_ Þ2 ðzz_  zz_ Þ2
+N B5 N B5 N B5 N B5 N
+
+aThe stars in the table designate coefficients identical to the corresponding ones in Table 1.
+
+
+P.A. Simionescu, D. Beale / Mechanism and Machine Theory 37 (2002) 815–832
+
+
+823
+
+
+and
+
+ðxBi  xNÞ2 þðyBi  yNÞ2 þðzBi  zNÞ2 1⁄4 const ði 1⁄4 1 .. .5Þð11Þ
+
+describing the condition that the wheel carrier is a rigid body. By differentiation these equations
+once with respect to time, a new independent parameter zz_ will emerge, which, the same as z
+N N
+
+must be specified as input during the numerical analysis. The coefficients of the system of linear
+equations in the 17 unknowns xx_Bi, yy_Bi, zz_Bi (i 1⁄4 1 .. .5), xx_N and yy_N used for velocity analysis are
+summarized in Table 1.
+By differentiating with respect to time the equations used to solve the velocity problem, a
+second system of linear equations in the unknowns €xxBi, €yyBi, €zzBi (i 1⁄4 1 .. .5), €xxN and €yyN will be
+further obtained, the coefficients of which are given in Table 2. In this case z , zz_ and €zz will be
+N N N
+
+the independent parameters that must be specified as inputs.
+
+
+3.3. Angular velocity and acceleration analysis
+
+
+The components of the angular-velocity vector (x , x , x ) relative to the fixed reference frame
+x y z
+
+Oxyz can be determined using the following equation known from the rigid body kinematics:
+2 3 2 3 2 3 2 3
+xx_Bi xx_N xx xBi  xN
+4 yy_Bi 5 1⁄4 4 yy_N 5 þ 4 xy 5  4 yBi  yN 5
+
+zz_ zz_ x z z
+Bi N z Bi N
+
+written for any two different points of the wheel carrier for which the linear velocity are known.
+The expressions of xx, xy and xz as derived from relation (12) are given in Eq.(A.1) in Appendix
+A.
+The components of the angular-acceleration vector (ex, ey, ez) can be determined writing the
+following equation, the same for two different points of the wheel carrier:
+2 3 2 3 2 3 2 3 2 3 02 3 2 31
+€xxBi €xxN ex xBi  xN xx xx xBi  xN
+4 €yyBi 5 1⁄4 4 €yyN 5 þ 4 ex 5  4 yBi  yN 5 þ 4 xx 5  @4 xx 5  4 yBi  yN 5A
+
+€zz €zz e z z x x z z
+Bi N x Bi N x x Bi N
+
+The expressions of ex, ey and ez derived through analytical manipulations of relation (13) are
+summarizedin Eq.(A.2) in AppendixA. Alternatively, thecomponents ofthe angularacceleration
+can be determined by differentiating once with respect to time the components of the angular
+velocity:
+
+ex 1⁄4 xx_ x; ey 1⁄4 xx_ y and ez 1⁄4 xx_ z ð14Þ
+
+The resultsof velocityand accelerationanalysiswill be further used in determiningthe locationof
+the instantaneous screwaxis of the wheel carrier moving relative to the chassis. Position, velocity
+and acceleration problems are also stages required in solving the dynamic problem of the sus-
+pensionsystem.According toHiller [15],ofthe total CPUtime neededtosimulatethe responseof
+a five-link suspension to a road input, almost 70% was required for solving the kinematics of the
+system. The method described above for solving the position problem it is likely to reduce this
+amount of time, since requires solving a system of only five nonlinear equations.
+
+
+ð12Þ
+
+
+ð13Þ
+
+
+824
+
+
+P.A. Simionescu, D. Beale / Mechanism and Machine Theory 37 (2002) 815–832
+
+
+3.4. Instantaneous screw axis
+
+
+Considering the instantaneous motion of the five-link suspension, the wheel carrier motion
+relative to the car body is a screw motion of the circle-point-surface fixed to the wheel carrier with
+respect to the center-point-surface fixed to the car body [16]. The common tangent of these two
+surfaces is the instantaneous screwaxis of the spatial motion (see Fig. 2), and corresponds to the
+pointsofminimum velocityof thewheel carrierrelative tothe car body.Therefore,the parameters
+positioning the momentary screwaxis can very well be determined by formulating a minimization
+problem.
+
+A different approach is to solve the system of equations expressing the condition the linear
+velocity (xx_, yy_ , zz_) of a point (x; y; z) attached to the wheel carrier is parallel to the angular-velocity
+vector (xx, xy , xz):
+
+
+xx_=x 1⁄4 yy_ =x 1⁄4 zz_=x
+x y z
+
+
+ð15Þ
+
+
+Fig. 2. Center-point-surface and circle-point-surface of a five-link independent suspension (solution 2 in paragraph 4)
+in perspective view(a) and top view(b).
+
+=================================================================
+SOURCE: Kofalusi_2014_Elastokinematics_Interconnected | PDF PAGES: [42 43 44 57 58 59 60 61]
+=================================================================
+
+--- [PDF p.42] ---
+A kerekek geometriai beállítása és  
+megvezetése 
+
+
+ 
+
+
+ 
+
+
+2.7. Kanyarodási szögeltérés 
+
+
+A gömbcsuklókkal összekötött, trapéz alakú nyomtávrudazat létesít kapcsolatot a bal és jobb oldali első kerekek 
+között. Független kerékfelfüggesztésnél ez osztott kivitelű, több tagból áll. Lehetővé teszi, hogy 
+
+elkormányzáskor a kanyarodási középpontnak megfelelően a belső íven futó kerék elfordítása nagyobb legyen, 
+mint a külső íven haladóé. 20-oo s elkormányzásnál a kanyarodási szögeltérés értéke 3o. 
+
+
+2.8. ábra - a különböző sugarú körökön gördülő kerekek eltérő elkormányzást 
+igényelnek 
+
+
+ 
+
+
+2.8. A gépkocsi tényleges haladási iránya, vagy geometriai 
+menettengely 
+
+
+A gépkocsi tényleges haladási irányát a hátsó kerekek összetartásának szögfelezőe jhatározza meg. Ha ez nem 
+esik egybe a kocsiszekrény hossztengelyével egyenesen haladva állandó ellenkormányzás szükséges. A 
+
+
+ 
+
+
+22  
+Created by XMLmind XSL-FO Converter. 
+
+
+A kerekek geometriai beállítása és  
+megvezetése 
+
+
+ 
+
+
+megengedhető eltérés ± 15’. Ez egyszerű módon négy mérőfejes futómű vizsgáló berendezéssel mérhető ki. Ha 
+
+a rossz beállítás miatt szükségessé válik a korrekció, először a hátsó futómű ferde helyzetét kell megszüntetni és 
+
+utána állítható be az első futómű. Ha valami miatt nem lehetséges a hátsó futómű visszaállítása, a tényleges 
+menethelyzethez viszonyítva kell az első futóművet beáítallni. 
+
+
+2.9. ábra - a gépkocsi geometriai menettengelye és a szimmetria tengely egymástól eltér. 
+
+
+ 
+
+
+3. Elaszto-kinematika 
+A kerék beállítási adatai menet közben az ébredő erők hatására folyamatosan változnak. Ennek o kai:
+
+
+• A kerékfelfüggesztésnél a lengőkarokal k meghatározott kinematikai jellemzők ki -, illetve berugózáskor 
+folyamatosan változnak. Ennek mértéke a kerékösszetartás és a kerékdőlés nagyságától füg g.
+
+
+• Menet közben a kerekeken különböző folyamatosan változó nagyságú erők lépnek fel, mint például vonórőe, 
+fékező erő, oldalvezető erő, dinamikus kerékterhelés, gördülési ellenállás. Ezek hatására a kerekeket vezető 
+elemek illesztési hézagainál elmozdulások jönnek létre és a szilentblokkok (gumiperselyek) deformálódnak. 
+Ezek miatt a kinematikai beállítási adatok folyamatosan változnak. 
+
+
+A két előbb összefoglalt hatás váltja ki az elaszto-kinematikának nevezett jelenséget. A gyártók arra 
+törekszenek, hogy a futómű beállítási adatai a menet közben fellépő erők hatására úgy változzanak, hogy a 
+gépkocsi dinamikai viselkedése minél kedvezőbben alakuljon. A futóműnél menet közben bekövetkező 
+kinematikai, eleszto-kinematikai változások csak olyanok lehetnek, hogy a gépkocsi alulkormányzottá váljon. 
+Az ellentétes hatás veszélyt rejt magában. 
+
+Néhány példa az elaszto-kinamatikára: 
+
+
+• A korszerű hátsó futóműveknél elea-ksiztonematikai lengőkarokkal igyekeznek kompenzálni a gyorsításkor, 
+illetve fékezéskor bekövetkező terhelésváltozások hatását. 
+
+
+ 
+
+
+23  
+Created by XMLmind XSL-FO Converter. 
+
+
+A kerekek geometriai beállítása és  
+megvezetése 
+
+
+ 
+
+
+• A kerekenként különböző nagyságú hosszanti és függőleges irányú erők megbillen a tikkocsiszekrényhez 
+
+rugalmasan felerősített futómű testet, illetve lengőkart. Kanyarban a külső íven futó keréknél így nagyobb 
+
+lesz az összetartás és a hátsó keréknél stabilizáló elkormányzás jön létre. 
+
+4. A futóművek műszeres ellenőrzése
+
+A futómű geometrai i beállításának ellenőrzése és a szükségessé váló beállítások speciális műszerekkel 
+végezhetők el. 
+
+4.1. Futómű ellenőrző műszerek csoportosítá sa
+
+4.1.1. Működésük szerint 
+
+
+ 
+
+
+• Statikus mérésre alkalmasak műszerek. Álló gépkocsi kerekeire felszerelt (többnyire ptikoai) eszközökkel 
+hajtható végre a mérés. Ebbe a csoportba tartozik a legtöbb szervizben használatos berendezés változatok. 
+
+
+2.10. ábra - Négy mérőfejes optikai, számítógépes futómű vizsgáló Beissbarth 
+microline 5000 
+
+
+ 
+
+2.11. ábra - Mechanikus két mérő kézsülékkel ellátott automatikus működésű futómű 
+vizsgáló 
+
+
+ 
+
+
+24  
+Created by XMLmind XSL-FO Converter. 
+
+
+Rugózás és stabilizátorok 
+
+
+ 
+
+
+ 
+
+
+• nagy kerékmozgásokat tesz lehetővé. 
+
+
+Hátránya: 
+
+
+• a passzív stabilizátor hatásán kívül nem alkalmas más karosszériamozgások csökkentésére, 
+
+• kedvezőtlen ár/érték arán y,
+
+
+• villanymotoros hajtású szivattyú egységet kell felszerelni, 
+
+4.3. BMW „Dynamic Drive” aktív stabilizátor 
+
+
+Ennek a beavatkozó egysége egy olyan hidraulikus állítómű, amely közvetlenül csavaró nyomaték kifejtésére 
+alkalmas. A stabilizátor egyik fele, a belső, a házhoz képest elforduló részhez kapcsolódik, a másik fele pedig a 
+
+házhoz. Így a kocsiszekrény billenése előtt már az ellen ható aktív nyomaték hozható létre. Elfordulási 
+
+szögtartománya ±38 ̊. 
+
+
+3.9. ábra - Az aktív stabilizátor nyomaték kifejtésére  alkalmas hidraulikus beavatkozó 
+egységgel 
+
+
+ 
+
+
+3.10. ábra - BMW 7 Dynamik Drive (2001) aktív stabilizátor a hátsó futóműn él
+
+
+ 
+
+
+3.11. ábra - A Teneco aktív stabilizátor változatai 
+
+
+ 
+
+
+37  
+Created by XMLmind XSL-FO Converter. 
+
+
+Rugózás és stabilizátorok 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+4.4. Teneco Kinetic 
+
+
+A Teneco Vállalat három hasonló aktív stabilizátor rendszert fejlesztett ki, melyeket a H2, XX, RFS nevekkel 
+különböztetik meg egymástól. Ezek a konstrukciók úgy képzelhetők el, mintha a stabilizátor rúdját kettévágták 
+
+volna. A különböző átmérőjű két rész egymásba illeszkedik és egymáshoz képest el tud forogni. Az egyik 
+
+részhez a hidraulikus munkahenger, a másikhoz a benne lévő dugattyú és annak rúdja csatlakozik .
+
+
+A stabilizátor két végének egymáshoz képesti elfordulásakor a dugattyú a hengerben elmozdul. A henger 
+azonban olajjal fel van töltve, így amikor a szelepek zárva vannak a folyadék zárt térbe kerül és ez 
+
+megakadályozza a stabilizátor felek egymáshoz képesti elfordulását. A teljes hidraulikus egység merev testként 
+
+viselkedik. Ilyenkor olyanná válik, mint egy hagyományos stabilizátor. Kanyarodáskor az egyik végén keletkező 
+csavaró nyomaték megjelenik a másik végén is. 
+
+
+Nyitott szelepeknél viszont a folyadék szabadon áramolhat, ezért a stabilizátor mindkét vége elmozdulhat. Nem 
+alakul ki csavaró nyomaték a torziós rúdban ezt az állapotot célszerű használni terepen .
+
+
+3.12. ábra - A stabilizátor felek közötti hidraulikus kapcsolat 
+
+
+ 
+
+
+38  
+Created by XMLmind XSL-FO Converter. 
+
+
+Rugózás és stabilizátorok 
+
+
+ 
+
+
+ 
+
+
+ 
+
+3.13. ábra - Az első és a hátsó futómű stabilizátorai közötti hidraulikus összeköttetés 
+hidraulikus kapcsolat 
+
+
+ 
+
+Egy elektronikus szabályzó rendszer gondoskodik arról, hogy a munkahenger olajterei mindig a pillanatnyi 
+helyzetnek megfelelően legyenek nyitva vagy zárva. TENECO Automotive két stabilizátor hengereinek tereit 
+
+összekötötte. Így a dugattyú alatti és feletti tér között az olaj szabadon áramolhat. Ez az állapot terepen 
+
+haladáskor következik be, amikor például két-két kerék átlósan emelkedik meg, illetve süllyed le. 
+
+
+Ívmenetben mindkét stabilizátorban ugyanolyan irányú csavaró nyomaték alakul ki, mindkét munkahengerben 
+azonos irányban mozdulna el a dugattyú, de a folyadék nem tud átáramlani egyikből a másikba. A stabilizátor 
+két fele mereven összekapcsolódik, mintha nem is két darabból lenne. A csavaró nyomaték átadódik a másik 
+oldalra, a kocsiszekrény dőlése mérsékelt marad .
+
+
+Az előző két eseten kívül a valóságban végtelen sokféle kombináció for dulhat elő, mint például kanyarodás 
+terepen, vagy nem egyforma kerék elmozdulások. Ezért tehát a szerkezet nem mindig működik ideálisan, de 
+mindig jobban, mint a hagyományos stabilizátor. 
+
+5. Személygépkocsik légrugózással 
+
+A személygépkocsik futóműveire őelssorban az acélrugók beépítése jellemző, de ennek ellenére a légrugózás 
+kínálta kedvező lehetőségeket a személygépkocsi gyártók is évtizedek óta igyekeznek kihasználni. Az első 
+légrugó alkalmazások a személygépkocsiknál a 60-as évek elején a Mercedesnél kezdődtek. Leggyakrabban az 
+acél és a légrugók kombinációival találkozunk. Az alkalmazott légrugók általában gördülőmembránosak és a 
+helytakarékosság miatt a lengéscsillapítóval koncentrikusan helyezik el. A személygépkocsiknál a sűrített 
+levegő ellátáshoz ogndoskodni kell a légszárításról és a nyomásszabályozással és légtartállyal ellátott 
+villanymotorral hajtott kompresszorról. Az egyes feladatok ellátása mechatronikai egységekkel valósul meg 
+legyen az akár az energia ellátás, vagy a működési paraméterek állításbe a, illetve a szintszabályozás. Meg kell 
+jegyezni azonban, hogy személygépkocsiknál a légrugós futómű konstrukció jelenleg még elsősorban a felsőbb 
+géposztály jellemzője.  
+
+
+3.14. ábra - A csomagtartóban elhelyezett sűrített levegő ellátó és tároló egység, a 
+gördülőmembrános légrugó a lengéscsillapítóval kombinálva.  
+
+
+ 
+
+
+39  
+Created by XMLmind XSL-FO Converter. 
+
+
+Rugózás és stabilizátorok 
+
+
+ 
+
+
+ 
+
+
+ 
+
+5.1. VW Passat légrugózással és elektronikus szintszabályzással 
+
+
+A VW Passat –ot már 1989 után elektronikus szintszabályzással ellátott légrugós futóművel is lehetett rendelni. 
+Ez még akkor nem volt széria kialakítás. A terhelésétől függetlenül a felépítmény magasságát ez a rendszer 
+
+automatikusan előre meghatározott helyzetben tartja. Ehhez hasonló továbbfejlesztett futóműveket építettek be 
+
+évtizedekkel később a VW és az Audi több modellébe i s (Audi A6, Audi Allroad) . 
+
+
+Az elektronikus szintszabályzásos légrugózás előnyei 
+
+
+• Terhelt gépkocsiknál is nagyobb lehet a menetkomfort még rossz úton is, 
+
+• A teljes rugóút kihasználható. 
+
+
+• A kerékdőlés és a kerékösszetartás nem változi k.
+
+
+• Nem „ágaskodik” a gépkocsi gyorsításkor, ezért nem romlik a cw érték. 
+
+
+• A fényszóró nem vakítja a szemből jövő gépkocsi vezetőjét, amikor a csomagtartót megterhelté k.
+
+
+• Nagyobb lehet a szabad has-magasság terhelt gépkocsinál is. 
+
+• Nagyobb a gépkocsi terhelhetőség e.
+
+
+5.1.1. A légrugó 
+
+
+A gáztöltésű lengéscsillapítóra szerelik fel a segédtérrel is ellátott, gördülőmembrános légrugót. A teljes 
+terhelést a légrugó viseli. 
+
+
+A rugómerevség arányos a terheléssel. 
+ 
+
+  
+
+
+  
+
+
+ 
+
+
+A felépítmény saját frekvenciája nem változik. 
+
+
+5.1.2. Kompresszor és elektronika 
+
+
+ 
+
+
+40  
+Created by XMLmind XSL-FO Converter. 
+
+
+Rugózás és stabilizátorok 
+
+
+ 
+
+
+ 
+
+
+A légrugókat egy kis méretű, a csomagtérben elhelyezett, villanymotorral hajtott kompresszor látja el sűrített 
+levegővel. A levegő szállítása 30 l/perc, 15 bar nyomás esetén. A rendszer üzemi nyomását a szabályozó egység 
+13 bar-ra állítja be. Egy biztonsági szeleppel is ellátják az egységet. A villanymotor áramkörét a túlterheléstől 
+egy áramkör védi, mely 120C hőmérséklet felett kikapcsol, és csak a kompresszor lehűlése után kapcsol vissza. 
+Automatikus regenerációval ellátott légszárító gondoskodik arról, hogy páramentes levegő kerüljön a légrugó 
+rendszerbe és így ne képződhessen kondezvíz.  
+
+
+A szabályzó elektronika és a kapcsoló, mellyel a különböző üzemállapotokat lehet kiválasztani a kompresszorral 
+egy kompakt egységet alkot. Az elektronikától függetlenül ki és be lehet kapcsolni a kompresszort, és a 
+
+normálnál 10 mm -el nagyobb, illetve kisebb utazási szintet lehet beállítani. 
+
+
+5.1.3. Szintérzékelő 
+
+
+Az mechanikus kapcsolatot nélkülöző, induktív érzékelő vasmagja maga a futóműre szerelt lengéscsilaplító, 
+melyet egy tekercs vesz körül. Csak a baloldali lengéscsillapítót látják el ezzel a szintérzékelővel. Az 
+elektronika folyamatosan figyeli az érzékelő induktivitását. A terhelés növekedésével a lengéscsillapító beljebb 
+kerül a tekercs belsejébe és nő az induktivitása. Ezért az elektronika növeli a nyomást, ha kell, bekapcsolja a 
+kompresszort. Ha csökken a terhelés, az elektronika az elektromágneses szelepet kinyitva csökkenti a nyomást. 
+
+
+A kompresszor meghibásodása esetén egy erre a célra beépített abroncstöltő szelepen keresztül kívülről 
+feltölthető a rendszer. Terheletlen gépkocsinál 5 bar, terhelve 10 bar nyomás szükséges. Így feltöltve a rendszert 
+
+a legközelebbi műhelyt fel lehet keresni a javítás céljából. Javítás, szerelés előtt ez a szelep nyommásentesítésre 
+is használható. 
+
+
+5.1.4. A tengelyterhelés függő fékerő módosító működése  
+
+
+A nagy tengelyterhelés változások miatt, volt szükséges a fékerő módosító ennél a régi változatnál, hiszen a 
+futómű és a kocsiszekrény között nincs távolság változás a nszitszabályozás miatt. Ez tehát nem használható a 
+fékerő módosító működtetésére. Ezzel a konstrukciós megoldással megakadályozható terheletlen gépkocsiknál a 
+
+hátsó kerekek túlfékezettségét. Terhelt gépkocsinál viszont lehetővé teszi a legnagyobb fékerő kivérezlését. A 
+
+szintszabályozás miatt a fékerő módosító kapcsolópontját egy sűrített levegős munkahenger segítségével a 
+
+légrugó nyomással közvetetten a tengelyterheléssel arányosan változtatja. 
+
+
+A korszerű gépkocsiknál a fékerő módosító feladatát az ABS egészpyik rrogramja az elektronikus fékerő 
+felosztás vette át. 
+
+
+5.1.5. A személygépkocsiknál alkalmazott légrugók 
+
+
+Jó minőségű elasztomert és poliamid szálakból készült szövetvázat használnak fel a személygépkocsik 
+légrugóinak gyártásához. A légrugó karakterisztikáját az effektív felület nagysága és a nyomás határozza meg. 
+Nagy rugótérfogat lapos, progresszív karakterisztikát eredményez, ilyen a lágy rugó. Kis térfogatú légrugó 
+meredekebb progresszív karakterisztikájú. A légrugó karakterisztikájának progresszivitását a dugattyú alakja is 
+befolyásolja. Ezzel a progresszivitás tovább növelhető. Az alábbi ábrák a személygépkocsiknál alkalmazott 
+kétféle légrugót szemléltetik. 
+
+
+3.15. ábra - Légrugó a lengéscsillapító körül koaxiálisan elhelyezve (első futómű ).
+
+
+ 
+
+
+41  
+Created by XMLmind XSL-FO Converter. 
+
+=================================================================
+KEYWORD SCAN: Newey_2017_Heave_Damper_Platform | KEYWORDS: third spring, heave, interconnected, inert, kerb
+=================================================================
+Top matching pages (n=1): 1
+
+--- [PDF p.1 | hits=23] ---
+COPYRIGHT
+
+
+HarperCollinsPublishers
+1 London Bridge Street
+
+London SE1 9GF
+
+
+www.harpercollins.co.uk
+
+
+First published by HarperCollinsPublishers 2017
+
+
+FIRST EDITION
+
+
+Text and illustrations © Adrian Newey 2017
+Cover layout design © HarpercollinsPublishers 2017
+Cover illustrations © Adrian Newey 2017
+
+
+A catalogue record of this book is available from the British Library
+
+
+Adrian Newey asserts the moral right to be identiàed as the author of this work
+
+
+All rights reserved under International and Pan-American Copyright Conventions. By payment
+of the required fees, you have been granted the nonexclusive, non-transferable right to access
+and read the text of this e-book on screen. No part of this text may be reproduced, transmitted,
+downloaded, decompiled, reverse engineered, or stored in or introduced into any information
+storage retrieval system, in any form or by any means, whether electronic or mechanical, now
+
+known or hereinafter invented, without the express written permission of HarperCollins e-
+
+books.
+
+
+Find out about HarperCollins and the environment at www.harpercollins.co.uk/green
+
+
+Source ISBN: 9780008196806
+Ebook Edition © October 2017 ISBN: 9780008196813
+Version 2017-10-26
+
+
+CONTENTS
+
+
+COVER
+
+TITLE PAGE
+COPYRIGHT
+
+
+PROLOGUE
+
+ON THE GRID
+CHAPTER 1
+
+CHAPTER 2
+CHAPTER 3
+
+CHAPTER 4
+CHAPTER 5
+
+CHAPTER 6
+CHAPTER 7
+
+Turn One
+
+HOW TO BUILD A MARCH 83G
+CHAPTER 8
+CHAPTER 9
+
+CHAPTER 10
+CHAPTER 11
+
+CHAPTER 12
+
+Turn Two
+
+HOW TO BUILD A MARCH 86C
+CHAPTER 13
+
+CHAPTER 14
+CHAPTER 15
+
+CHAPTER 16
+CHAPTER 17
+
+
+CHAPTER 18
+CHAPTER 19
+CHAPTER 20
+CHAPTER 21
+
+Turn Three
+HOW TO BUILD AN 881
+CHAPTER 22
+CHAPTER 23
+CHAPTER 24
+CHAPTER 25
+CHAPTER 26
+CHAPTER 27
+CHAPTER 28
+CHAPTER 29
+CHAPTER 30
+
+Turn Four
+HOW TO BUILD AN FW14
+CHAPTER 31
+CHAPTER 32
+CHAPTER 33
+CHAPTER 34
+CHAPTER 35
+CHAPTER 36
+CHAPTER 37
+
+Turn Five
+HOW TO BUILD AN FW16
+CHAPTER 38
+CHAPTER 39
+CHAPTER 40
+CHAPTER 41
+CHAPTER 42
+CHAPTER 43
+
+
+CHAPTER 44
+CHAPTER 45
+CHAPTER 46
+CHAPTER 47
+CHAPTER 48
+
+Turn Six
+HOW TO BUILD AN FW18
+CHAPTER 49
+CHAPTER 50
+CHAPTER 51
+
+Turn Seven
+HOW TO BUILD AN MP4 13
+CHAPTER 52
+CHAPTER 53
+CHAPTER 54
+CHAPTER 55
+CHAPTER 56
+CHAPTER 57
+CHAPTER 58
+
+Turn Eight
+HOW TO BUILD AN MP4 20
+CHAPTER 59
+CHAPTER 60
+CHAPTER 61
+
+Turn Nine
+HOW TO BUILD AN RB5
+CHAPTER 62
+CHAPTER 63
+CHAPTER 64
+CHAPTER 65
+CHAPTER 66
+
+
+CHAPTER 67
+
+CHAPTER 68
+
+Turn Ten
+
+HOW TO BUILD AN RB6
+CHAPTER 69
+
+CHAPTER 70
+CHAPTER 71
+
+Turn Eleven
+
+HOW TO BUILD AN RB8
+CHAPTER 72
+CHAPTER 73
+
+CHAPTER 74
+CHAPTER 75
+
+CHAPTER 76
+CHAPTER 77
+
+EPILOGU ... [truncated]
+
+=================================================================
+KEYWORD SCAN: Goodman_2009_FS_Optimization | KEYWORDS: lap time, track width, optimis, damper
+=================================================================
+Top matching pages (n=1): 1
+
+--- [PDF p.1 | hits=176] ---
+Race Car Vehicle Dynamics & Design 
+Applied to Formula Student 
+
+
+Aston University 
+May 2009 
+
+
+Edward James Goodman 
+
+Master of Philosophy
+
+
+Acknowledgements 
+
+
+David Smith has been running the Formula Students project at Aston University since 2001. His 
+
+tireless dedication to promoting the project within Aston University, securing funding and 
+
+ensuring its future has given many students the opportunity to get involved firsthand in 
+
+motorsport. His support, technical advice and hard work have been key to the knowledge and 
+
+enjoyment gained by everyone involved. The Formula Student project created the opportunity 
+
+for and drove the requirements of this thesis. 
+
+
+The dedication of Aston Universities Technical staff that support the design and build of the 
+
+Formula Student Cars has been unquestionable. The thousands of hours, many outside of the 
+
+working day, contributed by them are the sole reason that any of the cars have ever been 
+
+delivered working at the competition. These cars have formed the test beds for theories and 
+
+parameters discussed in this thesis. Special thanks to John Thurgood, Bill Curtis, Ian Murkett 
+
+
+and Paul Pizer. 
+
+
+il
+
+
+Table of Contents 
+
+
+E PROUAR cco el er s  e e e n 1 
+2 Ge el i a ei oe . 
+
+Rt SOP EB Se tar co. Alveec ye Seip ar re Rene ee CSTE TOF note er mmmrre non AN, Sores pt rere Omran See 4 
+
+a eis het ss i ee 7 
+
+i wi eh heist ee 7 
+elie ite ee ans 8 
+iia acca hao deed ts eee spades ee ree cere ten 8 
+
+Pe Nios cass dc sack ee sont dae nr tp neces esr cdscec ones 10 
+PRT or han ie gus sone iva evan cod over ets she kz 
+
+6 a ii ets hn ieee os dks LZ 
+
+arr eek sthtgo deere ie pecan 13 
+hice cite heed sus osama dir sinneds theed ess conse oso wns 13 
+i ag alee re vag wo cock cuanto erie Catto v eee 14 
+
+7 Te ic hence ip tees sd oe ens 15 
+
+TER ie een Reese ee 15 
+7 ee te a a ess iss eee iis i ee si 16 
+
+Tr rt BIND a kee ces a i 17 
+TL i as a a tes Sense be sop co scrip tony eens Rea) 18 
+
+Fe nis i ce 19 
+
+te A is a a i ee ee i] 
+ik he i 19 
+i iain gaa ice ck beak eee vss iesten ee cceridecs Z) 
+
+i a as ee gs Ze 
+
+OF ci a ees preted ans pence eens on 
+Toler ithe ee plaoe aes Nir ts aesssrss ie 22 
+
+risk ek got pected ee 25 
+Re TR RN ic acs cases gece senesced ects tee cee 26 
+
+7559 POWE. COnstpuon (Sup Almre MOUCed UBS) ©. ccce. ccc cstecereicscsenrhecrectsvenestaeereestocse 26 
+“TE RTE LI sce hee coh ig Sen chestrussses dey neato eve es eee 27 
+
+TRE ree occas a Ay ees ic cincegd i Es gi td Saas omens to 28 
+PaPed P ... [truncated]

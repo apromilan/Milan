@@ -1,0 +1,2411 @@
+
+--- [PDF p.240] ---
+230
+
+
+7 Handling of RaceCars
+
+
+Fig. 7.41 Comparisonof
+curveat constant lateral
+acceleration for two set-ups
+with different aerodynamic
+balance
+
+
+Fig. 7.42 Comparisonof
+curveat constantsteer angle
+for two set-ups with different
+aerodynamic balance
+
+
+7.6.2.4 Power-off andPower-on
+
+
+So far we have considered steady-state conditions. However, a Formula car is almost
+always under transient conditions, with the driver acting on the gas and/or brake
+pedals. The MAP’s can be useful to monitor what is going on also during these
+more general working conditions. The trick is to do, e.g., constant speed, variable
+
+
+7.7 Summary
+
+
+231
+
+
+Fig.7.43 Lines atconstant
+speed in the ρ–δ MAP for a
+Formula1 car during
+power-off (dashed lines)and
+power-on (solid lines)
+
+
+steer simulations as if the car were constantly going uphill or downhill. This way, we
+have, strictly speaking, steady-state conditions, but the loads on the tires are pretty
+muchlike if the car were acceleratingor slowingdown withthe engine(no braking),
+thatis duringpower-on andpower-off conditions.
+
+During power-off and power-on, the differential of a Formula 1 car is locked.
+Therefore, all figures in this section are for locked differential.
+
+A few figures are providedto show how the MAP’s can be used to have a global
+view of the vehicle behavior even under pseudo-transient conditions. Figure 7.43
+shows the ρ–δ map with lines at constant speed during power-off (dashed lines) and
+power-on (solid lines). Speeds below 30 m/s have been omitted. The two cases are
+for a longitudinal acceleration of ±0.5m/s2.InFig.7.44 there is the comparison of
+power-off (dashed lines) and power-on (solid lines) in the plane β–ρ. At high steer
+angles and relatively low speeds there are, as expected, very big differences.
+
+During power-on, the locked differential generates a yawing moment that can
+have either the same sign as the yaw rate (Fig. 7.45) or opposite sign (Fig. 7.46),
+dependingon the operatingconditionsof the vehicle.
+
+
+7.7 Summary
+
+
+Limited slip differential and wings are typical of race cars. Both greatly impact on
+the vehiclehandling(otherwisethey would not be used). Therefore, the first part of
+
+
+232
+
+
+7 Handling of RaceCars
+
+
+Fig.7.44 Lines atconstant u
+and constant δ in the β–ρ
+MAP for a Formula 1 car
+during power-off (dashed
+lines) and power-on (solid
+lines)
+
+
+Fig. 7.45 Power-on with
+locked differential: forces
+received from the road at
+u = 40 m/sandδ = 7◦
+
+
+Fig. 7.46 Power-on with
+locked differential: forces
+received from the road at
+u = 40 m/sandδ = 5◦
+
+
+this chapterhas been devotedto theformulationof a suitablevehiclemodel, which,
+in this case, cannot be single track. As a matter of fact, there is a strong interaction
+betweenlateral and longitudinalforces.
+
+
+7.8 List of Some Relevant Concepts
+
+
+233
+
+
+The concept of handling diagram becomes inadequate and must be replaced by
+the handling surface. This fairly new tool has been introduced in the framework of
+handling of road cars with locked or limited slip differential.
+
+The handling of Formula cars has been first addressed by means of the handling
+surface. However, a more powerful description has been provided by means of the
+Maps of Achievable Performance—MAP. With this new approach it is possible to
+better understand the effects of different vehicle set-ups at steady state and also in
+power-on/off conditions.
+
+
+7.8 Listof Some RelevantConcepts
+
+
+p. 203 non-open differential makes vehicle behavior very sensitive also to the turn-
+ing radius. Aerodynamic effects make the vehicle handling behavior very
+sensitive to the forward speed;
+p.210 the handlingcurve mustbe replacedbythehandlingsurface;
+p. 213 the curves on the handling diagram are the projections of sections of the
+handling surface;
+p.217 theyawingmomentduetothelimitedslip differentialcanbeeitherpositive
+or negative;
+p.226 by means of the Map of Achievable Performance (MAP) it is possible to
+single out thephysical grip.
+
+
+References
+
+
+1. Bastow D, Howard G, Whitehead JP (2004) Car suspension and handling, 4th edn. SAE In-
+ternational, Warrendale
+2. DixonJC (1991) Tyres,suspension and handling. CambridgeUniversityPress,Cambridge
+3. Font Mezquita J, Dols Ruiz JF (2006) La Dinámica del Automóvil. Editorial de la UPV, Va-
+lencia
+4. Frendo F, Greco G, Guiggiani M (2006) Critical review of handling diagram and understeer
+gradient for vehicles with locked differential. Veh Syst Dyn 44:431–447
+5. Frendo F, Greco G, Guiggiani M, Sponziello A (2007) The handling surface: a new perspec-
+tivein vehicledynamics.Veh SystDyn 45:1001–1016
+6. Frendo F, Greco G, Guiggiani M, Sponziello A (2008) Evaluation of the vehicle handling
+performancesby a new approach. VehSyst Dyn 46:857–868
+7. Gillespie TD (1992) Fundamentals of vehicle dynamics. SAE International, Warrendale
+8. Pacejka HB (1973) Simplified analysis of steady-state turning behaviour of motor vehicles,
+part 1: handling diagrams of simple systems. Veh Syst Dyn 2:161–172
+9. Pacejka HB (1973) Simplified analysis of steady-state turning behaviour of motor vehicles,
+part 2: stability of the steady-state turn. Veh Syst Dyn 2:173–183
+10. Pacejka HB (1973) Simplified analysis of steady-state turning behaviour of motor vehicles,
+part 3: more elaborate systems. Veh Syst Dyn 2:185–204
+11. Wong JY (2001) Theory ofground vehicles.Wiley,NewYork
+
+
+Chapter 8
+Ride Comfortand Road Holding
+
+
+Real roads are far from flat. Even freshly paved highways have small imperfections
+thatinteract withthe vehicledynamicsby excitingvehicleverticalvibrations.
+
+The capability to smooth down road imperfections affects both the comfort and
+the road holding of the vehicle. Improving comfort means, basically, limiting the
+vertical acceleration fluctuations of the vehicle body and hence of passengers.
+Improving road holding means, among other things, limiting the fluctuations of
+the vertical force that each tire exchanges with the road.1 The main parameters
+that affect both comfort and road holding are the suspension stiffness and damp-
+ing.
+
+The study of the vibrationalbehaviorof a vehiclegoing straight at constant speed
+on a bumpy road is called ride [1–4, 7, 8]. More precisely, ride deals with frequen-
+cies in the range 0.25–25 Hz for road cars, a bit higher for race cars. Tires can,
+among other things, absorb small road irregularities at high frequency because of
+their vertical elasticity and low mass. However, for frequencies below 3 Hz the tires
+havelittle influenceand can be consideredas rigid. Therefore, the burden to absorb
+biggerbumps goes to thevehiclesuspensions.
+
+While when studying the handling of a vehicle we were also interested in the
+suspension geometry, we focus here on springs and shock absorbers. We look for
+criteria for selecting the right stiffness and the right amount of damping for each
+suspension.
+
+Actually, this is only half the truth. Real suspensions have nonlinear springs and
+non linear shock absorbers, whose features cannot be reduced to a single number
+like in the linear case. However, suspensions with linear behavior are a good intro-
+ductionto thestudy ofride and road holding.
+
+Although standard suspension systems are based on two components—springs
+and shock absorbers (dampers)—there is a third component that can turn out to be
+useful in some cases. It is the so-called inerter. The inerteris a devicethat providesa
+force proportional to the relative acceleration between its attachment points, much
+
+
+1Of course, we mean fluctuations due to road imperfections, not to load transfers.
+
+
+M.Guiggiani,The Scienceof VehicleDynamics,DOI10.1007/978-94-017-8533-4_8,
+© Springer Science+Business Media Dordrecht 2014
+
+
+235
+
+
+236
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig. 8.1 Schematicsfor
+spring,shock absorber and
+inerter
+
+
+like a shock absorber provides a force proportional to the relative velocity and a
+spring a force proportionalto the relativedisplacement(Fig. 8.1)
+
+
+Fk = k(z − y)
+
+Fc = c(z ̇ − ̇y)
+
+Fb = b(z ̈ − ̈y)
+
+
+(8.1)
+
+
+It was missing indeed, till quite recently [8]. A typical inerter incorporates a
+flywheel which rotates in proportion to the relative displacement between its two
+ends. So far, it has been employed in some Formula cars. We will show how it can
+improve, in some cases, the car road holding.
+
+
+8.1 VehicleModels for Ride andRoadHolding
+
+
+We are mostly interested in the vehicle vertical motion. To keep our ride analysis
+quite simple, we assume that the vehicle goes straight and at constant speed. There-
+fore, there are no handling and/or performance implications here. The ride analysis
+comes into play because of the uneven road. Actually, we ask for a very peculiar
+road, albeit uneven. It must have exactly the same profile for both wheels of the
+same axle, thus not inducing roll motion at all. That means that we can rely on a
+two-dimensional model.
+
+The vehiclemodelsset upfor handlingand performanceare notsuitablefor ride.
+We need to develop a tailored model like, e.g., the four-degree-of-freedom model
+shown in Fig. 8.2. In this model there are three rigid bodies:
+
+• the sprung mass ms (with moment of inertia Jy w.r.t. its center of gravity Gs ),
+
+which has vertical motion zs and pitch motion θ ;
+• the front unsprung mass mn1 , which has only vertical (hop) motion y1;
+• the rear unsprung mass mn2 , which has only vertical (hop) motion y2.
+
+Also shown in Fig. 8.2 are the two suspension springs, with stiffnesses k1 and k2,
+and two shock absorbers, with damping coefficients c1 and c2, along with two
+springs p1 and p2 to model the tire vertical stiffnesses. Again, to keep the anal-
+
+
+8.1 VehicleModels forRideand Road Holding
+
+
+237
+
+
+Fig. 8.2 Four-degree-of-freedom model to study ride and road holding
+
+
+ysis simple, we assume that all these components have linear behavior. This is a
+very unrealistic hypothesis since real suspensions are designed to have hardening
+stiffness and are equipped with shock absorbers with more resistance during the
+extensioncyclethan thecompression cycle.
+
+Inerters, with inertances b1 and b2, are also shown in Fig. 8.2. They have been
+used sparinglyand onlyin some race cars. Theyare includedforgreatergenerality.
+
+The vehicle model shown in Fig. 8.2 has four degrees of freedom. Points A1
+and A2 are the centers of the front axle contact patches and of the rear axle contact
+patches, respectively. The two functions h1(t) and h2(t) are the road profiles as
+“felt”by the car,that isthrough thetires.
+
+The sprung mass has two degrees of freedom zs and θ . Alternatively, we could
+use, e.g., the vertical displacements z1 and z2. All displacements and rotations are
+absolute and taken from the static equilibrium position of the vehicle. We are inves-
+tigatingthe oscillationswith respect to the equilibriumposition,that is the configu-
+rationthe vehiclewouldhaveon a perfectly flatroad.
+
+The vehicle model shown in Fig. 8.2 is governed by three sets of equations, as
+usual:
+
+(1) congruenceequations:
+
+
+z1 = zs + a1θ
+
+z2 = zs − a2θ
+
+
+(8.2)
+
+
+thatis a purely geometricallinkbetweencoordinates;
+
+
+238
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+(2) equilibriumequations:
+
+
+ms z ̈s = F1 + F2
+
+Jy θ ̈ = F1a1 − F2a2
+
+mn1 y ̈1 = N1 − F1
+
+mn2 y ̈2 = N2 − F2
+
+
+(8.3)
+
+
+thatis a link betweenforces or couplesand accelerations;
+(3) constitutiveequations:
+
+
+F1 =−k1(z1 − y1) − c1(z ̇1 − ̇y1) − b1(z ̈1 − ̈y1) =−(Fk1 + Fc1 + Fb1 )
+
+F2 =−k2(z2 − y2) − c2(z ̇2 − ̇y2) − b2(z ̈2 − ̈y2) =−(Fk2 + Fc2 + Fb2 ) (8.4)
+
+N1 =−p1(y1 − h1)
+
+N2 =−p2(y2 − h2)
+
+
+whichmodelsprings, shockabsorbers andinerters.
+
+By F1 and F2 we mean the vertical forces exchanged between the sprung mass and
+the two unsprung masses, respectively. By N1 and N2 we mean the forces exchanged
+by eachaxlewiththe road. All forces must be intendedas perturbationswith respect
+to the static equilibrium position. That is why the weight was not included in the
+equations.
+
+Combining the above sets of equations, we end up with a system of four linear
+differential equations with constant coefficients. They are the governing equations
+of this vehiclemodel
+
+
+Mw ̈ + Cw ̇ + Kw = h (8.5)
+
+where w = w(t) = (zs (t), θ (t), y1(t), y2(t)) is the coordinate vector, and h = h(t) =
+(0, 0,p1h1(t), p2h2(t)) is the road excitation. We also have the mass matrix M
+
+
+M = Mm + Mb
+
+  
+ms 00 0 b1 + b2
+
+=  000 Jy m00n1 0  + b1a1−b−1b2a2
+
+00 0mn2 −b2
+
+
+
+−b2
+
+b2a2
+
+0 
+
+b2
+
+(8.6)
+
+
+b1a1 − b2a2
+
+b1a12 + b2a22
+
+−b1a1
+
+b2a2
+
+
+−b1
+
+−b1a1
+
+b1
+
+0
+
+
+the dampingmatrix C
+
+
+c1 + c2
+
+C = c1a1−c−1c2a2
+
+−c2
+
+
+
+−c2
+
+c2a2
+
+0 
+
+c2
+
+
+c1a1 − c2a2
+
+c1a12 + c2a22
+
+−c1a1
+
+c2a2
+
+
+−c1
+
+−c1a1
+
+c1
+
+0
+
+
+(8.7)
+
+
+8.2 QuarterCarModel
+
+
+239
+
+
+andthestiffness matrix K
+
+
+K = Kk + Kp
+
+
+k1 + k2
+
+= k1a1−k−1k2a2
+
+−k2
+
+
+ 
+−k2 00
+
+k20a2 + 0000
+
+k2 00
+
+
+
+0 0
+
+p01 0 0(8.8)
+
+0 p2
+
+
+k1a1 − k2a2
+
+k1a12 + k2a22
+
+−k1a1
+
+k2a2
+
+
+−k1
+
+−k1a1
+
+k1
+
+0
+
+
+A linear four-degree-of-freedom system is quite simple in principle, but also
+quite cumbersome to be dealt with analytically without the aid of a computer. There-
+fore, for educational purposes, it is useful to simplify this model further. The basic
+ideais toextracttwo models,bothwith two degreesoffreedom.One modelto study
+free vibrations and the other model to study forced vibrations. The two models are
+virtually obtained by cutting off the unnecessary parts (gray lines in Fig. 8.3) from
+the four-degree-of-freedomsystem.
+
+The sprung mass ms is always much higher than the total unsprung mass mn =
+mn1 + mn2 . Typically we have ms  10mn. Moreover, tire stiffness is, except in
+Formula cars, much higher than the suspension stiffness. Typically, pi = 6–12 ki .
+Therefore,the tireshavelittleinfluenceon thefree vibrationsandcan beconsidered
+as rigid, as done in Fig. 8.3(top). In Formula cars we have pi = 1–2 ki .
+
+On the other hand, the road disturbances involve also high frequencies, and tire
+stiffness has to be taken into account. For studying forced vibrations, the vehicle is
+thensplitinto two half-carmodels,asin Fig. 8.3(bottom),where
+
+ms1 = ms al2 and ms2 = ms al1
+
+Instead of the half-car model, it is customary to use the quarter car model, which is
+like the half-car modelwithall quantitiesdividedby two.
+
+Both models are rather crude approximations, but nevertheless they can provide
+very useful insights on how to choose the springs and shock absorbers (and, just in
+case,the inerters as well).
+
+
+(8.9)
+
+
+8.2 Quarter Car Model
+
+
+Thequartercarmodelisshownin Fig. 8.4. Forsimplicitywedroppedthesubscript
+in all quantities. The model consists of a sprung mass ms connected via the primary
+suspension to the unsprung mass mn of the axle. The suspension is supposed to
+have linear behavior with stiffness k and damping coefficient c. An inerter, with
+inertance b, is also included. The tire vertical elasticity is represented again by a
+linear spring p. The tire damping is so small that it can be neglected.
+
+This model is mainly used to study the vibrational behavior of the vehicle when
+travelling on an uneven road. Therefore, the lowermost part of p receives from
+the road a sinusoidal displacement h(t) = H cosΩt. Someone may object that real
+
+
+240
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig. 8.3 “Extraction” of two-degree-of-freedom models to study free vibrations (top) and forced
+vibrations (bottom)
+
+
+roads are not sinusoidal in shape. However, any road profile g(x) of length L can
+
+be expressedby itsFourierseries
+
+∞   2πn   2πn 
+g(x) = dn sin L x + en cos L x
+
+n=0
+
+that is as an infinite sum of trigonometric functions. Fortunately, it is possible to
+
+take only the first n terms without missing too much information. If the vehicle
+
+travels with speed u, the Fourier term with spatial period L/n acts as a forcing
+
+
+(8.10)
+
+
+8.2 QuarterCarModel
+
+
+241
+
+
+Fig. 8.4 Quartercarmodel
+
+
+displacement of frequency fn = nu/L. Therefore, the frequency of the excitation
+depends,obviously,on the speedof the vehicle.
+
+Because ofthe assumedlinearity ofthe quartercarmodel,wecan take advantage
+of the superposition principle, and “feed” the system with one Fourier term at a time.
+Should the system be nonlinear, this trick would be meaningless and we could no
+longerapplya simplesinusoidalforcing function.
+
+The quarter car model is a damped two-degree-of-freedom system. We employ as
+coordinatestheverticaldisplacement z ofthesprungmassandtheverticaldisplace-
+ment y (hop) of the unsprung mass. The road surface vertical displacement h(t) can
+be derived from the road surface profile and the car’s speed. The equations of mo-
+tion of the quarter car model are readily obtained from Fig. 8.4 (recommended), or
+asa special case ofthe equationsgivenin Sect. 8.1
+
+ms z ̈ =−b(z ̈ − ̈y) − c(z ̇ − ̇y) − k(z − y)
+
+mny ̈ =−b(y ̈ − ̈z) − c(y ̇ − ̇z) − k(y − z) − p(y − h)
+
+where, as already stated, h(t) = H cosΩt is the excitation due to the road asperities.
+The same equationsin matrix notation become
+
+
+(8.11)
+
+
+Mw ̈ + Cw ̇ + Kw = h
+
+
+(8.12)
+
+
+withmass matrix M
+
+
+    
+0 + b −b = ms + b −b
+
+mn −bb −bmn + b
+
+
+
+M = Mm + Mb = m0s
+
+
+(8.13)
+
+
+dampingmatrix C
+
+
+ 
+
+c −c
+
+C =
+−cc
+
+
+(8.14)
+
+
+andstiffness matrix K
+
+
+     
+k −k 00 k −k
+
+K = Kk + Kp = −kk + 0 p = −kk + p
+
+
+(8.15)
+
+
+242
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+We are mainly interested in the steady-state response, that is in the particular
+integral of the system of differential equations (8.11). In a case like this, it can be
+expressed as
+
+
+z(t) = Z cos(Ωt + φ)
+
+y(t)= Y cos(Ωt + ψ)
+
+
+(8.16)
+
+
+that is in oscillations with the same angular frequency Ω of the excitation, but also
+with nonzero phases φ and ψ.
+
+The mathematical analysis is much simpler if complex numbers are employed.
+The forcing functionistherefore givenas
+
+
+h(t) = H(cos Ωt + i sin Ωt) = H eiΩt
+
+
+(8.17)
+
+
+with H ∈ R. The steady-state solution is
+
+ 
+z(t) = Z cos(Ωt + φ) + i sin(Ωt + φ) = Zei(Ωt+φ) = ZeiφeiΩt = ZeiΩt
+
+ 
+y(t)= Y cos(Ωt + ψ) + i sin(Ωt + ψ) = Y ei(Ωt+ψ) = Y eiψ eiΩt = YeiΩt
+
+(8.18)
+
+
+where Z = Zeiφ and Y = Y eiψ are complex numbers with modulus Z and Y , and
+
+phases φ and ψ.
+
+Inserting these expressions into (8.11) and dropping eiΩt provides the following
+
+algebraic system of equations in the complex unknowns Z and Y
+
+     
+k − bΩ2 − msΩ2 + icΩ Z − k − bΩ2 + icΩ Y = 0
+
+      
+− k − bΩ2 + icΩ Z + p + k − bΩ2 − mnΩ2 + icΩ Y = pH
+
+
+(8.19)
+
+
+whosesolution is
+
+
+Z p[(k − bΩ2) + icΩ]
+
+=
+H [(k − bΩ2) − ms Ω2 + icΩ][p + (k − bΩ2) − mnΩ2 + icΩ]−[ (k − bΩ2) + icΩ]2
+
+[(k − bΩ2) + icΩ]
+
+= p d(Ω2) + icΩe(Ω2) = Gz(Ω)
+
+
+(8.20)
+
+
+and
+
+
+HY = p [(k −d(ΩbΩ22))+−icmΩs Ωe(Ω2 +2)icΩ] = Gy (Ω)
+
+where,for compactness,
+
+       
+d Ω2 = msmnΩ4 − p + k − bΩ2 ms + k − bΩ2 mn Ω2 + pk
+
+ 
+e Ω2 = p − (ms + mn)Ω2
+
+
+(8.21)
+
+
+(8.22)
+
+
+8.2 QuarterCarModel
+
+
+243
+
+
+The non-dimensional complex functions Gz(Ω) and Gy (Ω),given i8.20n() and
+(8.21), canbe directlyemployedto obtainthe steady-statesolution
+
+
+z(t) = H Gz(Ω)eiΩt
+
+y(t)= H Gy (Ω)eiΩt
+
+
+(8.23)
+
+
+From a practical point of view, we are mostly interested in the amplitude of these
+
+oscillationsas functions of Ω
+
+
+HZ = |HZ| = p d2(k(Ω−2)bΩ+2c)22Ω+2ec22(ΩΩ22) = Gz(Ω)
+
+HY = |HY| = p [(k −d2bΩ(Ω22)) +− cm2sΩΩ22e]22(Ω+ 2c)2Ω2 = Gy (Ω)
+
+
+(8.24)
+
+
+(8.25)
+
+
+However, the phases can be obtained as well
+
+Im(Z) Im(Y)
+tanφ = , tanψ =
+Re(Z) Re(Y)
+
+The amplitude of the vertical accelerations of the sprung and unsprung masses
+are given by Ω2Z and Ω2Y , respectively.
+Due to the oscillations, there are fluctuations in the vertical force exchanged by
+the tires with the road. More precisely, we have a sinusoidal force NeiΩt superim-
+posed on the constant force due to weightand, possibly, to aerodynamicdownforces.
+From thequartercarmodelof Fig. 8.4weget
+
+
+(8.26)
+
+
+NeiΩt = p(h − y) = p(H − Y)eiΩt
+
+
+(8.27)
+
+
+From (8.21),weobtaintheamplitude N asafunctionof theangularfrequency Ω
+
+ 
+pHN = pH|N| =  ms mnΩ4 − (md(Ωs +2)m+n)ΩicΩ2[(ke(Ω−2)bΩ2) + icΩ] 
+
+
+
+= Ω2 [ms mnΩ2 − (k − bΩ2)(ms + mn)]2 + c2Ω2(ms + mn)2
+
+d2(Ω2) + c2Ω2e2(Ω2)
+
+
+(8.28)
+
+
+8.2.1 The Inerter as aSpringSoftener
+
+
+It is worth noting that all these expressions include the term k − bΩ2.Thisisthe
+key to understand the inerter (also called J-Damper). It is pretty much like having
+a system whose suspension stiffness is sensitive to the frequency Ω of the excita-
+tion. At low frequencies k − bΩ2  k, but at high frequencies k − bΩ2  k.The
+inertance b acts as a spring softener. This is a very interesting feature in Formula
+
+
+244
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+cars, with high aerodynamic loads, because we can use very stiff springs, thus lim-
+iting the spring deflection due to variable aerodynamic downforces, but at the same
+time the car will be able to absorb the high frequency road asperities, as if it were
+equipped with not-so-stiff springs. We will elaborate this idea quantitatively and in
+more detailin Sect. 8.3.3.
+
+
+8.2.2 QuarterCar Natural FrequenciesandModes
+
+
+A linear two-degree-of-freedom vibrating system, damped or not, has two natural
+modes,eachone associatedwithits naturalfrequency.
+
+To obtain these two modes, we consider the homogeneous counterpart of the
+system of differential equations (8.12)
+
+
+Mw ̈ o + Cw ̇ o + Kwo = 0
+
+
+(8.29)
+
+
+We seek a solutionlike
+
+
+wo = xeμt
+
+which, when inserted into (8.29), yields
+
+ 
+eμt μ2M + μC + K x = 0
+
+
+(8.30)
+
+
+(8.31)
+
+
+The four values of μ that make (8.30) truly a solution are the roots of the character-
+istic equation
+
+
+ 
+det μ2M + μC + K = 0 (8.32)
+
+In an underdamped vibrating system, the four μ are complex numbers, complex
+
+conjugatesin pairs
+
+
+ 
+μ1 =−ζ1ω1 + iω1 1 − ζ12,μ3 = ̄μ1 =−ζ1ω1 − iω1 1 − ζ12
+
+ 
+μ2 =−ζ2ω2 + iω2 1 − ζ22,μ4 = ̄μ2 =−ζ2ω2 − iω2 1 − ζ22
+
+
+(8.33)
+
+
+where 0 ≤ ζi < 1 are the damping ratios (or damping factors), and ωi are the natural
+angular frequencies of the undamped system. The two natural angular frequencies
+
+of the damped system (i.e., the quarter car model) are ωdi = ωi 1 − ζi2.
+
+Once the four μi have been obtained, we can go back to (8.31) and obtain the
+corresponding generalized eigenvectors xi ∈ C2, again complex conjugates in pairs.
+The general solution of (8.29) is given as linear combination of complex exponential
+functions
+
+
+wo(t) = γ1x1e(−ζ1ω1+iωd1 )t + ̄γ1x ̄1e(−ζ1ω1−iωd1 )t
++ γ2x2e(−ζ2ω2+iωd2 )t + ̄γ2x ̄2e(−ζ2ω2−iωd2 )t
+
+
+(8.34)
+
+
+8.2 QuarterCarModel
+
+
+245
+
+
+As an introduction to the general case, it is useful to study first two very special
+cases, that is c = 0 and c =∞.
+
+
+8.2.2.1 UndampedQuarter Car Model
+
+
+According to the expression of d(ω2) in (8.22), the two natural angular frequencies
+
+ω1 and ω2 of the undamped system are the solutions of the equation
+
+     
+ms mnω4 − p + k − bω2 ms + k − bω2 mn ω2 + pk = 0
+
+
+(8.35)
+
+
+that is
+
+
+ω2 = k(mn + ms ) + (b + ms )p
+
+1,2 2mnms + 2b(mn + ms )
+
+
+± −4k[mnms + b(mn + ms )]p +[k(mn + ms ) + (b + ms )p]2
+
+2mnms + 2b(mn + ms )
+
+
+(8.36)
+
+
+which, if there is no inerter b, simplifies into
+
+
+
+ω2 = k(mn + ms ) + ms p ± −4k(mnms )p +[k(mn + ms ) + ms p]2
+
+1,2 2mnms
+
+
+
+1  p + k k  p + k k 2 4k2 
+= + ± − +
+
+2 mn ms mn ms mnms
+
+
+(8.37)
+
+
+As already stated, in all road cars we have ms  mn and p  k. Therefore, we
+can take the first-order Taylor expansion approximation of (8.37) for small values
+of mn and k
+
+
+kp p +k
+ω2  and ω2 
+1 (p + k)ms 2 mn
+
+In most cases, this very simple formulæ provide very accurate estimates of the nat-
+ural frequencies of the undamped quarter car model. For instance, with the data
+reported in the caption of Fig. 8.6, we get the following values using first the exact
+formulaand then theapproximateone
+
+f1 = 2πω1 = 1.254 Hz  1.255 Hz
+
+f2 = 2πω2 = 12.64 Hz  12.63 Hz
+
+The results are almost identical. Typically, f2/f1  10.
+Of course there is a clear physical interpretation. The two approximate natural
+frequencies (8.38) would be the exact natural frequencies of the two one-degree-of-
+
+
+(8.38)
+
+
+(8.39)
+
+
+246
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig. 8.5 One-degree-of-freedom systems for the approximate evaluation of the two natural fre-
+quencies of the quarter car model (road cars only)
+
+
+freedomsystems shownin Fig. 8.5. Indeed,asalso shown in Fig.8.5,the two natural
+modesof the undampedquarter car modelare verypeculiar. For instance,again with
+the same data, the first mode, the one with f1 = 1.2 Hz, has z(t) = 8.9y(t), whereas
+the second mode, with f2 = 12.6 Hz, has y(t)=−89.1z(t). That is, they look pretty
+muchasif onlyone massat the timewere oscillating.
+
+A Formula 1 car exhibits similar figures, although with some noteworthy dif-
+ferences. Typically, the undamped system has f1  5 Hz with z(t) = 2.5y(t) and
+f2  32 Hz with z(t) =−25y(t).
+
+However, it is very important to know that while the first natural mode is quite
+insensitive to damping, the second natural mode is very damping dependent. For
+instance, in a road car having what will be called the optimal damping copt,the
+first mode has f1 = 1.21 Hz, which is very close to f1 = 1.25 Hz with no damping.
+Moreover, the amplitude of z(t) is about 8.4 times the amplitude of y(t), pretty much
+like in the undamped case. The second mode, on the other hand, has f2 = 11.1Hz
+instead of f2 = 12.6 Hz with no damping. But the most striking difference is that
+the amplitude of y(t) is only about 12 times the amplitude of z(t), instead of about
+90 times, as it was with no damping. This is to say that we should not extrapolate
+results obtained with no damping to the real case, when there is a lot of damping
+becauseofthe shock absorbers.
+
+
+8.2.2.2 QuarterCarwith Stuck ShockAbsorber
+
+
+The other theoretical case is c =∞, pretty much as travelling with a stuck shock
+absorber. The system behaves like a one-degree-of-freedom system with only one
+mass√ ms + mn on top of a spring p. There is only one natural frequency ωc =
+
+p/(ms + mn), as shown in Fig. 8.6.
+
+
+8.3 Shock Absorber Tuning
+
+
+247
+
+
+Fig. 8.6 Amplitude of the vertical acceleration of the sprung mass in a typical road car
+(ms = 1 000 kg, mn = 100 kg, k = 70 kN/m and p = 560 kN/m)
+
+
+8.3 Shock Absorber Tuning
+
+
+The quarter car model can now be used as a tool for the selection of the damping
+coefficient c of the shock absorber. Of course, we have first to set up our goal.
+Typically, in road cars we are interested in minimizing the amplitude Ω2Z of the
+vertical acceleration z ̈ = Ω2ZeiΩt of the sprung mass, thus optimizing the passenger
+comfort. On the other hand, in race cars we are more interested in minimizing the
+amplitude N of the oscillating part of the vertical force NeiΩt, thus improving road
+holding.
+
+
+8.3.1 Comfort Optimization
+
+
+To select the right amount of damping to optimize passenger comfort, let us plot
+the normalized acceleration amplitude Ω2Z/H versus the angular frequency Ω of
+the road excitation. This is done in Fig. 8.6 for some values of c, including the
+two extreme cases c = 0 and c =∞. The figure was obtained with ms = 1 000 kg,
+mn = 100 kg, k = 70 kN/m and p = 560 kN/m, that is with ms = 10mn and p = 8k.
+
+The plot for c=0 and the plot for c=∞ have four common points, marked by
+O, A, B and C in Fig. 8.6. Obviously, all other curves, for any value of c, must pass
+through the same points.
+
+The best curve, and hence the best value of the damping coefficient c, is perhaps
+the one with horizontal tangent at point A. It is a good compromise, as suggested in
+1950 by Bourcier de Carbon [2]. As also shown in Fig. 8.6, lower or higher values
+of c wouldyieldless uniform plots.
+
+
+248
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+To obtain this optimal value copt, we have to impose that the derivative at A be
+zero
+
+
+
+∂(Ω2∂ΩZ(c, Ω)) = 0
+
+Ω=ΩA
+
+where Z = Z(c, Ω) is given in (8.24). The result is the sought optimal damping
+
+coefficient copt
+
+
+(8.40)
+
+
+ 
+copt = m2s k p +p 2k
+
+where the second square root is quite close to one. With the data used to draw
+Fig. 8.6 we get copt = 5 916.08 × 1.118 = 6 614.38 Ns/m. With this value of the
+damping coefficient, we have that thetwo natural modes of the quarter car model
+
+have, respectively,ζ1 = 0.34 and ω1 1 − ζ12 = 8.1rad/s for the first mode, and
+
+ζ1 = 0.44 and ω1 1 − ζ12 = 77.0rad/s for the second mode. We see that both
+
+modes are underdamped (ζi < 1), but with a far from negligible amount of damping.
+One observation is in order here. Although the two values of ζi are quite similar, the
+time-rate decaying of the two modes, which depend on ζi ωi , are drastically different
+because the two ωi are quite far apart. For instance, in one second the amplitude of
+the first mode drops from 1 to e−0.34×8.61 = 0.05, while that of the second mode
+drops to e−0.44×85.7 = 10−17. Quite a big difference.
+
+It is worth noting that copt does not depend on the unsprung mass mn. There-
+fore, it is not necessaryto changethe shockabsorbers when,for instance,mounting
+light alloy wheel rims. On the other hand, stiffer springs do require harder shock
+absorbers.
+
+Saying that mn does not affect copt does not imply that the unsprung mass has
+no influence at all. The comfort performances for three different values of the ratio
+mn/ms are shown in Fig. 8.7. The lower the unsprung mass, the better, because the
+resultingcurve ismore uniform.
+
+The formula for the optimal value of the damping coefficient here obtained per-
+haps works to get a close to optimal damping coefficient for a Formula 1 car as
+well. Figure 8.8 is the counterpart of Fig. 8.6. We see that the two figures are quite
+different, but the copt curve is probably the best.
+
+
+(8.41)
+
+
+8.3.2 Road HoldingOptimization
+
+
+Needless to say that we need high vertical loads to have high friction forces. When
+the road is not flat, the vertical force fluctuations may impair road holding. There-
+fore, we are interested in how to determine the best shock absorber tuning to coun-
+teract these force fluctuations as much as possible. The quarter car model can be
+
+
+8.3 Shock Absorber Tuning
+
+
+249
+
+
+Fig. 8.7 Amplitude of the vertical acceleration of the sprung mass for three values of the unsprung
+mass (road car with ms = 1 000 kg, c = copt, k = 70 kN/m and p = 560 kN/m)
+
+
+Fig. 8.8 Amplitude of the vertical acceleration of the sprung mass in a typical Formula 1 car
+
+
+usefully employed to this end. We have already obtained in (8.28) the expression
+of the amplitude of the sinusoidal component of the vertical load. Of course, it is
+superimposed on the vertical load due to weight, load transfers and, possibly, aero-
+dynamic downforces.
+
+The plot of the normalized amplitude N/(pH )versus Ω is shown in Fig. 8.9
+for several values of the damping coefficient c. As before, there are the curves for
+the extreme cases c = 0 and c =∞. In this case there are only three fixed points
+
+
+250
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig. 8.9 Amplitude of the sinusoidal vertical load for a road car (ms = 1 000 kg, mn = 100 kg,
+k =70 kN/m and p =560 kN/m)
+
+
+Fig. 8.10 Amplitude of the sinusoidal vertical load for a road car for three values of the unsprung
+mass and c = copt
+
+
+O, Aˆ and Bˆ . The curve corresponding to c = 21 copt,copt, 2copt are also shown in
+Fig. 8.9. As before, we have assumed ms = 1 000 kg, mn = 100 kg, k = 70 kN/m
+and p = 560 kN/m, that is ms = 10mn and p = 8k.
+
+The curve for c = copt is not as good as it was with respect to comfort. For road
+holding optimization in road cars, it is better to use higher values of the damping
+coefficient c, that is c> copt.
+
+Reducing the unsprung masses is very beneficial for road holding, as shown in
+Fig. 8.10. We see that the lower the unsprung mass, the lower the vertical force
+
+
+8.3 Shock Absorber Tuning
+
+
+251
+
+
+Fig.8.11 Amplitudeof thesinusoidal verticalload fora typicalFormula1 car
+
+
+amplitude,and hencethe betterthe road holding.Therefore, using lightalloy wheels
+iscertainlya way to improveroad holding.
+
+
+8.3.3 The Inerter as aToolfor Road HoldingTuning
+
+
+Formula cars, and Formula 1 cars in particular, have wings that provide fairly high
+downforces at high speed. These devices are most efficient if kept at constant dis-
+tance from the road surface. To reduce the spring deflections under variable aero-
+dynamic loads, very stiff springs have to be used. However, stiff springs are not
+very good to absorb road irregularities. Here is where the inerter comes into play. It
+works as a sort of spring softener at high frequencies, while being almost irrelevant
+with respect to static or slowly varying loads.
+
+Let us have a look at the counterpart of Fig. 8.9 for, e.g., a Formula 1 car. The
+plot of N/(pH )versus Ω for a Formula 1 car is shown in Fig. 8.11. Interestingly
+enough, the value of copt is optimal indeed. Any other value would be worse.
+
+But we are interested in increasing the spring stiffness k without impairing the
+suspension capability to filter down road irregularities. Unfortunately, simply stiff-
+ening the springs brings a worse plot of N/(pH ), as shown in Fig. 8.12 (dashed
+line). However, the inerter can help in balancing the stiffer spring, and, in fact we
+end up with a much better plot (thick solid line in Fig. 8.12). Typically, we can
+increase the stiffness by 10–20 %, with an inertance of 25–100 kg per wheel in a
+Formula Indy car.
+
+It is worth noting that in ordinary road cars the inerter would not be beneficial.
+This is due to the totally different values of mass, stiffnesses, etc. Indeed, Figs. 8.9
+and8.11 are verydifferent.
+
+
+252
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig. 8.12 Beneficial effect of the inerter in a Formula 1 car with stiffer springs
+
+
+8.4 RoadProfiles
+
+
+In probability theory, stationary ergodic process is a random process which exhibits
+both stationarity and ergodicity. In essence this implies that the random process will
+not change its statistical properties with time and that its statistical properties (such
+as the theoretical mean and variance of the process) can be deduced from a single,
+sufficientlylongsample ofthe process.
+
+Road elevation profiles are stationary ergodic processes. This allows for fairly
+simplestatistical treatment.
+
+The Fourier transform F(ω)is a very powerful tool to obtain the frequency fea-
+ture of a given function f(x)
+
+
+
++∞
+
+F(ω)= f(x)e−iωxdx
+
+−∞
+
+
+(8.42)
+
+
+The function F(ω)∈ C is precisely the frequency spectrum of f(x).
+
+We cannot apply directly the Fourier transform to a given road profile g(x) ∈ R
+
+because it does not tend to zero when x →±∞. However, we can introduce the
+
+spatial autocorrelation function Rg (τ ) defined by
+
+
+1 +L/2
+
+Rg (τ ) = L→∞lim L −L/2 g(x)g(x + τ)dx
+
+
+(8.43)
+
+
+8.4 Road Profiles
+
+
+253
+
+
+where L is the length of the road with profile g(x), and then compute its power
+
+spectral density (PSD) as its Fourier transform
+
+
++∞
+
+Sg(s) = R(τ )e−isτ dτ
+
+−∞
+
+
+(8.44)
+
+
+The power spectral density is measured in m2/(cycles/m), if g is in meters and s is
+incycles/m.Therefore, s is thespatialfrequency.
+
+If the vehicle travels at constant speed u, we can switch from the profile g(x) to
+the time history h(t) by means of the simple formula h(t) = g(ut). The PSD Sh(f ),
+measured in m/Hz, of h(t) can be obtained from Sg(s) using
+
+
+Sh(f ) = Sg (fu/u)
+
+
+(8.45)
+
+
+In general, if we know the PSD Sh(f ) of the excitation h(t) and the frequency
+gain Gz(Ω) of the linear system at hand, we can easily obtain the PSD of the system
+response z(t) as
+
+
+ 
+Sz(f ) = Gz(2πf )2Sh(f )
+
+
+(8.46)
+
+
+where, as well known, Ω =2πf.
+For instance, the PSD Sa(f ) of the vertical acceleration z ̈ of the sprung mass of
+the quartercar model is
+
+
+ 
+Sa (f ) = (2πf )2Gz(2πf )2Sh(f ),
+
+
+(8.47)
+
+
+with Gz(Ω) = Gz(2πf ) given in (8.20).
+
+There is experimental evidence that the PSD of road profiles has a typical trend:
+the amplitude diminishes rapidly with the spatial frequency s. An often employed
+empiricalformulafor this behavioris
+
+
+Sg(s) = Bs−k
+
+
+(8.48)
+
+
+Unfortunately, there is not much agreement on the value of the exponent k. Typically
+it ranges between 2 and 4, including fractional values. The constant B characterizes
+the roughness of the road profile. The smoother the profile, the lower B.Itisworth
+noting that the units to measure B are affected by the value of the exponent k.
+
+According to (8.45), the counterpart of (8.48) in terms of time frequencies is
+
+
+Sh(f ) = Buk−1f −k
+
+
+(8.49)
+
+
+which,obviously,showsthat increasing the vehiclespeed brings an incrementin the
+PSD of theexcitation.
+
+
+254
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig.8.13 Two-degree-of-freedomsystemforbounce andpitch analysis
+
+
+8.5 Free Vibrations of Road Cars
+
+
+The quarter car model looks at each axle as if it were alone. But it is not. Cars have
+two axles, and both take part in the vehicle body oscillations. Moreover, when we
+obtained the optimal value copt of the damping coefficient in (8.41) by means of
+the quarter car model, that was a function of the suspension stiffness k, beside the
+sprung mass ms and the tire vertical stiffness p. But how was the stiffness k set?
+We do not have much freedom about ms and p, and we may assume both of them
+as given for a certain kind of vehicle. But the stiffness k can be selected quite freely,
+for bothfront and rearaxles.
+
+Free oscillations are what happens right after the car has hit an isolated bump
+or hole. Since road cars usually do not employ the inerter, we use the even simpler
+two-degree-of-freedom model shown in Fig. 8.13, instead of the model of Fig. 8.3.
+As already discussed, we can safely consider the tires as rigid. The tires are indeed
+muchstiffer thanthe springs, andat lowfrequencies(1–2Hz) theunsprungmasses
+oscillate very little. Moreover, the mode with higher natural frequency decays al-
+most instantaneously, as already shown.
+
+The analysis of the model of Fig. 8.13 will provide useful hints for the selection
+and tuning of the front and rear stiffnesses k1 and k2.
+
+
+8.5.1 GoverningEquations
+
+
+To obtain all relevant equations for the two-degree-of-freedom vehicle model under
+investigation we follow the same path as in Sect. 8.1. We have (Fig. 8.13)
+
+(1) congruenceequations:
+
+
+z1 = zs + a1θ
+
+z2 = zs − a2θ
+
+
+(8.50)
+
+
+8.5 Free Vibrations of Road Cars
+
+
+255
+
+
+thatis a purely geometricallinkbetweencoordinates;
+(2) equilibriumequations:
+
+
+ms z ̈s = F1 + F2
+
+Jy θ ̈ = F1a1 − F2a2
+
+
+(8.51)
+
+
+thatis a link betweenforces or couplesand accelerations;and
+(3) constitutiveequations:
+
+
+F1 =−k1z1 − c1z ̇1
+
+F2 =−k2z2 − c2z ̇2
+
+
+(8.52)
+
+
+When combined all together, they provide the governing equations
+
+ms z ̈s =−k1(zs + a1θ) − c1(z ̇s + a1θ) ̇ − k2(zs − a2θ) − c2(z ̇s − a2θ) ̇
+
+ 
+Jy θ ̈ = −k1(zs + a1θ) − c1(z ̇s + a1θ) ̇ a1
+
+ 
+− −k2(zs − a2θ) − c2(z ̇s − a2θ) ̇ a2
+
+
+(8.53)
+
+
+that can also be written in matrix notation as
+
+
+Mw ̈ o + Cw ̇ o + Kwo = 0
+
+
+(8.54)
+
+
+where wo = (zs ,θ ). Formally, they look like (8.5), except for being homogeneous
+
+now. The 2×2 matrices are
+
+ 
+
+M = ms 0
+0 Jy
+
+
+
+C = c1 + c2
+
+c1a1 − c2a2
+
+
+(8.55)
+
+
+
+c1a1 − c2a2
+
+c1a12 + c2a22
+
+
+(8.56)
+
+
+and
+
+
+ 
+
+K = k1ak11 −+ kk22a2 kk11aa121 +− kk22aa222
+
+Quite surprisingly, it is common practice in the vehicle dynamic community to
+discard damping when studying free oscillations of a vehicle. Most books do that.
+But why?
+Actually, vehicles have a lot of damping (in the quarter car model we obtained
+damping ratios ζi in the range 0.3–0.5). Perhaps they are the most damped system
+in mechanical engineering, and a good engineer cannot discard something which is
+not negligible at all. A rationale for neglecting damping should be provided, as a
+minimum.Unfortunately,in most casesthere is just a sentencestating that damping
+willbe neglected.
+Free oscillations of undamped systems are much more predictable than those of
+a general damped system. Moreover, through modal analysis they can be treated as
+
+
+(8.57)
+
+
+256
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+a collectionof single-degree-of-freedom oscillators. But, we insist, vehiclesare not
+undamped.They are very dampedsystems.
+
+Fortunately, there is a way to have a damped system behave pretty much like an
+undampedsystem:it must haveproportionalviscousdamping (alsocalledRayleigh
+damping). Modes of proportionally damped systems preserve the simplicity of the
+real normalmodes as in the undampedcase.
+
+
+8.5.2 Proportional Viscous Damping
+
+
+The definitionof proportionalviscous damping is
+
+
+C = αM + βK
+
+
+(8.58)
+
+
+that is the damping matrix must be a linear combination of the mass and stiffness
+matrices, for suitable constants α and β.
+Systems with proportional viscous damping have exactly the same mode shapes
+as the corresponding undamped systems. This is the key property.
+The proof is quite simple. Inserting (8.58)into(8.54) and assuming, as usual,
+wo(t) = xeμt , we get
+
+
+ 
+μ2 + μα Mx + (μβ + 1)Kx = 0
+
+
+(8.59)
+
+
+that is
+
+
+ 
+μ2 + μα
+Mx =−Kx
+
+μβ +1
+
+With respect to the general case (8.31), we have only two matrices instead of three.
+
+Andit makesquite a bigdifference.
+
+Now, letting
+
+
+(8.60)
+
+
+μ2 + μα
+λ =
+
+μβ +1
+
+we end up with exactly the same eigenvalue problem as the undamped system
+
+
+and A =−M−1K
+
+
+(8.61)
+
+
+Ax=λx
+
+
+(8.62)
+
+
+which provides two real eigenvalues λ1 and λ2, and the corresponding real eigen-
+vectors x1 and x2.
+
+Solving the first equation in (8.61) with λ = λ1, we obtain μ1 and μ3 = ̄μ1.
+Similarly, solving with λ = λ2 we obtain μ2 and μ4 = ̄μ2. Therefore, we have ap-
+parently four μj and only two eigenvectors xj . The point is that the eigenvectors
+have real components, and hence coincide with their complex conjugates. Strictly
+speaking,we havetwo couplesof identicaleigenvectors.
+
+
+8.5 Free Vibrations of Road Cars
+
+
+257
+
+
+The general solution, that is the free oscillations, for proportional damping (and
+
+hence also for no damping, which is just a special case of proportional damping) is2
+
+   
+wo(t) = x1 γ1eμ1t + γ3eμ3t + x2 γ2eμ2t + γ4eμ4t
+
+
+(8.63)
+
+
+Often, this equivalent expression is more convenient, which only involves real quan-
+tities(cf. (6.179))
+
+
+wo(t) = χ1x1e−ζ1ω1t sin(ωd1 t + φ1) + χ2x2e−ζ2ω2t sin(ωd2 t + φ2)
+
+
+(8.64)
+
+
+where
+
+
+μ1 =−ζ1ω1 + iωd1 and μ2 =−ζ2ω2 + iωd2 (8.65)
+
+As usual, ζj are the damping factors and ωj arethe angular frequencies of the cor-
+
+responding undamped system, while ωdj = ωj 1 − ζj2 are the angular frequencies
+
+of the damped system. The undamped system has λ = μ2, and hence
+
+
+ωj = −λj
+
+
+and ζj = 0
+
+
+(8.66)
+
+
+The four unknownconstantsdependon the four initialconditions.
+
+The undamped and proportionally damped system share almost everything, ex-
+cept the μj ’s. The really relevant aspect is that the eigenvectors xj are exactly the
+same. This is the possible justificationfor “neglecting”the dampingwhenstudying
+the free oscillations of a vehicle. But the vehicle must be designed to have propor-
+tional viscous damping, indeed. And a good vehicle engineer should be well aware
+ofthis requirement.
+
+
+8.5.3 Vehicle withProportional Viscous Damping
+
+
+Looking at the three matrices (8.55), (8.56) and (8.57) for the case at hand, we see
+that the matrix C and the matrix K share the very same structure. Therefore, the
+only way to have proportional damping in a vehicle (without inerter) is to set α =0
+andselect springsand shock absorberssuch that
+
+β = c1 = c2
+k1 k2
+
+
+(8.67)
+
+
+thus having C = βK. This can be done fairly easily.
+
+
+2The quarter car model is a two-degree-of-freedom system whose damping is certainly not propor-
+tional. It is worth comparing (8.63) with the more general (8.34).
+
+
+258
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+From (6.161) weobtain
+
+1   
+λ1,2 =− 2Jy ms Jy (k1 + k2) + ms k1a12 + k2a22
+
+ Jy (k1 + k2) + ms k1a12 + k2a222 − 4Jy ms (a1 + a2)2k1k2 (8.68)
+
+
+and the corresponding eigenvectors
+
+ 1   
+x1,2 = 2(k1a1 − k2a2)ms Jy (k1 + k2) − ms k1a12 + k2a22
+
+ Jy (k1 + k2) + ms k1a12 + k2a222 − 4Jy ms (a1 + a2)2k1k2, 1
+
+(8.69)
+
+
+More compactly
+
+
+x1 = Z1s1 = zθs11(t(t)) and x2 = Z1s2 = zθs22(t(t))
+
+which means that the free oscillations are the linear combination of the two natural
+modes
+
+zs (t) = χ1Zs1 e−ζ1ω1t sin(ωd1 t + φ1) + χ2Zs2 e−ζ2ω2t sin(ωd2 t + φ2)
+
+= zs1 (t) + zs2 (t)
+
+θ(t)= χ1e−ζ1ω1t sin(ωd1 t + φ1) + χ2e−ζ2ω2t sin(ωd2 t + φ2)
+
+= θ1(t) + θ2(t)
+
+The time historiesfor each mode are shown in Fig. 8.14. The two coordinatesmove
+in a synchronous way.
+Each natural mode is an oscillation around a point Pi which has constantly zero
+vertical velocity. These points P1 and P2 are called nodes3 and are defined as those
+points at which no vertical motion occurs when the system oscillates according to
+only one mode. Their position can be immediately obtained from (8.70). Each node
+Pj is at a horizontal distance dj from Gs equal to Zsj , taken in the positive direction
+if Zsj is negative, and vice versa. In some sense, in a vehicle the eigenvectors can
+be visualizedwith a yardstick. This is notmagic, it suffices to solve theequation
+
+dj = z ̇θ ̇sjj(t(t)) = zθsjj(t(t)) = Zsj
+
+taking (8.70) into account. The two natural modes and the corresponding nodes
+are shown in Fig. 8.15. Typically, the first mode, that is the one with lower natural
+frequency,hasthenodebehindtherearaxle.Thismodeiscalled bounce.The second
+mode has its node located ahead of Gs , near the front seat. This mode is called pitch.
+
+
+(8.70)
+
+
+(8.71)
+
+
+0 = ̇zsj (t) + dj θ ̇j (t)
+
+
+=⇒
+
+
+(8.72)
+
+
+3Other common names are motion centers or oscillation centers.
+
+
+8.5 Free Vibrations of Road Cars
+
+
+259
+
+
+Fig. 8.14 Time histories for
+bounce (top)and pitch
+(bottom) in case of
+proportional damping
+(synchronous motion)
+
+
+We remark that fixed nodes are a prerogative of proportionally damped systems.
+More general systems still have two natural modes, but in each mode the two coor-
+dinates zsj (t) and θj (t) are no longer equal to zero simultaneously, i.e., the motion
+is not synchronous. Therefore, their ratio dj (t) is a function of time and ranges from
+−∞ to +∞. At each time instant there is a different fixed point. We will discuss
+furtherthistopic in Sect. 8.7.
+
+As already stated, the nodes also mark where the principal coordinates zb and zp
+are, as shown in Fig. 8.16. The system behaves precisely as if it were made up of
+two concentrated masses mb and mp , each one with its own spring kb and kp and
+shock absorber cb and cp , respectively.
+
+All these quantities come from the diagonalization of the matrices. Let S be the
+matrix whose columns are the two eigenvectors (8.70), that is
+
+
+S =[x1|x2]
+
+
+(8.73)
+
+
+We havethat
+
+ 
+
+mb 0 = ST MS,
+0 mp
+
+
+
+
+0 = ST CS,
+cp
+
+
+
+
+0 = ST KS
+kp
+
+
+
+cb
+
+0
+
+
+
+kb
+
+0
+
+
+(8.74)
+
+
+In case of proportionaldamping,theshape of both modes(and hencethe position
+of both nodes) depends on two nondimensional parameters. The first parameter is
+
+
+260
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig. 8.15 Nodes of the two natural modes (proportional damping)
+
+
+Fig.8.16 Principalcoordinates and equivalent system(proportionaldamping)
+
+
+the dynamicindex
+
+
+ρ = Jy
+ms a1a2
+
+Usually, in ordinary road cars ρ ranges between 0.90 and 0.97. It is a measure of
+
+howfarthevehiclemassisdistributedfromitscenterofmass.Ofcourse, ρ depends
+
+on the whole vehicle architecture and it is very difficult to change it.
+
+Another very useful parameter is the ratio η
+
+η = k1a1
+k2a2
+
+whichcharacterizeshowthe axle stiffnesses relateto each other.
+
+
+(8.75)
+
+
+(8.76)
+
+
+8.5 Free Vibrations of Road Cars
+
+
+261
+
+
+For a deeper comprehension of the possible effects of these two parameters, we
+analyzethe modelofFig. 8.13 insome specialcases, beforeaddressing howto tune
+the suspensionstiffnesses in the generalcase.
+For simplicity, we consider here the undamped system, whose governing equa-
+tions are
+
+
+ms z ̈s + (k1 + k2)zs + (k1a1 − k2a2)θ = 0
+
+ 
+Jy θ ̈ + (k1a1 − k2a2)zs + k1a12 + k2a22 θ = 0
+
+
+(8.77)
+
+
+8.5.3.1 Case 1: η = 1
+
+
+If the suspension stiffnesses are selected such that η = 1, that is
+
+
+k1a1 = k2a2
+
+
+(8.78)
+
+
+the two equations in (8.77) become uncoupled. Both matrices are diagonal, which
+means that zs and θ are the principal coordinates. The two undamped natural angular
+frequencies are
+
+
+ 
+
+ω1 = k1m+s k2 ,ω2 = k1a12 J+y k2a22
+
+Theirratio isequal,in thiscase,to the square root ofthe dynamicindex
+
+ ω1 2 = ρ
+ω2
+
+The two eigenvalues are simply (cf. (8.69))
+
+
+(8.79)
+
+
+(8.80)
+
+
+x1 = (1, 0)
+
+
+and x2 = (0, 1)
+
+
+(8.81)
+
+
+The bounce mode is a pure vertical translation and the pitch mode is a rotation
+around Gs = P2.
+
+
+8.5.3.2 Case 2: ρ = 1
+
+
+Let us assume that a vehicle has ρ = 1, that is
+
+
+Jy = ma1a2
+
+
+(8.82)
+
+
+In this case the two principal coordinates are the vertical displacements z1 and z2
+given in (8.2) and in Fig. 8.13, that is the displacements of the vehicle body at the
+two axles. After a little algebra, it is possible to rewrite the governing equations as
+
+
+ms1 z ̈1 + k1z1 = 0
+
+ms2 z ̈2 + k2z2 = 0
+
+
+(8.83)
+
+
+262
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+where
+
+
+ms1 = ms a1 a+2 a2 ,ms2 = ms a1 a+1 a2
+
+The undampednatural frequenciesare
+ 
+
+ω1 = mk1s1 ,ω2 = mk2s2
+
+
+(8.84)
+
+
+(8.85)
+
+
+Theirratiois, inthiscase,equaltothesquarerootof η
+
+ ω1 2 = k1a1 = η
+ω2 k2a2
+
+The two eigenvectors in the original coordinates zs and θ are (cf. (8.69))
+
+
+(8.86)
+
+
+x1 = (a2, 1)
+
+
+and
+
+
+x2 = (−a1, 1)
+
+
+(8.87)
+
+
+The nodes are precisely over the front axle and the rear axle, as expected. Otherwise,
+z1 and z2 would not be the principal coordinates.
+
+
+8.5.3.3 Case 3: η = 1 and ρ = 1
+
+
+But what happens if we set both η and ρ equal to one? From (8.80) and (8.86)we
+obtain that
+
+
+ ω1 2 = 1
+ω2
+
+thatis the two undampedmodeshaveexactlythesame natural frequency.
+The analysis of the shape of the two modes is more tricky. Apparently there is
+a paradox: the modes obtained for η = 1 are not consistent with those obtained for
+ρ = 1, and vice versa. Which prevails? There is only one way out. Any point can
+be a node, that is, any vector x is an eigenvector. This happens because the matrix
+A =−M−1K is like the identity matrix I, times a suitable constant.
+A vehicle designed to have η = ρ = 1 would have a very unpredictable behavior.
+As a matter of fact, a real vehicle could fulfill this condition only approximately.
+Therefore, the twonodes wouldbequite randomlylocated.Certainly, nota desirable
+behavior.
+
+
+(8.88)
+
+
+8.6 Tuning ofSuspension Stiffnesses
+
+
+So far we have obtained the following results about the vehicle free oscillations:
+
+(1) tirescan be consideredasrigid;
+
+
+8.6 Tuning ofSuspension Stiffnesses
+
+
+263
+
+
+(2) dampingshould be proportional;
+(3) the two natural frequencies of the undamped system are very close to the natural
+
+frequenciesof the proportionally dampedsystem;
+(4) the shape of the modes of the undamped system are exactly equal to the shape
+
+of the modes of the proportionallydamped system;
+(5) η=ρ =1 mustbeavoided.
+
+Now we can proceed to discus how to choose k1 and k2. There are basically two
+requirementsfor road cars:
+
+• both natural frequencies must fall in the range 1.0–1.5 Hz;
+• thepitchmodeshouldhaveitsnodelocatedataboutthefront seat.
+
+The first rule comes from the observation that oscillations at 1.0–1.5 Hz are quite
+comfortable for human beings. The second rule is an attempt to reduce the pitch
+motionofthe driver.Pitchis typicallymore annoyingthanbounce.
+
+As already stated, the value of ρ cannot be modified, unless the vehicle is com-
+pletely redesigned. Modern road cars have ρ  0.95. To locate the pitch node on the
+front seat we can act on η, that is on the relative stiffnesses. Usually, a good value is
+η  0.95. With both η and ρ slightly lower than one, the car oscillations are like in
+Fig. 8.15.
+
+
+8.6.1 OptimalityofProportional Damping
+
+
+Summing up, for a good suspension design we have found that we should fulfill
+these requirements
+
+• cj  copt;
+• proportionalviscous damping;
+• η  0.95.
+
+But do they conflict with each other or not? Let us develop this point.
+Optimal damping requires (cf. (8.41))
+
+ 
+c1  ms21 k1 and c2  ms22 k2
+
+where ms1 = ms a2/l and ms2 = ms a1/l. At the same time, proportional damping
+requires c1/k1 = c2/k2 = β, which combined with the former expression means
+
+ 
+ms1 k1 1  ms2 k2 1
+
+2 k1 2 k2
+
+
+(8.89)
+
+
+(8.90)
+
+
+that is
+
+
+ 
+ms a2  ms a1
+
+k1 k2
+
+Therefore,we see that these threerequirementsdo not conflictwitheachother.
+
+
+=⇒
+
+
+k1a1  k2a2
+
+
+=⇒
+
+
+η 1
+
+
+(8.91)
+
+
+264
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+8.6.2 A NumericalExample
+
+
+Crunchingnumbershelpsa lot to grasp what weare reallydoing.
+Let a vehiclehavethesefeatures:
+
+• sprung mass ms = 1 000 kg and moment of inertia Jy = 1 620 kg m2;
+• a1 = 1.2 m and a2 = 1.5m;
+• axle vertical stiffnesses k1 = 31 500 N/m and k2 = 28 000 N/m;
+• proportional damping with β = c1/k1 = c2/k2 = 0.0936 s.
+
+We obtain immediatelythe dynamicindex
+
+ρ = Jy = 1 620 = 0.9
+ms a1a2 1 800
+
+
+(8.92)
+
+
+andthe ratio
+
+
+η = k1a1 = 31.5 × 1.2 = 0.9
+
+k2a2 28.0 × 1.5
+
+Both ρ and η are lower than one, although k1 >k2.
+
+Thematrix A is
+
+ 
+
+59.5 −4.2
+
+A =−
+−2.592 66.89
+
+
+(8.93)
+
+
+(8.94)
+
+
+with eigenvalues
+
+
+λ1 =−58.24 s−2,λ2 =−68.15 s−2
+
+
+(8.95)
+
+
+and eigenvectors
+
+
+x1 = (3.336, 1), x2 = (−0.486, 1) (8.96)
+
+The bounce mode has its node 3.336 m behind Gs , and hence 3.33 − 1.50 =
+1.83 m behind the rear axle (Fig. 8.15). The pitch mode has its node 0.486 m ahead
+of Gs .
+Shouldthe system beundamped,the naturalfrequencieswould be
+
+√ √
+
+f1 = 2π−λ1 = 1.21 Hz,f2 = 2π−λ2 = 1.31 Hz
+
+These frequencies could be estimated by means of the simple formulæ (8.79). The
+approximate values are f1  1.23 Hz and f2  1.30 Hz, quite close to the exact
+ones although η=1.
+With proportional damping, we have to solve (8.61)
+
+
+(8.97)
+
+
+μ2 − βλi μ − λi = 0
+
+
+(8.98)
+
+
+with β = c1/k1 = c2/k2 = 0.0936 s, thus getting
+
+
+μ1,3 =−2.73458 ± i7.12481 s−1,μ2,4 =−3.19975 ± i7.60983 s−1 (8.99)
+
+
+8.7 Non-proportional Damping
+
+
+265
+
+
+From theimaginarypart we obtainthenatural frequenciesof thedampedsystem
+
+fs1 = Im(μ2π 1) = 1.13 Hz,fs2 = Im(μ2π 3) = 1.21 Hz
+
+They are about 10 % lower than those of the undamped system. Both fall within
+the acceptable range. The bounce and pitch modes have ζ1 = 0.36 and ζ2 = 0.39,
+respectively.There is quite a lot of dampingindeed.
+
+If, just to see what happens, we set Jy = 1980 kg m2, thus having ρ = 1.1, we get
+that the bounce mode has f1 = 1.24 Hz and its node located 2.93 m ahead of Gs ,
+while the pitch mode has f2 = 1.16 Hz and its node located at 0.67 m behind Gs .As
+expected, many things have been inverted, like the node positions and the frequency
+order.
+
+
+(8.100)
+
+
+8.7 Non-proportional Damping
+
+
+We have insisted many times about having a vehicle with springs and shock ab-
+sorbers tuned to have proportional damping. As shown in Fig. 8.15, fixed nodes
+are a prerogative of proportionally damped systems. This is the outcome of having
+synchronous motion of both degrees of freedom in each natural mode, as shown in
+Fig. 8.14.
+
+On the contrary, a vehicle with non-proportional damping has non-synchronous
+motion,as shownin Fig. 8.17, wherethe front dampingcoefficienthasbeenreduced
+by 10 %, while the rear damping coefficient has been increased by 10 %. Also shown
+in Fig. 8.17 are the plots of d1(t) and d2(t), that is the time-varying positions of the
+nodes w.r.t. Gs
+
+
+dj (t) = z ̇θ ̇sjj(t(t))
+
+These positions are functions of time and cycle from zero (when z ̇s = 0) to ±∞
+(when θ ̇ = 0). Therefore, the vehicle still has two modes, but their shapes are some-
+how mixedup. They are not so neatly different as theyare with proportionaldamp-
+ing.
+
+Actually, in some sense, both modes share some fundamental features. In both
+modes there are time instants in which z ̇s = 0 and hence the vehicle body is rotating
+around Gs , and other time instants in which θ ̇ = 0 and hence the vehicle body is
+havinga pure verticaltranslation.
+
+
+0 = ̇zsj (t) + dj (t)θ ̇j (t)
+
+
+=⇒
+
+
+(8.101)
+
+
+8.8 Interconnected Suspensions
+
+
+So far we have employed the model of Fig. 8.13. Implicitly, we have considered it
+tobe quitea generalmodelfor studyingthe rideof a two-axlevehicle.Butit is not.
+Letusaddress theproblemfrom afresh pointofview.
+
+
+266
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig. 8.17 Time histories for bounce (top) and pitch (bottom) in case of non-proportional damping
+(non-synchronous motion)
+
+
+Still using zs and θ as coordinates, a more general form of the equations of
+motion (8.77) for a linear two-degree-of-freedom undamped system are
+
+
+ms z ̈s + kzzzs + kzθ θ = 0
+
+Jy θ ̈ + kθzzs + kθθ θ = 0
+
+
+(8.102)
+
+
+where kzθ = kθz.
+Each stiffness has a clear physical meaning. Let us impose a pure translation zs to
+the system, that is with θ = 0. The system reacts with a force −kzzzs and a couple

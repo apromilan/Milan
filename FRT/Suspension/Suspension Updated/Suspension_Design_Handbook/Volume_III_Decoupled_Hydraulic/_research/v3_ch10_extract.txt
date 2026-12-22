@@ -1,0 +1,867 @@
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 5.3-5.5 (ADAMS/Car MR, Stiffness <=4% & Decoupling >98%) | PDF Pages: [131 132 133 134 135 136 137 138 139 140]
+====================================================================
+
+--- PDF p.131 ---
+5.3 Motion Ratio Verification
+
+
+97
+
+
+Table 5.2: Data used to build the multibody model.
+
+
+Input
+
+Front hardpoints
+Rear hardpoints
+Heave spring rate, front / rear
+Roll spring rate, both axles
+Heave element damping, front / rear
+Roll element damping, both axles
+Heave element installed length, front / rear
+Roll element installed length, front / rear
+Tyre free radius
+Tyre vertical rate
+Wheelbase / track
+Centre of gravity height
+Drive / brake distribution, front
+
+
+Value
+
+Tab. 3.11
+Tab. 3.10
+83 / 100 N/mm
+50 N/mm
+4.36 / 5.05 kNs/m
+1.50 kNs/m
+279.0 / 280.0 mm
+262.3 / 272.7 mm
+205.74
+125.314 N/mm
+1530 / 1200 mm
+280 mm
+50 / 55 %
+
+
+Source
+
+Sec. 3.6
+Sec. 3.6
+Tab. 4.19
+Tab. 4.19
+Tab. 4.11
+Tab. 4.11
+Sec. 4.3.2
+Sec. 4.3.2
+Data
+Tab. 4.1
+Tab. 3.1
+Tab. 3.1
+Vehicle configuration
+
+
+motion the travel is symmetric by nature, and ±27.5 mm corresponds to 2.6° of body roll
+on the 1200 mm track, which covers the design roll angle of 1.5° with margin.
+
+
+Table 5.3: Analyses performed on the multibody model.
+
+
+Analysis
+Parallel wheel travel
+
+
+Input
+
+−15.1 to +39.9 mm front,
+−14.4 to +40.6 mm rear
+
+
+Quantities extracted
+
+Heave motion ratio, ride and wheel rates,
+camber gain, bump steer, caster, kingpin
+inclination
+
+Roll motion ratio, coupling of the heave
+path to roll, roll-centre migration, camber
+in roll, roll steer
+
+Left–right symmetry of the individual mo-
+tion ratios
+
+Ackermann relation
+
+
+Opposite wheel travel
+
+
+±27.5 mm, equivalent to
+2.6° of roll
+
+
+Single-wheel travel
+
+
+±27.5 mm, one wheel at
+a time
+
+To ±11.5° at the road
+wheel
+
+
+Steering sweep
+
+
+Every analysis is run about the static position, which the installed element lengths of
+Table 5.2 establish.
+
+
+5.3
+
+
+Motion Ratio Verification
+
+
+Before any result is extracted, the model is checked against the quantities it should repro-
+duce by construction. The motion ratios are the natural choice, since every stiffness in
+Chapter 4 depends on them and the wheel rate scales with their square.
+
+
+Table 5.4: Motion ratios measured in the multibody model against the design values.
+
+
+Path
+
+Heave, front
+Heave, rear
+Roll, front
+Roll, rear
+
+
+Design
+
+2.20
+2.20
+2.08
+2.08
+
+
+Measured
+
+2.20
+
+2.20
+
+2.08
+
+2.08
+
+
+98
+
+
+Multibody Model and Kinematic Verification
+
+
+As seen in Table 5.4 ,all four paths agree within one per cent, which establishes that
+the hardpoints implemented in the model reproduce the geometry from which the elastic
+sizing was derived. The motion ratio is not exactly constant along the travel, as verified
+in Figure 5.3 for heave motion and Figure 5.4 for roll motion, which is the one assumption
+of Chapter 4 the model can test; its variation is quantified through its effect on the rate
+in Section 5.4, and it is also the physical origin of the residual coupling examined next.
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.3: Heave element displacement in parallel travel, from which the heave motion
+ratio is obtained.
+
+
+5.4
+
+
+Rate Verification
+
+
+The motion ratios establish that the kinematics are correct, but the quantity the elastic
+sizing actually delivers is the rate at the wheel, and it depends on the square of the motion
+ratio. It is therefore checked directly.
+
+The rear traces are shown to +33 mm (Figures 5.5 and 5.6), beyond which the differ-
+entiated rate becomes unreliable close to the end of the travel.
+
+As verified in Table 5.5, the front axle reproduces the derived values almost exactly,
+to within a few tenths of a per cent on both rates. The rear exceeds them by two to four
+per cent, in the same direction on both rates.
+
+
+5.5 Decoupling Efficiency
+
+
+99
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.4: Roll element displacement in opposite travel, from which the roll motion ratio
+is obtained.
+
+
+Table 5.5: Rates at the static position, measured in the multibody model against the
+values derived in Chapter 4.
+
+
+Quantity
+
+Front ride rate [N/mm]
+Rear ride rate [N/mm]
+Front wheel rate [N/mm]
+Rear wheel rate [N/mm]
+
+
+Derived
+
+26.8
+
+31.1
+
+34.1
+
+41.4
+
+
+Measured
+
+26.9
+
+31.8
+
+34.2
+
+42.9
+
+
+Deviation
+
++0.3 %
++2.1 %
++0.2 %
++3.7 %
+
+
+The rate is not constant along the travel, and the figures give the variation directly.
+At the front it spans 25.4 to 27.1 N/mm and at the rear 30.4 to 32.4 N/mm, in both cases
+rising to a maximum near the middle of the jounce travel and falling thereafter. Referred
+to the static value that is a variation of some three per cent, so the treatment of the rate
+as constant in Chapter 4 is supported over the whole travel and not only over the small
+excursions the aerodynamic platform requirement allows.
+
+
+5.5
+
+
+Decoupling Efficiency
+
+
+Two tests isolate the effect. In parallel travel the roll element should not move at all,
+and its displacement measures the coupling of the roll path to heave; in opposite travel
+
+
+100
+
+
+Multibody Model and Kinematic Verification
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.5: Ride rate against wheel travel in parallel travel.
+
+
+the heave element should not move, and its displacement measures the converse. Each
+parasitic displacement is normalised by the travel of the element that the same test drives.
+
+The architecture therefore achieves about 99% decoupling on the heave path and 98.5 %
+on the roll path, as represented in Figures 5.7 and ??, and quantified in Table 5.6 with
+the two axles agreeing closely enough to confirm that the geometry is consistent from one
+end of the vehicle to the other. Although, it is important to highlight that most of the
+coupling occurs near the end of the travel, so in the major of the events, the coupling is
+below 0.5 % in the both paths. Both parasitic displacements originate in the same second-
+order geometric effect identified below,corresponding to even functions of the wheel travel,
+symmetric parabolas with their extremum at the static position. A left-right asymmetry
+in the rocker geometry would produce odd functions, linear through the origin, and none
+is observed.
+
+The coupling is therefore a second-order geometric effect arising from the variation of the
+motion ratio measured in Section 5.3, and it decays quadratically as the travel is reduced:
+at the design roll angle of 1.5° the parasitic force in the heave element is 13.4 N at the front
+and 16.2 N at the rear, against the 1134 N and 1315 N those elements carry statically.
+
+The practical consequence is a small elastic jacking effect: rolling the vehicle shortens
+the heave element slightly and therefore raises the chassis. At the design roll angle the
+
+
+5.5 Decoupling Efficiency
+
+
+101
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.6: Wheel rate against wheel travel in parallel travel.
+
+
+Table 5.6: Residual coupling between the elastic paths
+
+
+Test
+
+Parallel travel, roll element
+Parallel travel, roll element
+Opposite travel, heave element
+Opposite travel, heave element
+
+
+Axle
+
+Front
+Rear
+Front
+Rear
+
+
+Parasitic travel
+
+0.383 mm
+
+0.400 mm
+
+0.282 mm
+
+0.446 mm
+
+
+Reference travel
+
+39.9 mm
+
+40.4 mm
+
+28.75 mm
+
+29.00 mm
+
+
+Coupling
+
+0.96 %
+0.99 %
+0.99 %
+1.54 %
+
+
+rise is 0.2 mm, against the 15 mm of platform excursion the aerodynamic sizing allows. It
+is negligible for platform control, but it is a real effect that the analytical model cannot
+see, and it is reported here for that reason.
+
+
+5.5.1
+
+
+Single-Wheel Input and Left–Right Symmetry
+
+
+Parallel and opposite travel are the symmetric and antisymmetric combinations of the
+wheel inputs, and a suspension that behaved differently on the two sides would still satisfy
+both tests if the asymmetry happened to cancel. Displacing one wheel at a time removes
+that possibility, since each side is then exercised in isolation.
+
+The result shown in Figures 5.9 and 5.10 is unambiguous. The heave element traces for
+a left-wheel and a right-wheel input coincide exactly, which is expected of a element that
+responds to the sum of the two wheel displacements irrespective of which wheel supplies
+
+
+102
+
+
+Multibody Model and Kinematic Verification
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.7: Roll element displacement in parallel travel
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.8: Heave element displacement in opposite travel
+
+
+5.6 Roll Centre Position and Migration
+
+
+103
+
+
+it. The roll element traces are exact mirror images about the static position, which is
+likewise expected of a differencing element. Both hold at each axle.
+
+
+(a) Heave element
+
+
+(b) Roll element
+
+
+Figure 5.9: Element displacement at the front axle for a single-wheel input, with the left
+and right wheels driven in turn.
+
+
+Section3.8admitsdistinctindividualmotionratiosontheleftandrightsides, sincethe
+bellcrank geometry does not guarantee that the two are equivalent; establishing whether
+they differ on the present design is one of the questions the model was built to answer.
+The measurements resolve it: the parasitic curves reported above are even functions,
+which excludes an asymmetric contribution, and the single-wheel traces coincide or mirror
+to within the resolution of the analysis. The individual motion ratios therefore take the
+same value on both sides of each axle, and the residual coupling is a second-order geometric
+effect rather than a left–right imbalance.
+
+
+5.6
+
+
+Roll Centre Position and Migration
+
+
+The roll-centre heights selected in Section 3.3.2 were obtained from a front-view construc-
+tion. The multibody model returns 88 and 94.3 mm, against the design values of 90
+and 96 mm, as shown in Figure 5.11. The residual difference of approximately 1.7 mm
+may corresponds to the tyre deflection under the static corner load, which the analytical
+construction does not include.
+
+
+104
+
+
+Multibody Model and Kinematic Verification
+
+
+(a) Heave element
+
+
+(b) Roll element
+
+
+Figure 5.10: Element displacement at the rear axle for a single-wheel input.
+
+
+The migration of the roll centre through roll is reported in both components, because
+the lateral component (Figure 5.12) is the larger of the two and is not visible in the
+vertical trace alone. Over ±27.5 mm of opposite travel, equivalent to 2.6° of roll, the rear
+roll centre descends 28 mm and displaces laterally by 320 mm. Scaled to the design roll
+angle this is a lateral migration of approximately 180 mm, or thirty per cent of the half
+track, against a vertical migration of some 16 mm.
+
+A lateral migration of that magnitude moves the roll axis out of the vehicle centre
+plane and introduces an asymmetric jacking component that the symmetric roll analysis
+of Chapter 4 does not represent. Both lateral traces are linear in wheel travel, which is
+the favourable aspect of the result: the migration is proportional to roll angle and does
+not change character through the travel, so its effect on the balance is at least predictable.
+
+The qualitative conclusion, that the lateral migration dominates the vertical one and
+is large enough to warrant attention, is common to both front and rear axles.
+
+
+5.7
+
+
+Camber Behaviour
+
+
+The camber characteristics are reported for both excitation modes, since the decoupled
+architecture separates them and they are governed by the same front-view geometry that
+sets the roll centre.
+
+
+5.7 Camber Behaviour
+
+
+105
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.11: Vertical migration of the roll centre through opposite travel.
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.12: Lateral migration of the roll centre through opposite travel, measured from
+the vehicle centre plane
+
+
+106
+
+
+Multibody Model and Kinematic Verification
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.13: Camber angle against wheel travel in parallel travel.
+
+
+Both traces are linear across the whole travel, as seen in Figure 5.13, which satisfies
+the requirement of monotonic variation stated in Section 3.4. The front axle gains camber
+at approximately −0.08 deg per millimetre of wheel travel and −0.78 deg per degree of
+roll (Figure 5.14).
+
+The second figure is the one with direct handling significance. A gradient of −1.0 deg
+per degree of roll would hold the wheel plane vertical relative to the road, so the measured
+−0.78 represents a camber compensation of 78 %: at the design roll angle of 1.5° the loaded
+wheel leans outwards by some 0.33° relative to the road, having gained 1.17° of negative
+camber relative to the chassis. That is a conventional compromise, since full compensation
+demands a low roll centre and a long swing arm and conflicts with the camber gain in
+heave.
+
+
+5.8
+
+
+Steering Kinematics
+
+
+The toe variation with wheel travel was refined by aligning the suspension instant centres
+with the tie-rod axis at the front and with the toe-link axis at the rear, and the result
+is represented in Figure 5.16. The front axle, which initially exhibited a gradient of
+0.023 deg/mm, was brought to 0.00135 deg/mm on the jounce side; the rear axle stands at
+
+====================================================================
+SOURCE: Ventura Lecha (2025) Ch. 2.2.3-2.2.5 (Laser Toe & Workshop Validation) | PDF Pages: [18 19 20 21 22]
+====================================================================
+
+--- PDF p.18 ---
+page 16
+
+
+Report
+
+
+to the chassis (since in heave, the chassis remains parallel to the ground, making camber mea-
+surements the same in both references). In contrast, roll camber is always measured relative to
+the ground. The rotational dierence between these two references is independent of the suspen-
+sion geometry, meaning the dierence between bump camber and roll camber is also independent
+of the suspension's design. This interdependency means it is impossible to design a suspension
+that maintains constant camber under all conditions. Instead, a balance between bump camber,
+roll camber, and static camber must be found to optimize tire performance.
+
+
+If the car's King Pin Inclination axisdened as the axis around which the wheel rotates when
+steeredis not perpendicular to the ground, steering inputs will also induce camber changes.
+Optimizing said axis helps keep the camber angle of the front wheels closer to optimal during
+cornering. Figure 7 shows the camber angle variation in response to a steering input for CAT16x.
+
+
+Figure 7: CAT16x Camber Gain in steering
+
+
+2.2.3 Toe Angle
+
+Toe angle refers to the angle between the direction a wheel is pointing and the longitudinal axis
+of the vehicle when viewed from above. It is typically measured in degrees and is categorized
+into toe-in if the wheels converge in front of the axle, and toe-out if they converge behind. Toe
+angle directly inuences slip angle and is highly sensitive; small changes can signicantly aect
+the car's balance, responsiveness, and stability. The eect toe has on the car is best visualized
+using a Yaw Moment Diagram [5] which illustrates its inuence on two key metrics of vehicle
+dynamics:
+
+
+ Control: Represented as the yaw moment per degree of steering input. A higher control
+value indicates a more responsive car.
+
+
+ Stability: Dened as the yaw moment per degree of sideslip. The more negative this value
+is, the easier it will be for the car to recover from external perturbations.
+
+
+Figure 8 presents four Yaw Moment Diagrams for CAT16x, each with a dierent toe cong-
+uration. The control and stability values are directly derived from these diagrams and are
+summarized in Table 1 for comparison.
+
+
+These results demonstrate that rear toe-in enhances stability but reduces control, while the front
+axle exhibits the opposite eect. Notably, the magnitude of the rear axle's impact is greater than
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 17
+
+
+Figure 8: YMD for dierent toe congurations
+
+
++0.5° Front
+
+0° Rear
+
+122.6
+
+-866.1
+
+
+-0.5° Front
+
+0° Rear
+
+126.8
+
+-812.6
+
+
+0° Front
++0.5° Rear
+
+138.4
+
+-747.8
+
+
+0° Front
+-0.5° Rear
+
+122.9
+
+-854.9
+
+
+Control (Nm/◦ δ)
+Stability (Nm/◦ β )
+
+
+Table 1: Control and Stability values for dierent toe congurations
+
+
+that of the front.
+
+
+Given the signicant impact of toe angle on car behavior, accurately tuning it is essential in
+a racing environment. In the CAT16x, as in most race cars, the toe angle can be adjusted by
+shortening or lengthening the tie rods using a double-screw mechanism. To improve precision
+in toe angle measurements, a new laser-based method has been developed, shown in Figure 9.
+Toe measurements are obtained by gauging the distance between the laser's contact point and a
+xed reference on the opposing hub.
+
+
+The new method has improved the accuracy on toe readings from ± 0.3°/mm to ± 0.04°/mm,
+while also signicantly reducing Set-Up time. This improvement allowed the team to perform an
+exhaustive toe testing session to nd the optimal Set-Up for the car. Due to time constraints,
+only the rear toe was tested. The testing showed that the Driver feedback on control and
+
+
+page 18
+
+
+Report
+
+
+Figure 9: Laser based method for toe measurements
+
+
+stability closely aligned with the predictions from the YMD, conrming the validity of the model.
+Furthermore, the optimal rear toe angle was found to be 0.2° toe-in, with the option to adjust it
+to 0.4° for enhanced stability depending on track conditions.
+
+
+2.2.4 Ride Steer
+
+Ride steer is a phenomenon caused by suspension geometry, particularly the position of the tie
+rod relative to the instantaneous axis of the wheel assembly. It causes the steering angle of the
+wheel to change throughout the suspension movement. Depending on whether the suspension
+movement is due to heave or roll, the phenomenon is classied as bump steer or roll steer. Unlike
+Camber Gain, the eects of ride steer can be measured in relation to the chassis without signi-
+cant dierences between the two types of movement; thus, analyzing a single wheel is generally
+sucient. While ride steer is often viewed as undesirable due to its potential to introduce unpre-
+dictable behaviorespecially when traversing bumpsA small, intentional amount can enhance
+vehicle performance. This eect mimics that of toe adjustment, however, it allows for dierent
+toe angles on each side of the car, as one wheel is in bump while the other is in rebound during
+cornering. Ride-Steer adjustability can be achieved by installing dierent tie rod pickup points
+and changing between them.
+
+
+2.2.5 Ackermann
+
+Depending on the steering geometry, the inner wheel may steer at a greater or lesser angle than
+the outer wheel, which inuences the Slip Angle for each tire. A 100% Ackermann geometry
+aligns the instant center (IC) of all wheels at a common point, ensuring that in very slow
+cornerswhere only kinematics are consideredthe tires do not experience slip. The team uses
+equation 2 to calculate the Ackermann percentage of the car, where δ represent the steered angle
+of each wheel, L and T dene the wheelbase and track respectively and R is the tire's radius.
+
+
+· δInner δOuter
+
+δInner arctan (R + LT / 2 )
+
+
+Ackermann
+
+
+% = 100
+
+
+(2)
+
+
+If the Ackermann percentage is positive, the car is said to have Pro-Ackermann, while a nega-
+tive value indicates Anti-Ackermann. Pro-Ackermann is common in street cars to prevent tire
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 19
+
+
+skidding at low speeds, however, in racing, the focus shifts to optimizing Slip Angles at the tire's
+grip limit. This leads to the adoption of dierent Ackermann percentages depending on the tire
+model and desired driving characteristics of the racecar.
+
+
+During cornering, the outer wheel is loaded while the inner wheel is unloaded. The optimal slip
+angle at the lateral force peak helps determine whether Pro-Ackermann or Anti-Ackermann is
+more suitable for the vehicle. It's also important to note that if the inner wheel generates a
+higher Slip Angle, it will produce more drag, contributing to a yaw moment that helps the car
+rotate through the corner. This can enhance the car's control and responsiveness, especially in
+tight, low-speed turns where more steering is applied.
+
+
+2.2.6 Roll Axis
+
+The RollAxis is the instantaneous axisaround whichthe chassis tends torotate during cornering.
+The axis shifts as the suspension moves and can be determined by connecting the front and rear
+Roll Centers. The Roll Centers themselves can be found using various methods; in this thesis,
+the approach from [3] is used, as it accounts for the 3D nature of the suspension geometry.
+
+
+The position of the Roll Axis signicantly aects how much of the inertial force of the sprung
+mass during cornering is transmitted through the springs versus how much is directly transferred
+through the chassis. Figure 10 decomposes the total inertial force received by the sprung mass
+during cornering into a force applied at the Roll Axis, and an additional Roll Couple generated
+by the distance between the center of gravity and the Roll Axis. The Roll Couple is what must
+be counteracted by the springs and dampers. Since the front and rear axle work as parallel
+springs, it is possible to change how much Load Transfer will recieve each axis by adjusting their
+Roll Stinessdened as Nm of Roll Couple per degree of Roll. On the other hand, the force
+acting directly on the Roll Axis itself does not induce roll, but as discussed in 2.2.7, it introduces
+jacking forces that aect the car's heave.
+
+
+Figure 10: Inertial forces decomposition [4]
+
+
+While positioning the Roll Axis closer to the CoG might seem benecial as it reduces roll without
+needing stier springs, jacking forces also increase. It limits as well the ability to tune the vehicle's
+handling, as less Roll couple will be avaiable to be distributed between the front and rear axles.
+Furthemore, as more load bypasses the springs, load transfer becomes more abrupt, leading to
+sharper vertical load peaks during the transient phase of cornering, which negatively impacts the
+grip.
+
+
+To understand the last point, it is important to note that load transfer, typically considered
+during steady-state cornering, does not build up instantly. The rotational inertia of the chassis
+around the Roll Axis means that the Roll Couple is absorbed by the roll motion before contribut-
+
+
+page 20
+
+
+Report
+
+
+ing fully to load transfer. As the rotational inertia around the Roll Axis grows quadratically with
+its distance to the CoG, while the Roll Couple grows linearly, increasing the Roll Couple can
+slow down the buildup of Load Transfer
+
+
+To ilustrate the last point, a transient 2D multibody simulation of a single axis of a car is used
+to compare two geometries with dierent Roll Center Heights. To make a proper comparison,
+they have the same Roll gradient (degrees of Roll per Lateral G) and the same Roll Damping
+(see 2.3.5). Figure 11 shows the evolution of Load Transfer over time for both geometries.
+
+
+Figure 11: Roll Center eect on transient Load Transfer
+
+
+2.2.7 Jacking
+
+Jacking is an often undesirable phenomenon that occurs during cornering, characterized by the
+lifting of the chassis. It is primarily caused by two factors: progressive wheel rates and unequal
+lateral forces at the contact patches of the wheels on the axle.
+
+
+Progressive wheel rates mean that loaded wheels are harder to compress than unloaded wheels
+are to extend. This causes that applying an equal amount of ∆ Fz on each wheel of an axle, the
+wheel that is being loaded will compress less. As a result, the heave, which is the mean of the
+displacements on both wheels, will be positive, and the chassis will rise.
+
+
+To understand the eect of the unequal lateral forces, Figure 12 represents a single axle of the
+car during cornering. The following approximations are assumed: The friction coecient of the
+tires  is constant, there is no chassis movement, the unsprung mass is not considered and there
+are no aerodynamic forces. CoG height > Roll Center height (RC z ) > 0.
+
+
+Each tire recieves a vertical load F z equal to its static load ± Load Transfer (LT), and a lateral
+load F y equal to  ·F z , which has been decomposed into F y =  ·F z static ±  ·LT
+
+
+Taking the moments done by these loads around the IC of each wheel, the initial vertical load
+compresses the springs as could be expected. The Load transfer produces equal eects on both
+springs, but of opposite direction, and the same can be said about the  ·F z static , meaning these
+forces only contribute to roll. However, the last component, ±  ·LT , produces a moment around
+the IC of each wheel that opposes the initial vertical load, unloading the springs. Considering the
+springs are mounted completly vertical at the wheelhub, we can nd how much force is unloaded
+from them by taking moments about the IC of each wheel:

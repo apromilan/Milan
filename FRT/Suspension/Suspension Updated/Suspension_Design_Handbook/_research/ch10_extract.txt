@@ -1,0 +1,6560 @@
+
+=================================================================
+SOURCE: FRT_Tech_Doc | Suspension_Updated_Technical_Documentation.pdf
+=================================================================
+
+--- [PDF p.1 / 1] ---
+FRT FORMUL A STUDENT • MŰ SZAKI KÉZIKÖNYV
+
+
+Suspension Updated
+
+Teljes Műszaki, Fizikai és Matematikai Dokumentáció
+Járműdinamika, 3D Futómű-kinematika, Többlépcsős Optimalizálás és Validáció
+
+
+Dokumentált rendszer: Suspension Updated  ( Suspension 2027 • KinematicTools  • Optimalization )
+Irodalmi alapok: Milliken & Milliken (RCVD), Mitchell (SAE 2006-01-3617), Szűcs (2018), Chalmers (2018 Screw Axis Offset), Ericson (2004), Veneri &
+Massaro (2020)
+Ellenőrzési státusz: Mind a 23 módosított MATLAB fájl checkcode  ellenőrzése 0 szintaktikai hibával lefutott; valós bemeneti adatokkal elvégzett
+Régi vs. Új MATLAB batch összehasonlítással igazolva.
+
+
+Ez a dokumentáció a Suspension Updated fejlesztési ágban létrehozott teljes Formula Student futómű-szimulációs, kinematikai elemző és
+
+geometriai optimalizáló ökoszisztéma elméleti és gyakorlati kézikönyve. Minden egyes alfejezetben részletesen bemutatjuk a vizsgált jelenség
+fizikai hátterét, a pontos matematikai levezetést, az előjelkonvenciókat és peremfeltételeket, a korábbi implementációban feltárt fizikai vagy
+
+numerikus hibák okát, valamint a tényleges MATLAB futtatásokból származó görbék mérnöki kiértékelését.
+
+
+Hatókör és adatvédelem: Az eredeti Suspension 2027/, KinematicTools/, Optimalization/, validation/, KinematicTools_claude/ és
+Könyvek/ mappák teljesen érintetlenek maradtak. Minden javítás és fejlesztés kizárólag a Suspension Updated/ könyvtárban található.
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+Tartalomjegyzék
+
+
+0. Fogalomtár és Műs zaki Alapdefiníciók
+
+
+1. Rendszerarchitektúra, Tervezési Munkafolyamat és Koordinátarendszer
+
+
+1.1 A hárommodulos Formula Student tervezől ánc fizikai felépítése
+
+
+1.2 Verziózott Excel I/O, grafikus alkalmazások és karbantartó eszközök
+
+
+1.3 Koordináta-rendszer és egységes előj elkonvenciók
+
+
+2. Járműm odell, Tömeg- és Tehetetlenségi Paraméterek, Helyettesítő Modellek
+
+
+2.1 Rugózott és rugózatlan tömegek fizikai szétválasztása és tömegmérleg
+
+
+2.2 Súlypontmagasság-mérleg és a 16"-os gumiabroncs geometriája
+
+
+2.3 Roll tehetetlenségi nyomaték és a Steiner-tétel
+
+
+2.4 Háromdimenziós merevtest-transzformációk és Euler-forgatások
+
+
+2.5 Mechanikai helyettesítő modellek áttekintése (szabadtest-ábrák)
+
+
+3. Suspension 2027 — Járműd inamikai és Rugó–Csillapító Rendszer
+
+
+3.1 Motion Ratio, kerékmerevség, tengelyszintű heave/ride merevség és damper löketigény
+
+
+3.2 Soros gumiabroncs roll-rugalmasság, váz torziós egyensúly és terhelésátadás
+
+
+3.3 Soros ARB dől ésmerevség és ANSYS Workbench handover szorzók
+
+
+3.4 Aerodinamikai leszorítóerő és hasmagasság-csökkenés (rugó + gumi squat)
+
+
+3.5 Jacking-hatás és dinamikus Roll Center fixpont-iteráció
+
+
+3.6 2-DOF negyedautó rezgéstan, 
+
+
+ tapadási mutató és 2D LUT
+
+
+3.7 Szlalom fáziskésés és időt artománybeli RK4 tranziens modell
+
+
+3.8 Háromlépcsős  Pro SQP optimalizáló és hárompilléres célfüggvény
+
+
+4. KinematicTools — 3D Kinematikai és Ütközésvizsgálati Motor
+
+
+4.1 Double A-arm (DAA) 3D kényszerrendszer és Kabsch SVD orientáció
+
+
+4.2 Multilink (5-linkes) megoldó, 
+
+
+ csavar-Jakobi és pontos 3D camber
+
+
+4.3 Chalmers (2018) 3D Roll Center és Screw Axis Offset
+
+
+4.4 Pontos érintkezési pont, kerék-koordinátás Scrub/Trail és Anti-Pitch
+
+
+4.5 Rocker Rodrigues-forgatás, ARB blade ívhossz és virtuális munka
+
+
+4.6 Ütközésvizsgálat: Ericson szakasztávolság és felniburkoló
+
+
+4.7 DAA és Multilink teljes 3D ponttérkép
+
+
+5. Optimalization — 3-Fázisú Geometriai Optimalizáló
+
+
+5.1 Közös kinematikai állapotkiértékelő és Multilink 
+
+
+ csavar-Jakobi
+
+
+5.2 Ackermann-kormányzás: Milliken (fő)  vs. OptimumKinematics (referencia)
+
+
+5.3 Első fázis: Rudazat-optimalizálás és Pro ablakozott/holtsávos mód
+
+
+5.4 Második és harmadik fázis: 9D Rocker és 2D ARB droplink
+
+
+5.5 Hybrid Racing megoldómotor (Gauss–Newton QP + SQP)
+
+
+6. Fizikai és Matematikai Audit — Régi vs. Új Összehasonlítás
+
+
+6.1 Teljes audit összesítő táblázat és relatív változások kiértékelése
+
+
+6.2 A Suspension 2027 javításainak részletes fizikai mérlege
+
+
+6.3 A KinematicTools és az Optimalization javításainak összegzése
+
+
+7. Validációs Terv — OptimumKinematics és ANSYS Workbench
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+2 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+7.1 OptimumKinematics kereszt-validációs protokoll
+
+
+7.2 ANSYS Workbench ARB-merevség és droplink-erő iteráció
+
+
+7.3 Gyakorlati validációs ellenőr zől ista
+
+
+8. Fájl- és Függvénykatalógus, Irodalomjegyzék
+
+
+8.1–8.3 Modulonkénti fájl- és függvénykatalógus
+
+
+8.4 Felhasznált szakirodalom
+
+
+Jelölésrendszer (Nomenklatúra)
+
+
+Szimbólum
+
+
+Mértékegység
+
+
+Fizikai jelentés
+
+
+ vagy 
+
+
+ISO jármű-koordináták: 
+
+
+ előre, 
+
+
+ balra, 
+
+
+ felfelé (talaj: 
+
+
+)
+
+
+Teljes járműtömeg (
+
+
+), rugózott tömeg (
+
+
+), sarki rugózatlan tömeg (
+
+
+)
+
+
+Rugózott, rugózatlan és teljes jármű súlypontmagassága a talajtól
+
+
+Rugózott tömeg roll tehetetlenségi nyomatéka a saját súlypontja, illetve a roll-tengely körül
+
+
+Kerékmerevség, tengely heave merevség, ride merevség és gumiabroncs függőleges merevség
+
+
+Teljes, felfüggesztési és gumiabroncs roll-merevség, valamint váz torziós merevség
+
+
+Rugó/damper áttétel (
+
+
+ó) és ARB droplink áttétel (
+
+
+)
+
+
+é
+
+
+ / 
+
+
+Első és hátsó tengely vázdőlési szöge oldalgyorsulás hatására
+
+
+Belső, külső és ideális geometriai Ackermann kormányzási kerékszög
+
+
+Roll csillapítási tényező, körfrekvencia és gumiabroncs dinamikus erőingadozási mutató
+
+
+Upright forgatási mátrix, váz roll-mátrix és 
+
+
+-os csavar-Jakobi mátrix
+
+
+Gumiérintkezési pont, királycsapszeg-talaj metszéspont és ARB blade merőleges erőkar
+
+
+Optimalizálási célfüggvény, Pro holtsáv és Gauss–Newton csillapítási paraméter
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+3 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+0. Fogalomtár és Műszaki Alapdefiníciók
+
+
+A futómű-tervezés során a járműdinamikai, a kinematikai és a végeselemes (ANSYS) részrendszerek közös nyelven kommunikálnak. Az alábbi
+fogalomtár pontosan rögzíti a dokumentációban használt összes alapfogalom fizikai jelentését és mértékegységét.
+
+
+0.1 Merevségi és áttételi alapfogalmak
+
+
+Rugómerevség ( ó [  vagy 
+
+Áttételi viszony — Motion Ratio (
+
+hányadosa ( é ó). Ha 
+
+Kerékmerevség — Wheel Rate (
+
+rugalmassága nélkül: ó .
+
+Tengelyszintű heave merevség (  [ ]): Szimmetrikus kétoldali berugózáskor (heave) a tengelyen ható eredő felfüggesztési merevség
+a két főrugó és az esetleges heave stabilizátor összegéből ( ).
+
+Ride merevség — Ride Rate (  [ ]): A rugózott tömeg és a talaj közötti eredő függőleges merevség, amely a felfüggesztés és a
+
+gumiabroncs ( ) soros kapcsolásából adódik.
+
+Dőlési (roll) merevség (  [ ]): A jármű hossztengely körüli egységnyi ( ) szögelfordulásával szemben kifejtett visszatérítő
+
+nyomaték. Két részből áll: a felfüggesztés dőlési merevségéből ( ) és a két gumiabroncs sorba kötött dőlési merevségéből (
+
+).
+
+Váz torziós merevsége (  [  vagy ]): Az első és hátsó bekötési síkok között mérhető csavarási merevség, amely
+meghatározza, mennyi nyomatékot képes az egyik tengely átadni a másiknak ( ).
+
+
+]): Magának a csavarrugónak a saját tengelye mentén mért merevsége.
+
+ [ ]): A függőleges kerékút és a rugó/lengéscsillapító tengelyirányú összenyomódásának
+, a kerék nagyobbat mozdul, mint a rugó.
+
+]): A kerékközéppontban (függőlegesen) mérhető effektív rugómerevség, a gumiabroncs
+
+
+ [
+
+
+0.2 Stabilizátorok, csillapítás és terhelésátadás
+
+
+ARB (Anti-Roll Bar — dőlésstabilizátor): Torziós rúd és hajlított karok (blade-ek) rendszere, amely kizárólag a két kerék ellentétes
+elmozdulásakor (dőléskor) csavarodik meg, növelve a tengely dőlési merevségét anélkül, hogy szimmetrikus bukkanón keményítené a
+rugózást.
+
+Z-bar (Heave stabilizátor / harmadik elem): Olyan elrendezés, amely kizárólag szimmetrikus kétoldali berugózáskor (aerodinamikai
+leszorítóerő, fékezés) lép működésbe, dőléskor viszont szabadon elfordul.
+
+ tapadási mutató [ ]: A -es útgerjesztési sávban a gumiabroncs függőleges erőingadozásának négyzetes
+középértéke egységnyi útegyenetlenségre vetítve. Kisebb  egyenletesebb kerékterhelést és nagyobb mechanikai tapadást jelent.
+
+, ,  és  [ ]: Az első tengelyre jutó rugalmas roll-merevségi arány merev váznál ( ), váz-torzióval módosított
+elasztikus nyomatékarány ( ), a teljes (geometriai + elasztikus + rugózatlan) első terhelésátadási arány ( ), valamint a késedelem
+nélkül átadódó (geometriai + rugózatlan) hányad ( ).
+
+Jacking-hatás (  [ ]) és Aero squat (  [ ]): A jacking a Roll Center talaj feletti magassága miatt kanyarodáskor fellépő
+függőleges kasztni-emelkedés; az aero squat pedig az aerodinamikai leszorítóerő által okozott gumiabroncs-összenyomódás.
+
+
+0.3 Kinematikai alapfogalmak
+
+
+Instant Center (IC) és Roll Center (RC): Az elölnézeti pillanatnyi forgáspont (FVIC) körül mozdul el a kerék a vázhoz képest; a két oldali
+érintkezési pontból az IC-khez húzott erőhatásvonalak metszéspontja (3D-ben a Chalmers-féle Screw Axis Offset síkok metszése) adja a
+
+tengely Roll Centerét ( ).
+
+Camber ( ), Toe ( ), KPI, Caster [ ]: A kerék dőlése (
+
+és hosszirányú utánfutási szöge (Caster).
+
+Scrub Radius és Mechanical Trail [ ]: A kormányzási tengely talajmetszéspontjának kerék-keresztirányú (Scrub) és kerék-hosszirányú
+(Trail) távolsága a gumiabroncs érintkezési pontjától.
+
+Anti-Dive / Anti-Squat [ ] és Ackermann [ ]: Fékezéskor vagy gyorsításkor a hosszirányú lengőkar-geometria által felvett bólintásgátló
+nyomaték aránya; valamint a kanyarodáskor a belső és külső kerék kormányzási szögeinek geometriai összehangoltsága (Milliken fő képlet és
+
+OptimumG tájékoztató referencia).
+
+
+), összetartása (
+
+
+), a kormányzási csavartengely oldalirányú dőlése (KPI)
+
+
+0.4 Numerikus és optimalizálási alapfogalmak
+
+
+Kabsch SVD orientáció és Rodrigues-forgatás: A Kabsch-algoritmus szingulárisérték-felbontással (SVD) határozza meg két 3D ponthalmaz
+közötti legkisebb négyzetes hibájú tiszta forgatási mátrixot ( ); a Rodrigues-formula pedig adott térbeli tengely ( ) körüli  szögű forgatást ír
+
+le zárt vektoros alakban.
+
+-os csavar-Jakobi (Screw Jacobian): Öt gömbfejes rúddal megtámasztott multilink kerékagy esetén az egyetlen fennmaradó
+szabadságfok (kormányzás vagy heave) pillanatnyi tengelyét (  csavarsebesség) meghatározó lineáris egyenletrendszer.
+
+Ericson-féle szakasztávolság: Két véges 3D szakasz közötti pontos legkisebb távolságot számító algoritmus, amely a tartomány szélére eső
+paramétereknél újraprojektálást végez.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+4 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+Hybrid Racing (Gauss–Newton QP + SQP), ablakozás és holtsáv (deadband): Többlépcsős optimalizáló eljárás, amely durva multi-start
+
+szűrés után Gauss–Newton kvadratikus programozással (QP), majd szekvenciális kvadratikus programozással (SQP) finomít; a Pro módban az
+ablakozott súlyozás a középső vezetési tartományt emeli ki, a holtsáv ( ) pedig elnyomja a tűréshatáron belüli apró hibákat.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+5 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+1. Rendszerarchitektúra, Tervezési Munkafolyamat és Koordinátarendszer
+
+
+1.1 A hárommodulos Formula Student tervezőlánc fizikai felépítése
+
+
+Egy modern, aerodinamikai csomaggal felszerelt Formula Student versenyautó futóművének tervezése szorosan csatolt, több tartományon átívelő
+mérnöki feladat. A mechanikai tapadást a gumiabroncsok dinamikus függőleges erőingadozása és a keresztirányú terhelésátadási arányok
+
+határozzák meg, miközben az aerodinamikai leszorítóerő érzékeny a kasztni hasmagasságára ( ) és bólintási szögére (rake). Ezen célok
+egyidejű teljesítése érdekében a Suspension Updated környezet egy zárt, három modulra tagolt tervezőláncot valósít meg, amely a
+
+járműdinamikai követelményektől jut el a legyártható 3D bekötési pontokig és végeselemes (ANSYS) méretezési peremfeltételekig.
+
+
+A Suspension Updated Hárommodulos Rendszerarchitektúrája és Adatáramlása
+
+
+1. Suspension 2027
+
+
+2. Optimalization (Standard & Pro)
+
+
+3. KinematicTools
+
+
+Járműdinamika és Set-up Optimalizáló
+
+
+3-Fázisú Geometriai Optimalizáló
+
+
+3D Teljes Tengely & Ütközésvizsgálat
+
+
+MR(x), K
+ARB
+
+
+Optimalizált
+
+
+• Kerék- és roll-merevség (soros gumi)
+
+• Aero hasmagasság (rugó + gumi squat)
+
+• 2-DOF negyedautó A  & Damper klikk
+RMS
+
+• Szlalom fáziskésés & RK4 tranziens
+
+
+• 1. Fázis: Rudazat (DAA / 5-linkes ML)
+
+• 2. Fázis: 9D Rocker (himbakar)
+
+• 3. Fázis: 2D ARB droplink pozíció
+
+• Hybrid Racing (Gauss–Newton QP + SQP)
+
+
+• Heave × Steer × Roll teljes rács
+
+• Chalmers (2018) 3D Roll Center
+
+• ARB droplink erő (virtuális munka)
+
+• Ericson szakasz- és felni-ütközés
+
+
+Excel pontok
+
+
+Bemenet: Vehicle_Params*.xlsx, Damper_Matrix*.xlsx
+
+
+Bemenet: *_Targets.xlsx, *_Points.xlsx
+
+
+Kimenet: Output/*.mat & 3D Dashboard
+
+
+Handover tábla
+
+
+Iterált KARB visszacsatolás
+
+
+3D görbék & RC
+
+
+ANSYS Workbench (Végeselemes Iteráció)
+
+
+OptimumKinematics (Külső Kereszt-validáció)
+
+
+• Blade + torziós rúd nemlineáris merevség (±10°)
+
+• Ellenőr zés: K , K /2, K /4
+ARB ARB ARB
+
+• Valós droplink-erő összevetése a KinematicTools-szal
+
+
+• DAA és Multilink bekötési pontok importja
+
+• Elfogadás: |ΔSzög| < 0.05°, |ΔRC| < 1.0 mm
+
+• Ackermann: OptimumG referencia összevetés
+
+
+1.1. ábra: A Suspension Updated hárommodulos rendszerarchitektúrája, adatáramlása és külső validációs (ANSYS Workbench, OptimumKinematics) kapcsolatai.
+
+
+Az 1.1. ábra mérnöki kiértékelése: Az ábrán jól látható, hogy az információáramlás egyirányú tervezési gerincre és két visszacsatolási
+
+hurokra épül:
+
+1. Suspension 2027 (Járműdinamikai alapmodell és Set-up Optimalizáló): Kiindulva a jármű tömeg-, geometria-, aero- és
+gumiabroncs-adataiból meghatározza az ideális tengelyszintű rugó- és stabilizátor-merevségeket ( ), a célzott
+áttételi görbéket ( ), valamint a 2-DOF negyedautó rezgéstan alapján a lengéscsillapító-klikkeket. A stabilizátorok
+mechanikai tervezéséhez átadási (handover) táblát generál az ANSYS Workbench számára.
+
+2. Optimalization  (3-Fázisú Geometriai Optimalizáló): Átveszi a Suspension 2027 áttételi célgörbéit, valamint a kinematikai célokat
+(camber, toe, roll center, anti-dive/squat, Ackermann), és három különálló fázisban — először a rudazatot, majd a 9 szabadságfokú
+himbakart (rocker), végül a síkbeli 2D stabilizátor droplink bekötési pontot — optimalizálja a 3D csomópontok koordinátáit.
+
+3. KinematicTools  (3D Kinematikai és Ütközésvizsgálati Motor): A kész vagy iterált 3D koordinátákat teljes heave–steer–roll hálón
+ellenőrzi, kiszámítja a Chalmers-féle 3D roll center migrációt, a virtuális munka elvén a droplink-erőt, valamint az Ericson-féle
+szakasztávolságokkal és felni-burkolókkal a geometriai ütközésmentességet. Az eredmények közvetlenül összevethetők az
+OptimumKinematics szoftverrel.
+
+
+A modulok szétválasztásának alapvető oka a számítási komplexitás és a fizikai átláthatóság kezelése: míg a járműdinamikai optimalizálás
+
+( sd_run_optim.m ) másodpercek alatt több száz rugó–stabilizátor kombinációt értékel ki analitikus és 2D LUT modellekkel, addig a 3D merevtest-
+kinematika minden egyes állapotban nemlineáris egyenletrendszert ( fsolve  / lsqnonlin ) old meg. A két szint összekapcsolása a pontosan
+
+definiált Motion Ratio célgörbéken keresztül történik, így a járműdinamikai és a kinematikai tervezés maradéktalanul konzisztens marad.
+
+
+1.2 Verziózott Excel I/O, grafikus alkalmazások és karbantartó eszközök
+
+
+A csapatmunka során elengedhetetlen, hogy a különböző futómű-iterációk bemeneti táblázatai és kimeneti eredményei ne írják felül egymást.
+
+Mindhárom modul egységes, időbélyeggel és verziószámmal ellátott Excel és MATLAB .mat  fájlkezelést valósít meg ( sd_params_io.m ,
+sd_mr_io.m , opt_write_points_excel.m , kt_save_results.m ).
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+6 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+Bemeneti
+könyvtárak
+
+
+Kimeneti
+könyvtárak
+
+
+Modul
+
+
+Fő grafikus alkalmazás
+
+
+Kiemelt képességek
+
+
+Suspension
+
+2027
+
+
+Suspension2027_App.m
+
+
+Inputs/Vehicle/
+
+Inputs/Dampers/
+
+Inputs/Targets/
+
+
+Outputs/
+
+Kezi_Eredmenyek/
+
+
+Paraméter- és damper-szerkesztő, 16-tabos analitikai
+kiértékelő, 3-lépcsős Pro SQP optimalizáló, konfiguráció-
+
+összehasonlító
+
+
+Optimalization
+
+
+Optimalization_App.m
+
+Optimalization_Pro_App.m
+
+
+Inputs/Points/
+
+Inputs/Rocker/
+
+Inputs/ARB/
+
+Inputs/Targets/
+
+
+Outputs/
+
+
+3-fázisú (Rudazat, Rocker, ARB) Hybrid Racing optimalizálás,
+Pro ablakozott súlyozás, holtsáv, élő 3D nézet
+
+
+KinematicTools
+
+
+KinematicTools_App.m
+
+
+Inputs/Points/
+
+Inputs/Rocker/
+
+Inputs/ARB/
+
+
+Output/
+
+
+Quarter, Axle és Full Vehicle futtatás (DAA és Multilink), 3D
+animáció, ütközés- és erőelemzés, összehasonlító nézegető
+
+
+Gyökérkönyvtár
+
+
+Clear_Outputs.bat
+
+
+—
+
+
+Mindhárom modul
+
+
+Két kattintással futtatható tisztító szkript, amely mindhárom
+almappa szimulációs kimeneti fájljait eltávolítja
+
+
+1.3 Koordináta-rendszer és egységes előjelkonvenciók
+
+
+A járműdinamika és a 3D kinematika leggyakoribb hibaforrása a bal és jobb oldal, illetve a különböző modulok közötti előjelkonvenciók eltérése.
+A Suspension Updated  mindhárom modulban szigorúan egységes, ISO-közeli jobbsodrású járműkoordináta-rendszert alkalmaz:
+
+
+ tengely: a jármű haladási irányával megegyezően előre mutat.
+
+ tengely: a jármű menetirány szerinti bal oldala felé mutat (tehát a bal kerekek középpontja 
+helyezkedik el).
+
+ tengely: függőlegesen felfelé mutat; a sík, merev talaj referencia-síkja minden számításban a 
+
+
+, a jobb kerekeké 
+
+
+ tartományban
+
+
+ sík.
+
+
+Egységes kerékállási és elmozdulási előjelkonvenciók (a teljes rendszerben érvényes):
+
+Kerékdőlés (Camber, ): Pozitív ( ) a camber out (a kerék teteje a jármű középvonala felől kifelé dől), negatív ( ) a camber in (a kerék
+teteje befelé dől, ami a kanyarodási oldalerő alatti gumifelfekvés javítására alkalmazott tipikus statikus beállítás).
+
+Kerékösszetartás (Toe, ): Pozitív ( ) a toe out (a kerék eleje kifelé fordul), negatív ( ) a toe in (a kerék eleje befelé fordul).
+
+Kerékút (Heave / Wheel Travel, ): Pozitív ( ) a berugózás (bump, a kerék felfelé mozdul a vázhoz képest), negatív ( ) a kirugózás
+(rebound).
+
+Kormánymű elmozdulás (
+eleje befelé fordul (toe in, 
+
+Vázdőlés (Roll, ): Pozitív (
+berugózik).
+
+
+): Pozitív ( ) a kormányléc  irányú (balra) elmozdulása. Ez jobbra kanyarodást idéz elő: a bal kerék
+
+), míg a jobb kerék eleje kifelé fordul (toe out, ).
+
+) az  tengely körüli jobbsodrású elfordulás (jobb kanyarban a kasztni balra dől, így a bal oldal
+
+
+Korábbi hiba és javítása az opt_eval_state.m  modulban (O2 audit pont): A régi Optimalization  kódban a kerékállás-kiértékelő nem
+különböztette meg a bal ( ) és jobb ( ) oldalt. Emiatt -es kormányléc-elmozdulásnál a bal kerék 
+értéket, a jobb kerék pedig hibásan -ot adott (mintha mindkét kerék toe in állásban lenne). A javított opt_eval_state.m
+felismeri az oldaliságot, így a jobb kerék  (toe out), a bal kerék  (toe in) értéket vesz fel, teljes összhangban a
+KinematicTools  definícióival.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+7 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+2. Járműmodell, Tömeg- és Tehetetlenségi Paraméterek, Helyettesítő Modellek
+
+
+2.1 Rugózott és rugózatlan tömegek fizikai szétválasztása és tömegmérleg
+
+
+A járműdinamikai számítások első és legfontosabb lépése a teljes járműtömeg szétválasztása rugózott tömegre ( , amelyet a rugók és
+lengéscsillapítók tartanak) és négy sarki rugózatlan tömegre ( , , amely a kerékagyat, féknyerget, féktárcsát, felnit, gumiabroncsot
+
+és a lengőkarok tömegének kerék felőli részét foglalja magában). Ez a szétválasztás alapvető jelentőségű a Formula Student tervezésben:
+kanyarodáskor a rugózatlan tömeg oldalereje közvetlenül a gumiabroncs érintkezési felületén adódik át késedelem és dőlés nélkül, míg a
+
+rugózott tömeg oldalereje a felfüggesztés geometriai központján (Roll Center) és a rugózó–csillapító elemeken keresztül oszlik meg.
+
+
+EGYENLET (2.1) — TELJES TÖMEGMÉRLEG ÉS SARKI TÖMEGEK
+
+
+Ahol  az első tengely statikus tömegeloszlási hányada, 
+rugózatlan tömegek.
+
+
+ a 2-DOF negyedautó-modell sarki rugózott tömegei, 
+
+
+ pedig a sarki
+
+
+Régi kód hibája (S4 audit pont — tömeg-inkonzisztencia): A régi sd_params_io.m  és a standalone szkriptek 
+számoltak, miközben a külön megadott tömegek összege  volt. Bár a -os eltérés kicsi, a súlypontmagasság- és
+
+erőmérlegekben következetlenséget okozott; a Suspension Updated -ben a teljes tömeg pontosan a komponensek összege.
+
+
+ értékkel
+
+
+2.2 Súlypontmagasság-mérleg és a 16"-os gumiabroncs geometriája
+
+
+A teljes autó súlypontmagassága ( ) nem független paraméter a rugózott ( ) és rugózatlan ( ) tömegek
+súlypontmagasságától: a statikus nyomatéki egyensúly szerint a teljes súlypontmagasságnak pontosan a komponensek tömegsúlyozott átlagának
+kell lennie. Mivel a csapat -os (kb.  névleges külső átmérőjű) Formula Student gumiabroncsot használ, a kerékközéppont és az
+abroncs–felni–fék együttes súlypontja a dinamikus gördülési sugár magasságában,  értéken helyezkedik el.
+
+
+EGYENLET (2.2) — KONZISZTENS SÚLYPONTMAGASSÁG-MÉRLEG
+
+
+A rugózatlan tömeghez tartozó azonnali oldalirányú terhelésátadás tengelyenként: 
+
+
+, ahol 
+
+
+ az adott tengely nyomtávja (
+
+
+), 
+
+
+ pedig az oldalgyorsulás.
+
+
+Régi kód hibája (S4 audit pont — lehetetlen ): A régi paraméterlistában ) szerepelt, miközben a
+
+teljes tömeg súlypontja , a rugózott tömegé  volt. Ebből a mérlegből  csak  lehetett volna ( -os fizikai
+ellentmondás!). A -es érték miatt a régi kód több mint négyszeresére alulbecsülte a rugózatlan tömeg azonnali terhelésátadását (
+
+), ami hamisan alacsonyabb  értéket adott.
+
+
+ (
+
+
+2.3 Roll tehetetlenségi nyomaték és a Steiner-tétel
+
+
+A jármű dinamikus viselkedésében — különösen gyors irányváltásoknál (szlalom, sávváltás) — kulcsfontosságú a rugózott tömeg hossztengely
+(roll-tengely) körüli tehetetlenségi nyomatéka ( ). Ez határozza meg a karosszéria dőlési sajátfrekvenciáját ( ) és a csillapítási tényezőt (
+
+). A rugózott tömeg saját súlypontja körüli tehetetlenségi nyomatékából ( ) a párhuzamos tengelyek tétele (Steiner-tétel) adja meg a
+dinamikus roll-tengelyre redukált tehetetlenségi nyomatékot:
+
+
+EGYENLET (2.3) — STEINER-TÉTEL A DINAMIKUS ROLL-TENGELYRE ÉS ROLL SAJÁTFREKVENCIA
+
+
+Ahol  a dinamikus rugózott súlypontmagasság (jacking és aero lesüllyedés után), 
+ pedig a roll-tengely dőlésszöge a vízszinteshez képest.
+
+
+ a roll-tengely magassága a súlypont hosszirányú koordinátájánál,
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+8 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+Régi kód hibája (S4 audit pont — nagyságrendi inerciahiba): A régi kód  értékkel számolt. A 
+
+tömeggel ez -es tehetetlenségi sugárnak felelne meg, mintha az egész autó tömege egy alig 
+sugarú csőbe lenne sűrítve! Emiatt a régi kód -es irreális roll sajátfrekvenciát adott. A valós Formula Student járművek (
+
+) alapján javított  értékkel és a soros gumiabroncs-rugalmassággal a sajátfrekvencia a fizikailag reális
+ értékre áll be.
+
+
+Járműparaméter
+
+
+Jelölés
+
+
+Régi kód
+
+
+Új ( Suspension Updated )
+
+
+Fizikai indoklás
+
+
+Teljes tömeg
+
+
+Pontos összeg: 
+
+
+Rugózott tömeg
+
+
+Rugózott váz + pilóta + hajtáslánc
+
+
+Rugózatlan CG magasság
+
+
+-os FS kerék dinamikus gördülési sugara
+
+
+Teljes autó CG magasság
+
+
+Konzisztens tömegsúlyozott átlag
+
+
+Roll inercia a CG körül
+
+
+Valós FS tehetetlenségi sugár (
+
+
+)
+
+
+Gumiabroncs függ. merevség
+
+
+ Hoosier/Continental FS gumi
+
+
+Váz torziós merevsége
+
+
+ (végtelen merevhez: 
+
+
+)
+
+
+2.4 Háromdimenziós merevtest-transzformációk és Euler-forgatások
+
+
+A 3D kinematikai számítások során ( kt_chassis_tf.m , kt_roll_matrix.m , kt_euler_to_rot.m , opt_eval_state.m ) a vázhoz rögzített bekötési
+pontokat minden állapotban át kell transzformálni a váz függőleges elmozdulásával ( ) és az -tengely körüli  dőlésszögével a pillanatnyi 
+
+forgáspont körül:
+
+
+EGYENLET (2.4) — ELEMI FORGATÁSI MÁTRIXOK ÉS VÁZPONT-TRANSZFORMÁCIÓ
+
+
+A Multilink upright 3D orientációját a ZYX Euler-forgatási sorozat írja le: 
+szingulárisérték-felbontás (SVD) állítja elő.
+
+
+, míg a DAA upright forgatási mátrixát a Kabsch-féle
+
+
+2.5 Mechanikai helyettesítő modellek áttekintése (szabadtest-ábrák)
+
+
+A Suspension 2027 számításai három alapvető mechanikai helyettesítő modellre épülnek, amelyek együttesen fedik le a függőleges
+útegyenetlenség-elnyelést, a keresztirányú dőlési egyensúlyt és a geometriai jacking-emelkedést.
+
+
+Mechanikai Helyettesítő Modellek (Szabadtest-ábrák)
+
+
+A) 2-DOF Negyedautó Rezgéstani Modell
+
+
+B) Soros Gumiabroncs Roll-modell
+
+
+C) Jacking-hatás Erőegy
+
+
+ensúlya
+
+
+CG  (h )
+SM SM
+
+
+Rugózott tömeg m
+SM
+
+φ  ↔ K  (váz) ↔ φ
+
+F ch R
+
+
+m1 (rugózott)
+
+
+F  = m ·a
+y,SM SM lat
+
+
+Kw
+
+
+cw
+
+
+F  (felfelé)
+jack
+
+
+RC  (h )
+dyn RC,dyn
+
+
+K  = K ·T2/2 + K ·T2/(4·MR2)
+r,susp w ARB
+
+
+m2 (rugózatlan)
+
+
+Soros K  = 0.5 · K  · T2
+rt tire
+
+
+K
+tire
+
+
+Útgerjesztés r(t) (0–50 Hz)
+
+
+K  = (K  · K ) / (K  + K )
+roll,ax r,susp rt r,susp rt
+
+Reális dől ésszög és roll sajátfrekvencia
+
+
+Δh  = F  / K  (rugózási merevség)
+jack jack h0
+
+mNSM közvetlenül a gumiabroncson adódik át
+
+
+G(jω ) = Ktire · (Z2(jω ) − 1)
+
+
+2.1. ábra: A három alapvető mechanikai helyettesítő modell: (A) 2-DOF negyedautó, (B) soros gumiabroncs roll-modell, (C) jacking-hatás erőegyensúlya.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+9 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+A 2.1. ábra mérnöki kiértékelése:
+
+(A) 2-DOF Negyedautó Rezgéstani Modell: A rugózott ( ) és rugózatlan ( ) tömegeket a kerékre redukált rugómerevség ( ) és
+csillapítás ( ) kapcsolja össze, míg a talajjal való kapcsolatot a gumiabroncs függőleges merevsége ( ) biztosítja. Ez a modell adja a
+
+kerékterhelés-ingadozás  átviteli függvényét, amelynek minimalizálása közvetlenül maximalizálja a
+gumiabroncs átlagos mechanikai tapadását.
+
+(B) Soros Gumiabroncs Roll-modell: Kanyarodáskor a rugózott tömeg ( ) roll-nyomatéka az első és hátsó tengelyek között a váz
+véges torziós merevségén ( ) keresztül oszlik meg. A legfontosabb javítás, hogy minden tengelyen a felfüggesztés roll-merevsége (
+
+) sorba van kötve a két gumiabroncs eredő roll-merevségével ( ). A soros kapcsolás miatt a tényleges dőlés
+nagyobb, a roll sajátfrekvencia pedig alacsonyabb, mint merev gumi feltételezésével.
+
+(C) Jacking-hatás Erőegy ensúlya: Ha a dinamikus Roll Center magassága ( ) a talaj fölött van, a rugózott tömegre ható
+
+ oldalirányú erő a ferde lengőkarokon keresztül függőleges, felfelé mutató  emelőerőt ébreszt. Mivel a két oldali
+
+szimmetrikus kerékterhelés-változás ( ) nem változtatja a tengely átlagos gumiabroncs-összenyomódását, a jacking emelkedést
+
+kizárólag a felfüggesztés tengelyszintű heave merevsége ( ) korlátozza.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+10 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+3. Suspension 2027 — Járműdinamikai és Rugó–Csillapító Rendszer
+
+
+A Suspension 2027 modul képezi a tervezőlánc járműdinamikai alapját. Feladata, hogy a megadott tömeg-, geometria-, aerodinamikai és
+gumiabroncs-paraméterekből kiindulva meghatározza az optimális rugómerevségeket, a stabilizátorok típusát és merevségét, a lengéscsillapítók
+
+beállítását, valamint a kinematikai alrendszerek számára célzott áttételi görbéket adjon át. A teljes fizikai motor a sd_core_model.m  fájlban
+
+található, míg az analitikus kiértékelést a sd_run_calc.m , a többlépcsős optimalizálást pedig a sd_run_optim.m  végzi.
+
+
+3.1 Motion Ratio, kerékmerevség, tengelyszintű heave/ride merevség és damper löketigény
+
+
+Egy nyomórudas (pushrod) vagy húzórudas (pullrod) Formula Student futóműben a rugó és a lengéscsillapító nem közvetlenül a kerékagyon
+helyezkedik el, hanem egy himbakar (rocker) közvetítésével kapcsolódik a kerékközépponthoz. Az áttételi viszony — a Motion Ratio ( ) —
+
+meghatározza, hogy egységnyi rugóút milyen mértékű függőleges kerék elmozdulást eredményez. A Suspension Updated  rendszerben az áttétel
+definíciója minden modulban egységesen a kerékút és a rugó/damper összenyomódásának hányadosa:
+
+
+EGYENLET (3.1) — MOTION RATIO, KERÉKMEREVSÉG ÉS TENGELYSZINTŰ HEAVE MEREVSÉG
+
+
+ó
+
+
+é
+
+
+ó
+
+
+A virtuális munka elve alapján a keréken mérhető rugóerő és merevség négyzetesen skálázódik az áttétellel ( ó ).
+
+Szimmetrikus berugózáskor (heave) mindkét oldali főrugó párhuzamosan dolgozik ( ), és amennyiben az adott tengelyen heave stabilizátor (Z-bar) is található,
+annak merevsége ( ) közvetlenül hozzáadódik a tengelyszintű  heave merevséghez.
+
+
+A jármű függőleges rugózási (ride) sajátfrekvenciáját nem önmagában a felfüggesztés  merevsége, hanem a két gumiabronccsal ( )
+sorba kötött eredő tengelyszintű ride merevség ( ) határozza meg, mivel a rugózott tömeg a talajhoz képest a felfüggesztés és a
+
+gumiabroncs együttes rugalmasságán leng:
+
+
+EGYENLET (3.2) — SOROS TENGELYSZINTŰ RIDE MEREVSÉG ÉS SAJÁTFREKVENCIA
+
+
+Ahol  az adott tengely egy sarkára jutó rugózott tömeg. A flat ride elv értelmében versenypályán a hátsó ride frekvenciát jellemzően -kal magasabbra
+választjuk az elsőnél ( ), hogy bukkanón áthajtva a két tengely lengése gyorsan fázisba kerüljön és a karosszéria bólintása lecsengjen.
+
+
+A lengéscsillapító kiválasztásánál elengedhetetlen a teljes kerékút (
+
+damper ne ütközzön fel sem teljes kirugózáskor, sem teljes berugózáskor. Mivel 
+áttétel integrálja:
+
+
+) alatti tényleges löketigény ( ) ismerete, hogy a
+, a damper elmozdulása a reciprok
+
+
+é
+
+
+EGYENLET (3.3) — DAMPER LÖKETIGÉNY (S6 JAVÍTÁS A STANDALONE SZKRIPTEKBEN)
+
+
+Régi kód hibája (S6 audit pont): A sd_core_model.m  már helyesen az  integrálját alkalmazta, azonban a standalone szkriptek
+( SpringDamper_Calc.m , springdamper_calc_df.m , SpringDamper_Optimalization.m ) solution_extras  függvénye hibásan magát a 
+függvényt integrálta a reciprok helyett. Ez például  esetén -os löketbecslési hibát okozott, hamis beépítési
+hosszat ( ) eredményezve. A Suspension Updated  minden szkriptben egységesen az (3.3) egyenletet használja.
+
+
+3.2 Soros gumiabroncs roll-rugalmasság, váz torziós egyensúly és terhelésátadás
+
+
+Kanyarodáskor a rugózott tömegre ható oldalgyorsulás dőlőnyomatékot ébreszt, amelyet az első és hátsó tengelyek roll-merevsége (
+
+) vesz fel. A valóságban azonban a felfüggesztés lengőkarjai és rugói által közvetített nyomaték nem egy végtelenül merev
+talajhoz, hanem a két gumiabroncson keresztül jut le az aszfaltra. Ha az egyik oldali gumiabroncsra  többletterhelés jut, az abroncs
+
+ értékkel jobban benyomódik, míg a belső keréken ugyanekkora tehermentesülés lép fel. Ez egy sorba kötött gumiabroncs
+roll-merevséget ( ) hoz létre:
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+11 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+EGYENLET (3.4) — FELFÜGGESZTÉSI ROLL-MEREVSÉG ÉS SOROS GUMIABRONCS ROLL-MEREVSÉG (S1 JAVÍTÁS)
+
+
+Levezetés: Tiszta roll-nyomaték hatására a külső keréken 
+gumiabroncs erőkülönbsége a nyomtáv ( ) erőkarján pontosan 
+a gumiabroncsokon, a két szögelfordulás összeadódik (
+
+
+ összenyomódás, a belsőn  tehermentesülés lép fel a gumiabroncson, így a két
+ torziós merevséget ad. Mivel ugyanaz a nyomaték halad át a felfüggesztésen és
+), ami a két rugó soros kapcsolását eredményezi.
+
+
+Régi kód hibája (S1 audit pont — merev gumiabroncs feltételezése roll-ban): Bár a régi sd_core_model.m  a ride frekvenciánál már
+figyelembe vette a gumiabroncsot, a roll_state  függvényben a rugózott tömeg dőlési egyensúlyát kizárólag a  merevséggel
+számolta, mintha a gumiabroncs roll irányban végtelenül merev lenne. Mivel a Formula Student futóművek viszonylag kemény rugókkal és
+stabilizátorokkal dolgoznak, a gumiabroncs soros rugalmassága (  tengelyenként) drámaian lágyítja az effektív roll-
+merevséget!
+
+
+Véges torziós vázmerevség ( ) esetén az első és a hátsó tengely dőlésszöge eltér egymástól a vázon átvitt  csavarónyomaték arányában (
+
+). Az egyensúlyi  dőlésszöget a program a fzero  numerikus gyökkeresővel határozza meg a
+ nemlineáris egyenletből. Ebből adódik a három kulcsfontosságú egyensúlyi terhelésátadási mutató:
+
+
+EGYENLET (3.5) — MEREV VÁZAS (
+
+
+), VÁZ-TORZIÓS (
+
+
+) ÉS TELJES (
+
+
+) TERHELÉSÁTADÁSI ARÁNY
+
+
+3.1. ábra: A soros gumiabroncs-rugalmasság hatása a roll-merevségre (bal) és az 
+
+
+, 
+
+
+, 
+
+
+ arányokra ( jobb) a sd_run_calc.m  valós futtatásából.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+12 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+A 3.1. ábra mérnöki kiértékelése:
+
+Bal oldali grafikon (  összehasonlítás): A piros szaggatott vonal a régi modell -os össz roll-merevségét
+mutatja, míg a folytonos kék görbe a soros gumiabronccsal számolt valós  értéket ( -os csökkenés!). Ennek
+
+közvetlen következménye, hogy  oldalgyorsulásnál az egyensúlyi dőlésszög -ról -ra nő — ami kritikus a kerékdőlés-
+veszteség (camber compliance) és az alváz külső oldali leérésének megelőzése szempontjából.
+
+Jobb oldali grafikon ( ): Az egyensúlyi  pontban az első tengely rugalmas merevségi aránya
+
+, a váz torziós rugalmassága miatt átadódó , míg a geometriai és rugózatlan terhelésátadást is tartalmazó
+
+teljes első terhelésátadás . A grafikon jól szemlélteti, hogy a véges vázmerevség ( ) ebben a
+konfigurációban csak kismértékben tolja el az egyensúlyt az  és  között, viszont a geometriai Roll Center magasságok finoman
+
+csökkentik a teljes első -t.
+
+
+3.3 Soros ARB dőlésmerevség és ANSYS Workbench handover szorzók
+
+
+A stabilizátor (ARB) két oldala tiszta dőléskor sorba van kötve: a torziós rúd csavarodási szöge a két blade-vég elmozdulásának különbségéből
+
+adódik ( ). Emiatt egy aszimmetrikus vagy változó meredekségű  görbe esetén a két oldal soros eredőjét
+kell venni:
+
+
+EGYENLET (3.6) — SOROS ARB ROLL-MEREVSÉG ÉS ANSYS ELLENŐ RZŐ  MEREVSÉGEK
+
+
+Levezetés az ANSYS ellenőrzéshez: A két egyenlő oldalsó blade és a központi torziós rúd sorba kötött  egyenértékű rugóként modellezhető az
+
+egyes droplink-végeken. Antiszimmetrikus ( , ) terheléskor a szimmetria miatt a középvonal elmozdulása zérus, de a két rugó soros összeköttetésében
+egyoldali  elmozdulásnál a relatív elmozdulás , vagy az eredő erő/elmozdulás arány a két félrész soros eredőjéből . Ha az egyik droplinket
+
+rögzítjük ( ) és csak a másikat terheljük  erővel, a teljes  relatív út egyetlen oldalon jelenik meg, így 
+
+
+.
+
+
+3.2. ábra: Az aszimmetrikus (régi) és a soros szimmetrikus (új) ARB roll-merevség összehasonlítása (bal), valamint a sd_run_calc.m  valós ANSYS handover értékei ( jobb).
+
+
+A 3.2. ábra mérnöki kiértékelése: A bal oldali grafikon szemlélteti, miért volt veszélyes a régi kód hibája egy lineáris
+
+ görbénél: ha csak a külső ( ) keréknél értékeljük ki az áttételt (piros szaggatott görbe), -es kerékútnál
+
+közel -es hamis progresszivitást mutat, miközben a valóságban a belső keréken az ellenkező előjelű változás első rendben kiejti azt (kék
+görbe). A jobb oldali oszlopdiagram a valós első tengelyi szimuláció átadási értékeit mutatja: , antiszimmetrikus
+
+droplink terhelésnél , egy rögzített droplink mellett pedig .
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+13 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+3.4 Aerodinamikai leszorítóerő és hasmagasság-csökkenés (rugó + gumi squat)
+
+
+Nagy sebességű kanyarokban és egyenesekben a szárnyak és a padlólemez által termelt leszorítóerő ( ) lefelé húzza a
+karosszériát. A diffúzor hatásfoka rendkívül érzékeny a talajtól mért dinamikus hasmagasságra: ha a valóságban a padlólemez leér az aszfaltra
+
+(bottoming), az aerodinamikai leszorítóerő hirtelen összeomlik. A teljes süllyedés a felfüggesztés rugóinak nemlineáris összenyomódásából ( )
+és a két gumiabroncs függőleges összenyomódásából ( , ún. tire squat) adódik:
+
+
+EGYENLET (3.7) — AERO LESÜLLYEDÉS (RUGÓ + GUMIABRONCS SQUAT, S3 JAVÍTÁS)
+
+
+Régi kód hibája (S3 audit pont): A régi sd_core_model.m  és sd_run_calc.m  az aerodinamikai hasmagasság-csökkenésnél kizárólag a
+
+rugóútból származó  elmozdulást vette figyelembe, figyelmen kívül hagyva a gumiabroncsok  összenyomódását. A 
+aerodinamikai csomagnál -nál tengelyenként  leszorítóerő lép fel, ami önmagában
+
+-rel viszi lejjebb az autót!
+
+
+-es
+
+
+3.3. ábra: Dinamikus hasmagasság 
+
+
+ között (bal) és az első tengely leszorítóereje, illetve heave merevsége ( jobb).
+
+
+A 3.3. ábra mérnöki kiértékelése: A bal oldali diagram drámai mérnöki tanulságot mutat: -es statikus hasmagasság mellett a régi
+modell (piros szaggatott görbe) -nál  biztonságos tartalékot jelzett (  süllyedéssel). A gumiabroncs-squat
+
+figyelembevételével azonban a tényleges lesüllyedés , így a minimális hasmagasság mindössze -re csökken!
+Ez azonnal jelzi a tervezőnek, hogy vagy emelni kell a statikus hasmagasságot, vagy keményebb heave stabilizátort ( , jobb oldali
+
+diagram: ) kell beépíteni a leérés elkerülésére.
+
+
+3.5 Jacking-hatás és dinamikus Roll Center fixpont-iteráció
+
+
+Amikor a kanyarodó járműben a tengely pillanatnyi Roll Centere a talaj fölött van ( ), a rugózott tömegre ható oldalgyorsulás a ferde
+
+lengőkar-hatásvonalak mentén függőleges, felfelé irányuló emelőerőt ( ) hoz létre. Ez a jacking-hatás megemeli a kasztnit ( ), növeli a
+súlypontmagasságot és csökkenti a hasznos rugóutat. Mivel a megemelkedés megváltoztatja a lengőkarok szögét és ezzel magát a 
+
+magasságot is, a rendszer 6 lépéses fixpont-iterációval oldja meg a csatolt egyenleteket:
+
+
+EGYENLET (3.8) — JACKING ERŐ  ÉS KASZTNI-EMELKEDÉS (S2 JAVÍTÁS)
+
+
+A teljes súlypontmagasság-változás a jacking emelkedés és az aero lesüllyedés különbsége: 
+
+
+.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+14 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+Régi kód hibája (S2 audit pont): A régi kód két fizikai hibát vétett a jacking-számításban: (1) a teljes tömeget ( ) használta a rugózott
+tömeg ( ) helyett — holott a rugózatlan tömeg ( ) oldalereje nem megy át a lengőkarokon és a Roll Centeren! (2) A nevezőben a
+gumiabronccsal sorba kötött  merevséget használta  helyett — holott a szimmetrikus  terhelésátadás nem változtatja a
+tengely átlagos gumi-összenyomódását, így a jacking ellen kizárólag a rugózási heave merevség dolgozik. A két hiba együttesen -os
+túlbecslést okozott.
+
+
+3.4. ábra: A karosszéria jacking emelkedése (bal) és a dinamikus CG magasság ( jobb) 
+
+
+ oldalgyorsulás tartományban.
+
+
+A 3.4. ábra mérnöki kiértékelése:  névleges kanyar-oldalgyorsulásnál a régi modell 
+
+fizikailag pontos  és  használatával a tényleges jacking emelkedés  ( ). 
+különbség közel -re nő, ami pontosabb dinamikus súlypont- és kerékdőlés-előrejelzést tesz lehetővé.
+
+
+ emelkedést jósolt, míg a
+
+-s csúcs-oldalgyorsulásnál a
+
+
+3.6 2-DOF negyedautó rezgéstan, 
+
+
+ tapadási mutató és 2D LUT
+
+
+A lengéscsillapító csillapítási tényezőjének ( ) helyes megválasztása alapvető kompromisszum a karosszéria-kontroll és a gumiabroncs
+mechanikai tapadása között. Túl kicsi csillapításnál mind a kasztni ( ), mind a rugózatlan kerék ( ) rezonanciába jön; túl nagy
+
+csillapításnál a kerék nem tudja gyorsan követni az út egyenetlenségeit, így a gumiabroncs függőleges terhelése nagyot ingadozik, ami a gumi
+degresszív terhelésérzékenysége miatt átlagos tapadásvesztéshez vezet. A 2-DOF modell dinamikus kerékterhelés-átviteli függvénye egységnyi
+
+útgerjesztésre:
+
+
+EGYENLET (3.9) — 2-DOF NEGYEDAUTÓ MOZGÁSEGYENLETEK, ÁTVITELI FÜGGVÉNY ÉS 
+
+
+ MUTATÓ
+
+
+Ahol ,  és 
+húzó/nyomó fokozatok   klikk) a damper_select  minden kerékúthoz kiválasztja az 
+
+optimalizáló gyorsítására a build_arms_lut  egy  sima 2D kubikus interpolációs táblát épít, 
+
+
+. A -os lengéscsillapító mátrixból (kis- és nagysebességű
+-t és a cél -et legjobban kielégítő fokozatot. Az
+
+-os gyorsulást adva.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+15 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+3.5. ábra: A 2-DOF dinamikus kerékterhelés-átvitel különböző csillapítási tényezőknél (bal) és a kerékút mentén számolt optimális 
+
+
+ értékek ( jobb).
+
+
+A 3.5. ábra mérnöki kiértékelése: A bal oldali frekvenciadiagramon tisztán elkülönül a rugózott tömeg sajátfrekvenciája ( ) és a
+rugózatlan kerékpattogási (wheel-hop) csúcsa ( ). Alacsony csillapításnál ( ) mindkét csúcs meredeken kiugrik, míg túl
+magas csillapításnál ( ) a két csúcs közötti -es tartományban megemelkedik az átvitel, mert a merev lengéscsillapító
+„összeköti” a kereket a kasztnival. A jobb oldali görbe a sd_run_calc.m  valós kerékút-söprését mutatja: az optimális  érték a középső
+tartományban minimumot vesz fel, jelezve, hogy az állandó rugómerevség mellett a progresszív  görbe hogyan hangolja a
+kerékszintű csillapítást.
+
+
+3.7 Szlalom fáziskésés és időtartománybeli RK4 tranziens modell
+
+
+Gyors irányváltásoknál (szlalom, sikán) a vezető számára meghatározó a kormányparancs és a kerékterhelés-átadás közötti fáziskésés ( ). A
+kanyarodási terhelésátadás két részből áll: a geometriai és rugózatlan rész ( ) késedelem nélkül, azonnal felépül, míg a rugalmas
+
+rész a karosszéria dőlésén keresztül késleltetve érkezik meg. Azonban a lengéscsillapító a szögsebességgel arányos nyomatékot ( )
+közvetlenül és azonnal átviszi a talajra, ezért a rugalmas átviteli függvény számlálójában is szerepelnie kell a csillapítási tagnak (S5 javítás):
+
+
+EGYENLET (3.10) — SZLALOM ÁTVITELI FÜGGVÉNY CSILLAPÍTÓ-TERHELÉSÁTADÁSSAL (S5 JAVÍTÁS)
+
+
+Ahol 
+
+
+ a gerjesztési frekvenciaarány (
+
+
+), 
+
+
+, és 
+
+
+.
+
+
+Régi kód hibája (S5 és S6 audit pont): A régi roll_dynamics  a számlálóban -et írt  helyett (ami csak a dőlésszögre igaz, a
+talajra átvitt teljes nyomatékra nem!). Emiatt a régi képlet azt jósolta, hogy a csillapítás növelésével nő  a fáziskésés ( ), holott a fizikában
+
+a lengéscsillapító azonnali erőátadása csökkenti a fáziskésést ( -ra)! Hasonlóképpen, a sd_run_calc.m  időtartománybeli 4. rendű Runge–
+Kutta (RK4) tranziens szimulációja korábban egy beégetett -es dummy értéket használt és kihagyta a  tagot; az új modell a
+
+kiválasztott lengéscsillapító valós kis sebességű csillapításával ( ) és a teljes rugalmas+csillapítási terhelésátadással számol.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+16 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+3.6. ábra: A szlalom fáziskésés csillapítástól való függése (bal) és az RK4 időtartománybeli terhelésátadási válasz ( jobb).
+
+
+A 3.6. ábra mérnöki kiértékelése: A bal oldali diagram egyértelműen igazolja az S5 javítás helyességét: a régi képletben (piros szaggatott)
+ növekedésével a fáziskésés lineárisan nő, míg a javított modellben (kék görbe) az aktuális  mellett a fáziskésés mindössze
+
+, vagyis a merev, feszesre csillapított futómű azonnal reagál a kormánymozdulatra. A jobb oldali RK4 grafikonon jól látható, hogy az új
+elasztikus terhelésátadás ( , piros görbe) a  intervallumban gyorsabban épül fel a lengéscsillapító
+
+csillapító-nyomatéka miatt, mint a régi, tisztán dőlésarányos görbe (fekete pontozott).
+
+
+3.8 Háromlépcsős Pro SQP optimalizáló és hárompilléres célfüggvény
+
+
+A sd_run_optim.m  minden lehetséges diszkrét rugó–stabilizátor–polinomfok kombináción végighaladva (1) analitikus előszűréssel kiszűri a
+
+megvalósíthatatlan eseteket, (2) 1. körben gyors SQP-vel és 2D  LUT-tal rangsorolja a jelölteket, majd (3) a legjobb eseteket 2. körben finom
+centrális véges differenciás SQP-vel optimalizálja és LUT nélkül diszkrét klikkekre újraértékeli. A 18 folytonos döntési változó és a hárompilléres
+
+(Pro3Pillar) célfüggvény felépítése:
+
+
+Változócsoport
+
+
+Paraméterek
+
+
+Fizikai szerep
+
+
+Első / hátsó rugó 
+
+
+, 
+
+
+Másodfokú Motion Ratio polinom: 
+
+
+Első / hátsó stab 
+
+
+, 
+
+
+ARB vagy Heave stabilizátor Motion Ratio polinom: 
+
+
+Stabilizátor merevségek
+
+
+ és 
+
+
+Roll- vagy Heave-stabilizátor célmerevségei [
+
+
+]
+
+
+Roll Center magasságok
+
+
+Statikus első és hátsó Roll Center magasság [ ]
+
+
+EGYENLET (3.11) — HÁROMPILLÉRES NORMALIZÁLT VERSENYMÉRNÖKI CÉLFÜGGVÉNY
+
+
+Mérnöki megjegyzés az ARB redundanciáról: Roll-stabilizátor módban a fizikában kizárólag a  hányados jelenik meg (mivel az ARB-nak nincs
+külön löketkorlátja), ezért végtelen sok ekvivalens  pár ad azonos roll-merevséget. Ezt figyelembe véve az Optimalization  3. fázisában a kapott
+
+ és  párost együttesen célszerű kezelni, és az ANSYS iterációnál a tényleges csomagolási térhez igazított  hányadost tartani.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+17 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+4. KinematicTools — 3D Kinematikai és Ütközésvizsgálati Motor
+
+
+A KinematicTools  modul a futóműtervezési lánc nagy pontosságú 3D geometriai ellenőrző rendszere. Míg a Suspension 2027 egydimenziós,
+illetve tengelyszintű analitikus összefüggésekkel dolgozik, addig a KinematicTools  a tényleges 3D bekötési koordinátákból indul ki, és
+egyidejűleg oldja meg a függőleges kerékút (heave), a kormányléc-elmozdulás (steer) és a karosszériadőlés (roll) csatolt merevtest-kinematikáját
+teljes tengelyre ( kt_daa_axle.m , kt_ml_axle.m ), negyedautóra ( kt_daa_quarter.m , kt_ml_quarter.m ) és teljes járműre.
+
+
+4.1 Double A-arm (DAA) 3D kényszerrendszer és Kabsch SVD orientáció
+
+
+A kettős keresztlengőkaros (Double A-Arm, DAA) futóműben az upright (kerékagyhordozó) térbeli mozgását öt vázbekötési pont (  a felső
+lengőkarhoz,  az alsó lengőkarhoz, valamint  a kormányléc belső csuklójához) és három upright-gömbcsukló ( ) határozza meg.
+
+Mivel a lengőkarok és a kormányösszekötő rúd (tie rod) merevek, valamint az upright belső pontjai is rögzített távolságra vannak egymástól és a
+kerékközépponttól ( ), a kerékagy térbeli helyzetét 11 euklideszi távolságkényszer és a talajhoz kötött kerékközéppont-magasság rögzíti
+
+( kt_daa_residuals.m ):
+
+
+EGYENLET (4.1) — DAA 12-KÉNYSZERES TÁVOLSÁGEGYENLET ÉS VÁZ-KOORDINÁTÁS KORMÁNYLÉC (K5 JAVÍTÁS)
+
+
+A 12 ismeretlen koordinátát (
+rácsponthoz.
+
+
+) a fsolve  (Levenberg–Marquardt / Trust-Region) numerikus megoldó határozza meg minden 
+
+
+Régi kód hibája (K5 audit pont — dőléskori kormányléc): A régi kt_daa_axle_solve_side.m  előbb elforgatta a kormányléc  pontját a
+
+váz dőlésével, majd a  kormányzási elmozdulást a világ-Y tengely mentén adta hozzá, és -et a dőletlen koordinátán rögzítette. A
+valóságban azonban a kormányléc a vázhoz van csavarozva, ezért a  elmozdulás a váz saját -tengelye mentén történik — ezt javítja az
+
+(4.1) egyenletben a forgatás előtti  eltolás.
+
+
+A megoldott  háromszög új és statikus koordinátáiból az upright pontos -as forgatási mátrixát ( ) a Kabsch-algoritmus
+
+( kt_kabsch_rotation.m ) állítja elő szingulárisérték-felbontással (SVD): a súlypontra központosított pontfelhők kovarianciamátrixából (
+) , amely garantálja a tiszta forgatást ( ) tükrözés nélkül.
+
+
+4.1. ábra: A kt_daa_axle.m  által számított valós első DAA tengely ( DAA_Front_Points.xlsx ) heave (
+
+
+) jelleggörbék.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+18 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+A 4.1. ábra mérnöki kiértékelése: A -es berugózási tartományban a futómű progresszív negatív kerékdőlés-nyereséget
+
+(camber gain) mutat (   bumpnál), ami kompenzálja a váz dőlését kanyarodáskor. A Roll Center magassága (
+) -ről -re csökken berugózáskor (ez nagyjából -as dinamikus követést jelent), míg az Anti-Dive -ról
+
+-ra növekszik fékezés alatti berugózásnál. A Damper Motion Ratio -ról -ra csökken, az ARB droplink áttétel pedig 
+-re változik — utóbbi progresszíven növeli a keréken ébredő stabilizátor-merevséget nagy berugózáskor.
+
+
+-ről
+
+
+4.2 Multilink (5-linkes) megoldó, 
+
+
+ csavar-Jakobi és pontos 3D camber
+
+
+Az 5-linkes multilink felfüggesztésben nincs fizikai felső és alsó gömbcsukló; helyette öt különálló gömbfejes rúd ( : két felső, két alsó
+és egy kormányösszekötő rúd) kényszeríti a kerékagyat. Az upright 5 független szabadságfokát ( , rögzített  mellett) a
+lsqnonlin  nemlineáris legkisebb négyzetek megoldó határozza meg a kt_ml_solve_side.m  függvényben. Mivel nincs valódi gömbcsukló-
+tengely, a pillanatnyi kormányzási csavartengelyt (Instantaneous Screw Axis, ISA) a kt_ml_wheel_params.m  a -os csavar-Jakobi mátrix
+segítségével számítja ki:
+
+
+EGYENLET (4.2) — MULTILINK 
+
+
+ CSAVAR-JAKOBI ÉS 3D CAMBER (K3 JAVÍTÁS)
+
+
+Ahol 
+
+
+ a kerék normálvektora, 
+.
+
+
+ a pillanatnyi kormányzási tengely irányvektora, a csavartengely egy pontja pedig
+
+
+Régi kód hibája (K3 audit pont): A régi kt_ml_wheel_params.m  a cambert -ként számolta, ami nagy kormányzási szögnél (
+
+)  miatt hamis  torzulást okozott (  kormányzásnál  helyett a pontos 3D 
+
+normalizálással  a valós dőlés). Emellett a jobb oldali scrub/trail vetítésnél hiányzott a  előjelváltás.
+
+
+4.2. ábra: Az első DAA tengely valós 3D rudazat-modellje (bal) és a Multilink 
+
+
+ csavar-Jakobi javítás hatása a KPI, Caster és statikus 
+
+
+ értékekre ( jobb).
+
+
+A 4.2. ábra mérnöki kiértékelése: A bal oldali 3D ábra a kt_daa_axle.m  tényleges egyensúlyi pontjait mutatja (felső lengőkar kék, alsó
+zöld, kormányösszekötő lila, pushrod piros, királycsapszeg fekete). A jobb oldali oszlopdiagram igazolja a -os csavar-Jakobi
+
+jelentőségét: a régi középponti közelítéshez képest a Multilink statikus  értéke -ről -re módosult, ami már
+
+-en belül megegyezik a KinematicTools  pontos 3D Roll Centerével (
+
+
+).
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+19 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+4.3 Chalmers (2018) 3D Roll Center és Screw Axis Offset
+
+
+A futómű dőlése közbeni oldalirányú ( ) és függőleges ( ) Roll Center vándorlás kritikus fontosságú, mert az oldalirányú 
+elmozdulás aszimmetrikussá teszi a bal és jobb oldali kanyarodási viselkedést. A régi kód súlyos hibája volt, hogy dőléskor a kerékközéppont
+
+sebességvektorát nem világ-koordinátákban forgatta vissza az aktuális váz koordináta-rendszerébe, így Multilinknél  dőlésnél a valós
+
+ helyett -es abszurd  elmozdulást adott. A javított kt_wc_in_current_chassis.m  és kt_rc_3d.m  a Chalmers (2018)
+
+Screw Axis Offset Moment Center eljárását valósítja meg:
+
+
+EGYENLET (4.3) — CHALMERS 3D PILLANATNYI TENGELY ÉS ERŐ SÍKOK METSZÉSE (K1 JAVÍTÁS)
+
+
+A bal és jobb oldali erőátviteli síkok normálvektorainak vektoriális szorzata ( ) kijelöli a 3D pillanatnyi roll-tengely irányát, amelynek a
+kerékérintkezési pontok közép-síkjával ( ) vett metszéspontja adja a pontos 3D  koordinátákat.
+
+
+4.3. ábra: A Chalmers 3D Roll Center migráció (
+
+
+ és 
+
+
+) összehasonlítása 
+
+
+ vázdőlés mellett (első DAA és Multilink tengelyek, Régi vs. Új).
+
+
+A 4.3. ábra mérnöki kiértékelése: A diagramon látványosan igazolódik a K1 javítás: míg a régi Multilink görbe (lila pontozott)  dőlésnél
+
+-re szökött és -re zuhant, addig az új Chalmers-megoldásban az új DAA (kék) és az új Multilink
+(zöld) görbék gyakorlatilag fedik egymást (  vs. ,  vs. ). Ez bizonyítja, hogy az
+
+egyenértékű geometriájú DAA és Multilink futóművek fizikailag azonos Roll Center viselkedést mutatnak.
+
+
+4.4 Pontos érintkezési pont, kerék-koordinátás Scrub/Trail és Anti-Pitch
+
+
+A gumiabroncs talajjal érintkező pontja ( ) a kt_contact_patch.m  függvényben a keréksíkban lefelé mutató sugárirányú vektor (
+
+) és a  sík metszéséből adódik. A kormányzási scrub radius és mechanical trail számításánál a régi
+kt_daa_wheel_params.m  a világ  és  tengelyei mentén képezte a különbséget, ami bekormányzott keréknél ( ) összekeverte a scrubot
+
+és a trailt! A K6 javítás a kerék saját hosszirányú ( ) és keresztirányú ( ) egységvektoraira vetít:
+
+
+EGYENLET (4.4) — KERÉK-KOORDINÁTÁS SCRUB, TRAIL (K6) ÉS ANTI-DIVE/ANTI-SQUAT
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+20 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+4.4. ábra: Az első DAA tengely kormányzási (KPI, Caster, Scrub, Trail) és dőlési (Camber, Toe) görbéi, kiemelve a K6 scrub/trail javítást.
+
+
+A 4.4. ábra mérnöki kiértékelése: A felső sor jobb oldali (Scrub Radius) és az alsó sor bal oldali (Mechanical Trail) görbéjén látható, hogy
+
+ kormányzásnál a régi és az új görbe még egybeesik, azonban -es kormányléc-elmozdulásnál a régi világ-koordinátás képlet
+
+csak -t mutatott, míg a valós kerék-koordinátás scrub -re nő — ami közvetlenül meghatározza a kormányzási
+erőszükségletet (steering torque) kanyarban.
+
+
+4.5 Rocker Rodrigues-forgatás, ARB blade ívhossz és virtuális munka
+
+
+kt_rocker_solve.m  a csapágyazási tengely ( ) körüli Rodrigues-forgatással számítja (
+
+). Az ARB droplink áttételét a kt_droplink_mr.m  a torziós tengelyre ( ) merőleges blade-
+erőkar ( ) és a lépések közötti  elfordulás szorzatából ( ) határozza meg. A kt_side_post.m  a K2 javítás után a
+
+virtuális munka elve szerint pontosan számolja a droplinken ébredő erőt:
+
+
+A himbakar (rocker) forgását a 
+
+
+EGYENLET (4.5) — VIRTUÁLIS MUNKA A PUSHROD ÉS AZ ARB DROPLINK KÖZÖTT (K2 JAVÍTÁS)
+
+
+A régi kódban a tört fordítva szerepelt (
+
+
+), ami ellentmondott az energiamegmaradásnak.
+
+
+4.6 Ütközésvizsgálat: Ericson szakasztávolság és felniburkoló
+
+
+A lengőkarok, a pushrod és a kormányösszekötő rúd közötti minimális távolságot a kt_segment_distance.m  ellenőrzi. A régi kód a két szakasz
+paramétereit ( ) egymástól függetlenül vágta a  intervallumra, ami párhuzamos vagy kitérő szakaszoknál hibás, túlbecsült távolságot
+
+adott (például a  és  szakaszok között -et a pontos  helyett). A K4 javítás implementálta
+Ericson Real-Time Collision Detection algoritmusát, amely a határra eső paraméter esetén a másik szakaszra pontosan újraprojektál. A felni belső (
+
+) és külső ( ) burkolóhengerével való távolságot a kt_segment_rim_distance.m  vizsgálja.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+21 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+4.5. ábra: Az Ericson-féle újraprojektáló algoritmus ellenőrzése párhuzamos szakaszokon (bal) és az első DAA tengely valós rudazati távolságai kormányzás közben ( jobb).
+
+
+A 4.5. ábra mérnöki kiértékelése: A bal oldali ellenőrző teszt bizonyítja a pontos -es távolságot (fekete szakasz), szemben a
+régi hibás átlós távolsággal ( , piros szaggatott). A jobb oldali ábra az első DAA tengely ( DAA_Front_Points.xlsx ) valós
+
+ütközésvizsgálatát mutatja:  kormányzás mellett a pushrod és a felső lengőkar közötti legkisebb távolság végig 
+marad, míg a tie rodtól való távolság -ről -re csökken — tehát a rudazat ütközésmentes.
+
+
+4.7 DAA és Multilink teljes 3D ponttérkép
+
+
+Pontindex / Jelölés
+
+
+DAA geometria
+
+
+Multilink geometria
+
+
+Kinematikai szerep
+
+
+ / 
+
+
+Felső lengőkar vázbekötések (
+
+
+)
+
+
+Felső első/hátsó link vázpont
+
+
+Vázzal együtt mozog (
+
+
+)
+
+
+ / 
+
+
+Felső gömbcsukló ( )
+
+
+Felső első/hátsó upright pont
+
+
+Upright kényszerített pontja
+
+
+ / 
+
+
+Alsó lengőkar vázbekötések (
+
+
+)
+
+
+Alsó első/hátsó link vázpont
+
+
+Vázzal együtt mozog (
+
+
+)
+
+
+ / 
+
+
+Alsó gömbcsukló ( )
+
+
+Alsó első/hátsó upright pont
+
+
+Upright kényszerített pontja
+
+
+ / 
+
+
+Kormányléc ( ) és tie-rod külső (
+
+
+)
+
+
+Kormányösszekötő váz / upright
+
+
+Váz + 
+
+
+ / Upright
+
+
+Pushrod rocker / upright pont
+
+
+Pushrod rocker / upright pont
+
+
+Rocker / Upright kapcsolat
+
+
+Rocker tengely, csapágy, damper pontok
+
+
+Rocker tengely, csapágy, damper pontok
+
+
+Váz + Rodrigues-forgatás
+
+
+ / 
+
+
+Kerékközéppont (
+
+
+)
+
+
+Kerékközéppont (
+
+
+)
+
+
+ talajhoz rögzítve
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+22 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+5. Optimalization — 3-Fázisú Geometriai Optimalizáló
+
+
+Az Optimalization  modul hivatott arra, hogy a Suspension 2027 által meghatározott járműdinamikai célokat (  és  görbék)
+valamint a kívánt kerékállás-változási görbéket (camber, toe, roll center, anti-dive/squat, Ackermann) háromdimenziós, legyártható bekötési
+
+pontokra fordítsa le. A tervezési szabadsági fokok szétválasztása érdekében az optimalizálás három egymásra épülő fázisban zajlik: először a
+
+rudazat, majd a 9D himbakar (rocker), végül pedig a 2D stabilizátor droplink pozíciója kerül optimalizálásra.
+
+
+5.1 Közös kinematikai állapotkiértékelő és Multilink 
+
+
+ csavar-Jakobi
+
+
+Minden optimalizálási iterációban az opt_eval_state.m  végzi az adott  állapot megoldását. Mivel a célfüggvény-kiértékelések száma a
+több ezerhez közelít, az opt_eval_state.m  warm-starttal (az előző lépés megoldását használva kezdeti becslésként a -tól kifelé haladva) 
+
+gyorsabb konvergenciát ér el.
+
+
+Régi kód hibái az állapotkiértékelőben (O2, O3, O4 audit pontok):
+
+Jobb oldali előjelhiba (O2): A régi opt_eval_state.m  minden kereket bal oldaliként kezelt, így jobb oldalon ( ) hibás toe-, KPI-
+
+és scrub-előjelet adott, valamint a kerék érintkezési pontját egyszerűen -re tette a pontos dőlt-kerék vetítés helyett.
+
+Multilink középponti közelítés (O3): Az 5-linkes multilinknél a régi kód a felső ( ) és alsó ( ) linkek geometriai
+
+középpontját kötötte össze egy fiktív gömbcsukló-tengellyé. Ez a valós pillanatnyi csavartengelytől eltérő KPI-t (  a valós 
+helyett) és -rel alacsonyabb statikus -t (  a valós  helyett) eredményezett!
+
+Dőléskori kormányléc (O4): A  kormányzási elmozdulás vázdőlés közben korábban világ-  irányba tolódott el a váz saját 
+tengelye helyett.
+
+
+A javított opt_eval_state.m  a Multilink futóműnél két -os csavar-Jakobi egyenletrendszert old meg: az első (tie-rod elmozdulással) adja a
+pontos kormányzási csavartengelyt (KPI, Caster, Scrub, Trail), a második (rögzített 5 link mellett függőleges egységsebességgel:
+
+) pedig a heave szabadságfok pillanatnyi kerék-érintkezési pontbeli sebességvektorát ( ), amelyből a
+pontos Roll Center magasság és hosszirányú anti-pitch szög származik:
+
+
+EGYENLET (5.1) — MULTILINK HEAVE CSAVAR-JAKOBI ALAPÚ ROLL CENTER ÉS OLDALMETSZET
+
+
+Mivel a kerék érintkezési pontjának sebességvektora merőleges az érintkezési pontból a pillanatnyi forgáspontba (FVIC / SVIC) mutató sugárra, az (5.1) egyenlet
+pontosan -t ad az alapértelmezett Multilink geometriára, amely -en belül egyezik a KinematicTools  3D eredményével.
+
+
+5.2 Ackermann-kormányzás: Milliken (fő) vs. OptimumKinematics (referencia)
+
+
+Kanyarodáskor a belső íven futó első kerék kisebb sugarú körön halad, mint a külső íven futó, ezért a tiszta gördüléshez nagyobb bekormányzási
+szögre ( ) van szüksége. A két kerék közötti geometriai összhangot az Ackermann-százalék fejezi ki, amelyre a szakirodalomban két
+
+különböző skálázás terjedt el.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+23 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+Geometriai Ackermann-kormányzás (Milliken vs. OptimumG Definíció)
+
+
+Nyomtáv T
+
+
+Ideális belső szög:
+
+δ  = atan( L / (L / tan(δ ) − T) )
+ideal out
+
+
+δ
+out
+
+
+δ
+in
+
+
+Milliken (fő  képlet):
+
+Ack% = (δ  − δ ) / (δ  − δ ) · 100
+in out ideal out
+
+
+Tengelytáv L
+
+
+OptimumG (tájékoztató):
+
+Ack % = (δ  / δ ) · 100
+OptG in ideal
+
+
+Fordulópont (IC)
+
+
+5.1. ábra: Az ideális geometriai Ackermann-kormányzás (
+
+
+) és a két skálázási definíció (Milliken vs. OptimumG).
+
+
+EGYENLET (5.2) — MILLIKEN (FŐ ) ÉS OPTIMUMKINEMATICS (TÁJÉKOZTATÓ) ACKERMANN-SZÁZALÉK (O5)
+
+
+A Suspension Updated  rendszerben az opt_math_utils.m  mindkét értéket visszaadja: az optimalizálók és az alapértelmezett -os célok a Milliken-
+képletet használják (  = párhuzamos kormányzás,  = tiszta geometriai Ackermann,  = anti-Ackermann), míg az OptimumG arány tájékoztató
+referenciaként jelenik meg az eredménygrafikonon ( opt_results_panel.m ) a külső szoftverrel való azonnali összevethetőség érdekében.
+
+
+5.2. ábra: A opt_eval_state.m  által számított bal/jobb Toe görbék (bal) és a Milliken vs. OptimumG Ackermann görbék ( jobb) 
+
+
+ kormányléc-elmozdulásnál.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+24 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+Az 5.1. és 5.2. ábra mérnöki kiértékelése: A bal oldali diagramon látható a jobb oldali előjelhiba javítása: -es balra mozdított
+
+kormánylécnél a bal kerék  (toe in), a jobb kerék pedig helyesen  (toe out) szöget vesz fel (a régi piros
+szaggatott görbe tévesen -ot adott). A jobb oldali diagramon ugyanezen geometria -es pontjában , így a
+
+Milliken-skála szerint  (enyhe pro-Ackermann a párhuzamoshoz képest), míg az OptimumG referencia
+
+
+.
+
+
+5.3 Első fázis: Rudazat-optimalizálás és Pro ablakozott/holtsávos mód
+
+
+Az első fázisban a standard ( opt_run_linkage.m ) vagy Pro ( opt_pro_run_linkage.m ) optimalizáló a váz- és upright-bekötési pontok koordinátáit
+módosítja a megadott határokon belül, hogy a futómű kövesse a heave, steer és roll célgörbéket. A Pro változat két versenymérnöki finomítást
+vezet be:
+
+
+Ablakozott súlyozás: A -es aktív vezetési tartományban 
+tartományokban ( )  súlyra csökkenti a prioritást.
+
+Holtsáv (Deadband) és ütközési kényszer: A tűréshatáron ( ) belüli hibákat 
+opt_collision_check.m  segítségével bünteti a felni- vagy lengőkar-ütközést.
+
+Statikus Roll Center körüli dőlés (O6 javítás): A roll sweep során a program már nem a talajon ( ) lévő fiktív tengely körül, hanem a
+valódi statikus  körül dönti a vázat, és minden roll lépésben újraértékeli a dinamikus  pályát.
+
+
+ súllyal bünteti a célktól való eltérést, míg a szélső
+
+
+ módon lenullázza, és az
+
+
+5.4 Második és harmadik fázis: 9D Rocker és 2D ARB droplink
+
+
+A rögzített, optimalizált rudazatra épül a második fázis ( opt_run_rocker.m ), amely a himbakar 9 koordinátáját (Pushrod–Rocker, Rocker–Center,
+
+Damper–Rocker) hangolja úgy, hogy a kerékút menti  görbe pontosan illeszkedjen a Suspension 2027 által előírt célhoz, opcionális
+síkban tartási kényszerrel ( ). A harmadik fázis ( opt_run_arb.m ) a rocker síkjában felvett ortonormális 2D bázisban ( )
+
+optimalizálja az ARB droplink himbakari csomópontját az  célgörbére.
+
+
+Régi kód hibája a körív–sík metszésnél (O1 audit pont): A himbakar elfordulási szögét meghatározó körív–sík metszőfüggvény
+
+( opt_math_utils.m ) korábban a megvalósíthatatlan  háromszög-geometriák esetén csendben  közé vágta a koszinusz-
+értéket, ami hamis, fizikailag nem létező rocker-szöget adott az optimalizálónak. A javított függvény  esetén érvénytelen
+
+( ) értékkel jelzi a kényszer sérülését.
+
+
+5.5 Hybrid Racing megoldómotor (Gauss–Newton QP + SQP)
+
+
+Mindhárom fázis numerikus motorja az opt_hybrid_racing.m , amely a nemlineáris legkisebb négyzetek problémát (
+egymást finomító lépcsőben oldja meg:
+
+
+) három
+
+
+EGYENLET (5.3) — GAUSS–NEWTON KVADRATIKUS PROGRAMOZÁSI (QP) ALPROBLÉMA
+
+
+é
+
+
+A több strukturált indulópontból indított durva szűrést követően a legjobb jelölteken a quadprog  Gauss–Newton QP gyorsan közelíti a minimumot, végül az
+fmincon  centrális véges differenciás SQP biztosítja a nemlineáris kényszerek pontos kielégítését.
+
+
+Többlépcsős  Optimalizálási Folyamatábra (Suspension 2027 & Optimalization)
+
+
+Suspension 2027 — Pro SQP
+
+
+Optimalization — 1. Fázis: Rudazat
+
+
+Optimalization — 2–3. Fázis: Rocker & ARB
+
+
+0. 2D A  LUT elős zámítás (~0.04 s)
+RMS
+
+1. Analitikus elős zűrés (ride & aero korlátok)
+
+
+• Bemenet: DAA (12D) vagy 5-linkes ML (5D)
+
+
+• 2. Fázis: 9D Rocker pontok optimalizálása
+
+
+• Heave, Steer és Roll warm-start sweep
+
+
+(Pushrod, Rocker közép, Damper pontok)
+
+
+2. 1. kör: Gyors SQP + Softmin simítás
+
+
+• Milliken Ackermann + 6×6 ML csavar-Jakobi
+
+
+• Síkban tartási kényszer (Rocker sík)
+
+
+3. 2. kör: Finom centrális FD SQP
+
+
+• Pro mód: ablakozott súly + holtsáv
+
+
+• 3. Fázis: 2D ARB Droplink a rocker síkban
+
+
+4. LUT nélküli pontos diszkrét klikk-értékelés
+
+
+• Felni/lengők ar ütközési kényszer
+
+
+• Célgörbe: MR (z) és MR (z)
+sp arb
+
+
+Kimenet: MRsp(x), MRarb(x), KARB, Kheave
+
+
+Kimenet: Optimalizált váz/upright pontok
+
+
+Kimenet: Verziózott Rocker & ARB Excel
+
+
+Közös Megoldómotor: opt_hybrid_racing.m (Gauss–Newton QP + fmincon SQP)
+
+
+1. Strukturált multi-start durva szűrés → 2. Gauss–Newton quadprog finomítás → 3. Centrális FD SQP
+
+
+Megszakítható bármikor GUI Stop gombbal vagy stop_opt.txt fájllal az aktuális legjobb pontkészlet megtartásával
+
+
+5.3. ábra: A Suspension 2027 Pro SQP és az Optimalization  3-fázisú Hybrid Racing folyamatábrája.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+25 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+Az 5.3. ábra mérnöki kiértékelése: A folyamatábra jól mutatja a két szintű optimalizálás szigorú szétválasztását: míg a Suspension 2027 a
+
+rendszer-szintű rugó–csillapító–stabilizátor egyensúlyt teremti meg, addig az Optimalization  1–3. fázisai szekvenciálisan (először a 3D
+kinematikai rudazat, majd a rocker, végül az ARB droplink) biztosítják, hogy a fázisok ne zavarják egymás konvergenciáját, és minden fázis
+
+végén tiszta, verziózott Excel ponttáblázat készüljön a KinematicTools  számára.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+26 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+6. Fizikai és Matematikai Audit — Régi vs. Új Összehasonlítás
+
+
+A Könyvek/ könyvtárban elhelyezett járműdinamikai és futómű-kinematikai szakirodalom alapján elvégzett teljes körű kódaudit tizennyolc
+konkrét fizikai, matematikai és numerikus hibát tárt fel. Minden javítás kizárólag a Suspension Updated/ mappában került implementálásra, és
+
+mind a huszonhárom módosított MATLAB fájl checkcode  szintaktikai ellenőrzése hibátlanul lefutott.
+
+
+6.1 Teljes audit összesítő táblázat és relatív változások kiértékelése
+
+
+Azon.
+
+
+Modul
+
+
+Feltárt hiba és javítás lényege
+
+
+Régi érték
+
+
+Új érték
+
+
+S1
+
+
+Suspension
+
+2027
+
+
+Soros gumiabroncs dőlési merevség (
+
+
+) beépítése a roll-egyensúlyba
+
+
+S2
+
+
+Suspension
+
+2027
+
+
+Jacking-modell javítása (
+
+
+ és 
+
+
+ a korábbi 
+
+
+ helyett)
+
+
+S3
+
+
+Suspension
+
+2027
+
+
+Aerodinamikai gumiabroncs-squat (
+
+
+) hozzáadása a hasmagassághoz
+
+
+S4
+
+
+Suspension
+
+2027
+
+
+Tömeg-, súlypont- és roll-inercia konzisztencia (
+)
+
+
+, 
+
+
+,
+
+
+S5
+
+
+Suspension
+
+2027
+
+
+Szlalom átviteli függvény számlálója: csillapító azonnali terhelésátadása (
+)
+
+
+S6
+
+
+Suspension
+
+2027
+
+
+RK4 tranziens valós 
+
+
+-tal és 
+
+
+-vel; standalone damper-löket
+
+
+fiktív 
+
+
+valós 
+
+
+K1
+
+
+KinematicTools
+
+
+Chalmers (2018) 3D Roll Center (világ-koordinátás kerékközéppont-sebesség 
+dőlésnél)
+
+
+ML
+
+
+ML
+
+
+K2
+
+
+KinematicTools
+
+
+Virtuális munka szerinti droplink-erő (
+
+
+)
+
+
+fordított arány
+
+
+pontos arány
+
+
+K3
+
+
+KinematicTools
+
+
+Multilink pontos 3D camber (
+
+)
+
+
+) és jobb oldali kormányzási előjel (
+
+
+K4
+
+
+KinematicTools
+
+
+Ericson-féle újraprojektáló szakasztávolság párhuzamos/kitérő rudakhoz
+
+
+ (
+
+
+)
+
+
+K5
+
+
+KinematicTools
+
+
+DAA kormányléc 
+
+
+ elmozdulása a váz saját tengelye mentén dőléskor
+
+
+világ-  eltolás
+
+
+váz-
+
+
+K6
+
+
+KinematicTools
+
+
+Kerék-koordinátás Scrub/Trail (
+mértékegység
+
+
+ steernél) és helyes ARB áttétel
+
+
+Scrub: 
+
+
+Scrub: 
+
+
+O1
+
+
+Optimalization
+
+
+Lehetetlen körív–sík metszésnél 
+
+
+ visszaadása néma vágás helyett
+
+
+O2
+
+
+Optimalization
+
+
+Jobb oldali kerék (
+)
+
+
+) felismerése és egységes 
+
+
+ előjel (
+
+
+O3
+
+
+Optimalization
+
+
+Multilink 
+
+
+ csavar-Jakobi a középponti közelítés helyett (KPI és statikus 
+
+
+)
+
+
+O4
+
+
+Optimalization
+
+
+Dőléskori kormányléc váz-koordinátás eltolása DAA és Multilink esetén is
+
+
+világ-  eltolás
+
+
+váz-
+
+
+O5
+
+
+Optimalization
+
+
+Ackermann%: Milliken fő képlet és OptimumG tájékoztató referencia (
+
+
+)
+
+
+ (OptG)
+
+
+ / 
+
+
+O6
+
+
+Optimalization
+
+
+Roll sweep a statikus Roll Center körül és dinamikus 
+
+
+ pálya számítása
+
+
+, fix RC
+
+
+statikus 
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+27 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+6.1. ábra: A javított fizikai és kinematikai modellek relatív változása a régi kódhoz képest (Régi kód 
+
+
+).
+
+
+A 6.1. ábra mérnöki kiértékelése: Az oszlopdiagram átfogó képet ad arról, hogy az audit nem kozmetikai jellegű volt, hanem nagyságrendi
+fizikai torzulásokat szüntetett meg: a roll-sajátfrekvencia ( ), a jacking-emelkedés ( ), a szlalom fáziskésés ( ) és a Multilink
+
+oldalsó Roll Center elmozdulás ( ) drasztikusan módosult, míg az aerodinamikai lesüllyedés ( ) rávilágított a korábban rejtve
+maradt gumiabroncs-kompresszióra.
+
+
+6.2 A Suspension 2027 javításainak részletes fizikai mérlege
+
+
+A járműdinamikai alrendszerben az S1–S6 javítások megszüntették a merev gumiabroncs és a hibás tömeg-összetétel miatti túlzott merevségi
+
+optimizmust. A soros gumiabroncs-rugalmasság beépítése roll-irányban ( ) és az aerodinamikai lesüllyedésben (
+
+) közvetlenül megóvja a csapatot attól, hogy a megépített autó a pályán alultervezett dőlésgátlással vagy leérő padlólemezzel (
+) szembesüljön. A szlalom fáziskésésnél és az RK4 tranziensnél a lengéscsillapító azonnali nyomatékátvitelének
+
+figyelembevétele helyreállította a fizikai trendet: a keményebb kis sebességű csillapítás gyorsabb terhelésátadási reakciót eredményez.
+
+
+6.3 A KinematicTools  és az Optimalization  javításainak összegzése
+
+
+A két kinematikai modul közötti teljes összhang megteremtése volt a K1–K6 és O1–O6 javítások legfőbb eredménye. Korábban a Multilink futómű
+statikus  értéke -rel tért el az Optimalization  és a KinematicTools  között a középponti közelítés miatt, dőléskor pedig a régi
+
+KinematicTools  több mint négyszeresére túlbecsülte az  eltolódást ( ). A Chalmers 3D Roll Center és a  csavar-Jakobi
+bevezetésével ma már mind a DAA, mind a Multilink geometria -en belüli konzisztenciát mutat mindkét modulban.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+28 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+7. Validációs Terv — OptimumKinematics és ANSYS Workbench
+
+
+7.1 OptimumKinematics kereszt-validációs protokoll
+
+
+A KinematicTools  és az Optimalization  számítási motorjainak független szoftveres hitelesítéséhez az alábbi lépéseket kell elvégezni az
+OptimumKinematics környezetben:
+
+
+1. Geometria exportálása: A DAA_Front_Points.xlsx  és Multilink_Front_Points.xlsx  táblák 3D bekötési koordinátáinak bevitele az
+OptimumKinematics projektbe (bal és jobb oldal szimmetrikus tükrözésével, az ISO járműkoordináta-rendszer tengelyirányainak
+egyeztetésével).
+
+2. Szimulációs tartományok beállítása: Heave 
+ ( -os lépéssel).
+
+3. Görbék összevetése és elfogadási határok:
+
+Kerékdőlés ( ), kerékösszetartás ( ), KPI és Caster szögek: a maximális megengedett eltérés 
+
+3D Roll Center ( ), Scrub Radius és Mechanical Trail: a maximális eltérés .
+
+Ackermann-százalék: az OptimumKinematics által számított görbét a Suspension Updated  által szolgáltatott tájékoztató 
+görbével kell összevetni ( ).
+
+
+ (
+
+
+-es lépéssel), Steer 
+
+
+ (
+
+
+-es lépéssel), Roll
+
+
+.
+
+
+7.2 ANSYS Workbench ARB-merevség és droplink-erő iteráció
+
+
+Mivel az ANSYS Workbench végeselemes környezetében a teljes futómű-kinematikai áttétel ( ) nem modellezhető közvetlenül a torziós
+rúd és a blade szerkezeti tervezése során, a két szoftver közötti iterációt a handover_table  szorzói és a KinematicTools  droplink-erő számítása
+
+köti össze:
+
+
+1. Célértékek átvétele: A Suspension 2027 kimenetéből kiolvassuk az elvárt stabilizátor-merevséget (az alapkonfigurációban
+), valamint a két ANSYS tesztterheléshez tartozó célértéket: antiszimmetrikus ( ) droplink terhelésnél
+, míg egyik oldalon rögzített droplink esetén .
+
+2. Nemlineáris végeselemes szimuláció: Az ANSYS Workbench-ben a torziós rúd és a két blade 3D CAD modelljén nagyelmozdulásos (Large
+Deflection) analízist futtatunk -os blade-elfordulásig, rögzítve a droplink-végen ébredő  erő–elmozdulás görbét.
+
+3. Visszacsatolás és szilárdsági ellenőrzés: Ha a blade hajlítása vagy a csapágyházak rugalmassága miatt a mért  eltér a céltól, a
+tényleges merevséget vissza kell írni a Suspension 2027 bemenetébe, az ANSYS terhelési erőket pedig össze kell vetni a kt_side_post.m  által
+számított  görbével.
+
+
+7.3 Gyakorlati validációs ellenőrzőlista
+
+
+Lépés
+
+
+Ellenőrző eszköz
+
+
+Vizsgált mennyiség / kimenet
+
+
+Elfogadási kritérium
+
+
+1
+
+
+MATLAB checkcode
+
+
+Mind a 23 módosított .m  fájl
+
+
+ szintaktikai hiba
+
+
+2
+
+
+OptimumKinematics
+
+
+, , KPI, Caster görbék
+
+
+3
+
+
+OptimumKinematics
+
+
+, 
+
+
+, Scrub, Trail
+
+
+4
+
+
+ANSYS Workbench
+
+
+, 
+
+
+, 
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+29 / 30 . oldal
+
+
+FRT Suspension Updated — Műszaki Dokumentáció
+
+
+Formula Student Futómű-szimulációs Keretrendszer
+
+
+8. Fájl- és Függvénykatalógus, Irodalomjegyzék
+
+
+8.1 A Suspension 2027 modul fő fájljai
+
+
+Fájlnév
+
+
+Műszaki feladat és fő függvények
+
+
+Suspension 2027/lib/sd_core_model.m
+
+
+Roll egyensúly, soros gumiabroncs 
+tábla
+
+
+, jacking, aero squat, 2-DOF 
+
+
+, szlalom fáziskésés, handover
+
+
+Suspension 2027/lib/sd_run_calc.m
+
+
+Teljes analitikai futtatás, RK4 tranziens, 16 fülhöz tartozó görbekészlet
+
+
+Suspension 2027/lib/sd_run_optim.m
+
+
+3-lépcsős Pro SQP optimalizáló, 2D 
+
+
+ LUT, hárompilléres célfüggvény
+
+
+Suspension 2027/lib/sd_params_io.m
+
+
+Alapértelmezett járműparaméterek és verziózott Excel I/O
+
+
+Suspension 2027/SpringDamper_Calc.m
+
+
+Önálló analitikai számító szkript (S1–S6 javításokkal szinkronizálva)
+
+
+Suspension
+
+2027/SpringDamper_Optimalization.m
+
+
+Önálló optimalizáló szkript (S1–S6 javításokkal szinkronizálva)
+
+
+8.2 A KinematicTools  modul fő fájljai
+
+
+Fájlnév
+
+
+Műszaki feladat és fő függvények
+
+
+KinematicTools/lib/kt_daa_axle.m
+
+
+Teljes DAA tengely megoldó (heave, kormányzás, dőlés)
+
+
+KinematicTools/lib/kt_ml_axle.m
+
+
+Teljes 5-linkes Multilink tengely megoldó
+
+
+KinematicTools/lib/kt_rc_3d.m
+
+
+Chalmers (2018) 3D Roll Center és Screw Axis Offset számítás
+
+
+KinematicTools/lib/kt_wc_in_current_chassis.m
+
+
+Kerékközéppont világ-koordinátás sebességvektorának transzformációja
+
+
+KinematicTools/lib/kt_ml_wheel_params.m
+
+
+Multilink 
+
+
+ csavar-Jakobi, 3D camber, jobb oldali scrub/trail
+
+
+KinematicTools/lib/kt_daa_wheel_params.m
+
+
+DAA kerék-koordinátás scrub/trail és érintkezési pont
+
+
+KinematicTools/lib/kt_side_post.m
+
+
+Damper/Pushrod/ARB áttételek és virtuális munka szerinti droplink-erő
+
+
+KinematicTools/lib/kt_segment_distance.m
+
+
+Ericson-féle pontos 3D szakasz–szakasz távolság
+
+
+8.3 Az Optimalization  modul fő fájljai
+
+
+Fájlnév
+
+
+Műszaki feladat és fő függvények
+
+
+Optimalization/lib/opt_eval_state.m
+
+
+DAA & Multilink 
+
+
+ csavar-Jakobi állapotkiértékelő, egységes előjelek
+
+
+Optimalization/lib/opt_math_utils.m
+
+
+Rodrigues, Kabsch, körív-metszés (
+
+
+), Milliken és OptimumG Ackermann
+
+
+Optimalization/lib/opt_run_linkage.m
+
+
+1. fázisú standard rudazat-optimalizáló
+
+
+Optimalization/lib/opt_pro_run_linkage.m
+
+
+1. fázisú Pro rudazat-optimalizáló (ablakozás, holtsáv, ütközési kényszer)
+
+
+Optimalization/lib/opt_run_rocker.m
+
+
+2. fázisú 9D Rocker optimalizáló (opcionális sík-kényszerrel)
+
+
+Optimalization/lib/opt_run_arb.m
+
+
+3. fázisú 2D ARB droplink optimalizáló a rocker síkjában
+
+
+Optimalization/lib/opt_hybrid_racing.m
+
+
+Többlépcsős Gauss–Newton QP + centrális FD SQP megoldómotor
+
+
+8.4 Felhasznált szakirodalom ( Könyvek/)
+
+
+Milliken, W. F. & Milliken, D. L.: Race Car Vehicle Dynamics (RCVD), SAE International, 1995 — soros gumiabroncs dőlési merevség,
+terhelésátadási elmélet és Milliken Ackermann-százalék.
+
+Mitchell, W. C.: Asymmetric Roll Center and Jacking Analysis, SAE Technical Paper 2006-01-3617 — aszimmetrikus dőlési erőegyensúly és
+jacking-modell.
+
+Chalmers University of Technology (2018): 3D Suspension Kinematics and Screw Axis Offset Moment Center — 3D pillanatnyi forgástengely
+és Roll Center meghatározás.
+
+Szűcs, A. (2018): Formula Student futómű-kinematikai és járműdinamikai modellezés — DAA/Multilink kényszer-egyenletrendszerek és
+járműdinamikai alapok.
+
+Ericson, C. (2004): Real-Time Collision Detection, Morgan Kaufmann — véges 3D szakaszok közötti pontos újraprojektáló távolságszámítás.
+
+Simionescu, P. A. & Beale, D. (2002); Lee, D. & Ahn, H. (SAE 930262); Heo et al. (2009); Veneri & Massaro (2020): 5-linkes multilink
+csavar-Jakobi, 2-DOF negyedautó  optimalizálás és geometriai szintézis.
+
+
+Verzió: Suspension Updated (2026.12)
+
+
+30 / 30 . oldal
+
+=================================================================
+SOURCE: Crahan_1994_SAE942505_Modeling_Methodology | PDF PAGES: [181 182 183 184 185 186 187 188 189 190 191 192]
+=================================================================
+
+--- [PDF p.181] ---
+166
+
+
+Ref. Figure 2-12 
+
+
+Roll Simulation Indy Car IMSAGTSCar Optimized Formula Ford #1 Non-Optimized Formula Ford#2 
+
+Roll Center Vs. Roll Angle The very small lateral The front & rear roll center lateral The narrow lateral displacement of The unusually low front roll center 
+displacements during roll is a displacements are quite large. the roll centers during roll generates large rollover 
+
+result of both small roll angles This compromise was made to results in greater camber change moments relative to the rear, and 
+
+under large lateral accelerations, limit camber change in a vehicle in bump/droop. therefore requires a large front 
+
+and a design optimized for this biased toward acceleration The front and rear roll centers also roll resistance bias. 
+characteristic. The parallel performance move vertically away from each The front and rear roll centers also 
+
+relationship between the front The lower front roll center other during roll. This change in move vertically away from each 
+
+and rear curves shows that the produces similar slopes for the roll axis during cornering other during roll. This change in 
+
+car maintains a constant roll axis mass & roll axes. slightly reduces stability. roll axis during cornering causes 
+Ref. Figure 2-7 slope when cornering. instability: 
+
+Wheel Camber Vs. Roll Angle The rate of camber change is The one degree of camber change This design actually produces two Front and rear camber curves 
+
+relatively large so that the per degree of roll angle might be deg. of camber at l.OG when change too quickly in roll. 
+
+required camber angles are excessive for a GTS car that uses combined with a one deg. Rear suspension generates positive 
+
+generated when cornering under wide tire & rim combinations. negative static camber. This is camber for the unladen tire, 
+such small roll angles. excessive for a car biased reducing the contact patch. 
+
+Ref. Figure 2-8 towards cornering performance. 
+
+Total Lateral Load Transfer Vs. The greater front load transfer The linear rear biased lateral load The slight linear rear bias of Load is laterally transferred more 
+
+Lateral Accel. under lateral acceleration is due transfer allows the car to be lateral load transfer will allow quickly in the rear. This leads to 
+to the higher front roll stiffness. easily steered through sharp throttle steer but will not cause oversteer. 
+
+This produces the desired mild corners using oversteer. stability problems due to the The rate of divergence increases 
+
+understeer under high speed This characteristic is not dramatic larger rear tire contact patch. after+/- 0.6G. This generates a 
+cornering. enough at the limit to cause a ' diagonal load transfer in high 
+
+Ref. Figure 2-9 handling balance problem. speed medium G comers. 
+
+Lateral Load Transfer Due to The front suspension carries 67% The stiffer rear wheel rate is While the front bar & spring pair The unusually large front rollover-
+
+Springs & Anti-Roll Bars Vs. of the total roll resistance in this needed to control pitch during transfer more load than the rear moment requires a stiff front bar, 
+Lateral Acceleration design. The rear has no anti-roll bump/droop and maintain the pair, the rear non-rollover reducing independence. 
+
+bar and relies on its stiff springs proper airflow to the rear wing. moment contribution is large The large rear non-rollover 
+
+to provide the necessary rear roll The rear anti-roll bar stiffness is enough to overwhelm this bias moment also overwhelms the 
+
+stiffness. Stiff rear springs are therefore reduced to produce a and produce an oversteering car. front roll resistance bias to 
+required to maintain pitch angle roll resistance which is biased produce an oversteering car. 
+
+Ref. Figure 2-10 with large aero. load 52% to the rear. 
+
+Tire Load V s. Roll Angle The large tire forces result from The large difference between the The understeer/oversteer The divergence of the tire load 
+
+both lateral load transfer and the front and rear tire forces is due relationship will be maintained curves during lateral 
+
+constant additional tire load due to the extreme rearward location throughout the operational acceleration produces more 
+
+to aerodynamic downforce. of the center of aerodynamic envelope. This improves driver oversteer as the lateral 
+
+The slow convergence of the pressure. The nearly parallel confidence when cornering. acceleration increases. 
+curves in roll show the larger relationship shows that the The slight non-linearity of the The non-linearity of the unladen 
+
+front load transfer and the understeer/oversteer relationship unladen front is due to the front is due to the position of the 
+
+tendency for mild understeer as should be constant from comer position of the front roll center front roll center well below 
+Ref. Figure 2-11 the lateral acceleration increases entry to comer exit. below ground. ground. 
+
+Roll Angle Vs. Lateral Accel. The high total roll resistance limits A roll angle of0.60 degrees per The higher front roll center (WRT Roll angles greater than 1 deg/lG 
+
+roll to a very small 0.21 degrees 1. 0 G of lateral acceleration is F. Ford #2) reduces the front are generated even with a great 
+
+at a lateral1.5 G. acceptabl~~-- rollover moment and roll angle. front to rear roll resistance bias. 
+
+
+----
+
+
+I 
+! 
+
+
+167
+
+
+Ref. Figure 2-14 
+
+
+Braking/Accel. Simulation Indy Car IMSAGTSCar 
+
+Longitudinal Load Transfer Vs. The effect of the 300 lb The high e.g. and the large mass 
+
+Longitudinal Accel. longitudinal load transfer is combine to produce large 
+reduced because of the high tire longitudinal load transfers. 
+
+forces generated by the These large transfers are offset 
+Ref. Figure 2-13 aerodynamics at high speed. by the rear aero. down-forces 
+
+Chassis Pitch Angle V s. Pitch angle under braking is The wheel rates were chosen to 
+
+Longitudinal Accel. minimal due to the already large control pitch during 
+aerodynamic down-forces bump/droop. While they 
+present at high speed. eliminate pitch change in bump, 
+
+they allow for 0.5 degree of 
+pitch change in a 1.5 G braking 
+maneuver. 
+'-
+
+
+-
+
+
+' 
+
+
+--
+
+
+------
+
+
+---
+
+
+-- --
+
+
+The larger change in pitch angle 
+
+shows the relatively soft wheel 
+
+rates in ride and therefore the 
+
+increased responsibility carried 
+
+by the anti-roll bars to reduce 
+
+roll. 
+
+
+Optimized Formula Ford #1 
+
+Longitudinal load transfer is a 
+
+function of e.g. height and 
+
+wheelbase. It is independent of 
+
+suspension kinematics. 
+
+
+-
+
+
+-
+
+
+--
+
+
+-------
+
+
+Non-Optimized Formula Ford#2 
+
+Identical longitudinal load transfer 
+
+curves are shown for both 
+
+Formula Ford designs because of 
+
+the identical e.g. & wheelbase 
+
+parameters. 
+
+The severe pitch change shows a 
+
+lack of wheel rates especially at 
+
+the rear. 
+
+
+---
+
+
+SAE Vehicle Dynamics Committee. Vehicle Dynamics 
+Terminology. SAE J670e. Warrendale, PA: Society 
+of Automotive Engineers, Inc. 1978 
+
+
+REFERENCES 
+
+
+Bastow, Donald. Car Suspension and Handling. London, 
+England: Pentech Press Limited. 1990. 
+
+
+Smith, Carroll. Prepare To Win. Fallbrook, CA: Aero 
+Publishers, Inc, 1975. 
+
+
+Campbell, Colin. New Directions in Suspension Design. 
+Cambridge, MA: Robert Bently, Inc. 1986. 
+
+
+Smith, Carroll. Tune To Win. Fallbrook, CA: Aero 
+Publishers, Inc, 1978. 
+
+
+Cole, D. Elementary Vehicle Dynamics: course notes in 
+Mechanical Engineering. Ann Arbor, MI: University 
+
+of Michigan. 1972 
+
+
+Staniforth, Allan. Competition Car Suspension: Design. 
+Construction. Tuning. Somerset, England: Haynes 
+
+Publishing Group. 1988 
+
+
+Costin, Michael, and David Phipps. Racing and Sports Car 
+Chassis Design. Cambridge, MA: Robert Bently, Inc. 
+1965. 
+
+
+Terry, Len, and Alan Baker. Racing Car Design and 
+Development. Cambridge, MA: Robert Bently, Inc. 
+1973. 
+
+
+Craban, Thomas. Modeling Steady-state Suspension 
+Kinematics & Vehicle Dynamics ill Road Racing 
+Cars: Part t Theory & Methodology (SAE Paper 
+#942505). Warrendale, PA: Society of Automotive 
+Engineers, Inc. 1994. 
+
+
+VanValkenburgh, Paul. Race Car Engineering&. Mechanics 
+2nd. Ed. Seal Beach, CA: Van Valkenburgh, Co. 
+1986. 
+
+
+ACKNOWLEDGMENTS 
+
+
+Dixon, John C. Tyres. Suspension and Handling. Cambridge, 
+England: Cambridge University Press. 1991. 
+
+
+This paper is dedicated to my wife Laura; without 
+whose unwavering support and endless patience, this work 
+
+would not have been possible. 
+
+
+Gillespie, Thomas D. Fundamentals of Vehicle Dynamics. 
+Warrendale, PA: Society of Automotive Engineers, 
+
+Inc. 1992. 
+
+
+I would like to express my sincere thanks to Alec 
+Purdy for providing these four sample designs. I would also 
+like to thank Bruce Eklund, Dean Case, Marcus Crahan III, 
+Ross Iwamoto, Matthew Bornyasz, and Alec Purdy for their 
+
+diligence in reviewing this work. 
+
+
+Howard, Geoffrey. Chassis & Suspension Engineering. 
+London, England: Osprey Publishing Limited. 1987. 
+
+
+Iacovoni, D. H. Fundamentals ill Automobile Handling 
+Analysis. Warrendale, PA: Society of Automotive 
+
+Engineers, Inc. 1969. 
+
+
+Incandela, Sal. ~ Anatomy and Development of the 
+Formula One Racing Car from 1975. Newbury Park, 
+CA: Haynes Publications, Inc. 1986. 
+
+
+Mola, Simone. Fut;tdamentals ill Vehicle Dynamics. Detroit, 
+MI: General Motors Institute. 1978. 
+
+
+Olley, Maurice. Suspension and Handling (Olley's Bible). 
+Detroit, MI: Chevrolet Engineering Center. 1937. 
+
+
+Olley, Maurice. Notes on Suspensions. Detroit, MI: 
+Chevrolet Engineering Center. 1961. 
+
+
+Olley, Maurice. Suspensions~ II. Detroit, MI: Chevrolet 
+Engineering Center. 1966. 
+
+
+Puhn, Fred. How To Make Your Car Handle. Tucson, AZ: 
+H.P. Books. 1981. 
+
+
+Purdy, Alec. Discussions with. Los Angeles, CA: Ferret Inc. 
+1993,1994 
+
+
+168
+
+
+942505 
+
+Modeling Steady-State Suspension Kinematics 
+and Vehicle Dynamics of Road Racing Cars -
+Part 1: Theory and Methodology 
+
+
+Thomas C. Crahan 
+
+
+COPYRIGHT 
+/9CZcf 
+
+SOCIETY OF AUTOMOTIVE 
+
+ENGINEERS, INC. 
+
+
+ABSTRACT 
+
+
+II) SUSPENSION BASICS 
+
+
+This paper presents basic suspension kinematics & 
+vehicle dynamics concepts along with the equations necessary 
+to model the steady-state handling behavior of road racing 
+
+cars on a personal computer. Definitions for roll center, the 
+
+roll resistance contribution of springs & anti roll bars, and 
+instantaneous motion ratios are refined. These refined 
+definitions correct several assumptions present in the classic 
+
+design methods which lead to erroneous modeling results. 
+
+These design methods and modeling equations are valid for 
+the unequal length non-parallel type passive suspensions 
+
+commonly found in competition vehicles. 
+
+
+2.10 TIRE OPERATIONAL PARAMETERS -
+While tire theory is outside the scope of this paper, a brief 
+explanation of tire operational parameters will be discussed 
+
+due to their significance on handling. 
+
+
+A principal g.,::) of ::!IIY competit:lm ~uspension is to 
+maintain a f>n>per !i . .: attitude · .. "th r~···,:·. to th!! .ground, 
+while dealing with the comple\ ~:xternal influences f!·om 
+
+chassis motion and load transfer. Another impmtant goal 
+which can dominate suspension design (depending on class 
+rules) is to optimize aerodynamic performance by maintaining 
+a constant vehicle attitude. Aerodyanamic requirements were 
+a driving force for the development of active suspensions, 
+however these suspensions will not be covered here. 
+
+
+This paper is part one in a two part series. The 
+second paper (SAE Paper #942506) includes the design 
+
+specifications and modeling results for a CART Indy car, 
+IMSA GTS car and two Formula Fords. The computer model 
+used to study the handling behavior of these cars was created 
+with the methods and equations described in part one. 
+
+
+Tires take on many non-cylindrical shapes as they are 
+deformed by external and internal loads. Suspension systems 
+are designed to compensate for these loads and deformations 
+to maximize a tire's adhesion. 
+
+
+I) INTRODUCTION 
+
+
+Tires are limited in the amount of total adhesion they 
+can develop in any one direction. The balance between the 
+longitudinal and lateral forces which they generate is 
+commonly depicted with a Coefficient of Friction Circle 
+
+(Figure 2.1 ). As Figure 2.1 shows, any adhesion used in one 
+direction of operation, is reduced in the other direction. Tires 
+are generally capable of generating more force longitudinally 
+than laterally, therefore the Coefficient of Friction Circle is 
+not truly circular, but elliptical. The radius of the ellipse 
+defines the maximum adhesion force the tire is capable of. 
+generating in any one direction. To maximize the possible 
+adhesion in both directions, it is critical that the tire operates 
+in its optimum state. The primary factors which define this 
+optimum state follow. 
+
+
+This paper provides the reader with a basic 
+
+understanding of road racing car suspension design using 
+computer modeling as a learning tool. The information gap 
+
+which currently exists between the classic texts on this 
+
+subject, and modem computational methods is addressed by 
+
+providing the reader with a step-by-step design process. This 
+includes basic suspension kinematics and vehicle dynamics 
+
+theory and the equations necessary to model the steady-state 
+
+handling behavior of a road race car on a personal computer. 
+
+
+This paper does not attempt to cover the entire 
+subject of racing car handling performance. It is rather a 
+presentation of the essential concepts, related mathematics, 
+and modeling examples which provide the engineer with a 
+baseline data set for three popular racing classes that use 
+passive suspensions. 
+
+
+169
+
+
+Deceleration 
+2.0 (g) 
+
+
+Slip Angle 
+
+
+Direction of Travel 
+(contact patch direction) 
+
+
+Directio. n of Heodin9 
+
+(wheel direction) 
+
+
+1.5 
+
+
+-
+
+
+J . .Q _______ _ 
+
+
+I. 
+
+
+0.5 
+
+
+Left 
+Cornering 
+
+
+Right 
+Cornering 
+
+
+1.0 
+
+
+2.0 (g) 
+
+
+2.0 (g) 
+
+
+1.0 
+
+
+05 
+
+
+05 
+
+
+The angular distortion 
+of the contact patch 
+
+increases from the 
+
+leading edge to the 
+
+trailing edge 
+
+
+Distortion Due 
+to Later:al Force 
+
+
+0.5 
+
+
+1.0 
+
+
+2.0 
+Acceleration 
+
+
+Comber Thrust 
+
+
+FIGURE 2-2 
+
+
+FIGURE2-l 
+
+
+TIRE SLIP ANGLE 
+
+
+COEFFICIENT OF FRICTION CIRCLE 
+
+
+2.12 Slip Ratio - Slip ratio (or% slip) is the ratio of 
+the tangential velocity of the tire contact patch in rotation, and 
+the forward velocity of the vehicle as measured in percent. 
+
+This difference in velocity produces a longitudinal distortion 
+in the contact patch. This distortion generates longitudinal 
+
+forces during acceleration and braking by the same 
+mechanisms which produce lateral forces in cornering. 
+
+
+2.11 Slip Angle - Slip angle of a tire is the angular 
+displacement between the direction in which the tire is 
+
+pointing and the direction in which the tire contact patch is 
+traveling (seen in Figure 2-2). As the tread rolls over the road 
+
+surface while undergoing steering input, the tread particles 
+become increasingly angularly distorted. These particles 
+deflect from an undisturbed direction of heading to a disturbed 
+
+direction of travel. As the tread particles become laterally 
+distorted, the tread and sidewalls generate resistive forces to 
+maintain equilibrium between the tire and the road. This 
+distortion increases until the lateral force acting on that 
+
+particle exceeds the available friction and causes the particle 
+to slip. The point of maximum lateral force potential occurs 
+just before the initiation of slip. This point is located slightly 
+behind the center of contact patch. Once the particles begin to 
+slip, they quickly return back to their undisturbed direction of 
+travel at the trailing edge of the contact patch. 
+
+
+2.13 Camber Thrust - Camber thrust is the lateral 
+force created by a tire as it rolls over a road surface while 
+vertically inclined. When the top of a tire is vertically 
+
+inclined toward the centerline of the vehicle (negative 
+camber), the inner sidewall compresses more than the outer 
+sidewall. This leads to an uneven load distribution across the 
+contact patch which generates a lateral force as the tire rolls. 
+This condition slightly increases cornering capacity, while 
+positive camber slightly decreases cornering capacity. 
+
+
+The cornering force generated by slip angle is 
+significantly larger than the force generated by camber thrust. 
+Therefore, any additional lateral force gained by increasing 
+camber angle beyond manufacturer recommendations is 
+outweighed by the dramatic loss of slip angle induced lateral 
+
+force caused by the subsequent loss of contact patch and the 
+uneven load distribution. This is one reason why most road 
+racing tires should be operated at less than 1.5 degrees of 
+dynamic camber. 
+
+
+The slip angle at which a tire generates its maximum 
+
+coefficient of friction depends on its construction. Racing 
+
+tires are designed to generate large friction coefficients at 
+small slip angles so that the driver can generate high lateral 
+
+accelerations early in the comer without waiting for the tire to 
+
+"build up" lateral forces further into the corner. After the tire 
+
+has reached its optimum slip angle, the friction coefficient 
+
+levels off to provide the driver with a safety margin, and then 
+
+decreases almost as quickly as it was generated. 
+
+
+170
+
+
+2.14 Tire Temperature - As a tire distorts under 
+external forces, its temperature increases. Tires produce 
+maximum adhesion only within narrow temperature ranges. 
+The ideal tire temperature depends on many factors. Consult 
+with the tire manufacturer for recommendations before 
+starting the suspension design process. 
+
+
+Steering Axis Inclination 
+
+
+Camber Angle (negative) 
+
+
+Tread temperature changes dramatically with vertical 
+and lateral loads. They can peak in the range of 350 to 370 
+
+deg. F. and change at a rate of 50 degrees per second [*]. 
+Considering the rapid rate at which tread temperature can 
+change, a primary suspension goal should be to control the 
+rate of lateral load transfer. Since peak tire temperatures can 
+vary by 100 to 150 deg. F. from the outside to inside tires, 
+
+separate readings should be made after both left and right 
+hand comers[**]. Peak tire temperatures of 370 deg. F are 
+typically represented by temperatures of 250 to 300 deg. F. 
+when measured immediately after stopping in the pits[***]. 
+
+
+Dynamic Center 
+of Pressure 
+
+
+Scrub Radius 
+
+
+Suspension geometry affects tread temperature 
+distribution. High negative camber angles not only decrease 
+
+the lateral force possible from slip angle, but also adversely 
+bias the tread temperature toward the inner shoulder. To 
+maximize the tire's adhesion, temperature variances across the 
+tread should be minimized through alignment and tire pressure 
+
+adjustments. 
+
+
+FIGURE2-3 
+
+
+CAMBER ANGLE I STEERING AXIS INCLINATION I 
+SCRUB RADIUS 
+
+
+2.20 SUSPENSION GEOMETRY PARAMETERS-
+
+
+2.23 Scrub Radius- Scrub radius is the distance (as 
+measured on the ground plane) between the tread's center of 
+pressure, and the intersection of the steering axis with the 
+ground (seen in Figure 3-3). Scrub radius is positive when the 
+center of pressure is outboard of the SAl's intersection with 
+the ground. Scrub radius acts as a moment arm which induces 
+a torque about the steering axis during forward motion. This 
+
+torque promotes toe out conditions under braking and causes 
+steering kickback. Because the dynamic center of pressure 
+
+moves laterally and longitudinally when acted on by external 
+forces and during camber change, scrub radius is typically 
+
+measured at a static (zero degree camber) condition. 
+
+
+2.21 Camber Angle - Camber angle is the lateral 
+
+inclination of the tire in the transverse vertical plane as 
+measured from the ground (seen in Figure 2-3). Negative 
+
+camber inclines the top of the tire toward the centerline of the 
+
+vehicle, and positive camber inclines the top of the tire away 
+
+from the centerline. It is necessary to have a small amount (up 
+
+to 1.5 degrees) of negative camber in the suspension to induce 
+
+camber thrust. Changes in camber should be minimized 
+
+during roll to reduce the loss of camber thrust and the change 
+
+in tire tread load distribution during cornering. 
+
+
+2.22 Steering Axis Inclination (SAl) - SAl (also 
+known as kingpin inclination) is the lateral inclination of the 
+steering axis in the transverse vertical plane as measured from 
+the ground (seen in Figure 2-3). Inclining the steering axis so 
+that its intersection with the ground is close to the tread's 
+center of pressure reduces the torque about the steering axis 
+
+during forward motion. Proper SAl also reduces steering 
+effort at rest and provides the driver with an appropriate 
+amount of steering "weight" or resistance at speed. Large SAl 
+angles in combination with positive caster however can reduce 
+the contact patch surface area during tum-in by generating 
+
+dynamic camber too quickly. 
+
+
+2.24 Caster - Caster angle is the longitudinal 
+inclination of the steering axis from vertical as measured from 
+the ground (seen in Figure 2-4). Positive Caster places the 
+point at which the steering axis intersects the ground ahead of 
+the treads' center of pressure. The moment arm between these 
+
+two points produces a correcting torque which forces the tire 
+towards a straight ahead position during forward motion. 
+
+Caster ranges from approximately 2 degrees in racing vehicles 
+up to 7 degrees in sedans. 
+
+
+Positive caster induces a self correcting force which. 
+
+provides straight line stability, but increases steering effort. 
+Caster also increases camber angle during tum-in, especially 
+
+when combined with large steering axis inclinations. This 
+combination can quickly change camber angles, camber thrust 
+
+and tread area. This combination can be used for generating 
+
+the required level of camber at turn in, but should be used 
+
+with restraint due to the possibility of non-linear understeer. 
+
+
+[*]&[**] Van Valkenburgh, Paul. Race Car Engineering & 
+Mechanics. (Seal Beach, Ca: Paul VanValkenburgh, 1986), p. 
+
+9. 
+
+
+[***] Van Valkenburgh, Paul. Race Car Engineering & 
+Mechanics. (Seal Beach, Ca: Paul VanValkenburgh, 1986), p. 
+
+8. 
+
+
+171
+
+
+Instantaneous 
+
+
+Centers 
+
+
+Caster Angle (positive) 
+
+
+Roll Center 
+
+
+Roll 
+
+
+Resultant Jacking Force 
+
+
+FIGURE 3-1 
+
+
+ROLL CENTER I ROLLOVER MOMENT ARM I 
+JACKING FORCES 
+
+
+Forward 
+
+.... 
+Motion 
+
+
+3.11 Instantaneous Center - The instantaneous 
+center is the point in 2D space through which a body rotates 
+
+at a given instant. In kinematic suspension analysis this 
+
+instantaneous location is the point through which an 
+
+individual wheel rotates. The instantaneous center of a 
+
+suspension is also referred to as the "swing center" or "virtual 
+
+half-shaft". 
+
+
+FIGURE2-4 
+
+
+CASTER ANGLE 
+
+
+2.25 Toe - Toe is the angle in the plan view which 
+the tire makes with the longitudinal axis. Toe is positive or 
+"in" when the leading edges of the tires are closer than the 
+trailing edges. Toe-in produces a constant lateral force inward 
+toward the vehicle centerline during forward motion. This 
+force enhances straight line stability. Static toe should be set 
+such that the tires do not become toe "out" during maximum 
+bump and roll. This will insure that the outboard laden tires 
+
+do not steer the vehicle to the outside of the tum when 
+cornering. This toe-out condition promotes understeer if it 
+
+exists in the front, and oversteer if it exists in the rear. This 
+bump steer effect should be avoided through proper 
+suspension and steering kinematics. 
+
+
+The instantaneous center of a four bar link 
+independent suspension is located at the intersection of the 
+upper and lower link extensions (as seen in Figure 3-1). 
+Because these links are constantly rotating about their inner 
+pick-up points, this intersection point (center of wheel 
+rotation) is only valid at that instant. The instantaneous center 
+
+is not only the point about which the respective wheel rotates, 
+but is also the point through which the respective tire force 
+
+acts on the sprung mass. 
+
+
+When analyzing suspension kinematics, both left and 
+right suspensions must be analyzed together. Early models 
+
+generally assumed symmetric behavior between the left and 
+right halves of a suspension. This is an acceptable assumption 
+for non-independent suspensions, but leads to large errors if 
+used for the analysis of independent suspensions. When both 
+sides are analyzed together, the resulting roll center of the 
+complete suspension pair can be studied. 
+
+
+III SUSPENSION KINEMATICS 
+
+
+Suspension kinematics is the study of suspension 
+motions with respect to the vehicle and ground, and their 
+effects on the dynamic behavior of the vehicle. 
+
+
+In general, purpose built road racing cars use 
+unequal/non-parallel independent suspensions. The advantage 
+
+of this design is that it reduces positive camber of the laden 
+wheel during roll, and it gives the engineer the ability to 
+design the appropriate roll center/camber control compromise. 
+The characteristics of this suspension type will be covered, 
+due to its current dominance in road racing. 
+
+
+3.12 Ron Center - The suspension roll center is 
+possibly the most dominant kinematic factor in the analysis 
+
+and design of a suspension (seen in Figure 3-1). 
+
+
+Roll center is defined in SAE J670e as: 
+
+* "The point in the transverse vertical plane 
+through any pair of wheel centers at which lateral 
+
+forces may be applied to the sprung mass without 
+producing suspension roll". 
+
+
+3.10 SUSPENSION KINEMATIC PARAMETERS­
+In addition to the previously discussed geometrical parameters 
+that are determined by design, suspension kinematics 
+determines four other significant factors: instantaneous center, 
+roll center, roll moment arm, & jacking forces. 
+
+
+[*] SAE Vehicle Dynamics Committee. Vehicle Dynamics 
+
+Terminology. SAE J670e. (Warrendale, PA: Society 
+of Automotive Engineers, 1978) 
+
+
+172
+
+
+The idealized definition given by SAE is misleading 
+because it implicitly assumes that the horizontal position of 
+the roll center is on the vehicle center-line. This is only 
+correct for non-independent suspensions where both left and 
+
+right suspension motions are symmetric. This is not a correct 
+assumption for independent suspensions, especially as roll 
+angle increases and left/right motions become less symmetric. 
+This oversimplification leads to the following two problems: 
+
+
+• The horizontal location or lateral displacement of the roll 
+
+center in conjunction with the jacking forces produce an 
+
+additional rollover moment not accounted for in most 
+
+texts. 
+
+
+• The point on the vehicle center-line at the mean roll center 
+
+height defines the location about which the sprung mass 
+
+rolls. The longitudinal axis formed between the front and 
+
+rear roll centers is the roll axis. The mean point on this 
+
+longitudinal axis defines the point about which the rollover 
+
+moments are generated. The roll angle of the vehicle is 
+
+therefore calculated at this mean roll center height on the 
+
+vehicle center-line. 
+
+
+A) Only the vertical position (or height) of the roll center is 
+
+quantified when the roll center is defined in terms of a 
+horizontal force applied to the sprung mass. 
+
+
+B) The additional rollover moment component (generated as 
+
+the jacking forces act on the moment arm formed between 
+the laterally displaced roll center and the vehicle center­
+
+line) is completely ignored when this lateral displacement 
+
+is not accounted for. 
+
+
+As described in the two items above, the roll center is 
+the point in space in the transverse plane of the axle through 
+which all the tire forces act (sometimes referred to as "link" 
+forces because they act on the sprung mass through the 
+suspension links). These "link" forces consist of vertical 
+"jacking" forces and lateral forces. Both produce rollover 
+moments about the roll axis. Therefore, controlling the 
+motion of the roll center within the operational envelope of 
+the suspension is a primary goal when designing a suspension 
+which will be operated under large lateral accelerations. 
+
+
+Other authors define roll center as the point in space 
+in the transverse plane of the axle through which the sprung 
+mass rolls. This definition is incorrect because it necessitates 
+that roll angle be calculated at the instantaneous position of 
+
+the roll center. This would require that the vehicle rise 
+tremendously for the measured roll angle to equal the roll 
+
+angle calculated using this definition. This error becomes 
+
+more obvious as the lateral displacement of the roll center 
+increases significantly. This definition therefore also 
+erroneously assumes, but does not state, that the roll center is 
+always located at the vehicle centerline. 
+
+
+3.13 Rollover Moment Arm- The rollover moment 
+
+has three components which result from three different force 
+
+and roll moment arm pairs. As seen in Figure 4-2 these 
+rollover moment components are as follows: 
+
+
+• The first component is the product of the laterally 
+accelerated sprung mass acting on the vertical roll moment 
+arm formed between the e.g. and the roll center height 
+
+(Yrm>· This mean rollover moment is calculated at the e.g. 
+using the mean value of the roll moment arm. The mean 
+rollover moment can then be distributed to the front and 
+rear suspensions as a product of the front/rear roll 
+resistance ratio. 
+
+
+Neither definition is completely accurate and if taken 
+literally, can lead to significant errors both in understanding 
+
+suspension behavior, and in the results of mathematical 
+
+suspension models. 
+
+
+In this text, the roll center will be defined in a 
+kinematic sense by its location in the transverse plane of the 
+
+wheel centers, and in a dynamic sense as a point through 
+which tire forces act on the sprung mass. 
+
+
+• The second component is a product of the vertically 
+
+accelerated sprung mass acting on the moment arm formed 
+
+by the lateral displacement of the e.g. away from the 
+
+center-line during roll (Xrm>· 
+
+
+Kinematic Location: 
+
+
+The roll center is located at the intersection of the 
+two lines formed between the tire contact patches and their 
+respective instantaneous centers (as seen in Figure 3-1). The 
+roll center therefore moves both vertically and laterally as the 
+instantaneous centers of each wheel move during suspension 
+motion. Because of this dependence on suspension 
+kinematics, the location is typically different for the front and 
+
+rear suspensions. 
+
+
+• The third component is a product of the jacking forces and 
+
+the moment arm formed by the lateral displacement of the 
+
+roll center from the vehicle center-line during roll (Xs)-
+
+
+The sum of these moment components causes roll 
+
+during cornering. If the effects of the first rollover moment 
+component are to be equally distributed front to rear, the front 
+and rear vertical roll moment arms must be equal. It is 
+beneficial therefore for the roll axis to be kept nearly parallel 
+to the mass centroidal axis if possible. Maintaining this 
+parallel relationship will insure that similar roll moments will 
+be induced front and rear when the vehicle is laterally 
+accelerated. This also helps to generate a linear diagonal load 
+transfer during braking and cornering. 
+
+
+Dynamic Effects of Roll Center Location: 
+
+
+• The vertical location or height of the roll center determines 
+the resulting two moment arms formed between the roll 
+center and both the C.G. and the ground plane. These two 
+moment arms determine a vehicle's sensitivity to lateral 
+acceleration by producing rollover moments and jacking 
+forces. 
+
+
+173
+
+
+Maintaining a parallel relationship with the mass axis 
+however, must be balanced against the need to maintain a 
+
+parallel relationship between the roll axis and the ground. The 
+ability to keep the roll axis parallel to the ground provides 
+equal jacking forces front to rear for a given lateral 
+acceleration. The priority of maintaining a parallel 
+relationship with the ground or the mass axis depends on 
+whether roll moment component #1 contributes more to load 
+transfer for a given design than the jacking component #3. 
+Due to the relatively low roll centers (near ground level) used 
+
+in road racing, roll moment component #1 usually exceeds 
+component #3. This compromise then is typically biased 
+towards maintaining a parallel relationship between the roll 
+
+axis and the mass axis. 
+
+
+3.20 KINEMATIC OBSERVATIONS - The 
+following is a list of observations about the kinematic 
+response of unequal/non-parallel suspensions to certain 
+modifications. 
+
+
+• 
+
+
+Placing the static roll center at the same height as the 
+e.g. nearly eliminates roll, but increases jacking force 
+and its associated roll moments. 
+
+
+• 
+
+
+Placing the static roll center at ground level 
+
+eliminates jacking force and its rollover moment 
+component, but increases the rollover moment's 
+
+component of load transfer. This requires increased 
+
+roll resistance to compensate. 
+
+
+Changing the kinematic relationships of the 
+suspension components modifies the placement of the roll 
+
+center, and thus the length of the three roll moment arms. 
+Placing the roll center at the same height as the e.g. eliminates 
+the roll moments #1 & #2 and nearly all roll. This 
+configuration also eliminates the component of the sprung 
+mass lateral load transfer related to roll. This design however, 
+gives the driver little indication of load transfer and 
+
+ultimately, impending traction loss. This will also increase 
+the adverse phenomena of jacking and its contribution to roll 
+
+moment. 
+
+
+• 
+
+
+An unequal length four bar suspension is either 
+biased towards controlling roll center motion or 
+
+optimizing camber curves. This type of suspension 
+
+cannot do both. The proper bias depends on external 
+
+factors such as tire size, sprung mass, & track 
+
+requirements, etc. 
+
+
+• 
+
+
+As the upper and lower links become more parallel, 
+the instant centers move quickly outward, decreasing 
+lateral roll center movement in roll. Camber starts to 
+change at the same rate and direction as vehicle roll 
+angle. This causes the laden tire to assume a positive 
+
+camber when cornering, significantly reducing 
+adhesion. 
+
+
+3.14 Roll Resistance Arm - The roll resistance arm 
+is the lever arm formed between the tread's center of pressure 
+
+and the vehicle center-line (seen in Figure 3-1). This moment 
+arm creates a roll resisting torque when acted on by the 
+reaction forces generated at the tire contact patch by the spring 
+and anti-roll bar. It is important to understand that this 
+
+moment arm is not measured with respect to the lateral 
+position of the roll center because the vehicle does not roll 
+
+about the roll center; it rolls about the point on the center-line 
+at the same height as the mean roll center. 
+
+
+• 
+
+
+As the upper and lower links become more equal in 
+length, the camber changes less in bump and droop. 
+
+
+Steering axis inclination has no effect on the 
+suspension roll center and is used primarily to 
+compensate for the upper link geometry and reduce 
+scrub radius. 
+
+
+• 
+
+
+3.15 Jacking - When a vehicle is laterally 
+
+accelerated during cornering, the front & rear tires generate 
+reaction forces which act on the vehicle through their 
+respective roll centers. These tire reaction forces are 
+transmitted to the vehicle through the suspension links. In 
+suspensions that place the roll center above ground, the 
+upward tire reaction force vector generated by the laden 
+(outside) tire is greater than the downward tire reaction force 
+
+vector generated by the unladen (inside) tire. When these 
+vectors are summed, they result in a positive (upward) vertical 
+reaction force which acts on the respective sprung mass 
+through its roll center. This upward jacking force lifts or 
+
+·~acks" the respective sprung mass upward when cornering. 
+This upward displacement reduces negative camber angle and 
+camber thrust. The jacking force also produces a:n additional 
+rollover moment as the roll center is laterally displaced away 
+from the vehicle centerline. 
+
+
+Table 3-1 shows typical changes to roll center motion 
+and camber control for specific design changes. 
+
+
+174
+
+
+175
+
+
+For Example: 
+
+
+Note: These observations are highly dependent on the link lengths and angular relationships which existed in the baseline design. Therefore, they may not represent the results 
+which may be produced by similar modifications on another design. Use the above trends as a general guide during the optimization process and note any deviations. 
+
+
+Legend: 
+
+
+Change to baseline design in one inch increments 
+
+(See Figure 6-1 for nomenclature) 
+Changing the slope of the upper Drop Y3 
+
+A arm Raise Y3 
+Change length of the upper arm X3 In=ArmU increase 
+by moving X3 the same amount X3 Out=ArmU decrease 
+Changing SAl by adjusting the Increase ArmU length 
+upper A arm length Decrease ArmU length 
+
+Changing the slope of the lower Drop Y2 
+
+A arm Raise Y2 
+Change length of the lower arm X2 In=ArmL increase 
+by moving X2 the same amount X2 Out=ArmL decrease 
+Changing SAl by adjusting the Increase ArmL length 
+lower A arm length Decrease ArmL length 
+
+Changing the slope of the Raise Y2 & Y3 equally 
+upper & lower A arms equally Lower Y2 & Y3 equally 
+
+
+= no significant change 
+
+
+<: Reduction in roll center height, lateral displacement, or camber angle change 
+
+>:Increase in roll center height, lateral displacement, or camber angle change 
+
+< or > small change 
+
+
+KINEMATIC EFFECTS OF DESIGN MODIFICATIONS ON AN UNEQUAL LENGTH I NON-PARALLEL CONTROL ARM SUSPENSION 
+
+
+Dropping Y3 causes: 
+
+
+::;; or ~ very small change 
+
+
+1) A large increase in the static roll center height 
+2) An increase in the drop of the roll center during bump 
+3) A very small decrease in the rise of the roll center during droop 
+4) A large reduction in lateral movement of the roll center away from the centerline during roll 
+5) A large drop of the roll center as it moves away from the centerline during roll 
+6) Very large increases in camber angle during both bump and droop 
+7) A large reduction in camber angle during left & right roll 
+
+
+CHANGE IN ROLL CENTER POSITION 
+
+During Ride Motions During Roll 
+
+Static Drop during Rise during Lateral Vertical 
+
+Height Bump Droop Movement Movement 
+
+>> > ~ << >> 
+
+<< < > >>> <<< 
+
+= ~ > ~ ~ 
+
+= < 
+
+= ~ 
+
+= < 
+
+<<< <<< 
+
+>>> > 
+
+~ << 
+
+~ >>> 
+
+<< 
+
+>> 
+
+< 
+
+> 
+
+
+~ 
+
+~ 
+
+<<< 
+>>> 
+
+
+~ 
+
+<<< 
+
+>>> 
+
+<< 
+>> 
+
+= 
+
+= 
+
+<<< 
+
+>>> 
+
+
+~ 
+
+~ 
+
+
+TABLE 3-l 
+
+
+~ 
+
+<< 
+
+>> 
+
+< 
+> 
+
+~ 
+
+~ 
+
+<< 
+
+>> 
+
+
+~ 
+
+
+~ 
+
+
+< < or > > large change 
+
+
+~ 
+
+<<< 
+
+>>> 
+
+> 
+
+< 
+> 
+
+< 
+
+<< 
+>> 
+
+
+~ 
+
+
+~ 
+
+
+CHANGE IN CAMBER SLOPE 
+During Ride Motions During Roll 
+
+In Bump In Droop Left Roll Right Roll 
+
+
+~ 
+
+>>> 
+
+<<< 
+
+= 
+= 
+
+~ 
+
+~ 
+
+> 
+
+< 
+
+
+>>> 
+
+<<< 
+
+~ 
+
+
+~ 
+
+
+~ 
+
+
+< < < or > > > very large change 
+
+
+>>> 
+
+<<< 
+
+= 
+
+= 
+
+= 
+
+= 
+
+<<< 
+
+>>> 
+
+= 
+
+= 
+
+= 
+
+= 
+
+> 
+
+< 
+
+~~-
+
+
+<< 
+
+>> 
+
+= 
+
+= 
+
+= 
+
+= 
+
+>> 
+
+<< 
+
+= 
+= 
+
+= 
+
+= 
+
+< 
+
+> 
+
+
+<< 
+
+>> 
+
+= 
+
+= 
+
+= 
+
+= 
+>> 
+
+<< 
+
+= 
+
+= 
+
+= 
+
+= 
+
+< 
+
+> 
+
+
+IV VEHICLE DYNAMICS 
+
+
+4.20 CHANGES IN ATTITUDE- Large forces are 
+generated when the sprung and unsprung masses are 
+accelerated. These masses are accelerated vertically during 
+bump and droop, laterally during cornering, and longitudinally 
+during braking or acceleration. These accelerations cause 
+changes in vehicle attitude and load transfer. Lateral 
+acceleration during cornering causes the vehicle to roll and 
+possibly yaw. Longitudinal acceleration during acceleration 
+or braking causes the vehicle to pitch. Vertical acceleration 
+during bump or droop may also cause the vehicle to pitch. 
+
+
+The motive forces which a tire can generate depend 
+to a certain extent on the vertical load which is forcing the 
+bond with the road surface. Controlling the levels of this load 
+within the optimum levels of the tire design and the 
+fluctuations of this load during transient motions of the 
+vehicle is accomplished both by smooth driving techniques 
+
+and proper suspension design. 
+
+
+4.10 MASS PROPERTIES - Many factors are 
+involved in the transfer of load within an accelerating vehicle. 
+The first obviously is mass. The more the vehicle weighs, the 
+more load will be transferred for any given acceleration. Mass 
+in a vehicle is categorized into two types, sprung and 
+unsprung. Sprung mass is the mass of the vehicle which is 
+supported by the suspension springs, and unsprung mass is all 
+other mass such as wheels and tires. 
+
+
+4.30 LOAD TRANSFER - Tire load is increased or 
+decreased (transferred) when the sprung and unsprung masses 
+
+are acted upon by these external accelerations. Load is 
+
+transferred from the inside (unladen) to the outside (laden) 
+tires during cornering; from the front to the rear during 
+acceleration, and from the rear to the front during braking. 
+Tire load is increased during bump, and decreased during 
+droop. The analysis becomes more complex when these 
+accelerations are combined. For example, load is transferred 
+to the outside front tire during turn entry when the brakes are 
+applied. Managing these load transfers is of great importance 
+if the vehicle is to be controllable and stable. The linearity of 
+the transfer curves can be as important as the total load 
+transferred. The worst thing for the driver to experience is a 
+significant non linearity in load transfer and adhesion at a time 
+
+when he or she is not expecting it. 
+
+
+4.11 Center of Gravity - The frrst characteristic of 
+mass is its center of gravity. The e.g. is the point in three 
+dimensional space from which the vehicle can be suspended 
+and maintain equilibrium. All accelerative forces (not tire or 
+"link" forces which act on the roll center) act on the vehicle 
+through this point. Therefore, the lower the center of gravity, 
+the less load will be transferred either longitudinally from rear 
+
+to front when braking, or laterally from side to side when 
+cornering. Related to the center of gravity, is the mass 
+centroid axis. This is the e.g. of each section of the vehicle if 
+the vehicle were to be divided up into sections along the 
+
+longitudinal axis (as seen in Figure 4-1). 
+
+
+4.31 Lateral Load Transfer Due to Sprung Mass­
+Sprung mass load transfer can be analyzed by the following 
+two mechanisms (seen in Figure 4.2): 
+
+
+A) The frrst mechanism of sprung mass lateral load 
+
+transfer is the mean rollover moment which the 
+
+sprung mass produces about the mean roll center 
+
+when laterally accelerated. The mean rollover 
+
+moment is made up of the three components 
+
+discussed in section 3 .13. 
+
+
+4.12 Moments of Inertia - The second characteristic 
+
+of mass is its distribution away from the e.g. Any mass 
+
+distributed away from the e.g. creates a moment of inertia. 
+
+These moments exist in the planes of roll (longitudinal), yaw 
+(vertical), and pitch (lateral). The greater the mass is located 
+
+away from the e.g., the more acceleration will affect load 
+
+transfers in any of these planes. 
+
+
+B) The second mechanism is the non-rollover moment which 
+
+the sprung mass produces about the ground plane when 
+
+laterally accelerated. This torque can only be calculated 
+
+once the sprung mass is transferred (along with the 
+
+accompanying mean rollover moment) to the mean point 
+
+on the center-line at the same height as the mean roll 
+
+center. Note: this is simply a matter of transferring a 
+
+force and mass to a different point in space by applying 
+
+the required torque about the new location. 
+
+
+Mass Centroid 
+
+
+Mass Centroid Axis 
+
+Roll 
+
+
+FIGURE 4-1 
+
+
+The sprung mass and mean rollover moment is then 
+
+distributed from this location to the point on the center­
+
+line at the respective front and rear roll center heights as a 
+product of the front/rear roll resistance ratio. Once these 
+
+are distributed, the contribution of this second mechanism 
+
+can be quantified for the front and rear suspensions. 
+
+
+MASS CENTROID AXIS 
+RELATIVE TO ROLL CENTER AXIS 
+
+
+176
+
+
+Roll Angle 
+
+I 1---- ,+, --1 
+
+\ Gy '+' 
+
+I 
+
+
+Static C.G. 
+
+
+Dynamic C.G. 
+
+
+Gy Left 
+
+~prung Mass 
+
+Gx 
+
+
+Right Gy 
+
+Unsprung Mass 
+r-
+
+Static Roll Center G X 
+
+Dynamic Roll Center 
+
+
+I 
+
+I 
+
+\ 
+
+I 
+
+
+Yrm 
+
+
+1 
+
+
+Ycg 
+
+
+Yus 
+
+
+Yus 
+
+
+~------------X1--------------I~------------X1--------------I 
+
+FtR 
+Right Tire Reaction Farce 
+
+
+Ftl 
+Left Tire Reaction Force 
+
+
+FIGURE4-2 
+
+
+LATERAL LOAD TRANSFER PARAMETERS 
+
+
+B) In vehicles which do not have an equal static weight 
+
+distribution front to rear, the e.g. is located either forward 
+
+or rearward of the longitudinal center of the vehicle. 
+
+When this type of vehicle is vertically accelerated, 
+
+additional pitching moments are generated about the 
+
+longitudinal center of the vehicle. For example, in 
+
+vehicles with a rear weight bias, downward acceleration 
+
+in bump will cause load to transfer to the rear, and vice­
+
+versa. 
+
+
+4.32 Lateral Load Transfer Due to Unsprung 
+Mass - Load is transferred by the unsprung mass through the 
+
+following two mechanisms (seen in Figure 4.2): 
+
+
+A) The first mechanism of unsprung mass lateral load 
+transfer is due to the moment which the unsprung mass 
+
+produces about the ground. When laterally accelerated, 
+the unsprung mass acts on the moment arm formed 
+
+between the unsprung e.g. and the ground. 
+
+
+V SUSPENSION DESIGN RECOMMENDATIONS 
+
+The following is a list of design recommendations 
+listed in order of priority, which should provide a good 
+starting point in the modeling/design of an unequal length 
+
+control arm suspension. 
+
+1) Use the longest lower control link possible to 
+minimize camber change. 
+
+2) A low roll center should used be to reduce jacking 
+and camber change. This will also provide the driver 
+with a linear feeling of load transfer while 
+minimizing the chance of traction loss. Static roll 
+centers are usually placed near ground level. 
+
+3) Reduce roll center motion during roll. This will 
+reduce the contribution that the lateral displacement 
+makes to rollover moment. It will also help maintain 
+a constant relationship with the mass centroid axis. 
+
+4) Front camber change during roll should have a slight 
+negative slope. This assures adequate contact patch 
+area and camber thrust. This also reduces understeer 
+of the front laden tire during tum entry. 
+
+
+B) The second mechanism is due to the camber change of the 
+tire/wheel assembly. As the tire rolls, the e.g. moves 
+laterally away from the contact patch center of pressure. 
+This lateral displacement forms a moment arm. The 
+
+unsprung mass produces an additional moment about this 
+
+arm when vertically accelerated. Due to the small angles 
+of camber seen in road racing however, this contribution 
+to load transfer is typically ignored. 
+
+
+4.33 Longitudinal Load Transfer Due to Sprung 
+
+Mass - Load is transferred longitudinally when pitching 
+moments are generated about the longitudinal center of the 
+
+vehicle. This pitching moment can be created when braking 
+
+& accelerating, and during bump & droop. 
+
+
+A) During braking or acceleration, the longitudinal 
+acceleration acts on the sprung & unsprung masses to 
+create a pitching moment about the ground plane. 
+This pitching moment transfers load from one end of 
+
+the vehicle to the other. 
+
+
+177
+
+=================================================================
+SOURCE: Adams_1993_Ch16_Testing_Tuning | PDF PAGES: [118 119 120 121 122 123 124 125 126 127 128 129 130 131 132]
+=================================================================
+
+--- [PDF p.118] ---
+Figure 16-2. You can use a protractor-level to get a fairly accurate measurement ofyour car's camber and caster. Measure the front wheels 
+and the rear wheels to determine the camber angles of each wheel. Be sure the car is on level ground. 
+
+
+So how do you set your car to our specs when the 
+alignment shop wants to use the factory setting? 
+Simple. Do it yourself. Perfectly satisfactory results 
+can be achieved with quite ordinary equipment . 
+
+Camber-To measure camber, a protractor level 
+
+(available at any Sears store) works well. With the 
+car parked on level ground and the front wheels 
+straight ahead, place the level against the tire side­
+wall, avoiding raised lettering and other sidewall 
+irregularities. Centering the level's air bubble will 
+indicate the camber angle. For the negative camber, 
+both front tires should tilt in toward the center of 
+the car at the top (Figure 16-2). 
+
+Caster-Caster is the inclination of the front spindle. 
+Positive caster-the rearward tilt of the top of the 
+spindle-is essential for high-speed stability. A fair­
+ly accurate measurement of caster can be made by 
+taking two camber readings. First, record the cam­
+ber when the wheels are turning full right, then 
+
+
+repeat the measurement with the wheel turning full 
+left. The difference between the two readings close­
+ly approximates the caster angle. For the left-front 
+
+wheel , positive caster is indicated when more nega­
+tive camber is produced when the wheels are turned 
+
+right. For the right-front wheel, positive caster is 
+
+indicated when more negative camber is produced 
+when the wheels are turned left. To increase caster, 
+tilt the upper control arm rearward in the car. 
+Toe-In-Measuring toe-in is a snap. Two blocks of 
+wood or oil cans, an 8-foot length of rectangular tub­
+ing, and a tape measure are all that 's required. In a 
+
+pinch, you can even substitute a straight 2 x 4 for the 
+tubing . Set the tubing on top of the two oil cans as 
+shown in Figure 16-3, with the tubing just touching 
+the front tire sidewalls. Again, avoid raised letters 
+which may disrupt the measurement . The oil cans 
+are there to raise the straightedge above the tire 
+
+bulge. Make sure the steering wheel is pointed 
+
+
+111 
+
+
+straight ahead and be certain that the door is closed 
+firmly. Sight or measure between the rocker panel 
+and the straightedge . If the rocker panel and the 
+tubing are parallel, the front wheels have zero toe-in. 
+If the straightedge is closer at the front of the rocker 
+panel than at the back, the front wheels are toed-in. 
+Since the rocker is about three times as long as the 
+tire diameter, the offset should be three times as 
+great as the recommended toe-in specifications. 
+Thus, if the front wheel has the desired 1/16-inch 
+toe-in, the difference between your measurements 
+from the straightedge to the front and rear of the 
+rocker panel will be 3/16-inch. Toe-in is adjusted by 
+turning the threaded sleeves which connect the 
+
+inner and outer tie-rods ends. 
+
+Setting Rear End Alignment 
+IRS-The techniques for measuring rear-wheel 
+
+alignment are the same as those for measuring front­
+wheel alignment. Experience has shown that cars 
+with independent rear suspension work best with 
+between 1 and 2 degrees of negative rear-wheel cam­
+ber. They also need between 1/16-in. and 1/8-in. of 
+
+rear-wheel toe-in. The procedure for setting rear­
+wheel camber and toe-in can be obtained by con­
+sulting the service manual for your car. When set­
+ting toe-in, it is best to compare each wheel inde­
+pendently to the car rocker panel or door rather 
+than to the other wheel. Using this procedure will 
+prevent setting the car up with a "dog track" condi­
+
+tion where the rear wheels won't follow in line with 
+the front wheels . 
+
+Live Rear Axle-Rear-wheel camber and toe are as 
+important on a car with a live-rear axle as they are 
+on a car with an independent rear suspension. Since 
+the rear axle is fairly rigid, it must be bent to change 
+
+the rear-wheel camber and toe. One way to do this 
+is to heat the axle tube red-hot so that it shrinks 
+when it cools. This procedure , shown on page 81, 
+can produce up to about 1 degree of negative cam­
+ber and toe-in, which is what we recommend for 
+most applications. 
+
+When setting the rear-wheel alignment on a car 
+with a live rear axle , it is very important to be sure 
+that the rear axle is in the car at 90 degrees to the car 
+centerline. An easy way to determine this is to mea­
+sure the toe-in of each rear wheel in reference to the 
+car's door or rocker panels. If both of these mea­
+surements are the same, you know your rear axle is 
+in the car squarely. 
+
+
+Figure / 6-3. A straight piece of tubing on a couple of oil cans can 
+be used to get an accurate measurement of your car 's front and 
+
+rear toe-in. The cans are used to raise the straightedge above the 
+
+tire bulge. Comparing the straightedge to the rocker pan el eli mi­
+
+nates the possibility of having the rear axle crooked in the car. 
+
+
+112 
+
+
+Tire temp eratures can help determine the correct tire pressure, camber setting and give an indication on tire survival. 
+
+
+All of the temper atures are recorded as if the view­
+er is looking at the car from above and from the 
+driver's seat. The right front tire 's temperature is 
+logically at the right front and equally important, the 
+outside tire temp is recorded at the outside edge of 
+the tire. This procedure must be strictly followed, 
+or you won't be able to make any sense of the data. 
+
+
+READING TIRE TEMPERATURES  
+
+Unless you understand how it's done , reading tire 
+temperatures is a black art. The information that 
+
+you can determine from reading tire temperatures 
+includes: 
+
+Optimum tire pressure 
+
+Optimum camber setting 
+
+If the tire will survive 
+
+To a limited extent, the chassis set-up 
+
+The key to understanding tire temperatures is to 
+
+recognize that if one section of the tire is working 
+harder, its temperature will be higher. Tire tempera­
+
+tures are usually read on the inside , the middle and 
+the outside of the tread. Readings should be made 
+as soon as the car comes off the track, since the vari­
+ations in temperature will normalize the longer the 
+
+car sits still. Tire temperatures are measured with a 
+pyrometer. When interpreting tire temperatures, 
+
+you have to also take into consideration factors 
+such as a banked track vs. a flat track; a long straight 
+vs. a short straight; track temperature and driver 
+skill. It is best to write down each temperature for 
+each tire as shown in Figure 16-4. 
+
+
+463C ·6 (2 ·84)<: 
+
+
+GOOO/yEAR 
+
+
+CAR __ TIME 
+
+
+DATE 
+
+DRIVER 
+
+
+I 190 I 230 I 195 
+LF 
+
+
+190 I 220 I 240 I 
+
+RF 
+
+
+I 200 I 210 I 210 
+LR 
+
+
+250 I 220 I 260 I 
+
+RR 
+
+
+Figure 164. Tire temperatures and pressures must be taken as 
+
+soon as the car comes off the track. Be careful to record each tem­
+perature in its correct location because a mix-up can lead to the 
+
+wrong analysis. Goodyear Tire & Rubber will provide temp shee ts 
+
+like this, as long as you ron their tires, of course. Courtesy 
+
+Goodyear. 
+
+
+113 
+
+
+·  
+Here is a brief explanation of how you can use tire 
+temperatures to optimize suspension settings. 
+
+Optimum Tire Pressure-If we accept that the sec­
+tion of the tire that works the hardest will run the 
+hottest, too high an inflation pressure will be indi­
+cated by the center temperature being significantly 
+hotter than the edge. 
+
+A significant temperature variation is usually 
+above 10 F. On the example data sheet (Figure 16-4), 
+the left front tire is obviously running at too high a 
+pressure since the middle temperature is consider­
+ably hotter than either edge. Tire temperature dis­
+tribution is not the only way to determine optimum 
+tire pressure, but it is an important factor to consid­
+er. If we dropped the pressure in the left front of our 
+
+example car, I would expect to see a more equal tem­
+perature distribution similar to 210-220-220 degrees. 
+This type of analysis is the same for oval track cars 
+as it is for road-racing cars. 
+Optimum Camber Setting-Tire temperatures can 
+be used to optimize camber settings using the same 
+logic as was used to optimize tire pressure. If the 
+
+tire temperature for the right front tire is as shown 
+on the sample data sheet, the car does not have 
+enough negative camber. This can be seen by the 
+fact that the outside edge is running much hotter 
+than the inside or the middle. If the outside is run­
+ning hotter, it's working harder, so there is not 
+enough negative camber. If more negative camber 
+was adjusted into the right front, all of the tire would 
+share the load equally, and the tire temperature dis­
+tribution would look more like 210-230-230 degrees. 
+This change in camber setting would also probably 
+result in faster lap times, and less push, since the 
+right front tire would be working at a higher efficien­
+cy. A similar analysis is used to set up a road-racing 
+car or an oval track car. In either case, the tempera­
+tures of the tires on the outside of the turn are most 
+important. 
+Tire Survival-Most racing tires work best in the 
+200-250 F. range. If a tire sees temperatures above 
+this level in practice , they are sure to fail under the 
+continued loads that are seen during the race. Ifwe 
+observed tire temperature, as shown in Figure 16-4, 
+at the right rear of the example car, something 
+would have to be changed to prevent burning up the 
+tire . Chances are the tire is already gone if it has 
+seen this level of temperature, even for a few laps. 
+Chassis Set-Up---Since the right rear on the car is 
+running hot,Iwould ask ifthe driver has noticed ifit 
+
+
+was spinning coming off the corners. This can be a 
+problem on short tracks with very lightweight and 
+powerful cars. If there is no other remedy, such as a 
+larger tire or a harder compound, the driver might 
+have to modulate the throttle a little to keep from 
+smoking the right rear tire. An overly hot right rear 
+tire can also be caused by an oversteering chassis 
+set-up. If too much of the car's cornering force is 
+being generated by the right rear tire, it will run hot. 
+The driver should obviously notice this condition to 
+
+confirm the analysis of the chassis set-up . Ifyou set 
+up the car for more understeer, the rear tire temper­
+ature will drop and lap times should improve. 
+
+The left rear tire on the sample tire data sheet 
+shows the type of temperature distribution that is 
+
+normal and desired. The inside edge is slightly cool­
+er because the car never leans on it. The outside is 
+
+at the same temperature as the middle so the tire is 
+working near its maximum efficiency. 
+
+
+Portable scales can help you determin e individual wheel weights 
+to determine static loads, which will help you balanc e the tires' 
+vertical loads during cornering . 
+
+
+BALANCING UNDERSTEER & 
+OVERSTEER 
+
+
+We know from our understanding of a tire's cor­
+
+nering efficiency (Chapter 1) that its cornering 
+power can be changed by adjusting how much verti ­
+
+cal load it sees during cornering. Making a car cor­
+ner at the highest possible speed requires that all 
+the tires work at their highest efficiency. This means 
+then that you need to balance the tire's vertical 
+loads during cornering. From prior chapters, we 
+know that the following chassis elements can be 
+adjusted to accomplish this. 
+
+
+114 
+
+
+Achi eving an acceptable balan ce between oversteer and understeer can only come from hours of testing and tunin g. Experimenting with 
+di fferent front and rear stabilize r bars, and different spring rates, is the first step. Photo by Michael Lutfy. 
+
+
+of th e later al weight tran sfer from co rne ring to be 
+absorb ed by the outs ide front tires . The amount of 
+lateral weight tran sfer absorbed by the front tire 
+was th en more than it would see from just the weight 
+on th e front of the car. Changing the roll stiffness of 
+the front and /or rear of th e car can be used to alter 
+
+
+Stabilizer Bars 
+
+In Chapter 3, we showed how using a front and/or 
+
+rear stabilizer bar can affect the front-to-rear distri­
+
+buti on of the lateral weight transfer during corner­
+
+ing. When a front stabilizer bar was added to the 
+
+example car, its resistance to body roll caused more 
+
+
+If the drive r comes in and says the car is understeering going int o a corner, you can try to add a more effectiv e rear stabilize r bar and/or 
+lower the front spring rate. Photo by M ichael Lutfy. 
+
+
+115 
+
+
+·  
+how much of the total lateral weight transfer can be 
+distributed between the front and the rear outside 
+
+tires . 
+
+Because front and/or rear stabilizer bars can be 
+used to change the roll stiffness of the front and/or 
+rear of a car, they are quite effective in changing the 
+understeer/oversteer characteristics. A more effec­
+tive front stabilizer bar will cause more understeer, 
+
+because it causes the outside front tire to absorb 
+
+more of the total lateral weight transfer. If the out­
+
+side front tire carries more vertical load, its corner­
+
+ing efficiency will be reduced and the front-end will 
+lose cornering power. 
+
+
+absorb more of the total lateral weight transfer. 
+When the rear tires are asked to carry more weight, 
+
+their cornering efficiency goes down and the car will 
+have more oversteer. Since the tires' cornering effi­
+ciency is very sensitive to vertical loading, even 
+small changes in front or rear spring rates can have 
+a significant effect on whether a car understeers or 
+oversteers . 
+
+
+Front & Rear Roll Center Height 
+
+If the roll center of the front suspension is raised, 
+
+it has the same effect as increasing the front roll stiff­
+
+ness. This means that more of the lateral weight 
+
+transfer will be absorbed by the outside front tire 
+
+and the car will understeer more . Raising the front 
+
+roll center height also reduces the amount of cam­
+
+ber gain, which causes even more understeer . The 
+
+combined effects of more roll stiffness, and less 
+
+camber gain, can cause a considerable loss in front­
+
+end cornering power. 
+
+
+Spring Rates 
+
+In addition to front and/or rear stabilizer bars, 
+changing spring rates can also be used to alter the 
+understeer/oversteer characteristics. Higher spring 
+rates at the front will increase the front roll stiffness 
+vs. the rear roll stiffness . As was the case with the 
+front stabilizer bar, more front roll stiffness causes 
+more of the lateral weight transfer to be absorbed 
+by the outside front tire, which results in more 
+
+understeer. Stiffer rear springs have the opposite 
+effect, because they make the rear outside tire 
+
+
+Frame Stiffness 
+
+If you want to alter the roll force distribution of 
+
+your car to fine-tune its understeer/oversteer char­
+
+acteristics, you can do it most easily by changing 
+
+
+If the car overstee rs coming out of a turn, the driver won 'tbe able to get on the throttle as quickly, which is especially important when com­
+
+ing onto a straightaway. To reduce corner exit overste er, start by using a less e ffective rear stabiliz er bar, and/or use higher front or lower 
+rear spring rates. More anti-squat is a good solution to this problem . Photo by Michael Lutfy. 
+
+
+116 
+
+
+More Effective Rear Stabilizer Bar-Since we want 
+to transfer some of the cornering load from the front 
+
+outside tire to the rear outside tire , a more effective 
+rear stabilizer bar will help. A less effective front 
+stabilizer bar will also help, but this will cause an 
+increase in roll angle, which leads to more under­
+steer. This is obviously not the preferred option. 
+Lower Rate Front Springs-Since the front springs 
+contribute to the roll stiffness, and therefore , the 
+amount of roll force the front tires absorb, a lower 
+rate front spring will result in less understeer . Many 
+people have trouble with this recommendation, 
+because they think a 400 lbs-in. spring will handle 
+more load than a 300 lbs-in. spring. With our under­
+
+standing of tire characteristics and vertical loading, 
+we know this is a false concept. Another option is to 
+
+increase the rear spring rate, which will also 
+
+decrease understeer. 
+
+
+the diameter and/or swing-arm lengths of the front 
+and/or rear stabilizer bars. In order for these 
+changes to have a significant effect on your car's 
+handling, the frame stiffness must be good enough 
+to transmit the load from the front of the car to the 
+rear of the car. This requirement is called torsional 
+stiffness, which is discussed in Chapter 12. If you 
+find little change in handling when you change sta­
+bilizer bars, the likely problem is inadequate tor­
+sional frame stiffness. 
+
+
+APPLICATIONS 
+
+All of the above information can be applied to any 
+given car to determine how best to improve its han­
+dling and cornering speed. Because the application 
+of all of these elements can become complex, here 
+are some examples of applying the information to a 
+real car with real handling problems . 
+
+
+Corner Exit Oversteer 
+
+Another common complaint from race car drivers 
+
+is, "The car oversteers at the exit of a turn. What 
+
+can I do to improve this condition?" 
+
+Experienced racers know that how well a race car 
+
+hooks up on turn exit is th e key to better lap times . 
+The sooner the driver can get the throttle wide 
+
+open, the faster the car will get around the track. 
+Because of lateral weight transfer during cornering , 
+
+the outside rear tire is the primary element in get­
+
+ting off a corner quickly. 
+
+An analysis of why race cars want to oversteer on 
+corner exit might be a good way to find ways to 
+
+solve this problem. When a race car exits a corner 
+there is weight shifted from the front of the car to 
+the rear of the car because of accel eration . Since 
+
+there is also weight transfer from the inside tires to 
+
+the outside tires , the outside rear tire will see more 
+weight than it would und er static co nditions. 
+
+From the tire performan ce curve, you know that 
+an increase in loading will cause a reduction in cor­
+nering efficiency. And from the Circle of Traction 
+concept, we know that if some of the rear tire's total 
+
+traction capability is used to accelerate the car, 
+
+there will be less availabl e for corner ing loads . Both 
+of these effects result in less cornering power avail­
+able from the right rear tire, so the car will oversteer . 
+If you reduce the dynamic weight on the outside rear 
+tire, it will improve its cornering efficiency, and 
+there will be more rear cornering power, so the car 
+will not oversteer as much during corner exit. 
+
+
+Corner Entry Understeer 
+
+A common complaint from race car drivers is, 
+
+"The car understeers at the entrance of a turn. What 
+
+can I do to improve this condition?" 
+
+Before getting into the specific things that can be 
+done to improve corner entry, it is best to try and 
+
+analyze why a car wants to understeer on corner 
+entry. When a car enters a corner, there is some 
+
+weight transfer from the rear of the car to the front 
+
+ofthe car. Even if the brakes aren'tused, just back­
+
+ing off the throttle causes deceleration, which trans­
+fers weight forward. The transfer of weight forward 
+
+and the transferring of weight from the inside tires 
+to the outside tires (due to the cornering loads) 
+causes an increase in the outside front tire loading. 
+
+As shown by the tire curve in Chapter 1, increased 
+
+tire loading causes a loss in tire cornering efficiency, 
+so the front-end of the car will have less cornering 
+power than the rear-end of the car. Less cornering 
+power at the front causes understeer. Also, if the 
+driver uses the brakes on corner entry , some of the 
+
+tire's total traction will be used to decelerate the car. 
+Since this leaves less traction for cornering, there 
+
+will be even less cornering power available and the 
+car will want to understeer even more. 
+
+From the above analysis, you can see that a car's 
+turn-in performance will improve if the weight on 
+
+the outside front tire is reduced during cornering . 
+Here are some ways to reduce the load on the out­
+side front tire during cornering. 
+
+
+117 
+
+
+SISAPA 
+
+
+Ifyou have comer entry understeer and comer exit ooersteer, the best solution is to set the spring rates and stabilizer bars for neutral steer, 
+
+which is perfect cornering balanc e in the middle of the tum. Dialing in more anti-squat and more rear aerodynami c downfor ce will help 
+reduce corner exit oversteer. Photo by Michael Lutfy. 
+
+
+the steady-state cornering condition, this will pro­
+
+vide the highest cornering speed . This is called neu­
+
+tral steer. 
+
+If a car is set-up to have neutral steer in the middle 
+
+of a corner , it will also be reasonably good for turn­
+in at the corner entrance . If we can improve the cor­
+
+ner exit performance of a neutral steer car, the result 
+will be excellent handling. The following are some 
+
+suggestions to achieve this. 
+Anti-squat-From our knowledge of the anti-squat 
+
+feature of a rear suspension, we know that it will 
+
+increase the loading between the rear tires and the 
+pavement during acceleration . Since we want to 
+accelerate at the corner exit, this temporary 
+increase in vertical load will provide the outside rear 
+tire with extra cornering power to give the car the 
+forward thrust without losing any of the cornering 
+
+power it needs to keep the car from oversteering . 
+The application of anti-squat designs and adjust­
+
+ments are the primary means of getting a neutral 
+steer car to hook up and accelerate out of a corner . 
+Aerodynamic Downforce-Since aerodynamic 
+
+downforce can be used to increase the tire vertical 
+loads with the resultin g increase in cornering loads , 
+
+balancing the front-to-rear aerodynamic downforce 
+
+
+Here are some ways to reduce the load on the out­
+side rear tire during cornering. 
+Less Effective Rear Stabilizer Bar-Since we want 
+to reduce the load on the rear outside tire during 
+cornering, a less effective rear bar is needed. A 
+more effective front bar, of course, will also help this 
+condition. 
+Higher Front or Lower Rear Spring Rates-Both of 
+these changes will have the same effect because 
+they will transmit more of the roll force to the front 
+outside tire away from the rear outside tire . 
+
+
+Balance 
+
+The above indicates that what helps corner entry 
+problems hurts corner exit problems and vice-versa. 
+This is the balance problem most race car drivers 
+experience . A typical complaint is "The car under­
+
+steers on turn entry and oversteers on turn exit. 
+
+What can I do to improve both conditions?" 
+
+This combination of problems results from the tire 
+loading changes that occur when a car goes from 
+turn entry to turn exit. We have found that the best 
+so lution is to set the spring and stabilizer bars for 
+perfect cornering balance in the middle of the cor­
+
+ner. If the car has no understeer and no oversteer in 
+
+
+...  
+
+
+118 
+
+
+rear tires to push on the car with a forc e equal to 
+
+one-half of the weight of the car. 
+
+Since g-forces give us a good way to measure race 
+
+car performance (around corners as well as for 
+
+acceleration and braking), it would be helpful if we 
+could measure them while the car was actually run­
+ning. The aircraft industry has had devices to mea­
+
+sure g-forces for many years. But, since their equip­
+
+ment is very expensive, not too many enthusiasts 
+
+have been able to use it. A less expensive means of 
+
+measuring and recording g-forces is provided by a 
+
+device called the g-Analyst . 
+
+The g-Analyst provides a high degree of accuracy 
+
+and versatility in a smail , rugged package. 
+
+Automotive enthusiasts, and especially racers , can 
+now measure and record the g-forces their car expe­
+
+riences on the track (Figure 16-5). 
+
+The g-Analyst 
+
+The g-Analyst is basically a g-meter that is married 
+to a tape recorder. The g-meter measures the g­
+forces and the recorder provides an eight-minute 
+
+tape of these measurements. After recording the g­
+forces that your car experiences on the road or track, 
+
+you can playback the data when the car is stopped. 
+The g-Analyst includes a small screen which can be 
+used to display the test results . These results can be 
+
+analyzed individually (lateral g's are cornering power 
+
+and fore-and-aft g's are acceleration and braking) or 
+
+together to show the Circle of Traction. 
+
+For a more detailed analysis , the g-Analyst can be 
+combined with a personal computer and a printer to 
+provide a data presentation as shown in Figure 16-14. 
+
+The g-Analyst is easy to install in any car that has 
+a 12-volt power supply (Figure 16-6). It is also easy 
+
+to calibrate and to operate, so most enthusiasts 
+
+should be comfortable using it. 
+
+
+can also be used to tune a car's ~nd ers teer/over­
+steer characteristics. More aerodynamic downforce 
+
+at the rear of the car will increase the rear wheel 
+
+loading and the cornering power of the rear tires. 
+
+More cornering power at the rear reduces oversteer , 
+so this technique can also be used to help a car 
+
+accelerate out of a corner. Obviously, the effects of 
+aerodynamic downforce will not help much at low 
+speeds . 
+
+
+MEASURING G-FORCE 
+
+The forces acting on a car are measured in terms 
+of g-force . If a car is cornering at 1.0 g's, the tires are 
+providing a cornering force that is equal to the 
+weight of the car. If a car is accelerating forward at 
+
+.50 g's, the engine is providing enough force at the 
+
+
+Using the Data 
+
+With a g-Analyst, an enthusiast can collect the min­
+imum of useful data and then analyze it quickly. If it 
+
+is used in a test session , more specific information 
+can be recorded that can be analyzed in depth . After 
+
+a little experience, it is possibl e to quickly review the 
+g-Analyst screen to get an overview of how a car is 
+performing. Whenever the driver turns the steering 
+wheel , applies the throttle or the brakes, he causes g­
+forces to be applied to the car. Since the g-Analyst 
+measures and records these forces, it can be used to 
+optimize a car's performance. 
+
+
+Figure 16-5. The g-Analyst consists of a display head, the transduc­
+er, and the connecting wire s. A 12-volt pow er source, lik e a 
+
+cigarette light er, is required. 
+
+
+119 
+
+
+Measuring Acceleration Forces-- The g-Analyst 
+measures how well a car accelerates and records 
+that data in the form of g-forces. If a car has a .50 g­
+force applied at the rear wheels, it will accelerate at 
+a rate equal to one-half of the pull of gravity. In engi­
+neering terms this is described as: 
+
+Driving Force 
+g-Force = 
+
+Weight 
+
+
+f 
+The g of acceleration increases as the driving 
+force goes up and/or the weight goes down . 
+
+The force that causes the acceleration comes from 
+the engine and is applied to the car at the driving 
+
+wheels. Therefore, you need to know your car's 
+weight, peak torque, transmission and rear axle 
+
+ratios, and the rear tire radius. The following is an 
+example of how this power is transferred into an 
+accelerating force. Let's assume .our car has the fol­
+lowing specifications: 
+
+
+Figure 16-6. Mounting a g-Analyst in a car is fairly simple. The 
+transducer must be mount ed flat and in line with the car's center­
+line as described in the operation manual . 
+
+
+axle is more efficient than in a Ford 9-inch axle, but 
+
+there is the added loss of the transfer gears. Rear 
+
+axle overall efficiencies usually range from 90% to 
+
+95%. In addition to the losses experienced through 
+the drivetrain, the actual car acceleration rates will 
+
+be less , because all the rotating components have 
+rotational inertia , which absorbs some of the power 
+
+before it gets to the rear wheels . 
+
+With a g-Analyst, you can compare the maximum 
+
+g-forces during acceleration to determine if your 
+
+engine is running up to par. When comparing data 
+from one event to the other , you will need to correct 
+for transmission ratios , axle ratios and tire radii. 
+
+Because the g-Analyst records data every 1/10 of a 
+second, it can also be used to measure your engine 
+
+torque curve. Peak torque only occurs at one rpm 
+level, but because the g-Analyst measures continu­
+ously, the g-forces it shows during acceleration are 
+directly related to the torque output from your 
+engine . It is possible for the driver to trigger the g­
+Analyst at any point during the acceleration to mark 
+the screen so you can read the g-forces at any spe­
+
+cific engine rpm (Figure 16-7). 
+Measuring Braking Forces-Since the g-Analyst 
+measures forces in all directions all the time, you 
+can read the amount of braking forces your car expe­
+riences with the same data record you used to read 
+the acceleration forces . The data from a g-Analyst 
+can also be helpful in training a new driver because 
+
+
+Car Weight: 
+
+Peak Engine Torque: 
+
+Transmission Ratio: 
+Rear Axle Ratio: 
+
+Rear Tire Radius: 
+
+
+30001bs. 
+400Ibs-ft. 
+
+1.31 
+
+4.11 
+
+13.0 inches 
+
+
+If the peak engine torque is 400 lbs-ft. going into 
+the transmission, we will have 1.31 times this 
+
+amount coming out of the transmission (400 x 1.31) 
+or 524Ibs-ft. With a 4.11 axle ratio, the torque at the 
+rear wheels would be 2154 lbs-ft. (524 x 4.11) or 
+25848 in-Ibs. At a static tire radius of 13.0 inches, the 
+force applied by the tire to the pavement would be 
+1988 lbs. This is the force that causes the car to 
+accelerate. 
+
+
+1988 
+
+3000 
+
+.66 
+
+
+g'5= 
+
+
+g'5 = 
+
+
+The above example assumes 100% efficiency for 
+the transmission, clutch , driveshaft and rear axle. In 
+the real world this is never the case. A transmission 
+in high gear might be 99% efficient. In the interme­
+diate gears it might be only 97% efficient. Rear axle 
+efficiency is dependent on the set-up and the type of 
+axle. The ring-and-pinion in a Quick Change rear 
+
+
+120 
+
+=================================================================
+SOURCE: OptimumG_2015_CaseStudy_Summary | PDF PAGES: [238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]
+=================================================================
+
+--- [PDF p.238] ---
+Scrub Radius - Corner With 
+Downforce
+
+
+OptimumG –Vehicle Dynamics Solutions 238
+
+
+Scrub Radius–Comments
+
+
+• Steering the dominant input for changes in 
+scrub radius
+
+
+• If torque steer became an issue reduction in 
+front scrub radius should be considered
+
+
+• Steering effort could be further reduced by 
+reducing front scrub radius
+
+
+OptimumG –Vehicle Dynamics Solutions 239
+
+
+Steering Angle
+
+
+OptimumG –Vehicle Dynamics Solutions 240
+
+
+Percent Ackermann
+
+
+OptimumG –Vehicle Dynamics Solutions 241
+
+
+Steering Ratio Average
+
+
+OptimumG –Vehicle Dynamics Solutions 242
+
+
+Steering Ratio Average for Different 
+Heave Displacements - Input
+
+
+OptimumG –Vehicle Dynamics Solutions 243
+
+
+Steering Ratio Average for Different 
+Heave Displacements - Output
+
+
+OptimumG –Vehicle Dynamics Solutions 244
+
+
+Steering –Comments
+
+
+• The geometry is pro-Ackerman progressively 
+increasing the difference between inside and 
+outside wheel with steering
+
+
+• The Ackerman geometry can be decided by 
+looking at tire data to try and take the best 
+advantage of tire load sensitivity
+
+
+OptimumG –Vehicle Dynamics Solutions 245
+
+
+Definition of Shortest Distance 
+Between a Line and a Point
+
+
+Source: http://mathworld.wolfram.com/Point-LineDistance3-Dimensional.html
+OptimumG –Vehicle Dynamics Solutions 246
+
+
+Shortest Distance Between Roll Axis and SM CG
+
+
+Sprung Mass CG
+
+
+Z Component
+
+
+Shortest Distance
+
+
+Y Component
+
+
+OptimumG –Vehicle Dynamics Solutions 247
+
+
+Shortest Distance Between Roll Axis 
+and SM CG- Heave
+
+
+OptimumG –Vehicle Dynamics Solutions 248
+
+
+Shortest Distance Between Roll Axis 
+and SM CG- Pitch
+
+
+OptimumG –Vehicle Dynamics Solutions 249
+
+
+Shortest Distance Between Roll Axis 
+and SM CG- Roll
+
+
+OptimumG –Vehicle Dynamics Solutions 250
+
+
+Shortest Distance Between Roll Axis 
+and SM CG- Corner No Downforce
+
+
+OptimumG –Vehicle Dynamics Solutions 251
+
+
+Shortest Distance Between Roll Axis 
+and SM CG- Corner Downforce
+
+
+OptimumG –Vehicle Dynamics Solutions 252
+
+
+Shortest Distance Between Roll 
+Axis and SM CG
+• The evolution of the moment arm between the roll axis and the sprung 
+mass center of gravity through a cornering sequence gives an indication of 
+the relationship between lateral kinematic and elastic weight transfer. 
+Change in this moment arm affects the roll inertia.
+
+
+• Only the vertical component of the moment arm affects the elastic to 
+kinematic weight transfer relationship.
+
+
+• The magnitude of this moment arm should be considered in conjunction 
+with the roll center migration results
+
+
+• The cornering simulation with downforce shows the distance between 
+sprung mass center of gravity and the roll axis changing by approximately 
+15 mm over the duration
+
+
+OptimumG –Vehicle Dynamics Solutions 253
+
+
+Shortest Distance Between Pitch Axis and SM CG
+
+
+X Component
+
+Sprung Mass CG
+
+
+Z Component
+
+
+Shortest Distance
+
+
+OptimumG –Vehicle Dynamics Solutions 254
+
+
+Shortest Distance Between Pitch Axis 
+and SM CG- Heave
+
+
+OptimumG –Vehicle Dynamics Solutions 255
+
+=================================================================
+SOURCE: Szucs_2024_FS_Testing_Setup | PDF PAGES: [385 386 387 388 389 390 391 392 393 394 395 396 397 398 399 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414]
+=================================================================
+
+--- [PDF p.385] ---
+Balance →  Merevségek
+
+
+Átterhelődés
+- A merevebb tengely jobban átterhelődik (az össz átterhelődés ugyanannyi)
+- Amelyik jobban átterhelődik, ott kisebb a tapadás (degresszív gumi)
+
+
+Túlkormányzottság irányába való eltérés:
+- merevebb hátsó tengely
+- merevebb hátsó stab
+- merevebb hátsó rugó
+- magasabb hátsó RollCenter
+lágyabb első tengely
+- lágyabb első stab
+- lágyabb első rugó
+- alacsonyabb első RollCenter
+
+
+-
+
+
+385
+
+
+Balance →  Merevségek
+
+
+Átterhelődés
+- A merevebb tengely jobban átterhelődik (az össz átterhelődés ugyanannyi)
+- Amelyik jobban átterhelődik, ott kisebb a tapadás (degresszív gumi)
+
+
+Alulkormányzottság irányába való eltérés:
+- lágyabb hátsó tengely
+- lágyabb hátsó stab
+- lágyabb hátsó rugó
+- alacsonyabb hátsó RollCenter
+merevebb első tengely
+- merevebb első stab
+- merevebb első rugó
+- magasabb első RollCenter
+
+
+-
+
+
+386
+
+
+Balance →  Dőlés
+
+
+387
+
+
+Balance →  Dőlés
+
+
+Tapadás
+
+
+Tapadás
+
+
+Kerékdőlés
+
+
+Kerékdőlés
+
+
+388
+
+
+Balance →  Dőlés
+
+
+Tapadás
+
+
+Tapadás
+
+
+Kerékdőlés
+
+
+Kerékdőlés
+
+
+389
+
+
+Balance →  Dőlés
+
+
+Tapadás
+
+
+Tapadás
+
+
+Kerékdőlés
+
+
+Kerékdőlés
+
+
+390
+
+
+MacPherson - Csapgeometria
+
+
+ 
+
+
+391
+
+
+MacPherson - Csapgeometria
+
+Utánfutás
+
+Kormányzás 
+tengelye
+
+
+Csapdöntés
+
+
+ 
+
+
+Kormányzás 
+tengelye
+
+
+392
+
+
+Dőlésváltozás - Csapdöntés
+
+
+0° Csapdöntés
+
+
+18° Csapdöntés
+
+
+Van dőlésváltozás 
+
+kormányzásra
+
+
+Nincs dőlésváltozás 
+kormányzásra
+
+
+393
+
+
+Dőlésváltozás - Utánfutás
+
+
+0° Utánfutás
+
+
+7° Utánfutás
+
+
+Van dőlésváltozás 
+
+kormányzásra
+
+
+Nincs dőlésváltozás 
+kormányzásra
+
+
+394
+
+
+Dőlésváltozás - Bekötési pont
+
+
+www.vsusp.com - Netes alkalmazás 2D futóműre
+
+
+Kaszni 
+szimmetriatengelyén 
+vannak az IC-k
+
+
+395
+
+
+Dőlésváltozás - Bekötési pont
+
+
+www.vsusp.com - Netes alkalmazás 2D futóműre
+
+
+14.8
+
+
+Kaszni 
+szimmetriatengelyén 
+vannak az IC-k
+
+
+4
+
+
+14.3
+
+
+Végtelenben az IC-k
+
+
+396
+
+
+Balance →  Össze-/Széttartás
+
+
+v
+
+
+F
+
+
+397
+
+
+Balance →  Össze-/Széttartás
+
+
+Mindkét esetben kúszást adunk a kerekekre. Így 
+folyamatos oldalterhelésük van.
+
+
+-
+-
+
+
+Nő a gumihőmérséklet
+Gyorsabban kopnak a gumik
+
+
+398
+
+
+Balance →  Össze-/Széttartás
+
+
+0 széttartás
+
+
+Hátsó széttartás
+
+
+399
+
+
+Balance →  Össze-/Széttartás
+
+
+0 széttartás
+
+
+Hátsó széttartás
+
+
+400
+
+
+Balance →  Össze-/Széttartás
+
+
+0 széttartás
+
+
+Hátsó széttartás
+A terhelt hátsó keréken csak később 
+
+alakul ki a kúszás, mivel az eredetileg a 
+
+másik irányba állt a kanyarkezdetkor.
+
+Kormányzásra jobban megindul a 
+
+hátulja → Agilisebb
+
+
+401
+
+
+Balance →  Össze-/Széttartás
+
+
+0 széttartás
+
+
+Hátsó összetartás
+
+
+402
+
+
+Balance →  Össze-/Széttartás
+
+
+0 széttartás
+
+
+Hátsó összetartás
+
+
+403
+
+
+Balance →  Össze-/Széttartás
+
+
+0 széttartás
+
+
+Hátsó összetartás
+A terhelt hátsó keréken hamar kialakul
+
+a kúszás, mivel az eredetileg is abba az 
+
+irányba kúszott.
+
+Kormányzásra kevésbé indul meg a 
+
+hátulja → Stabilabb
+
+
+404
+
+
+Balance →  Össze-/Széttartás
+
+
+Nincs össze/széttartás                           Széttartás                                          Összetartás
+
+
+405
+
+
+Balance →  Össze-/Széttartás
+
+
+Nincs össze/széttartás                           Széttartás                                          Összetartás
+
+
+406
+
+
+Balance →  Össze-/Széttartás
+
+
+Nincs össze/széttartás                           Széttartás                                          Összetartás
+
+
+407
+
+
+Balance →  Össze-/Széttartás
+
+
+Nincs össze/széttartás                           Széttartás                                          Összetartás
+
+
+A kormányzás pillanatában kialakuló ívbelső 
+erő erőkarja nagyobb, vagyis nagyobb fordító 
+nyomatékot ad az autónak.
+Emellett növeli az ackerman kormány 
+karakterisztikát!
+
+
+408
+
+
+Balance →  Össze-/Széttartás
+
+
+Nincs össze/széttartás                           Széttartás                                          Összetartás
+
+
+DE!... Ha az átterhelődés gyorsan alakul ki a 
+külső kerékre, akkor nagyobb oldalerő 
+alakul ki a külső keréken, így az ad 
+nagyobb fordító nyomatékot.
+Emellett növeli az ANTI-ackerman kormány 
+karakterisztikát! 409
+
+
+TAPADÁS - F4 vs TCR
+
+
+v = 100 km/h
+v = 140 km/h
+
+
+v = 100 km/h
+v = 140 km/h
+
+
+410
+
+
+EGYENSÚLY (APEX) - F4 vs TCR
+
+
+v = 100 km/h
+v = 140 km/h
+
+
+v = 100 km/h
+v = 140 km/h
+
+
+411
+
+
+KANYARBEJÁRAT - F4 vs TCR
+
+
+Kormányérzékenység: 1 fok kormánymozdulatra mekkora fordítási nyomaték alakul ki
+
+
+v = 100 km/h
+v = 140 km/h
+
+
+v = 100 km/h
+v = 140 km/h
+
+
+412
+
+
+STABILITÁS - F4 vs TCR
+
+
+Stabilitás: 1 fok kialakult kúszásra (mikor megindul a segge), mekkora ellennyomaték alakul ki
+
+
+v = 100 km/h
+v = 140 km/h
+
+
+v = 100 km/h
+v = 140 km/h
+
+
+413
+
+
+Driver Toto
+
+
+414

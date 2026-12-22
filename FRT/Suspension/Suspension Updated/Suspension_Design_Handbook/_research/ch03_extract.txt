@@ -1,0 +1,4745 @@
+
+=================================================================
+SOURCE: Guiggiani_2014_Ch3_7_3_8_LoadTransfer_NoRollCenter | FILE: The_Science_of_Vehicle_Dynamics.pdf | PDF PAGES: 75..92
+=================================================================
+
+--- [PDF p.75] ---
+64
+
+
+3 Vehicle Model for Handling and Performance
+
+
+Actually, it is more convenient to split them into the following two sets of equa-
+tions. A first set of three equations,whichdeals explicitlywith thevehiclemotion
+
+
+max = m(u ̇ − vr) = X = X1 + X2 − Xa
+
+may = m(v ̇ + ur) = Y = Y1 + Y2
+
+Jzr ̇ = N = Y1a1 − Y2a2 + ∆X1t1 + ∆X2t2
+
+
+(3.64)
+
+
+and a second set that involves the constraint forces (vertical loads) to make the
+vehiclecomplywith theflatness of the road surface
+
+
+0 = Z = Z1 + Za1 + Z2 + Za1 − mg
+
+−Jzx r ̇ = L = (Y1 + Y2)h − ∆Z1t1 − ∆Z2t2
+
+−Jzx r2 = M =−(Z1 + Za1)a1 + (Z2 + Za2)a2 − (X1 + X2 − Xa )h
+
+
+(3.65)
+
+
+Equations (3.64) and (3.65) are really important. If fully understood, they provide a
+lot of information on vehicledynamics.
+
+Combining (3.64) and (3.65), the second set can be recast in a form which better
+highlightsthe interplay between vertical loads and vehicle motion
+
+
+Z1 + Za1 + Z2 + Za2 = mg
+
+∆Z1t1 + ∆Z2t2 = may h + Jzx r ̇
+
+(Z1 + Za1)a1 − (Z2 + Za2)a2 =−max h + Jzx r2
+
+
+(3.66)
+
+
+where Jzx r ̇ and Jzx r2 are usually negligible.
+It is convenientto define
+
+
+NY = Y1a1 − Y2a2
+
+NX = ∆X1t1 + ∆X2t2
+
+
+(3.67)
+
+
+to highlightthe different origin of the two contributionsto the yawing moment
+
+
+N = NY + NX = Jzr ̇
+
+
+(3.68)
+
+
+NY is due to the lateral forces, while NX comes from the difference between the
+longitudinalforces of the two wheels of the same axle.
+From
+
+
+Y = Y1 + Y2
+
+NY = Y1a1 − Y2a2 = Jzr ̇ − NX
+
+
+(3.69)
+
+
+we obtain the lateral (grip) forces exerted by the road on each axle
+
+
+Y1 = Ya2 +l NY = Yal 2b
+
+
+and Y2 = Ya1 −l NY = Yal 1b
+
+
+(3.70)
+
+
+3.7 Load Transfers
+
+
+65
+
+
+where
+
+
+a1b = a1 − xN and
+
+with xN = NYY
+
+
+a2b = a2 + xN
+
+
+(3.71)
+
+
+Therefore a1b + a2b = a1 + a2 = l.
+An equivalent, more “dynamic”, form of (3.70)is
+
+Y1 = maly a2 + N −l NX and Y2 = maly a1 − N −l NX
+
+
+(3.72)
+
+
+where N = Jzr ̇.
+
+Most classical vehicle dynamics assumes NY = N , that is NX = 0; this is correct
+exceptwhen the vehicle:
+
+• hasa limitedslip (orlocked)differential;
+• hasESP and ithasbeen activated;
+• is brakingwithlockedwheelsonaroadwithnonuniformgripcoefficients.
+
+
+3.7 Load Transfers
+
+
+Load transfers ∆Z, ∆Z1 and ∆Z2 need additional discussion. Indeed, the vertical
+load acting on a tire does affect very much its behavior. Therefore, it is important to
+discuss the relationships between vehicle motion and vertical loads (3.62).
+
+
+3.7.1 Longitudinal LoadTransfer
+
+
+From the first and last equations in (3.66) it is easy to obtain, for a two-axle vehicle,
+the verticalloads that theroad applies on eachaxle
+
+
+Z1 = Z10 + ∆Z − Z1a
+
+Z2 = Z20 − ∆Z − Z2a
+
+
+(3.73)
+
+
+where
+
+
+∆Z =− max h + Jzx r2 − max h
+
+l l l
+
+is the longitudinal load transfer due to the longitudinal acceleration ax , and
+
+Z0 = mga2 ,Z0 = mga1
+
+1 l 2 l
+
+are the static loads on each axle. In a motionless vehicle the vertical loads have to
+balanceonly the vehicleweight.
+
+
+(3.74)
+
+
+(3.75)
+
+
+66
+
+
+3 Vehicle Model for Handling and Performance
+
+
+During vehicle motion, the vertical loads change whenever there are accelera-
+tions. In case of substantial aerodynamic vertical loads, the vehicle speed also af-
+fects the vertical loads.
+
+
+3.7.2 Lateral LoadTransfers
+
+
+Lateral load transfers ∆Z1 and ∆Z2 appear explicitly only in the second equation
+in (3.65), which may be recast as
+
+
+∆Z1t1 + ∆Z2t2 = Yh + Jzx r ̇
+
+= may h + Jzx r ̇
+
+
+(3.76)
+
+
+where ay = ̇v + ur is the lateral acceleration. Of course, one equation is not enough
+to obtain ∆Z1 and ∆Z2. Even under static conditions,(3.76) yields, for a two-axle
+vehicle
+
+
+∆Z10t1 + ∆Z20t2 = 0
+
+which shows that the static lateral load transfers ∆Z0 and ∆Z0 mayhaveinprinci-
+1 2
+ple any value. However, with the aid of four scales, it is part of the set-up procedure
+
+to achieve ∆Z0 = ∆Z0 = 0.
+1 2
+Suspension geometry and compliances influence directly the ratio ∆Z1/∆Z2.
+
+This is a fundamentalaspect of vehicledynamics.
+
+
+(3.77)
+
+
+3.7.3 Vertical Loads on Each Tire
+
+
+The global amount of lateral load transfer is determined by (3.76), but how much of
+it goesto the front and howmuch to the rearcannot be found withoutlookingat the
+suspensionsandat the tires(unless thevehicleisa three-wheeler).
+This is the motivation for the next Sect. 3.8, where some of the front and rear
+suspensionfeatureswill be exploited.
+Summing up, the vertical loads on each tire are
+
+ 
+Z11 = 0.5 Z10 − Z1a + ∆Z − ∆Z1
+ 
+Z12 = 0.5 Z10 − Z1a + ∆Z + ∆Z1
+ 
+Z21 = 0.5 Z20 − Z2a − ∆Z − ∆Z2
+ 
+Z22 = 0.5 Z20 − Z2a − ∆Z + ∆Z2
+
+
+(3.78)
+
+
+3.8 Suspension First-Order Analysis
+
+
+67
+
+
+or,more explicitly
+ 
+Z11 = 12 mgla2 − 21 ρa Sa Cz1u2 − max h −l Jzx r2 − ∆Z1
+
+ 
+Z12 = 12 mgla2 − 21 ρa Sa Cz1u2 − max h −l Jzx r2 + ∆Z1
+
+ 
+Z21 = 12 mgla1 − 21 ρa Sa Cz2u2 + max h −l Jzx r2 − ∆Z2
+
+ 
+Z22 = 12 mgla1 − 21 ρa Sa Cz2u2 + max h −l Jzx r2 + ∆Z2
+
+
+(3.79)
+
+
+where ∆Zi will be obtained after the suspension analysis (see Sect. 3.8.11).
+
+
+3.8 Suspension First-Order Analysis
+
+
+Consistently with the hypotheses listed at p. 47, the suspension mechanics will be
+analyzed assuming very small suspension deflections and tire deformations. This is
+whata first orderanalysisisall about.Ofcourse, it isnot the wholestory, but it isa
+good starting point.3
+
+More precisely, the followingaspectswill be addressed:
+
+• suspension internalcoordinates;
+• suspensionandtire stiffnesses;
+• suspension internalequilibrium.
+
+
+3.8.1 Suspension Reference Configuration
+
+
+Figure 3.8 shows two possible suspensions in their reference configuration (vehicle
+going straight at constant speed). It also serves the purpose of defining some relevant
+quantities.
+
+First of all, the reference configuration is supposed to be perfectly symmetric.
+More precisely,the left andright sidesare exactlyalike (includingsprings).
+
+Points Ai mark the centers of the tire contact patches. Points Bi are the instan-
+taneous centers of rotation of the wheel hub with respect to the vehicle body. Here,
+forsimplicity,thesuspensionlinkageissupposedtobe rigid andplanar.Inaswing
+
+
+3At first it may look paradoxical, but it is not. Actually it is common practice in engineering. Just
+take the most classical cantilever beam, of length l with a concentrated load F at its end. Strictly
+speaking, the bending moment at the fixed end is not exactly equal to Fl, since the beam deflection
+takes the force a little closer to the wall. But this effect is usually neglected.
+
+
+68
+
+
+3 Vehicle Model for Handling and Performance
+
+
+Fig. 3.8 Suspensions in their reference configuration: swing axle (left) and double wishbone sus-
+pension (right)
+
+
+axle suspension, point B2 is indeed the center of a joint, whereas in a double wish-
+bone suspension (right) point B1 has to be found by a well known method. In both
+cases, the distances ci and bi set the position of Bi with respect to Ai (Fig. 3.8). As
+usual, t1 and t2 are the front and rear track lengths.
+
+Also shown in Fig. 3.8 are points Q1 and Q2. They are given by the intersection
+of the straight lines connecting Ai and Bi on both sides. Because of symmetry, they
+lay on the centerline at heights q1 and q2. Points Q1 and Q2 are the so-called roll
+centers and their role in vehicle dynamicswill be addressed shortly.
+
+
+3.8.2 Suspension Internal Coordinates
+
+
+For each axle, four “internal” coordinates are necessary to monitor the suspension
+conditionswithrespect to a referenceconfiguration.A possible selectionof coordi-
+natesmaybe asfollows(Fig. 3.9)
+
+• body roll angle φs due to suspension deflections only;
+i
+• body vertical displacement zs due to suspension deflections only (which results
+i
+in track variation ∆ti );
+• body roll angle φp due to tire deformations only;
+i
+
+• body vertical displacement zp due to tire deformations only.
+i
+
+Figure 3.9 shows how each single coordinate changes the vehicle configuration for
+a swing axle suspension.4 These four coordinates are, by definition, independent. It
+will dependon the vehicledynamicswhethertheychangeor not. In otherwords, the
+kinematicschemesofFig. 3.9 havenothingtodowithreal operatingconditions.It is
+therefore legitimate, but not mandatory at all, to define, e.g., the roll φs of the vehicle
+i
+body keeping the track ti fixed and without any tire deformation, as in Fig. 3.9.
+
+
+4A more precise definition of roll angle is given in Sect. 9.2.
+
+
+3.8 Suspension First-Order Analysis
+
+
+69
+
+
+Fig. 3.9 Suggested selection of internal coordinates: (a) roll angle φs due to suspension deflec-
+i
+
+tions only, (b) track variation ∆ti ,(c) roll angle φip due to tire deformations only, (d) vertical
+
+displacement zp due to tire deformations only
+i
+
+
+The first order relationship between zis and ∆ti is given by (Fig. 3.9)
+
+
+zis =− 2bcii ∆ti =− 4qti i ∆ti
+
+
+(3.80)
+
+
+which, because of symmetry, does not depend on φs and φp.
+i i
+
+
+3.8.3 CamberVariation
+
+
+Any other kinematic quantity is, by definition, a function of the selected set of co-
+ordinates (φis ,∆ti ,φip,zip).
+
+It is quite important to monitor the variation of the wheel camber angle γij as a
+function of the selected coordinates (φis ,∆ti ,φip,zip). In a first order analysis, the
+investigation is limited to the series expansion
+
+
+∆γij ≈ ∂γ∂φijis φis + ∂∆t∂γiji ∆ti + ∂φ∂γijip φip + ∂γ∂zijip zip
+
+
+(3.81)
+
+
+where all derivatives are evaluated at the reference configuration. From Fig. 3.8
+and also with the aid of Fig. 3.9, we obtain the following general results for any
+
+
+70
+
+
+3 Vehicle Model for Handling and Performance
+
+
+symmetric planarsuspension (cf. Fig. 9.5)
+
+ ∂∆t∂γ∂γ∂φiii1s1i =−= ∂γ∂φ∂∆t∂γiis2 i=−2i = t2bi 1/2ic−i ci =− qi b−i bi
+
+ ∂γ∂φ∂γ∂ziijpip1 == 0∂γ∂φiip2 = 1
+
+i
+
+The sign convention for the camber variations ∆γij is like in Fig. 2.2. Therefore, in
+Fig. 3.9(b) we have ∆γi1 < 0 and ∆γi2 > 0.
+Equations (3.81) and (3.82) yield
+
+ 
+
+∆γi1 ≈− qi b−i bi φis + φip + 2b1i ∆ti
+
+ 
+
+∆γi2 ≈− qi b−i bi φis + φip − 2b1i ∆ti
+
+This is quite a remarkableformula. It is simple, yet profound. For instance, the two
+suspension schemes of Fig. 3.8, which look so different, do have indeed very differ-
+ent values of the first two partial derivatives in (3.82). On the other hand, it should
+not be forgotten that (3.81) is merely a kinematic relationship. There is no dynamics
+in it. Therefore, we must be careful not to attempt to extract from it information it
+cannot provide at all.
+Anothercommonmistake isto state, e.g., that a suspension schemehasa typical
+value of the partial derivative ∂γij /∂φis , without specifying which are the other three
+internal coordinates. This is clearly meaningless. The value of the partial derivative
+is very much affected by which other coordinates are kept constant.
+
+
+(3.82)
+
+
+(3.83)
+
+
+3.8.4 Vehicle Internal Coordinates
+
+
+Three internal coordinates are necessary to monitor the vehicle condition with re-
+spect to a reference (often static) configuration.A suitablechoicemay be to take as
+coordinates the vehicle body roll angle φ and the front and rear vertical displace-
+ments z1, z2 of the vehicle centerline (Fig. 3.10). An alternative selection could be
+the roll angle φ and the track variations ∆t1 and ∆t2.
+These three coordinatesare, of course,independent.Whetherthey changeor not
+willdependon the vehicledynamics.
+The total roll angle φ of the vehicle body is given by
+
+φ = φs + φp = φs + φp
+1 1 2 2
+
+
+(3.84)
+
+
+3.8 Suspension First-Order Analysis
+
+
+71
+
+
+Fig. 3.10 Fictitious loads to obtain roll and vertical stiffnesses
+
+
+that is, by the roll angle due to the suspension deflection plus the roll angle due to
+the tire deformation.
+
+Similarly, the front and rear vertical displacements z1, z2 of the vehicle centerline
+are
+
+
+z1 = z1s + z1p and z2 = z2s + z2p (3.85)
+
+where zs are the vertical displacements of the vehicle centerline due to suspension
+i
+
+deflections only and zp are the vertical displacements due to the tire deformations
+i
+only.
+Equations (3.84) and (3.85) precisely relate the eight suspension internal coordi-
+nates to thethree vehicleinternal coordinates.
+
+
+3.8.5 Roll andVertical Stiffnesses
+
+
+The goal of this section is to define the stiffness associated to each internal coordi-
+nate.
+
+It is important to realize that the symmetric behavior of the two suspensions of
+the same axle plays a key role here. If, for some reason, the two suspensions were
+different, then we should also have to consider the cross-coupled stiffnesses.
+
+
+3.8.5.1 RollStiffnesses
+
+
+To this end, we assume to apply first a (small) pure rolling moment Lbi to the vehicle
+
+body.
+
+As showninF3.10ig,.application of a (small) pure rolling moment Lbi to the
+vehicle body results in a (small) pure roll rotation φˆi such that5
+
+
+Lb = kφ φˆ = (kφ1 + kφ2 )φˆ
+
+
+(3.86)
+
+
+5The symbol φˆ (instead of just φ) is used to stress that this is not the roll angle under operating
+conditions.
+
+
+72
+
+
+3 Vehicle Model for Handling and Performance
+
+
+where kφ is, by definition, the global roll stiffness of the vehicle. Moreover, by
+measuringthe correspondingload transfers
+
+
+∆Z1Lt1 = kφ1 φˆ
+
+
+and ∆Z2Lt2 = kφ2 φˆ
+
+
+(3.87)
+
+
+also the front and rear vehicle roll stiffnesses kφ1 and kφ2 can be obtained. The load
+transfers ∆ZL and ∆ZL depend on the combined deflections of suspensions and
+1 2
+
+tires. Of course, z1 = z2 = 0, since they are not affected by Lb.6
+For further developments, it is necessary to determine how much of φˆ is due to
+thesuspension springsand how muchto thetire verticaldeflections.More precisely,
+it is necessary to single out the suspension roll stiffnesses ks and ks from the tire
+φ1 φ2
+
+roll stiffnesses kp and kp .
+φ1 φ2
+
+Under a pure moment Lbi, the tires and the suspensions of the same axle behave
+like springsin series. Therefore
+
+
+ks kp
+
+kφi = ks φ+i φkip
+φi φi
+
+
+(3.88)
+
+
+whichmeansthat, for eachaxle
+
+
+∆ZiLti = kφi φˆ = kφs i φˆis = kφpi φˆip = Lib
+
+
+with φˆ = φˆs + φˆp
+i i
+
+
+(3.89)
+
+
+where φˆs and φˆp are the roll angles due, respectively, to the suspension and tire
+i i
+
+deflections that the vehicle body undergoes under the action of a pure moment Lbi.
+
+Of course, Lb + Lb = Lb.
+
+1 2
+
+If p1 and p2 are the vertical stiffnesses of a single front and rear tire, respec-
+
+tively (in a first-order analysis, a linear behavior can be safely assumed), the tire roll
+
+stiffnesses are given by
+
+
+kp = pi ti2
+φi 2
+
+stiffnesswhich meansks forthateachLibaxle= ∆ZcaniLtbei =obtainedkφpi φˆip . Oncefrom (k3.88).φpi are known, the suspension roll
+
+φi
+
+
+(3.90)
+
+
+3.8.5.2 VerticalStiffnesses
+
+
+Similarly, to obtain the vertical stiffnesses, small vertical loads Zb are assumed to
+i
+
+be applied over each axle.
+
+
+6This is true only if the left and right suspensions have perfectly symmetric behavior. For instance,
+the so-called contractive suspensions do not behave the same way and, therefore, a pure rolling
+moment alsoyields someverticaldisplacement.
+
+
+3.8 Suspension First-Order Analysis
+
+
+73
+
+
+As shown in Fig. 3.10, application to the vehicle body centerline, exactly over the
+
+front axle, of an upward (small) vertical load Zbk results only in a (small) vertical
+1
+
+displacement zˆ1 such that
+
+
+Z1b = kz1 zˆ1
+
+which defines the global front vertical stiffness kz1 . Doing the same on the rear axle
+provides
+
+
+(3.91)
+
+
+Z2b = kz2 zˆ2
+
+which defines the rear vertical stiffness kz2 .
+Again, to single out the suspension and tire contributions, first observe that the
+two tires of each axle have a vertical stiffness
+
+
+(3.92)
+
+
+kzpi = 2pi
+
+
+(3.93)
+
+
+Therefore, the corresponding suspension vertical stiffness ks can be obtained from
+zi
+
+
+kzi = kzskizs+i kzpkizpi
+
+
+(3.94)
+
+
+whichmeansthat for eachaxle
+
+
+kzi zˆi = kzsi zˆis = kzpi zˆip = Zib
+
+
+with zˆi =ˆzis +ˆzip
+
+
+(3.95)
+
+
+where zˆs and zˆp are the vertical displacements of the centerline due, respectively, to
+i i
+
+the suspensionand tire deflections.
+
+The four numbers ks , ks , ks and ks completely characterize the first-order
+
+φ1 z1 φ2 z2
+
+elastic features of the front and rear suspensions. Similarly, the four numbers kp ,
+
+φ1
+
+kzp1 , kφp2 and kzp2 completely characterize the first-order elastic features of the front
+
+andrear tires.
+
+
+3.8.6 Suspension Internal Equilibrium
+
+
+The forces exerted by the road on each tire are transferred to the vehicle body by the
+suspensions. It is important to find out how much of these loads goes through the
+suspension linkages and how much through the springs and dampers, thus requiring
+suspension deflections.
+
+As already discussed in Sect. 3.5, each tire is subject to a force Xij i + Yij j + Zij k,
+which, for simplicity, is assumed to be applied at the center of the contact patch.
+
+
+74
+
+
+3 Vehicle Model for Handling and Performance
+
+
+Fig. 3.11 No-roll centers and no-roll axis for a swing arm suspension (left) and a double wishbone
+suspension (right)
+
+
+3.8.7 Effects ofaLateral Force
+
+
+So far the suspension geometry has played no role (except in Sect. 3.8.3), at least
+not explicitly. This was done purposely to highlight which vehicle features are not
+directlyrelatedto the suspension kinematics.
+
+The fundamental reason that makes the suspension geometry so relevant is that
+vehiclebodiesaresubjectto horizontalforces (inertiaandaerodynamicforces).
+
+Starting from a reference configuration, and according to the equilibrium equa-
+tion (3.64), let us apply to the vehicle body a lateral force −Y j, with Y = may .As
+shownin Fig.3.11, be this force locatedat height h abovetheroad andat distances
+ab and ab from the front and rear axles, respectively. As shown in (3.70), ab and ab
+1 2 1 2
+differ from a1 and a2 whenever the yaw moment NY = 0.
+
+Exactly like in (3.70), in a two-axle vehicle the lateral forces exerted by the road
+oneachaxletobalance Y aregivenby
+
+
+Yab Yab
+
+Y1 = l 2 and Y2 = l 1
+
+It is very important to recall that these two forces can be obtained from the global
+equilibrium equations only. Therefore, they are not affected by the suspensions, by
+the type of tires, by the amount of grip, etc.
+
+
+(3.96)
+
+
+3.8 Suspension First-Order Analysis
+
+
+75
+
+
+Moreover, li3.76kei),n(
+
+
+∆Z1t1 + ∆Z2t2 = Yh
+
+
+(3.97)
+
+
+This is all thatcan be achievedfrom globalequilibrium.
+
+Among the effects of Y j there is, in general, a (small) roll angle φ of the vehicle
+
+body. This angle φ is the sum of φs due to the suspension deformations and φp due
+i i
+
+to thetire deflections
+
+
+φ = φs + φp = φs + φp (3.98)
+1 1 2 2
+
+From the definition of the tire roll stiffnesses (3.90), it immediately arises that
+
+
+∆Z1t1 = kφp1 φ1p
+
+
+and ∆Z2t2 = kφp2 φ2p
+
+
+(3.99)
+
+
+and hence, from (3.97)
+
+
+Yh = kp φp + kp φp (3.100)
+φ1 1 φ2 2
+
+However, to obtain ∆Z1 and ∆Z2, it is necessary to look at the suspension kine-
+
+matics.More precisely,in afirst-order analysis, itsuffices to considertheroll centers
+
+andthe roll axis, asdiscussed in the nextsection.
+
+
+3.8.8 No-roll Centersand No-rollAxis
+
+
+Let us start having a closer look at the suspension linkages. In case of purely
+transversal independent suspensions, like those shown, e.g., in Fig. 3.11, it is easy
+to obtain the instantaneous center of rotation Bi of each wheel hub with respect to
+the vehicle body. Another useful point is the center Ai of each contact patch.
+
+The same procedure can be applied also to the MacPherson strut. The kinematic
+schemeisshownin Fig. 3.12, whilea possiblepracticaldesignisshown inFig. 3.13.
+The MacPherson strut is the most widely used front suspension system, especially
+in cars of European origin. It is the only suspension to employ a slider, marked
+by number 2 in Fig. 3.12. Usually, the slider is the damper, which is then part of
+the suspension linkage. To obtain the instantaneous center of rotation Bi of each
+wheel hub with respect to the vehicle body it suffices to draw two lines, one along
+joints 3 and 4, and the other through joint 1 and perpendicular to the slider (not to
+the steeringaxis, whichgoesfrom joint1 and 3,as also shown inFig. 3.12).
+
+In all suspension schemes, the intersection of lines connecting Ai and Bi on both
+side of the same axle provides, for each axle, the so-called roll center Qi (Figs. 3.11
+and 3.12). The signed distance of Qi from the road is named qi in Fig. 3.11.Aroll
+center below the road level would have qi < 0.
+
+Therefore, a two-axle vehicle has two roll centers Q1 and Q2. The unique straight
+line connecting Q1 and Q2 is usually called the roll axis (Fig. 3.11).
+
+Some comments are in order here:
+
+
+76
+
+
+3 Vehicle Model for Handling and Performance
+
+
+Fig. 3.12 No-roll center for a
+MacPherson strut
+
+
+Fig.3.13 Example of
+MacPherson strut [3]
+
+
+• the procedure just described to obtain the roll centers Qi is not ambiguous, pro-
+vided the motion of the wheel hub with respect to the vehicle body is planar and
+hasone degreeof freedom;
+• points Ai are well defined and are not affected by the tire vertical compliance;
+• a three-axle vehicle has three points Qi . Therefore, in general there is not a
+straight line connecting Q1, Q2 and Q3. How to define, if possible, something
+like a roll axisfora three-axle vehiclewill beaddressed in Sect. 3.13.
+
+But whatis themotivationfor havingdefinedthe roll centers,and afterwards the
+roll axis?
+Figures 3.14 and 3.15 show how a lateral force Yi , if applied at Qi , is transferred
+to the ground by the suspension linkage, with no intervention of the springs. There-
+fore, a force applied at the roll center does not produce any suspension roll.Thsi
+is the key feature of the roll centers Qi , which should be better renamed no-roll
+centers.
+The roll axis is useful because the two lateral forces Y1 and Y2 must be like in
+(3.96) for the global equilibrium to be fulfilled. A lateral force Y applied at any
+point of the line connecting Q1 and Q2 is indeed equivalent to a force Y1 applied
+
+
+3.8 Suspension First-Order Analysis
+
+
+77
+
+
+Fig.3.14 Suspension
+internal forcedistribution
+
+
+at Q1 and a force Y2 applied at Q2 which obey (3.96). This is the motivation for
+defining the roll axis. Again, a better name would be no-roll axis.
+
+Summing up, application of a force to the vehicle body at any point of the roll
+axis does not produce suspension roll. More precisely, a force (of any direction)
+applied to the vehiclebody and whose line of action goes through the roll axis may
+affect the vehicle roll angle, but only because of tire deflections, with no contribution
+from the suspensions. In addition, there may be variations of z1 and z2.
+
+
+3.8.9 Forcesat the No-roll Centers
+
+
+Let us go back to a purely lateral force −Y j applied at P (not necessarily the center
+of mass G), as shown in Fig. 3.11. Since the global equilibrium dictates in (3.96)
+the values of Y1 and Y2, we have to decompose the lateral force −Y j into a force
+−Y1j applied at the front no-roll center Q1 and a force −Y2j applied at the other
+no-roll center Q2, plus a suitable couple.
+
+There is a simple two-step procedure to obtain this result. First, consider that
+−Y j at P is equivalent to the same force −Y j applied at point Q, on the no-roll axis
+
+
+Fig. 3.15 Load transfer without suspension roll, but with vehicle raising
+
+
+78
+
+
+3 Vehicle Model for Handling and Performance
+
+
+right below P, plus a pure (horizontal) roll moment
+
+
+where qb = a2bq1 + a1bq2
+
+ab + ab
+1 2
+
+Then, it is obvious that the force −Y j applied at Q is exactly equivalent to a force
+
+−Y1j applied at the front no-roll center Q1 and a force −Y2j applied at the other
+
+no-roll center Q2. Indeed
+
+
+ 
+Lbi = Y h − qb i,
+
+
+(3.101)
+
+
+Yqb = Y1q1 + Y2q2
+
+
+(3.102)
+
+
+and Y1a1b = Y2a2b.
+This way we have decomposed the lateral force into two forces at the two no-
+roll centers, each one of the magnitude imposed by the equilibrium equations, plus
+a horizontal moment. It is important to note that it would be wrong to take the
+shortest distance from P to the roll axis to compute the moment. It is precisely the
+vertical distance (h − qb) that has to be taken as the force moment arm.
+Summing up, a lateral force −Y j at P is totally equivalent to a lateral force −Y1j
+at Q1 and another lateral force −Y2j at Q2, plus the horizontal moment Y(h− qb)i
+(Fig. 3.11) applied to the vehiclebody.
+Figures 3.14 and 3.15 shows how each force Yi at Qi is transferred to the ground
+by the suspension linkage, without producing any suspension roll.Thisisthe key
+feature of the roll center Qi . Quite remarkably, this is true whichever the direction
+ofthe force thereapplied,andhenceit iscorrect to speakof a(no-)roll centerpoint
+(at first, Fig. 3.15 might suggest the idea of a roll center height qi ).
+The moment Y(h− qb) is the sole responsible of suspension roll. More precisely
+
+ 
+Y h − qb = kφs 1 φ1s + kφs 2 φ2s = ∆Z1Lt1 + ∆Z2Lt2
+
+
+(3.103)
+
+
+exactlylike in (3.89).
+
+The total lateral load transfer ∆Zi on each axle is therefore given by
+
+ 
+∆Zi ti = ∆ZiY + ∆ZiL ti = Yi qi + kφs i φis = kφpi φip
+
+that is by the sum of the part due to the suspension linkage and the part due to the
+
+suspensionsprings (Eqs. (3.105)and (3.89)).
+
+
+(3.104)
+
+
+3.8.10 Suspension Jacking
+
+
+However, no suspension roll does not mean no other effects at all. Indeed, there are
+alwayslateral loadtransfers (Fig. 3.15)
+
+
+∆ZiY ti = Yi qi
+
+and hence also some rolling of the vehicle body related to the tire vertical deflec-
+tions.
+
+
+(3.105)
+
+
+3.8 Suspension First-Order Analysis
+
+
+79
+
+
+Moreover, since the lateral forces exerted by the road on the left and right tires
+
+are not equal to each other (they will be equal to Yi /2 ± ∆Yi , where ∆Yi depends
+
+on the tire behavior), there is also a small rising zs of the vehicle body (Fig. 3.15)
+i
+
+
+zis = ∆Yi k2bzsi cii = ∆Yi k4qzsi tii
+
+
+(3.106)
+
+
+associated with a small track variation ∆ti
+
+
+∆ti =− 2bcii zis =− 4qti i zis =− 4qti i 2 ∆Ykzsi i
+
+
+(3.107)
+
+
+and suspension jacking. The stiffness of the tires does not appear in (3.106) and
+(3.107).
+
+
+3.8.11 Roll Angle andLateral LoadTransfers
+
+
+All relevant equations for the first-order suspension analysis have been obtained.
+Solving them provides the relationship between Y and the total roll angle φ and,
+more importantly, the relationship between the front and rear load transfers ∆Z1
+and ∆Z2.
+
+The main equations are gathered here to have them available at a glance:
+
+
+(3.64)
+
+(3.76)
+
+
+Y = Y1 + Y2
+
+Yh = ∆Z1t1 + ∆Z2t2
+
+Y1 = Yal 2 + NlY = Yal 2b ,Y2 = Yal 1 − NlY = Yal 1b
+
+φ = φs + φp,φ = φs + φp
+1 1 2 2
+
+∆Z1t1 = kφp1 φ1p,∆Zt2 2 = kφp2 φ2p
+
+∆Z1t1 = Y1q1 + kφs 1 φ1s ,∆Zt2 2 = Y2q2 + kφs 2 φ2s
+
+ 
+
+qb = a2q1 + a1q2 + NY q2 − q1 = a2bq1 + a1bq2  a2q1 + a1q2
+
+l Y l l l
+
+ 
+
+Y h − qb = ks φs + ks φs
+
+φ1 1 φ2 2
+
+Yh = kp φp + kp φp
+
+φ1 1 φ2 2
+
+
+(3.70)
+
+
+(3.98)
+
+(3.99)
+
+
+(3.104)
+
+
+(3.101)
+
+
+(3.103)
+
+(3.100)
+
+
+These equationsare reallyof great relevancein vehicledynamics.
+
+
+80
+
+
+3 Vehicle Model for Handling and Performance
+
+
+The front and rear roll angles due to the suspension and tire deflections can be
+obtainedsolving thefollowingsystem of equations
+
+
+φ = φs + φp = φs + φp
+1 1 2 2
+
+ 
+
+Y h − qb = ks φs + ks φs
+
+φ1 1 φ2 2
+
+Y1q1 + kφs 1 φ1s = kφp1 φ1p
+
+Y2q2 + kφs 2 φ2s = kφp2 φ2p
+
+
+(3.108)
+
+
+The expressionsare givenhere forthe roll anglesdueto tire deflections
+
+ 
+φ1p = k1φp1 kφk1 φkφ2 Y(hk−φ2 qb) + Yk1φsq11 + Yk1φsq21 + Y1q1k+φp2Y2q2
+
+ 
+φ2p = k1φp2 kφk1 φkφ2 Y(hk−φ1 qb) + Yk2φsq12 + Yk2φsq22 + Y1q1k+φp1Y2q2
+
+
+(3.109)
+
+
+andfor the roll anglesdue to suspension (spring) deflections
+
+ 
+φ1s = k1φs 1 kφk1 φkφ2 Y(hk−φ2 qb) + Yk1φpq11 − Yk2φpq22
+
+ 
+φ2s = k1φs 2 kφk1 φkφ2 Y(hk−φ1 qb) + Yk2φpq12 − Yk1φpq11
+
+
+(3.110)
+
+
+where
+
+
+ks kp ks kp
+
+kφ = kφ1 + kφ2 = ks φ1+φk1p + ks φ2+φk2p
+φ1 φ1 φ2 φ2
+
+is the total roll stiffness, like in (3.86). Equations (3.109) and (3.110)showhow
+the tire and suspension stiffnesses interact with each other and with the first-order
+suspensiongeometry(i.e., theno-roll axisposition).
+According to them, the total roll angle φ produced by a lateral force Yj applied
+at P (Fig. 3.11)isgivenby
+
+
+(3.111)
+
+
+kφ φ = Y h − qb + Y1q1 kkφp1 + Y2q2 kkφp2
+φ1 φ2
+
+
+(3.112)
+
+
+If qb is almost constant (i.e., q1 ≈ q2), then NY has little effect on the roll angle
+φ (see also (3.117)). However, NY affects quite strongly the lateral load transfers,
+because it redistributes the values of the lateral forces Y1 and Y2.
+
+
+3.8 Suspension First-Order Analysis
+
+
+81
+
+
+3.8.12 ExplicitExpressions ofLateralLoadTransfers
+
+
+Lateral load transfers ∆Zi are among the most influential quantities in vehicle dy-
+
+namics. They can be obtained, e.g., combining (3.99) and (3.109)
+
+ 
+∆Z1t1 = kφk1 φkφ2 Y(hk−φ2 qb) + Yk1φsq11 + Yk1φsq21 + Y1q1k+φp2Y2q2
+
+ 
+∆Z2t2 = kφk1 φkφ2 Y(hk−φ1 qb) + Yk2φsq12 + Yk2φsq22 + Y1q1k+φp1Y2q2
+
+
+(3.113)
+
+
+which can also be recast as
+  
+∆Z1 = t11 kkφφ1 Y h − qb + Y1q1 + kφk1 φkφ2 Yk2φpq22 − Yk1φpq11
+
+  
+∆Z2 = t12 kkφφ2 Y h − qb + Y2q2 + kφk1 φkφ2 Yk1φpq11 − Yk2φpq22
+
+
+(3.114)
+
+
+It is worth noting that, in a first-order vehicle analysis, the lateral load transfers
+are linear functions of Y and NY , and hence of Y1 and Y2, that is
+
+
+∆Z1 = ξ11Y1 + ξ12Y2
+
+∆Z2 = ξ21Y1 + ξ22Y2
+
+
+(3.115)
+
+
+In these equations the interplay between stiffnesses and first-order suspension ge-
+ometry is quite tricky. However, the simple Eq. (3.76) must always hold true.
+
+Also interestingis to observethat, in a first-order analysis, the lateralload trans-
+fers ∆Zi do not depend on the roll angle φ, although roll motion had to be taken
+into account to obtain ∆Zi .
+
+Since we are neglecting the inertial effects of roll motion, the lateral forces are
+simply given by
+
+
+Y = may = Y1 + Y2
+
+Y1 = maly a2 + Jzr ̇ − (∆X1lt1 + ∆X2t2) = maly a2 + NlY
+
+Y2 = maly a1 − Jzr ̇ − (∆X1lt1 + ∆X2t2) = maly a1 − NlY
+
+
+(3.116)
+
+
+Therefore, ultimately, the lateral load transfers ∆Zi are (linear) functions of the
+lateral acceleration ay , and, just a little, of the angular acceleration r ̇. Moreover,
+in vehicle with limited slip differential or ESP, the contribution due to ∆Xi can be
+rather relevant.
+
+=================================================================
+SOURCE: Deakin_SAE2000_01_3554_ChassisStiffness_Handling | FILE: racing-chassis-and-suspension-design-pt-90-0768011205-9780768011203_compress.pdf | PDF PAGES: 117..127
+=================================================================
+
+--- [PDF p.117] ---
+Results show that the changes made in Cases 3, 4, and 
+9, i.e., the engine bay triangle, star structure and V-bar 
+structure behind the fire wall, had the largest increase in 
+torsional stiffness. The addition of the center windshield 
+bar (Case 5) and the rear support bars (Case 8) have the 
+least influence on torsional stiffness. With the constraints 
+described earlier, the torsional stiffness value of the final 
+configuration in Case 9 is increased by 231% over the 
+baseline value of 9934 ft-lb/deg. 
+
+
+Front Roll Stiffness-Increase Over Nominal 
+
+
+8.00 -1----------------=::--===::;;;;;--
+
+... 7.oo.l----------
+
+1a.oo .1---------=,-----
+
+L.oo+-------­
+
+e; i 3.00 +-------­i 4.00+--------
+
+.1 
+2.00 +------
+
+
+EFFECTIVE ROLL STIFFNESS- Comparisons of effec­
+tive roll stiffness of the front suspension interacting with 
+the flexible chassis are given in Table VI and Figure 22. 
+
+
+3 
+
+
+4 
+
+
+6 
+
+Cases 
+
+
+8 
+
+
+Figure 22. Percentage Increase in Roll Stiffness over 
+Nominal for Different Configurations 
+
+
+Table VI. Comparison of Effective Roll Stiffness due to 
+differential load inputs. 
+
+Case KR Increase 
+ft-lb/deg over 
+nominal(%) 
+0.0 
+0.3 
+2.9 
+5.7 
+5.8 
+7.3 
+7.7 
+7.7 
+8.3 
+
+
+Decrease 
+from 
+
+Rigid(%) 
+
+9.9 
+
+9.6 
+
+7.8 
+
+4.8 
+
+4.7 
+
+3.3 
+
+3.0 
+
+2.9 
+
+2.4 
+
+
+10.00 
+
+... 
+:2 8.00 
+
+f 
+
+1 4.00 ,g E 6.00 
+
+
+1 
+
+2 
+
+3 
+4 
+
+5 
+
+6 
+7 
+
+8 
+
+9 
+
+
+1759 
+1764 
+1799 
+1859 
+1861 
+1887 
+1894 
+1895 
+1904 
+
+
+4 
+
+
+Cases 
+
+
+Figure 23. Percentage Decrease in Roll Stiffness from 
+Rigid Chassis Configuration 
+
+
+The percentage decrease in the roll stiffness from the 
+rigid chassis for different configurations is shown in Fig­
+ure 23. The largest relative increase in roll stiffness 
+occurred with the addition of the engine bay triangle (2% 
+relative increase) and with the addition of the star struc­
+ture (3.4% relative increase). This relatively large change 
+in roll stiffness was expected since the torsional stiffness 
+of the chassis increased substantially with these modifi­
+cations. With the addition of the diagonal bars on the roof 
+in Case 6, the roll stiffness increased another 1% to KR = 
+1887 ft-lb/deg, which is a 7.3% increase over the base­
+line value, and within 3% of the rigid chassis value. As 
+the chassis stiffness is increased above K = 23100 ft-lb/ 
+deg, the effective roll stiffness changed very little, even 
+with the large stiffness increase from adding the V-bar 
+structure behind the fire wall. Thus, to stabilize the effec­
+tive roll stiffness, a chassis torsional stiffness of about 
+130% above the nominal value is required. Increasing the 
+chassis stiffness above this value does not significantly 
+change the effective roll stiffness. The roll stiffness of the 
+final chassis configuration is only 2.4 % lower than the 
+rigid chassis configuration, whereas the baseline configu­
+ration is 9.9 % lower. 
+
+
+WHEEL CAMBER- The change in camber angle due to 
+the applied torque input for the different chassis configu­
+rations relative to the baseline chassis is given in Figure 
+24, while the change from the rigid chassis case is given 
+in Figure 25. The change in camber response follows the 
+same trend as the effective roll stiffness. For the baseline 
+chassis, the deviation of the camber angle from the rigid 
+chassis configuration is 13%. The greatest increase in 
+camber response occurs during Cases 3, 4, and 6, corre­
+sponding to the addition of the engine bay triangle, star­
+structure, and roof bars, respectively. For Case 6, the 
+camber angle for the left wheel has changed by 9.6 % 
+and for the right wheel the change is 1 0.6 % from the 
+baseline chassis. As the chassis stiffness is increased 
+beyond 23100 ft-lb/deg, the camber does not change sig­
+
+nificantly. The camber angle change corresponding to a 
+chassis of 23100 ft-lb/deg is within 2.5% of the camber 
+change for the rigid chassis. Beyond this value, the cam­
+ber angle change approaches the camber value for the 
+rigid chassis asymptotically. Thus it appears that a chas­
+sis stiffness of about 130% over baseline is sufficient to 
+control both roll and camber. 
+
+
+102 
+
+
+joints at each end. In reality, the truck arm connections to 
+the chassis are hinge joints, but to obtain results consis­
+tent with test data of rear suspension roll stiffness, they 
+are modeled as ball joints. With this suspension geome­
+try, spring rates, and truck arms, the roll stiffness of the 
+rear suspension with a rigid chassis calculated from the 
+FEM is KR = 407 ft-lb/deg. 
+
+
+~ 12.00~~~~~~~~~~~~~~~~~ 
+
+.. g' oi 10.00 .J------r::-----,-----------1-
+
+.<: 
+
+CJ 8.00 +-~~I!!!.J----.-----;;;J--
+
+~ 
+~ 6.00 
+
+] 4.00 +------
+
+ii E 2.oo+----
+
+z o 
+
+
+5 6 
+
+Cases 
+
+Figure 24. Percentage Increase in Left and Right 
+
+Camber Response Nominal 
+I~ rl ' from 
+
+Chassis Configuration. 
+
+
+2 
+
+
+3 
+
+
+4 
+
+
+7 
+
+
+8 
+
+
+9 
+
+
+Up ward force, F 
+Driver's 
+
+
+12.00 
+
+.~ 10.00 
+
+"' 
+
+g> 
+
+fi 
+
+} 8.00 
+
+i ~ 
+6.00 
+
+"ii 
+
+~ 4.00 
+
+~ 
+
+
+Figure 26. Applied Torque at the Rear Wheel Hub 
+Centers 
+
+
+The rigid-body kinematics model [8] is unable to directly 
+model the flexibility of the truck arms. Therefore, an auxil­
+iary roll stiffness of the rear axle/truck arm assembly had 
+to be determined from direct measurement of an actual 
+suspension and input to the kinematics model. The total 
+rear roll stiffness based on an auxiliary roll stiffness mea­
+sured from a test car, and kinematics based on the above 
+spring rates, resulted in a value of ~ = 402 ft-lb/deg. 
+This roll-stiffness is within 2 % of the results from the 
+finite element model. 
+
+The model of the pinned connection between the truck 
+arms and chassis mounts is compared to a hinged joint 
+model. At the mounting points, local coordinate systems 
+are introduced to allow for rotation about axes oriented 
+with small angles relative to the global lateral axis. To 
+represent hinges, the rotational DOF about the local axis 
+is free to rotate, while the other rotations and all transla­
+tions are restrained in the local coordinate system. The 
+roll stiffness of the full assembly with hinge joints is ~ = 
+463 ft-lb/deg, which is an increase of 14 % over the ball 
+joint model. The rear roll stiffness values for the different 
+models are compared in Table VII 
+
+
+2.00 
+
+
+0.00 
+
+
+Cases 
+
+Figure 25. Percentage Decrease in Left and Right 
+
+I~ rl ' from 
+Camber Response Rigid Chassis 
+
+Configuration. 
+
+
+ROLL STIFFNESS OF REAR SUSPENSION WITH 
+RIGID CHASSIS 
+
+
+In this section, the roll stiffness of the rear suspension is 
+examined. The rear suspension model consists of the 
+truck arms, rear axle, panhard bar, and rear springs. The 
+roll stiffness of the rear suspension is controlled primarily 
+by the right/left coil springs that connect the truck arms to 
+the chassis mounts and also by the flexibility of the truck 
+arms themselves. In order to compare roll stiffness 
+
+results with a rigid-body kinematics model developed in 
+[8], the spring rates are set at (left rear= 325 lb/in, right 
+rear = 350 lb/in. Rear roll stiffness is determined from a 
+torque applied at the rear wheel hubs as shown in Figure 
+26. To model a rigid chassis, the coupled DOF between 
+the suspension and chassis are restrained. The rear 
+springs are restrained at the chassis connection in all 
+three translations with free rotations. The connections 
+between the truck arms and chassis mounts are modeled 
+as ball joints, i.e. all rotational degrees of freedom are 
+free, while all three translations are restrained. The pan­
+hard bar is modeled as a two-force member with ball 
+
+
+Table VII. Summary of Rear Roll Stiffness Values. 
+Spring rates (LR = 325 lb/in, RR = 350 lb/in) 
+
+Model K (ft-lb/deg) 
+
+FEM (Ball Joints) 407 
+
+FEM (Hinge Joints) 463 
+
+Rigid Kinematics [8] 402 
+
+
+103 
+
+
+In order to determine the contribution of the rear axle/ 
+truck arm assembly to roll stiffness, the springs are 
+removed from the model, and the roll stiffness is calcu­
+lated with ball joints at the truck arm/chassis connection. 
+In this way, the contribution to roll stiffness from the rear 
+axle/truck arm assembly is determined without springs. 
+The roll stiffness of this assembly is ~ = 127 ft-lb/deg, 
+which is 31 % of the total rear roll stiffness. This value is 
+consistent with an indirectly measured value of 112 ft-lb/ 
+deg reported for a "test" car given in [11]. 
+
+
+cal load inputs at the front wheel hub centers. The model 
+
+allows for small deflections only and based on linear finite 
+
+element analysis predicts changes in roll stiffness and 
+
+camber response due to changes in chassis stiffness. 
+
+Specifically, the vertical wheel travel allowed due to the 
+
+vertical inputs is small resulting in camber and toe 
+
+response due to changes in stiffness. 
+
+Major results from the study include the following: 
+
+• With the constraints used in this study, the minimum 
+torsional stiffness required so that the effective roll 
+stiffness of the front suspension is within 3 % from 
+the roll stiffness with a rigid chassis, is about 23100 
+ft-lb/deg. This level of chassis torsional stiffness is 
+sufficient to ensure that roll stiffness between sprung 
+and unsprung masses is due almost entirely to the 
+suspension. 
+
+• The change in camber follows the same trend as the 
+effective roll stiffness. For a chassis stiffness of 
+23100 ft-lb/deg, the camber angles changed by 
+approximately 11 % over the baseline chassis stiff­
+ness. The left and and right front tire camber change 
+for configurations beyond this stiffness value are 
+within 2.5 % of the the rigid chassis configuration. As 
+the chassis stiffness is increased beyond 130% of 
+nominal, both roll and camber do not change signifi­
+cantly. Thus it appears that a chassis stiffness of 
+about 130% over nominal is sufficient to control both 
+roll and camber. 
+
+• With low spring rates used in the rear suspension, 
+the effective roll stiffness of the rear changes less 
+than 2.2 % with over a 200 % increase in chassis 
+stiffness. These results show that the effective roll 
+stiffness of the rear suspension is minimally affected 
+by chassis flexibility. With the magnitude of the base­
+line chassis torsional stiffness being over 15 times 
+greater than the rear suspension roll stiffness, the 
+chassis flexibility contributes insignificantly to the 
+overall rear suspension/chassis roll stiffness. 
+
+The finite element model developed in this work is suffi­
+
+ciently accurate to determine the effects of global flexibil­
+
+ity of the chassis on roll stiffness and camber response. 
+
+However, the current stiffness model does not include 
+
+details in the suspension pick-up brackets and supports, 
+
+engine mounts and brackets, etc. In [9] a detailed model 
+
+of the front suspension pick-up brackets is used to per­
+
+form a detailed analysis of the local flexibility present at 
+
+this critical area, and it's influence on roll stiffness and 
+
+changes in camber response. 
+
+Useful future work would be to determine torsional stiff­
+
+ness of the chassis including the suspension by removing 
+
+the sway bar, modeling infinite springs and loading differ­
+
+entially thru the wheel hubs instead of at the chassis 
+
+spring mounts. Other useful measures would be to deter­
+
+mine camber and toe response to a lateral force at the 
+
+ground contact point. Using the finite element model 
+
+developed in this work as a basis, we are currently per­
+
+forming analysis of these commonly used measures and 
+
+will report results in a future manuscript. 
+
+104 
+
+
+ROLL STIFFNESS OF REAR SUSPENSION WITH 
+FLEXIBLE CHASSIS 
+
+
+Effective rear roll stiffness of the suspension with flexible 
+chassis is determined based on differential vertical load 
+inputs at the rear wheel hub centers. For the rear roll stiff­
+
+ness calculation, only the rear suspension and chassis 
+model is used while the front suspension is discon­
+nected. The two front spring mounts are constrained in all 
+
+translations and in y and Z rotation. (Ux = Uy = Uz = 0, 6z = 
+
+ey = 0, and ex= free) 
+
+Table VIII compares the effective roll stiffness for the dif­
+ferent chassis configurations. With the low spring rates 
+used in the rear, the increase in chassis torsional stiff­
+ness has little effect (less than 2 %) on the change in rear 
+suspension roll stiffness as expected. 
+
+
+Table VIII. Comparison Rear Suspension Roll Stiffness 
+
+Case KR Increase Decrease 
+
+Rear Roll over from 
+
+stiffness nominal Rigid 
+
+ft-lb/deg (%) (%) 
+
+400 0.00 1.83 
+
+401 0.26 1.57 
+
+402 0.72 1.12 
+
+406 1.59 0.27 
+
+406 1.62 0.24 
+
+407 1.86 0.00 
+
+407 1.86 0.00 
+
+407 1.86 0.00 
+
+407 1.86 0.00 
+
+
+1 
+
+2 
+
+3 
+
+4 
+
+5 
+
+6 
+7 
+
+8 
+
+9 
+
+
+CONCLUSIONS 
+
+
+Finite element models have been constructed and 
+assembled for the front and rear suspensions combined 
+with the chassis of a Winston Cup racecar. Internal con­
+straints between degrees-of-freedom at joints and inter­
+nal releases have been modeled to simulate the 
+connection between the chassis and suspension. The roll 
+stiffness for the front and rear suspension finite element 
+models were validated with a rigid-body kinematics 
+model [8]. Torsional stiffness was increased by strategic 
+modifications to the chassis structure. Effective front roll 
+stiffness and camber response of the suspension with 
+flexible chassis is determined based on differential verti-
+
+
+ACKNOWLEDGEMENT 
+
+
+We would like to thank Kent Day for providing the sus­
+pension geometry data used in this work. We would also 
+like to thank Greg Herrick and the reviewers of this manu­
+script for useful comments and suggestions. 
+
+
+REFERENCES 
+
+
+1. Martin, Gerald, "Revolution or Relic? Is Hendrick 
+Motorsports' Stiff Chassis Monte Carlo the Wave of 
+the Future of Just Another Dinosaur?", RACER Mag­
+azine, pp. 32-36, 1997. 
+
+2. Raju, Srikanth. "Design and Analysis of a Winston 
+Cup Stock Car Chassis for Torsional Stiffness using 
+the Finite Element Method", Master of Science The­
+sis, Department of Mechanical Engineering, Clem­
+son University, August 1998. 
+
+3. Keiner, Henning. "Static Structural Analysis of a Win­
+ston Cup Chassis under a Torsional Load". Report# 
+TR-95-100-ME-MSP. Department of Mechanical 
+Engineering, Clemson University, 1995. 
+
+4. John Crawford, "Finite Element Analysis of a 
+NASCAR Winston Cup Stock Car'', SAE Paper No. 
+942527, SAE Motorsports Engineering Conference, 
+Detroit, Ml, December 1994. 
+
+5. Lampert, Jon K. "Design and Analysis of a Twist Fix­
+ture to measure the Torsional Stiffness of a Winston 
+Cup Chassis", Master of Science Thesis, Depart­
+ment of Mechanical Engineering, Clemson Univer­
+sity, August 1998. 
+
+6. NASCAR Winston Cup Rule Book, 1997. 
+
+7. Integrated Design Engineering Analysis Software 
+Master Series 5, Computer Software. Structural 
+Dynamics Research Corporation, 1997. 
+
+8. Day, Kent A. Doctor of Philosophy Dissertation. 
+Department of Mechanical Engineering, Clemson 
+University, in preparation. 
+
+9. Herrick, Gregory, P. "The Effects of Spring Perch 
+Flexibility on Front Suspension Geometry and Roll 
+Stiffness of a Winston Cup Stock Car Using the Finite 
+Element Method", Master of Science Thesis. Depart­
+ment of Mechanical Engineering, Clemson Univer­
+sity, August 1998. 
+
+10. Soni, Pipasu H. "Effects of Chassis Flexibility on Roll 
+Stiffness of a Winston Cup Stock Car Using the Finite 
+Element Method". Master of Science Thesis. Depart­
+
+ment of Mechanical Engineering, Clemson Univer­
+sity, May 1998. 
+
+11. Day, Kent A., and Law, E. Harry. "Effects of Suspen­
+sion Geometry and Stiffness Asymmetries on Wheel 
+Loads During Steady Cornering for a Winston Cup 
+Car'', SAE Motorsports Engineering Conference, 
+SAE Paper No. 962531, 1996. 
+
+
+105 
+
+
+2000-01-3554 
+
+
+The Effect of Chassis Stiffness on Race 
+Car Handling Balance 
+
+
+Andrew Deakin, David Crolla, Juan Pablo Ramirez and Ray Hanley 
+School of Mech. Eng., The University of Leeds 
+
+
+Copyright© 2000 Society of Automotive Engineers, Inc. 
+
+
+ABSTRACT 
+
+
+LT= maLatacchco 
+t 
+
+
+(1) 
+
+
+It is often quoted that to be able to make a race car 
+handle 'properly' by tuning the handling balance, the 
+chassis should have a torsional stiffness of 'X times the 
+suspension stiffness' or 'X times the difference between 
+front and rear suspension stiffness' [1]. 
+
+
+where L Tis the lateral load transfer for an axle, LAT.cc is 
+
+the lateral acceleration, m. is the mass supported by that 
+
+relevant axle, hca is the centre of gravity height and t is 
+the track width. This assumes a flexible chassis. 
+
+
+This paper looks at the fundamental issues surrounding 
+
+chassis stiffness. It discusses why a chassis should be 
+
+stiff, what increasing the chassis stiffness does to the 
+
+race engineer's ability to change the handling balance of 
+the car and how much chassis stiffness is required. All 
+
+the arguments are backed up with a detailed quasi static 
+
+analysis of the problem. 
+
+
+z 2500 +------------------------=---1 
+
+~ 2000t-----------------:~"-----------j .. 
+
+~ 
+
+S 1500t------------:;7...-_ 
+
+i 
+
+E 1000t------7""------------------l 
+
+~ 
+
+I 
+500 t-----7""---------------------l 
+
+
+_______ ---j 
+
+
+Furthermore, a dynamic analysis of the vehicle's 
+handling using ADAMS Car and ADAMS Flex is 
+performed to verify the effect of chassis stiffness on a 
+
+race car's handling balance through the simulation of 
+steady state handling manoeuvres. 
+
+
+800 1000 1200 
+
+Vertical load, N 
+
+Figure - Non-linear behaviour of a typical Formula 
+SAE tyre, max. lateral force produced for a vertical load. 
+
+
+200 
+
+
+400 
+
+
+600 
+
+
+1400 
+
+
+1600 
+
+
+1800 
+
+
+2000 
+
+
+INTRODUCTION 
+
+
+Therefore a car understeers (a car that has too little grip 
+at the front), the grip can be increased at the front by 
+
+reducing the load transfer at the front and increasing the 
+
+load transfer at the rear. 
+
+
+It is well known that to make a race car handle correctly, 
+
+it must be possible to tune the handling balance. Tuning 
+the handling balance means adjusting the level of grip 
+available from either the front or the rear of the vehicle. 
+When both the front and rear axles can produce a force 
+to give the same lateral acceleration, the chassis can be 
+said to be balanced. 
+
+
+Figure 1 illustrates the non-linear behaviour of a typical 
+tyre used with Formula SAE racing cars. Figure 2 shows 
+
+the Leeds University Formula SAE car. It can clearly be 
+
+seen that if a pair of tyres on an axle had the same 
+
+vertical load, then they could both produce the same 
+
+maximum lateral force. If for example, the vehicle was 
+cornering, then the lateral acceleration would cause a 
+
+load transfer, equation 1. This lateral acceleration would 
+
+increase the vertical load on the outside tyre and 
+
+decrease the vertical load on the inside tyre by the same 
+
+quantity. The result of this load transfer is that the two 
+
+tyres combined can produce less lateral force. 
+
+
+Figure 2 - Leeds University Formula 1999 SAE car 
+
+
+Being able to control the load transfer distribution is 
+therefore the key to being able to obtain a good handling 
+balance. The lateral load transfer distribution can only 
+be controlled however, if the chassis is stiff enough to 
+transmit the torques. 
+
+
+107 
+
+
+The real vehicle is much more equivalent to that shown 
+
+in figure 5, where the mass is evenly distributed along 
+the body. As long as the chassis is equally torsionally 
+stiff at all points along the chassis then it can be shown 
+
+that the idealised model still represents the actual 
+chassis. 
+
+There The effects first are of is chassis two a simple sections torsional static of modelling stiffness analysis on within to determine being this able paper. the to LLLLLLLI 
+
+maintain the desired lateral load transfer distribution. 
+The second is a dynamic analysis of the effect of a 
+flexible chassis using the ADAMS and ADAMS Flex. 
+
+Figure 5 - Chassis model with uniformly distributed 
+STATIC ANALYSIS OF CHASSIS STIFFNESS - A 
+mass 
+model calculating the static forces present in the chassis 
+under steady state conditions has been developed. This 
+considers the racing car to consist of two point masses, 
+mf and mr for the front and rear respectively, connected 
+by a torsional spring, Kch, and a suspension at each end 
+of the vehicle represented by a roll stiffness, Krollf and 
+Krollr, figure 3. 
+
+
+The question that is then raised is how stiff is stiff 
+
+enough. The objective of this work was to go some way 
+towards answering that question. 
+
+
+MODELLING 
+
+
+The real vehicle however, does not have an evenly 
+distributed mass with all mass having the same moment 
+arm and each segment of the chassis having an equal 
+torsional stiffness. In reality, figure 6 is something like 
+an actual vehicle's mass distribution. Heavier objects 
+such as the engine, the driver safety cell and the driver 
+are located close to the centre of gravity of the car. 
+Also, the torsional springs may not be along the same 
+axis as shown in figure 6. Therefore there are likely to 
+be discrepancies between results from the idealised 
+model and a real vehicle. 
+
+
+mr 
+
+
+Krollr 
+
+
+mf 
+
+
+Krollf 
+
+
+Figure 3 - Static model of the effect of chassis torsional 
+stiffness on lateral load transfer distribution 
+
+
+Figure 6 - Mass distribution of real vehicle 
+
+
+Additionally, there are compliances in the suspension, 
+commonly referred to as the installation stiffness, which 
+reduce the chassis torsional stiffness as seen at the 
+wheels. These should also be considered as possible 
+errors between the idealised model which has been 
+proposed and the real vehicle. 
+
+
+From this model, equations 2, 3 and 4 were derived. ¢1, 
+
+¢ and ¢ are the front suspension roll angle, the rear 
+2 3 
+
+suspension roll angle and the chassis torsional twist 
+
+respectively. Mf and Mr are the front and rear moments 
+
+due to the lateral acceleration of the body masses. 
+
+
+Mf = Krollf¢1 + Kch¢13 
+
+
+(2) 
+
+
+MULTI-BODY HANDLING MODEL - A model of the 
+Leeds University Formula SAE car has been developed 
+in ADAMS to understand further the effect of a flexible 
+chassis on handling. The basic model configuration with 
+
+a rigid chassis is shown in figure 7. Two extensions to 
+this model were created which included; a chassis 
+separated into a front and rear section joined by a 
+torsional spring along an axis at the wheel centre height, 
+and a flexible chassis incorporated into the ADAMS 
+model using ADAMS Flex. 
+
+
+(3) 
+
+
+Mr = Krollr¢ 2 + Kch¢ 3 
+
+
+(4) 
+
+
+These equations represents a very much idealised 
+
+model of the vehicle as shown in figure 4. 
+
+1 I 
+Figure 4 - Idealised chassis model with two masses 
+
+connected by a torsional spring 
+
+
+In theory, the model containing a torsional spring could 
+be used to validate the static model results. The results 
+from the model incorporating an ADAMS Flex, flexible 
+chassis, could be used to understand the effect on a real 
+vehicle. 
+
+
+108 
+
+
+The model with the torsional spring was developed to 
+enable evaluation of multiple chassis torsional 
+stiffnesses on the vehicle's handling performance, as 
+this just requires a single model parameter to be 
+changed. 
+
+
+Value 
+17.93 
+16.70 
+1.99 
+1.99 
+5.90 
+
+21.00 
+21.00 
+
+250.00 
+
+
+Subsystem 
+rear susp. 
+front susp. 
+rr. antiroll 
+frt. antiroll 
+steering 
+
+frt. wheels 
+rr. wheels 
+chassis with driver 
+
+Chassis Inertias 
+lxx (roll) 7.33E+06 
+
+lyy (pitch) 3.56E+07 
+lzz (yaw) 3.94E+07 
+
+Chassis C.G. Location 
+
+frt. weight 
+rr. weight 
+height 
+
+Spring Rates 
+
+frt. spring rate 61.5 [N/mm] 
+rr. spring rate 87.9 [N/mm] 
+frt. antiroll bar rate 150 [Nm/deg] 
+rr. antiroll bar rate 125 [Nm/deg] 
+
+Table 1 - Data for Formula SAE Car model 
+
+
+kg 
+kg 
+kg 
+kg 
+kg 
+
+kg 
+kg 
+kg 
+
+
+ADAMS Flex takes a modal neutral file format which is 
+produced using the finite element method in a software 
+package such as ANSYS, figure 8. This model is loaded 
+such that a torsional force is put onto the chassis at the 
+suspension rocker mounts. Ideally it should be loaded 
+such that all the suspension wishbone and track rod 
+forces load the ADAMS Flex model, however, this would 
+increase the complexity significantly. As it was, there 
+were 18 mode shapes represented in the model, eight of 
+which were rigid body modes. The nominal torsional 
+stiffness of the ADAMS Flex model was 1 ,300 Nm/deg. 
+
+
+[kg*mmA2] 
+
+[kg*mmA2] 
+[kg*mmA2] 
+
+
+46.5 
+53.5 
+300 
+
+
+% 
+% 
+mm 
+
+
+RESULTS 
+
+
+Results were produced to indicate how chassis stiffness 
+
+effects, set up of the desired lateral load transfer. This 
+
+was conducted both through static analysis and dynamic 
+analysis. 
+
+
+STATIC ANALYSIS RESULTS - The static analysis 
+results were performed for a range of vehicle, total 
+suspension roll stiffnesses representing different 
+vehicles. Dixon [2], gives a range of data values, table 
+2, for different types of racing vehicle. Total roll 
+stiffnesses for typical Formula SAE cars are also 
+included. 
+
+
+Figure 7 - ADAMS model of the Leeds University 
+Formula SAE Car. 
+
+
+Car type Total roll stiffness, Nrn/deg 
+Saloon 300-800 
+
+Sports car 2000 
+
+Sports prototype 18,000 
+
+Formula One 20,000 - 25,000 
+
+Formula SAE 500-1,500 
+
+Table 2- Typ1cal total vehicle roll stiffness, Nm/deg 
+
+
+Figures 9, 10, 11 and 12 show the difference in front to 
+rear lateral load transfer distribution for different roll 
+stiffness distributions. This is calculated for a range of 
+chassis stiffnesses and for total roll stiffnesses of 500, 
+1500, 5000 and 15000 Nrn/deg respectively. All of these 
+results assume that both the static load distribution is 
+
+50:50 and the front and rear centre of gravity heights are 
+the same. 
+
+
+Figure - 8 ADAMS Flex chassis template. 
+
+
+The overall vehicle parameter data used in the ADAMS 
+model is shown in table 1. 
+
+
+109 
+
+
+The goal is to determine a chassis stiffness that ensures 
+the vehicle's handling is sufficiently sensitive to changes 
+in the roll stiffness distribution. A large percentage of the 
+difference in front to rear roll stiffness must therefore 
+result in a difference in front to rear lateral load transfer, 
+for example 80%. 
+
+
+•o+------------------~#----1 
+
+1 sot----------------o+~SL#----1 t 
+
+b 
+
+~ mt------------~ 
+
+"' 
+
+j 60+---------------:;-rl~ 
+
+"8 
+
+1 40 ~ sot-----~~~~~~~~~~~~~~ 
+
++---------:"7""=--,:?""~\Pf'-'-----------1=Chassjs sti:ffuess 300 Nmldeg 
+
+1 b 30 =Chassjs sti:ffuess 600 Nmldeg 
+
+=Chassjs sti:ffuess 1000 Nmldeg 
+
+~ 20 • • • Chassjs sti:ffuess 2000 Nmldeg 
+
+£ 10 t-1fff'1L-------------1N N: :::::::~~~=~: 
+
+N y y 
+Chassis sti:ffuess 16000 Nmldeg 
+
+0~~--~--~~--~--~~==~==~~ 
+
+0 10 20 30 40 50 60 70 80 90 100 
+
+Front roll stiffness as o/e of total roD stiffness 
+
+Figure 1 0 - Lateral load transfer from a racing car with 
+
+roll stiffness of 1500 Nm/deg 
+
+
+Looking at figure 9, and the point where the roll stiffness 
+distribution is 30:70, the lateral load transfer distribution 
+can be anything from 30:70 to 40:60. If the difference 
+between front and rear lateral load transfer is to be 80% 
+of the difference between front and rear roll stiffness, 
+then the lateral load transfer distribution must be at least 
+34:66. 
+
+
+It is clear from figure 9 that all but the least stiff of 
+
+chassis shown, (1 OONm/deg torsional stiffness), 
+produces a load transfer distribution of 34:66 or greater 
+at the point where the roll stiffness distribution is 30:70. 
+Therefore if the criterion is that the difference between 
+front and rear lateral load transfer is to be 80% of the 
+difference between front and rear roll stiffness, then for 
+softly sprung cars, (roll stiffness <500 Nm/deg), the 
+torsional stiffness of the idealised chassis should be 
+greater than 300 Nm/deg. 
+
+
+•o+------------------~#----1 
+
+.ll ! 
+sot----------------~~SL#----1 
+
+~ mt-------------~~ 
+
+"' 
+
+j 60+--------------cc 
+
+"8 
+
+~ 50 r-------::::::::;:::;;;;;;;;;;;;:::;: 
+
+~ 40 +--~---:::?""" =Chassis sti:ffuess 300 Nmldeg 
+
+1 ~ 30 t-----,~~'?-~'------------1=Chassissti:ffuess 600Nmldeg =Chassis sti:ffuess 1000 Nmldeg 
+
+~ 20 • • • Chassis sti:ffuess 2000 Nmldeg 
+
+£ IOt-----!-fi-'"-----------------1:: ::::::::~~~=~: 
+
+y y 
+Chassis sti:ffuess 16000 Nmldeg 
+
+
+N 
+
+
+30 40 50 60 70 
+
+Front roll stiffness as o/e of total roD stiffness 
+
+Figure 11 - Lateral load transfer from a racing car with 
+roll stiffness of 5000 Nm/deg 
+
+
+10 
+
+
+20 
+
+
+80 
+
+
+90 
+
+
+100 
+
+
+30 40 50 60 70 
+
+Front roll stiffness as o/e of total roll stiffness 
+
+Figure 9 - Lateral load transfer from a racing car with roll 
+stiffness of 500 Nm/deg 
+
+
+10 
+
+
+20 
+
+
+80 
+
+
+90 
+
+
+100 
+
+
+With a total suspension roll stiffness of 1 ,500 Nm/deg, 
+the modelled chassis stiffness required to produce a 
+front to rear lateral load difference of 80%, of the roll 
+stiffness distribution difference, is approximately 1 000 -
+2,000 Nm/deg, figure 1 0. 
+
+
+Front roll stiffness as o/e of total roD stiffness 
+
+Figure 12 - Lateral load transfer from a racing car with 
+roll stiffness of 15000 Nm/deg 
+
+
+Similarly, when the roll stiffness is increased to 5,000 
+
+Nm/deg, a modelled chassis torsional stiffness greater 
+than approximately 6000 Nm/deg is required, figure 11. 
+
+
+Figures 13 and 14 explore what happens if the static 
+load distribution is changed so more mass is supported 
+by the rear suspension. The load distributions chosen 
+were 45:55 and 40:60. 
+
+
+For the vehicle with a roll stiffness of 15,000 Nm/deg, 
+using the same 80% guideline, a modelled chassis 
+stiffness of greater than 10,000 Nm/deg is required, 
+figure 12. 
+
+
+In both cases, the point at which chassis stiffness has no 
+effect on the lateral load transfer distribution is where the 
+ratio of front to rear roll stiffness is the same as front to 
+rear weight distribution. 
+
+
+When the weight is moved more to the rear and the roll 
+rate at the front is higher than the rear, less lateral load 
+transfer difference between front and rear is achieved for 
+
+
+110 
+
+
+the same roll stiffness distribution. Therefore a stiffer 
+chassis is required. 
+
+
+known, then this enables an approximate measure of 
+
+how sensitive the vehicle's handling balance will be to 
+changes in roll stiffness distribution. 
+
+
+. 100 
+
+o! 
+
+] sot-----------------------------~~~~ 
+
+] 7ot-------------------------~~~~~~ 
+
+j 60+---------------------~~~~~~~~ 
+
+"s 
+
+~ .. 50t==========~;;~~~====r::~~::~~~ -Chas&s sti:ffuess 100 Nmldeg 
+-! 40 =Chas&s sti:ffuess 300 Nmldeg 
+
+] 30 +------..£----=""" =Chassis sti:ffuess 600 Nmldeg 
+
+] =Chas&s sti:ffuess 1000 Nmldeg 
+
+""= 20 +-~~¢;+ii..:_ ______________ ---j. • · Chas&s sti:ffuess 2000 Nmldeg 
+
+~ ~ » ~ Chassis sti:ffuess 4000 Nmldeg 
+
+10 » ~ ~Chassis sti:ffuess 8000 Nmldeg 
+
+~ ~ ~Chassis sti:ffuess 16000 Nmldeg 
+
+
+4.5 
+
+~ 4 / 
+
+L.s 2 3.5 ·~ s 3 / / 
+
+s / 
+i ~ ~ 2 / 
+
+"s ~ 0.5 j 1.5 I ----~ ------
+
+0 
+
+0 5 10 15 20 25 30 35 40 
+
+Roll stiffness difference not turned into lateral load transfer difference, ~. 
+
+F1gure 15 - Percent difference between lateral load 
+
+transfer distribution and roll stiffness distribution for 
+
+different ratios of roll to chassis stiffness 
+
+
+30 40 50 60 70 
+
+Front roll stiffness as o/e of total roD stHfness 
+
+Figure 13 - Lateral load transfer from a racing car with 
+roll stiffness of 1500 Nrn/deg with 45:55 load distribution 
+
+
+10 
+
+
+20 
+
+
+80 
+
+
+90 
+
+
+100 
+
+
+45 
+
+
+50 
+
+
+100 
+
+
+90 t---------------------------------~i+------1 
+
+~ sot-----------------------------~~~~ 
+
+] 70+-------------------------~~~~~~ 
+
+j 60~--------------------~~ 
+
+"s 
+
+i t ; 40 sot----------------~~~~~~~~~~~ t----::::::;:::;:;~~::::::::::=r 
+...!:! 30 =Chassis sti:ffuess 600 Nmldeg 
+
+] =Chassis sti:ffuess 1000 Nmldeg 
+
+! .... 20 • • • Chassis sti:ffuess 2000 Nmldeg 
+
+Chassis sti:ffuess 4000 Nmldeg 
+
+10 t-?lff$.:.----------------------J~ Chassis sti:ffuess 8000 Nmldeg 
+
+0-t-~-~~--~~--~--~--~~·=·~~==·~,~=="=l~~O=N=w&~g 
+
+0 10 20 30 40 50 60 70 80 90 100 
+
+Front roll stiffness as o/e of total roD stHfness 
+
+Figure 14 - Lateral load transfer from a racing car with 
+
+roll stiffness of 1500 Nrn/deg with 40:60 load distribution 
+
+
+DYNAMIC ANALYSIS RESULTS - The dynamic 
+analysis presented uses steady state analysis features 
+contained within ADAMS. The vehicle was forced to 
+follow a constant path radius and the required steering 
+wheel angle and lateral acceleration generated for 
+different speeds were determined . 
+
+
+Figure 16 shows the lateral acceleration vs. steering 
+wheel angle for the vehicle configurations considered. 
+These configurations include a stiff chassis, a chassis 
+with torsional stiffness of 250, 1300 and 2500 Nm/deg 
+
+and the chassis from the ADAMS Flex model. All these 
+results were generated with the same suspension roll 
+stiffness distribution. 
+
+
+Figure 15 summarises the results from figures 9, 1 0, 11 
+and 12 for a suspension roll stiffness distribution of 
+60:40. From the graph it can be seen, for example, that 
+if it is acceptable for the lateral load transfer difference to 
+be only 80% of the roll stiffness difference, (lateral load 
+
+transfer distribution difference is 20% less than the roll 
+stiffness difference), then the ratio of total suspension 
+roll stiffness to chassis torsional stiffness should be 
+
+approximately 1. 
+
+
+For the chassis containing torsional springs to represent 
+chassis stiffness, it is clear that the more flexible a 
+
+chassis is, the more the vehicle tends to understeer. 
+
+
+Subsequently, the roll stiffness distributions were tuned 
+such that each of the vehicle models with a flexible 
+chassis had the same total roll stiffness and achieved 
+the same handling balance. The increase in the front to 
+
+rear roll stiffness difference to give this same handling 
+balance for each vehicle is shown in figure 17. This 
+shows that the roll stiffness difference has to be 
+
+increased for more flexible chassis in order to generate 
+the same lateral load transfer distribution. An attempt 
+was made to correlate these results with those obtained 
+from the static analysis. This was not found to be 
+possible, the likely cause was attributed to large castor 
+angles on the front suspension which affect the height of 
+
+the tyre contact patch centre when a significant steering 
+angle is applied. The result of this kinematic effect was 
+to change the front roll stiffness compared to that 
+
+calculated from conventional theory. This will be the 
+subject of future investigations. 
+
+
+If the ratio of front to rear roll stiffness is reduced so that 
+it is closer to 50:50, then the chassis torsional stiffness is 
+
+required to be slightly higher (up to 4% higher). 
+Conversely, if the front to rear roll stiffness is increased 
+above 60:40, a more flexible chassis can be used. 
+
+
+If the engineer desires a loss of no more than X% of roll 
+stiffness distribution ratio into lateral load transfer 
+distribution, then as a rule of thumb, equation 5 can be 
+used. 
+
+
+X/20 =Ratio 
+
+
+(5) 
+
+
+where Ratio is the ratio of total chassis roll stiffness 
+distribution to chassis torsional stiffness. If chassis 
+
+torsional stiffness and suspension roll stiffness are 
+
+
+The ADAMS Flex model shows an oversteering 
+characteristic, figure 16. Looking closely at the torsional 
+
+
+111 
+
+
+stiffness distribution of the chassis, figure 18, it is 
+
+apparent that the front of the chassis is least stiff in this 
+mode. This weakness at the front of the chassis 
+effectively reduces the roll stiffness of the suspension at 
+
+the front, thus producing less front load transfer and the 
+oversteering characteristic. To achieve the same 
+handling balance as the stiff chassis, the front 
+suspension roll stiffness had to be increased, 
+compensating for the weak area in the chassis, whilst 
+the rear was reduced, thus maintaining the same total 
+roll stiffness. 
+
+
+800 1000 1200 
+
+Longitudinal location, mm 
+
+Figure 18 - Chassis torsional deformation along length 
+of chassis model used with ADAMS Flex, front = Omm. 
+
+
+200 
+
+
+400 
+
+
+600 
+
+
+1400 
+
+
+1600 
+
+
+1800 
+
+
+2000 
+
+
+-88 
+
+-89 
+
+·70 
+
+-71 
+
+
+7' 
+
+-- / 
+
+"\ ~ 
+~ ~ "' " ~ 
+
+\ \ 
+
+\ 
+
+\ 
+
+\ 
+
+
+1:-72 
+
+~ -73 
+
+10 -74 
+
+i i -75 
+
+~ -76 
+
+l-77 
+~ 
+
+-78 -+-Rigid Chassis 
+
+~ 250 N-m/deg 
+
+-79 ...... 1300 N-m/deg 
+
+-80 ~ 2500 N-m/deg 
+
+....... ADAMS/Flex 
+
+-81 
+
+0.0 
+
+
+Equation 5, is very much a generalisation of the ratio of 
+chassis torsional stiffness to total suspension roll 
+stiffness, to produce a certain load transfer distribution 
+from a certain roll stiffness distribution. The calculations 
+suggest that if the vehicle weight distribution is 
+approximately 50:50 then equation 5 can be used as a 
+guide to determine how stiff the chassis should be. 
+However, in order to do this, an understanding of what 
+constitutes an acceptable loss of roll stiffness distribution 
+into load transfer distribution is required. 
+
+
+1 
+
+
+0.6 0.8 
+
+Lateral Acceleration, g 
+
+F1gure 16 - Lateral acceleration against steering angle 
+for different ADAMS model configurations. 
+
+
+0.2 
+
+
+0.4 
+
+
+1.0 
+
+
+1.2 
+
+
+1.4 
+
+
+It has also been shown that more subtle effects from 
+changes in torsion stiffness along the chassis and 
+kinematic effects in the vehicle will influence the results. 
+Thus the chassis stiffness required will differ from 
+
+vehicle to vehicle, however, this analysis gives an initial 
+insight into the problem. 
+
+
+1 
+"jj200.00 
+
+.3 
+
+,g E 
+
+§ 150.00 
+
+... ~ 
+
+s 100.00 ~ 
+
+~ 
+
+r a; 0 50.00 
+
+(.) 
+
+
+CONCLUSION 
+
+
+Two modelling strategies have been developed. A static 
+analysis model can be used to calculate the effect of 
+chassis torsional stiffness on achieving a desired 
+handling balance. Also a dynamic handling model using 
+ADAMS can be used to predict the effect of chassis 
+torsional stiffness on dynamic handling manoeuvres. 
+
+
+2500 
+
+
+1000 1500 
+
+Chassis Torsional Stiffness, Nm/deg 
+
+Figure 17 - Difference in roll stiffness for flexible chassis 
+to give the same handling balance compared to a stiff 
+chassis. 
+
+
+2000 
+
+
+500 
+
+
+It has been shown that to translate a certain percentage 
+of suspension roll stiffness distribution into a lateral load 
+transfer distribution, the chassis torsional stiffness to 
+total suspension roll stiffness must be a certain ratio. 
+
+Therefore the chassis torsional stiffness must be a 
+multiple of total suspension roll stiffness and not the 
+difference between front and rear suspension stiffness 
+as has previously been suggested. The chassis 
+
+torsional stiffness referred to must include the installation 
+stiffness of the suspension. 
+
+
+DISCUSSION 
+
+
+It is clear from the set of results presented that there are 
+discrepancies between the results obtained purely from 
+static calculations to those that are obtained through 
+dynamic analysis. With regard to the chassis with 
+different torsional stiffnesses, these differences have 
+been attributed to kinematic effects in the vehicle model, 
+reducing the effective roll stiffness at one end of the 
+vehicle. With regard to the ADAMS model containing 
+the ADAMS flex representation of the chassis, the 
+discrepancy is attributed to the distribution of chassis 
+torsional stiffness along the vehicle length. 
+
+
+It has been shown that a Formula SAE car which has a 
+
+total suspension roll stiffness of 500 - 1 ,500 Nm/deg 
+requires a chassis stiffness between 300 and 1,000 
+
+Nm/deg to enable the handling to be tuned. 
+
+
+112 
+
+=================================================================
+SOURCE: Mitchell_2007_RC_Myths_Reality | FILE: Vehicle_Dynamics2007_(1)_Mitchell.pdf | PDF PAGES: 1..6
+=================================================================
+
+--- [PDF p.1] ---
+Roll Center - Myths and Reality 
+
+
+ 
+
+Roll Center 
+Myths and Reality 
+by Wm. C. Mitchell 
+
+
+Wm. C. Mitchell 
+
+
+ 
+
+The Roll Center 
+“Roll Center” is the most misunderstood term in vehicle dynamics. A fairly simple 
+concept - how much lateral force applied at the tire contact patch is transformed into 
+vertical force - has generated a remarkable number of myths. The “roll center” is a simple 
+measure, derived from symmetric production car design, extrapolated to asymmetric 
+racing cars, which overwhelmed the underlying reality. The vary name “roll center” 
+implies much more than it delivers. 
+ 
+Tires generate forces which produce lateral and longitudinal acceleration. This process 
+involves complex concepts ranging from molecular adhesion to the conformity of a soft 
+tire to an irregular road surface. But the result is simple: a force in the plane of the road 
+surface and a vertical force perpendicular to the road surface. The best analogy, due to 
+tire author Paul Haney, involves a broom. If you hold the handle of the broom low it may 
+glide over a washer lying on the ground. If you raise the handle it becomes harder to push 
+but there is more vertical force pushing the bristles into the ground and more likely to 
+dislodge that washer. 
+ 
+The reality of this analogy is the angle of the broom handle, not the height of the end. Cut 
+the broom handle in half but maintain the angle and the effect is the same: the height of 
+the end is irrelevant. “Roll center” is a measure of the height of the broom handle, not the 
+angle. Reality is the angle snf the resulting forces. 
+ 
+
+The History 
+Most of vehicle dynamics theory was developed around production cars simply because 
+there were many more production car engineers than racing engineers (and there still 
+are). Production car suspensions are usually symmetric with the center of gravity near the 
+centerline of the car. 
+ 
+Production cars are rarely subject to large lateral forces (outside of racing applications). 
+Few drivers use more than 0.3g even in emergency situations. Consequently production 
+car analysis is usually limited to low lateral forces. Under this assumption chassis roll 
+and subsequent suspension movement can be ignored and the roll center is treated as a 
+static point. Good vehicle dynamics texts, including Dixon and Gillespie, mention this. 
+ 
+The roll center height is a useful concept because it defines the moment arm - the 
+distance from roll center to center of gravity - acting to overturn the car.  John C. Dixon 
+writes: “... the roll-centre is a very useful idea, because the roll-centre height concisely 
+summarizes the effect of the links. With known roll-centre heights it is easy to calculate 
+the roll angle and the load transfer at each of the front and rear axles.” 
+ 
+
+
+Date 3/19/2007 1:55:39 PM 
+
+
+Page 1 
+
+
+Roll Center - Myths and Reality 
+
+
+ 
+
+
+Wm. C. Mitchell 
+
+
+ 
+<<< Illustration 1: The moment arm is the distance from RC to CG >>> 
+ 
+
+The Kinematic Instant Center 
+Kinematic analysis gives us the four bar theory of movement which defines instant 
+centers of motion.  Applied to the double wishbone suspension four-bar theory 
+establishes an instant center. The four bars are the two wishbones, the chassis, and the 
+upright/hub/wheel/tire assembly. The upright/hub/wheel/tire assembly rotates about this 
+instant center. This is a very useful concept because it explains camber change (for small 
+displacements). We will later show it also explains jacking force. The instant center 
+corresponds to the end of the broom handle in the earlier analogy. 
+
+ 
+
+
+ 
+
+
+<<< Illustration 2: The Kinematic Instant center  >>> 
+ 
+
+The Kinematic Roll Center 
+The familiar roll center, shown in Illustration 1, is the intersection of lines drawn from 
+the suspension instant centers to the tire contact patches. This is an application of 4-bar 
+theory applied twice. The second application treats the theoretical lines from the 
+kinematic instant centers to the tire contact patches as solid links. The other two links are 
+the chassis (connecting the two instant centers) and the ground. The instant center of this 
+mechanism gives the rotation point which minimizes tread change in reaction to chassis 
+roll. This would be important if we were rolling the chassis in the shop where every bit of 
+scrub would be expressed with the same screech you hear in car parks. But we are 
+
+dealing with moving vehicles where tread change becomes a small toe change. The 
+kinematic roll center is easily drawn (in two dimensions) and understood but analyzing 
+the resulting movement is complex and leads to myths which are often wrong. 
+
+ 
+
+
+Date 3/19/2007 1:55:39 PM 
+
+
+Page 2 
+
+
+Roll Center - Myths and Reality 
+
+
+ 
+
+
+Wm. C. Mitchell 
+
+
+Why a Roll Center? 
+Important vehicle dynamics quantities including the loads on individual tires, the chassis 
+roll angle, and roll couple depend on overturning moment. This depends on the forces 
+operating through the suspension links and is measured by the roll center. As Dixon says 
+“... the roll-centre height may be used as a summary of the load transfer characteristics of 
+a suspension found by a detailed suspension analysis, or as the input specification for a 
+simple handling simulation.” [1] 
+ 
+Load transfer, jacking forces and overturning moment are forces and moments, not 
+kinematics. Thus we should address the problem through forces and moments rather than 
+kinematics. This leads to the “Force-Based roll center”. This is calculated by solving a 
+series of force and moment equations usually expressed as a matrix. In two dimensions it 
+is a 3x3 matrix. In three dimensions it is a 6x6 matrix. 
+ 
+In the simple two dimensional case the kinematic roll center is identical to the force-
+
+based roll center for symmetric suspensions. For more complex cases we use the Force 
+
+Application Point, which is the point on the line between the instant center and the tire 
+contact patch under the center of gravity. For a symmetric suspension with the CG on the 
+centerline of the vehicle the FAPs are identical to the kinematic roll center. 
+ 
+For an asymmetric suspension, and most symmetric suspensions became asymmetric 
+when the chassis rolls, we have distinct FAPs for each side of the suspension.  
+ 
+
+
+ 
+
+
+ 
+<< Illustration 3: The FAP of Force Application Points >> 
+ 
+Determining a Force-Based Roll Center height requires knowledge of how the tire force 
+is distributed between the two tires. This is unfortunate because it introduces an unknown 
+variable. But it is easier to analyze the vertical movement of the FAP, which is always 
+under the CG, for each side of the car than the kinematic roll center, which moves 
+vertically and laterally. 
+ 
+
+
+Date 3/19/2007 1:55:39 PM 
+
+
+Page 3 
+
+
+Roll Center - Myths and Reality 
+
+
+ 
+
+
+Wm. C. Mitchell 
+
+
+ 
+
+
+ 
+<<< Illustration 4: The Kinematic and Force-Based Roll Centers. >>> 
+ 
+The FAPs and the Force-Based Roll Center are important. The Kinematic Roll Center is 
+of little value. 
+ 
+But the roll center is a convenience, not a necessity. Dixon writes “With detailed 
+computer simulations that consider the forces in the individual suspension links it is not 
+necessary to use the roll-centre concept.”  
+ 
+
+The SAE Definition 
+SAE defines the roll center as “The point in the transverse vertical plane through any pair 
+of wheel centers at which lateral forces may be applied to the sprung mass without 
+producing suspension roll”. [2]. This sounds like a committee of academics 
+compromising on a single valid expression with minimal meaning.  
+ 
+Note that this really defines a height rather than a point since there is no reference to 
+lateral location. The roll center is often assumed to be on the centerline of the vehicle. 
+Placing it under the CG would make more sense. 
+ 
+
+The Force-Based Roll Center in Three Dimensions 
+In the three dimensions most of us live in the force-based roll center yields a 6x6 matrix. 
+Few of us can visualize a 6x6 matrix let alone it’s inverse. But with a little work we can 
+understand what we need to know. Determining the instant center is a bit more complex 
+because we must construct lines through the A-arms in the vertical transverse plane of the 
+
+tire contact point. Often the ball joints will not be on this line. But once we understand 
+the concept, and leaving the mathematical details to our ever-present computer, the 
+instant center can be determined. 
+ 
+But there are five links from upright to chassis: the four A-arms plus the steering tie-rod. 
+Some force, and more than many people expect, goes through the tie-rod. This 
+contributes to the roll moment. The amount of contribution depends on where the tie-rod 
+projected crosses the instant center axis which conects the standard instant center with 
+the side-view instant center. But since the steering tie-rod is usually aimed near the IC 
+axis the effect of the tie-rod is usually small. Those interested in the precise details may 
+
+
+Date 3/19/2007 1:55:39 PM 
+
+
+Page 4 
+
+
+Roll Center - Myths and Reality 
+
+
+ 
+
+
+Wm. C. Mitchell 
+
+
+consult the author’s SAE paper 2006-01-3617. But for most working engineers can 
+ignore the difference (as long as they understand what they are ignorng). 
+ 
+For the necessary sixth equation we consider a vertical force at the tire contact patch 
+which is often called the jacking force. As an alternative we can calculate the force going 
+through the spring. This ignores the compression of the spring as well as the contribution 
+of dampers, anti-roll bars and third springs. 
+ 
+
+What We Need to Know 
+The crucial concept is the FAP rather than the Kinematic Roll Center. This has the 
+advantage that an independent suspension yields independent analysis. We can study 
+each side independently. This is nice. The disadvantage is that we need to know the 
+distribution of force between the tires. With a symmetric car the left and right FAPs are at 
+the same point and the distribution of force drops out of the equation (though we still 
+need it to calculate net jacking force). 
+ 
+Stability results when the FAP-CG moment arm remains constant as the vehicle rolls. 
+The chassis “takes a set” rather than constantly seeking a new equilibrium. This can be 
+expressed by minimizing the lateral movement of the KRC as the vehicle rolls. But this is 
+an artifact: there are more direct ways to calculate this; namely with the change in FAP 
+height resulting from ride. It should be one-to-one. (An easier way to visualize this is 
+from the viewpoint of the chassis rather than the world. The FAP point should be 
+constant as the wheels and tires move up and down.) 
+ 
+
+Confounding the Confusion 
+Everything we have written about lateral forces and the roll center applies to longitudinal 
+forces and the pitch center. The principles and the analysis are identical except cars 
+symmetric front-to-rear are extremely rare and sometimes longitudinal forces are 
+generated at the axle rather than the ground. But engineers usually discuss anti-dive and 
+anti-squat in percentage whereas few discuss lateral forces as an anti-roll percentage. 
+Some even discuss acceleration as an angle rather than a percentage. The use of common 
+terms would eliminate a lot of confusion while emphasizing the common elements. 
+ 
+
+Myth #1 - The Kinematic Roll Center 
+Several myths exist about keeping the kinematic roll center in a certain area. It should not 
+be under the inside tire or not near the outside tire. It should be within the tires and not in 
+the infield.  Based on the analysis above, I know of no validity to any of these theories. 
+ 
+
+Myth #2 - The Roll Center should not go through the ground plane. 
+When the chassis moves to place the instant centers near the ground the kinematic roll 
+center moves rapidly laterally. When one IC is above ground and one below ground the 
+KRC is outside the track. Before I understood the limited role of the KRC I thought this 
+was bad. One way to avoid it is to keep the ICs either above or below ground. 
+ 
+“Mea Culpa” (as the Romans said) or “My Bad” as the current generation say. Formula 
+SAE/Formula Students occasionally present this theory and I have to explain why it is 
+invalid while acknowledging my guilt in their error. Whoops. 
+ 
+
+
+Date 3/19/2007 1:55:39 PM 
+
+
+Page 5 
+
+
+Roll Center - Myths and Reality 
+
+
+ 
+
+
+Wm. C. Mitchell 
+
+
+Myth #3: The distance from the kinematic roll center to the CG is the moment arm. 
+If you believe in the kinematic roll center it is easy to consider the distance to the CG as a 
+moment arm. A long distance from KRC to CG produces lots of chassis roll. The 
+problem is that this line is not perpendicular to the lateral force. The FAPs, defined as 
+being under the CG, yield a moment arm perpendicular to the lateral force. The distance 
+from FAP to CG is a valid moment arm. 
+ 
+
+Myth #4 - The Chassis Rolls about the Roll Axis 
+The chassis moves in reaction to a lateral force: it does not roll about a point or axis. The 
+movement includes chassis roll as well as vertical movement.  The kinematic roll center 
+concept clearly describes the roll yet neglects jacking force, which might be small for 
+symmetric cases where both tires contribute equal lateral force. But for racing cars the 
+majority of the lateral force comes from the outside tire. In some applications the inside 
+tire may even be off the ground. 
+ 
+Dixon writes “ ... many authors introduce the roll-axis as an axis about which the vehicle 
+actually rolls during cornering, the roll axis being the line joining the front and rear roll-
+centres. When a vehicle is actually moving on a road, the concept of a kinematic roll axis 
+is difficult to justify in a precise way, especially for large lateral accelerations. Therefore 
+the idea of the vehicle rolling about such an axis, although useful as a qualitative idea, 
+should be treated rather cautiously, except in the special case of a stationary vehicle 
+subject to loads in the laboratory.” [1] 
+ 
+
+Summary 
+The Roll Center is important but you have to separate reality from myth. Kinematics are 
+easy to visualize and that aids understanding. But forces move the race car. 
+ 
+
+References 
+1. Tyres, Suspension and Handling, John C. Dixon, Cambridge University Press (1991) 
+2. Vehicle Dynamics Terminology, SAE J670e, SAE, 1952, last revised 1976 
+
+3. Racing by the Numbers, Wm. C. Mitchell Software, 125 E. Plaza Drive, Suite 117, 
+Mooresville, NC 28115 USA 
+
+
+ 
+The end 
+ 
+Created Sunday, February 25, 2007 
+Saved as C:\ SAE \ RaceCarEng \ Article1.doc 
+
+
+Date 3/19/2007 1:55:39 PM 
+
+
+Page 6 
+
+=================================================================
+SOURCE: Szucs_2018_IOP_MMM_Diagram | FILE: Szűcs_2018_IOP_Conf._Ser.__Mater._Sci._Eng._393_012128.pdf | PDF PAGES: 1..11
+=================================================================
+
+--- [PDF p.1] ---
+IOP Conference Series:
+Materials Science and
+Engineering
+
+
+     
+
+
+PAPER • OPEN ACCESS
+
+Generating MMM diagram for defining the safety
+margin of self driving cars
+
+
+You may also like
+
+
+- A vehicle hybrid path-planning algorithm
+based on a* and an environment-adaptive
+potential field for icy and snowy roads
+Yuanhang Jiang and Xianbin Wang
+
+
+- Research on the Equivalent Criterion for
+Ratios of Safety Margin in Terms of the
+Factor of Safety and the Reliability Index
+Under Lognormal Distribution
+J Zhang, C Luo and X S Li
+
+
+To cite this article: G Szűcs and G Bári 2018 IOP Conf. Ser.: Mater. Sci. Eng. 393 012128
+
+
+ 
+
+
+- Modeling Inhomogeneities during Parallel-
+Connected Fast Charging of Lithium-Ion
+Battery Systems
+Alexander Frank, Stefan Schaeffler, Cedric
+Kirst et al.
+
+
+View the article online for updates and enhancements.
+
+
+This content was downloaded from IP address 152.66.222.77 on 03/11/2026 at 22:39
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+KOD 2018  IOP Publishing
+
+ 
+IOP Conf. Series: Materials Science and Engineering 393 (2018) 012128 1234567890‘’“” doi:10.1088/1757-899X/393/1/012128
+
+
+Generating MMM diagram for defining the safety margin of 
+self driving cars 
+
+
+G Szűcs1 and G Bári2 
+
+1John von Neumann University, 6000 Kecskemét, Izsák úit 10 
+
+
+E-mail: bairg82@gmail.com 
+
+
+Abstract. Autonomous driving, is considered as the future of mobility, and research on this 
+topics growing exponentially. On the one hand, these vehicles must be controllable, making 
+rapid maneuvers possible, in case of a sudden accident situation, while on the other hand their 
+motion must be stable, to maintain directional stability under disturbances. It is important to 
+specify the so called “safety margin”, the range of  possible motions that the vehicle can 
+produce with keeping its stability. The limits of the possible movement of a vehicle depend on 
+its parameters. The aim of our study is to determine which parameters affect the controllability 
+and stability of a vehicle. To find this, we used the "MRA moment method" to create the “Yaw 
+Moment Diagram” in our simulation environment. This  method is usually used to map the 
+possible range of motion and judge the stability and controllability of a possible motion state. 
+Here we will use a two track vehicle model, with nonlinear tire characteristics, and complete 
+
+model of suspension linkage to create the MMM diagram of a vehicle with given parameters. 
+
+
+1.  Introduction 
+This paper aims to understand how car parameters can effect to behaviour of an autonomous vehicle 
+and determine which parameters affect the controllability and stability the car. It is important while a 
+self-drive vehicle must avoid an accident because of an unexpected event, for example a pedestrian 
+suddenly steps in front of the car.  
+
+By understanding how to control a vehicle at its limits, this knowledge can be applied to design 
+better driver systems [1]. For instance, future systems could constantly and seamlessly provide 
+combinations of steering, throttle, and brake to ensure that the autonomous driver remains in control of 
+the vehicle at all times and can follow the designed path [2]. It is important to specify the so called 
+“safety margin”, the range of possible motions that  the vehicle can produce with keeping its stability 
+[3]. To map the limit of the car MRA moment method [4] can be useful. 
+
+
+2.  MRA moment method (MMM) [4] 
+The MRA Moment Method (MMM) is a quasi-static vehicle dynamical test method to get a picture of 
+control and stability at constant speed. MMM can be used to evaluate the effect of a number of 
+parameters, for example weight, center of gravity, downforce, weight distribution, etc. 
+
+To get the yaw moment diagram we have to maintain the velocity of the car at constant, while 
+changing the body slip angle and steering angle to calculate the lateral force and yaw moment applied 
+to the vehicle in each condition. The result is the yaw moment diagram which shows the received yaw 
+moment - lateral force or yaw acceleration – latera l acceleration points. These related points are 
+depicted on the diagram which draws the limit of the car, and also we can get information about its 
+
+
+Content from this work may be used under the terms of theCreativeCommonsAttribution 3.0 licence. Any further distribution
+ofthis work must maintain attribution to the author(s) and the title of the work, journal citation and DOI.
+Published under licence by IOP Publishing Ltd 1
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+KOD 2018  IOP Publishing
+
+ 
+IOP Conf. Series: Materials Science and Engineering 393 (2018) 012128 1234567890‘’“” doi:10.1088/1757-899X/393/1/012128
+
+
+ 
+
+
+Figure 1. Exemplifying the oversteer behaviour in the yaw moment diagram. 
+
+
+under- or oversteer information. The limit of the car is the area of the diamond-like region shown in 
+Figure 1. The information of under- or oversteering can be seen at the right (or left) corner of the 
+diagram which is detailed in Figure 1. 
+The yaw moment diagram of oversteer car can be seen in Figure 1. There is two points at the right 
+corner of the diagram. At “ Point A” the yaw acceleration is zero, so in this point th e car is neutral. There 
+is a spare at front tires while the rear tires are at their limits. At “ Point B” the car reaches the maximum 
+lateral acceleration because the spare of the front tires are used, but the car has yaw acceleration with it. 
+If we want to drive this car at maximum lateral acceleration which can available (Point B) we will have 
+undesired yaw acceleration which turns more than we want, so the car is oversteer. 
+The under-, or oversteer behaviour depends on the position of the right tip compared to the yaw 
+moment equal to zero line. 
+If the right tip of the diagram (Point B) is... 
+ above the yaw acceleration equal to zero line, the car is oversteer, 
+ at the yaw acceleration equal to zero line, the car is neutral, 
+ below the yaw acceleration equal to zero line, the car is understeer. 
+ 
+
+
+ 
+Figure 2. MMM diagram of an oversteer, neutral and understeer car. 
+
+
+3.  Grip, balance, control and stability at MMM diagram [5] 
+
+The physical contents of the following introduced metrics are based on a controversial rather than an 
+
+absolute correct theory. However, it is extremely useful if we want to tune the control, stability and 
+
+balance of the car or raise the overall grip.  
+
+ 
+
+
+2
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+KOD 2018  IOP Publishing
+
+ 
+IOP Conf. Series: Materials Science and Engineering 393 (2018) 012128 1234567890‘’“” doi:10.1088/1757-899X/393/1/012128
+
+
+ 
+ 
+
+
+ 
+
+
+Figure 3. Definition of grip and balance. 
+
+
+With this theory we can also tell how the parameters can influence to the behaviour of the car. The 
+degree of grip and balance is best seen at the tip of the right side of the MMM chart. It is shown at 
+Figure 3. 
+
+The degree of grip is can be defined by the maximum lateral acceleration at the tip, while the 
+balance of the car is characterized by its yaw moment of this point. The positive balance means that 
+the car is oversteer (see Figure 1), the car is neutral if the balance is zero and understeer when the 
+balance is negative. The control is the yaw moment which generated by 1 degree turning of the 
+steering wheel (see Figure 4). 
+ 
+
+
+ 
+
+
+ 
+
+Figure 4. Defining of control [Claude Rouelle:  
+Applied V.D. seminar]. 
+ 
+
+
+ 
+
+Figure 5. Defining of stability [Claude Rouelle: 
+Applied V.D. seminar]. 
+
+
+The stability of the car is the yaw moment generated during the 1 degree body slip. So, for 
+example, if the momentum which generated by the body slip angle is positive, then this moment will 
+generate additional body slip and the rear of the car "breaks out" (positive moment - Unstable). If the 
+moment is negative then the resulting moment will prevent further body slip (ie rotation), so the car is 
+will return to the straight position (negative torque - Stable). 
+The behavior of the car is most important at the moment, when the car is changing its state from 
+straight to turn. Consequently, controllability and stability on the turn entrance can be defined by the 
+following figure around the origin of MMM. 
+As can be seen in Figure 6 stability is a negative value, so less yaw moment means more stability. 
+ 
+
+
+3
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+KOD 2018  IOP Publishing
+
+ 
+IOP Conf. Series: Materials Science and Engineering 393 (2018) 012128 1234567890‘’“” doi:10.1088/1757-899X/393/1/012128
+
+
+ 
+
+
+Figure 6. Control and stability at MMM diagram. 
+
+
+ 
+ 
+
+
+  	 ≅   0	;    
+	 
+
+  	 ≅   	;   0	
+		 
+
+
+(3.1)
+
+
+ 
+
+
+(3.2)
+
+
+4.  The mathematical model description to make the MMM diagram 
+To make the MMM diagram of a simulated car we have created a mathematical model with Wolfram 
+
+Mathematica software. This is a 4 wheel model, so we can calculate with the effects of weight transfer, 
+
+which is important for used PAC 2002 tire model [6]. 
+
+ 
+
+
+ 
+
+
+Figure 7. The mathematical model. 
+
+
+ 
+
+
+Table 1a. The notation and indexes in equations. 
+
+Notations Indexes 
+
+W Wheelbase [m] F Front 
+
+T Track [m] R Rear 
+
+l Length [m] long or x Longitudinal direction 
+
+distr  Weight distribution at front [%] lat or y Lateral direction 
+F
+
+h Height [m] z Vertical direction 
+
+m Mass of the car [kg] CG Center of Gravity 
+
+I Yaw inertia of the car [kgm2] Aero Aerodynamic 
+
+v Velocity of the car [m/s] SM Suspended mass 
+
+A Forehead surface [m2] NSM Non-suspended mass 
+
+
+ 
+ 
+
+
+4
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+KOD 2018  IOP Publishing
+
+ 
+IOP Conf. Series: Materials Science and Engineering 393 (2018) 012128 1234567890‘’“” doi:10.1088/1757-899X/393/1/012128
+
+
+Table 1b. The notation and indexes in equations. 
+
+Notations Indexes 
+
+C Downforce coefficient [-] RC Roll center 
+f
+
+aerodistr  Downforce distribution at front [%] 1 Front Left wheel 
+F
+
+rearsteer Steering intensity of rear wheels [-] 2 Front Right wheel 
+
+ackerman Ackerman steering intensity of wheels [-] 3 Rear Left wheel 
+
+δ Steering angle [rad] 4 Rear Right wheel 
+
+F Force [N] 
+
+ 
+
+R Turning radius [m] 
+
+ 
+
+Ω Yaw rate [rad/s] 
+
+ 
+
+ω Yaw rate vector [rad/s] 
+
+ 
+
+
+  
+
+
+4.1.  The geometry and steering system of the model 
+Let’s define the distance between wheels and center of gravity (CoG). 
+ 
+   ∙ 1  , (4.1)
+
+   ∙  (4.2)
+
+Modelling the steering system at front and rear wheels we took into account the adjustment of the 
+toe angle and the ackerman steering characteristic. We have chosen the left-hand turn of the wheel as a 
+positive direction, so as the value of the toe is positive in the case of toe in, this angle is negative on 
+the left and positive on the right. The ackerman steering can be well modelled when the rotation of 
+each wheel is approximated by the quadratic function of the steering angle (δ). 
+
+   ,     ∙  (4.3)
+
+  	 ,     ∙  (4.4)
+
+We have modelled the steerable rear wheels in proportion to the front wheels with the value of the 
+rearsteer factor. The rearsteer value is positive when steering outboard increasing the turnability of 
+the car. 
+ 
+
+
+  ,   ∙    ∙  (4.5)
+
+  	 ,   ∙    ∙  (4.6)
+
+Besides the steering system it is important to define the point coordinate where the tire forces are 
+actuated. These points are the contact patches. 
+
+    
+
+  /2 ;									  /2 ;									  /2 ;								  /2 ; 
+
+0 0 0 0
+
+
+(4.7)
+
+
+ 
+
+
+ 
+
+
+Figure 8. The steering system of the wheels. 
+
+
+5
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+KOD 2018  IOP Publishing
+
+ 
+IOP Conf. Series: Materials Science and Engineering 393 (2018) 012128 1234567890‘’“” doi:10.1088/1757-899X/393/1/012128
+
+
+The tire forces at contact points. During the MRA test, the speed of the vehicle is maintained at 
+
+constant, so the longitudinal forces acting on the car need not be addressed. Thus, the force vectors on 
+the contact patch of the wheels can be written in the car coordinate system by the equation (4.8). 
+ 
+ ∙ sin
+
+    ∙ cos  								  1,2,3,4 
+
+
+
+The Fyi lateral forces are the functions of slip angles - which I got from the tire model - and Fzi 
+normal forces were taken into account by the weight transfer because of lateral acceleration. The car 
+moves along a circular path at constant longitudinal speed, meaning that the lateral acceleration can be 
+written as follows: 
+ 
+
+
+(4.8)
+
+
+  
+    
+
+
+(4.9)
+
+
+4.1.1.  Normal forces  
+Normal forces consist of 3 parts. The first part is static normal force, when the car is not moving. The 
+second part is from lateral weight transfer as in equation (4.10),(4.11) and the third part is from 
+aerodynamic force as in equation (4.12). 
+ 
+∆,  ∆,,  ∆,,,  ∆,,, 
+
+ ∆,  ∆,,  ∆,,  ∆,,, 
+
+   0.5 ∙  ∙  ∙  ∙  
+
+Lateral weight transfer consists of 3 parts: 
+ From non-suspended mass (NSM) 
+ From suspended mass (SM), which goes to the other side in suspension rods (geometric) 
+ From suspended mass (SM), which goes to the other side in elastic parts, such as springs and 
+anti-roll bars (elastic) 
+Non-suspended mass weight transfer: 
+
+ ∆,,  2			, 
+
+∆,,  2			, 
+
+
+(4.10)
+
+(4.11)
+
+(4.12)
+
+
+(4.13)
+
+
+ 
+
+
+(4.14)
+
+
+Geometric weight transfer: 
+
+ ∆,,,  			, 
+
+∆,,  	1   		. 
+
+Elastic weight transfer: 
+
+ ∆,,,  		,    ∙  
+
+∆,,,  		 ,    ∙ 1   
+
+where  is the roll stiffness distribution percent at front [5]. 
+Thus, for example the normal force at front left tire in case of positive steering (to the left): 
+
+  0.5 ∙  ∙  ∙   ∆,  0.5 ∙  ∙  
+
+
+(4.15)
+
+
+ 
+
+
+(4.16)
+
+
+(4.17)
+
+
+ 
+
+
+(4.18)
+
+
+ 
+
+
+(4.19)
+
+
+6
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+KOD 2018  IOP Publishing
+
+ 
+IOP Conf. Series: Materials Science and Engineering 393 (2018) 012128 1234567890‘’“” doi:10.1088/1757-899X/393/1/012128
+
+
+The other normal forces can be written the same thinking. The positive direction of lateral 
+acceleration is left, so if the car is turning left, it is accelerating left, so the weight transfer part will be 
+positive at right wheels - numbered 2 and 4 - and negative at left wheels - numbered 1 and 3. 
+
+
+4.1.2.  Slip angles  
+The tire lateral forces are the function of normal forces and slip angles too. Slip angles can be 
+calculated from speed condition. The car CoG velocity, yaw rate vector, each velocity of wheels and 
+each slip angle of tires can be given by Figure 9. 
+
+ 
+
+
+ 
+
+
+Figure 9. Slip angles. 
+
+ 
+
+ 0
+     			  0 
+
+0 
+
+  tan  ∙  
+
+
+ 
+
+
+(4.20)
+
+
+ 
+
+ 
+
+
+(4.21)
+
+
+  
+
+   
+
+
+       
+
+  arctan ,,   							  1,2,3,4 
+
+
+(4.22)
+
+
+ 
+
+ 
+
+
+(4.23)
+
+
+(4.23)
+
+
+4.2.  Lateral acceleration and yaw acceleration 
+
+The unknown described parameters so far are the steering angle δ, the turning radius R , and the body 
+CG
+
+slip angle. To write these equations (4.9 - 4.24) above to Fy , these will be the only function of  the δ, 
+i 
+
+SA  and R . Thus, the lateral acceleration and yaw acceleration are: 
+CG CG
+
+ 
+
+
+7
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+KOD 2018  IOP Publishing
+
+ 
+IOP Conf. Series: Materials Science and Engineering 393 (2018) 012128 1234567890‘’“” doi:10.1088/1757-899X/393/1/012128
+
+
+	  ∑ 
+
+
+	  ∑   
+
+
+
+
+ 
+
+
+(4.25)
+
+
+(4.26)
+
+
+4.3.  Calculation 
+
+The lateral acceleration and yaw acceleration are the function of δ, SA  and R . We give the δ and 
+CG CG
+
+SA  parameters, while R  parameter can be calculated by equation (4.9, 4.21 and 4.25). To write this 
+CG CG
+
+R  parameter into lateral acceleration and yaw acceleration we will get 1 point in the MMM diagram, 
+CG
+
+so we have to calculate it many δ and SA  parameters to map the total MMM. 
+CG
+
+
+5.  How can car parameters effect to MMM 
+As a result of the MRA study, the effects of a number of parameters can be examined. Which parameter 
+influences maximum grip and which parameters cause under- or oversteer behaviour. This method has 
+the potential to evaluate the effects of countless parameters, only a few of them are shown below. 
+
+The first parameter is weight distribution. As you can see the right tip of MMM diagram az Figure 
+10 with more weight at front results understeer behaviour. Moreover, to look at the origin, the control 
+
+of car is reduced as stability is increased. Performing the simulations and querying the values for 
+different weight distributions, the following chart is obtained: 
+
+ 
+
+
+ 
+
+
+Figure 10. The effect of weight distribution at front. 
+
+
+ 
+In this case, the 50-50% weight car generates the highest grip. As expected, moving the center of 
+gravity to front, the car goes towards the understeer behaviour, and therefore its control is reduced 
+while stability is increased. The second parameter which we show is toe angle.  
+As can be seen, the rear wheel assembly has huge effect to stability and control. Therefore, in the 
+case of a badly designed, the car which has high bumpsteer may be nervous on the braking zone, so it 
+can easily lose its stability and become uncontrollable. Toe out (negative toe) can result in better 
+maneuverability (increased control) but it can easily make the car nervous (reduce stability). 
+The detailed calculation above can also be made for other parameters. Figure 13 summarizes the 
+effect of each parameter on control and stability. As can be seen, speed, toe angles and weight 
+distribution effect most to vehicle stability and control, as much as that the other parameters are not 
+significant. These other parameters are detailed on the right side of the diagram. 
+ 
+
+
+8
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+KOD 2018  IOP Publishing
+
+ 
+IOP Conf. Series: Materials Science and Engineering 393 (2018) 012128 1234567890‘’“” doi:10.1088/1757-899X/393/1/012128
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+ 
+
+
+Figure 11. The effect of weight distribution at front. 
+
+
+ 
+
+
+ 
+
+
+Figure 12. The effect of weight distribution at front 
+
+
+ 
+
+
+ 
+
+
+9
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+KOD 2018  IOP Publishing
+
+ 
+IOP Conf. Series: Materials Science and Engineering 393 (2018) 012128 1234567890‘’“” doi:10.1088/1757-899X/393/1/012128
+
+
+ 
+
+
+Figure 13. Which parameters effect most. 
+
+
+6.  Conclusion 
+Stability and control are very important in self-driving cars. In order to make a good, maneuverable 
+
+car, it needs good balance of control, and stability which is important for the car. By adjusting the 
+
+various parameters of the car, we can get suitable vehicle. The most important of these parameters are 
+
+the weight distribution of the car and the alignment of the suspension, especially to toe angles. 
+
+
+Acknowledgement 
+The research presented in this paper was carried out as part of the EFOP-3.6.2-16-2017-00016 project 
+
+in the framework of the New Széchenyi Plan. The completion of this project is funded by the 
+
+European Union and co-financed by the European Social Fund. 
+
+
+References 
+[1] Kritayakirana K and Gerdes J C 2012 Autonomous Vehicle Control at the Limits of Handling, 
+International Journal of Vehicle Autonomous Systems, 10(4) 271-296  
+Nilsson R 2001 Safety Margins in the Driver, Acta Universitatis Upsaliensis, PhD Thesis 
+Milliken Research Associates, MRA Moment method MMM http://www.millikenresearch.com/ 
+mmmoutput.html (accessed on January 2018) 
+Milliken W F and Milliken D L 1995 Race Car Vehicle Dynamics, SAE International 
+Pacejka H B 2002 Tyre and Vehicle Dynamics, Elsevier Butterworth-Heinemann 
+
+
+[2] 
+[3] 
+
+
+[4] 
+[5] 
+
+
+10
+
+=================================================================
+SOURCE: Rajamani_Ch2_BicycleModel | FILE: Vehicle Dynamics and Control.pdf | PDF PAGES: 48..62
+=================================================================
+
+--- [PDF p.48] ---
+Chapter 2 
+
+
+In order to drive on any circular road of radius R , the total lateral force 
+from both tires is 
+
+
+which varies quadratically with the speed V and is small at low speeds. 
+When the lateral forces are small, as explained later in section 2.4, it is 
+indeed very reasonable to assume that the velocity vector at each wheel is in 
+
+the direction of the wheel. 
+
+The point 0 is the instantaneous rolling center for the vehicle. The point 
+0 is defined by the intersection of lines A0 and BO which are drawn 
+perpendicular to the orientation of the two rolling wheels. 
+
+The radius of the vehicle's path R is defined by the length of the line 
+OC which connects the center of gravity C to the instantaneous rolling center 
+
+0. The velocity at the c.g. is perpendicular to the line OC. The direction of 
+the velocity at the c.g. with respect to the longitudinal axis of the vehicle is 
+called the slip angle of the vehicle P . 
+The angle y is called the heading angle of the vehicle. The course angle 
+for the vehicle is Y = y + P . 
+
+Apply the sine rule to triangle OCA. 
+
+
+Apply the sine rule to triangle OCB. 
+
+
+From Eq. (2.1) 
+
+
+From Eq. (2.2) 
+
+
+2. LATERAL VEHICLE DYNAMICS 
+
+
+Multiply both sides of Eq. (2.3) by a&-,, ' f 
+we get 
+
+
+Multiply both sides of Eq. (2.4) by c0s(Jr Z r ) . We get 
+
+
+Adding Eqs. (2.5) and (2.6) 
+
+
+If we assume that the radius of the vehicle path changes slowly due to 
+
+low vehicle speed, then the rate of change of orientation of the vehicle (i.e. 
+
+p) must be equal to the angular velocity of the vehicle. Since the angular 
+
+v 
+velocity of the vehicle is - , it follows that 
+
+R 
+
+
+y=- . v 
+R 
+
+
+Using Eq. (2.8), Eq. (2.7) can be re-written as 
+
+
+Chapter 2 
+
+
+The overall equations of motion are therefore given by 
+
+x = v cos(fy+ p) 
+
+
+In this model there are three inputs: Sf , 8,. and V . The velocity V is 
+an external variable and can be assumed to be a time varying function or can 
+
+be obtained from a longitudinal vehicle model. 
+
+
+The slip angle ,8 can be obtained by multiplying Eq. (2.5) by Lr and 
+subtracting it from Eq. (2.6) multiplied by & : 
+
+
+If tanJr +tr tanLjf 
+,O = tan-' 
+
+if +Cr 
+
+
+Remark 
+
+
+Here it is appropriate to include a note on the "bicycle" model 
+assumption. Both the left and right front wheels were represented by one 
+front wheel in the bicycle model. It should be noted that the left and right 
+steering angles in general will be approximately equal, but not exactly so. 
+This is because the radius of the path each of these wheels travels is 
+different. Consider a front wheel steered vehicle as shown in Figure 2-4. 
+
+
+2. LATERAL VEHICLE DYNAMICS 
+
+
+Figure 2-4. Ackerman turning geometry 
+
+Let L, be the track width of the vehicle and 6, and Si be the outer and 
+
+inner steering angles respectively. Let the wheelbase L = L + l , be small 
+
+compared to the radius R . If the slip angle P is small, then Eq. (2.12) can 
+be approximated by 
+
+
+f@lS 
+-=-=- 
+
+VRL 
+
+
+Since the radius at the inner and outer wheels are different, we have 
+
+
+Chapter 2 
+
+
+(2.16) 
+
+
+The average front wheel steering angle is approximately given by 
+
+
+The difference between 6, and Si is 
+
+
+Thus the difference in the steering angles of the two front wheels is 
+proportional to the square of the average steering angle. Such a differential 
+steer can be obtained from a trapezoidal tie rod arrangement, as shown in 
+Figure 2-5. As can be seen from the figure, for both left and right turns, the 
+inner wheel always turns a larger steering angle. 
+
+
+Trapezoidal 
+geometry 
+
+
+Left turn 
+
+
+Right turn 
+
+
+Figure 2-5. Differential steer from a trapezoidal tie-rod arrangement 
+
+
+2. LATERAL VEHICLE DYNAMICS 
+
+
+27 
+
+
+Table 2.1 Summary of kinematic model equations 
+
+
+SUMMARY OF KINEMATIC MODEL EQUATIONS 
+
+
+BICYCLE MODEL OF LATERAL VEHICLE 
+DYNAMICS 
+
+
+2.3 
+
+
+At higher vehicle speeds, the assumption that the velocity at each wheel 
+is in the direction of the wheel can no longer be made. In this case, instead 
+of a kinematic model, a dynamic model for lateral vehicle motion must be 
+developed. 
+
+
+A "bicycle" model of the vehicle with two degrees of freedom is 
+
+considered, as shown in Figure 2-6. The two degrees of freedom are 
+
+represented by the vehicle lateral position y and the vehicle yaw angle y . 
+The vehicle lateral position is measured along the lateral axis of the vehicle 
+
+to the point 0 which is the center of rotation of the vehicle. The vehicle yaw 
+
+angle y is measured with respect to the global X axis. The longitudinal 
+
+velocity of the vehicle at the c.g. is denoted by V, . 
+
+
+28 
+
+
+Chapter 2 
+
+
+Figure 2-6. Lateral vehicle dynamics 
+
+
+The influence of road bank angle will be considered later. Ignoring road 
+
+bank angle for now and applying Newton's second law for motion along the 
+
+y axis (Guldner, et. al., 1996), 
+
+where ay = is the inertial acceleration of the vehicle at the 
+($1 
+
+inertial 
+
+c.g. in the direction of the y axis and Fyf and Fyr are the lateral tire 
+
+forces of the front and rear wheels respectively. Two terms contribute to 
+
+ay : the acceleration jj which is due to motion along the y axis and the 
+
+centripetal acceleration V,P . Hence 
+
+
+2. LATERAL VEHICLE DYNAMICS 
+
+
+Substituting from Eq. (2.20) into Eq. (2.19), the equation for the lateral 
+translational motion of the vehicle is obtained as 
+
+
+Moment balance about the z axis yields the equation for the yaw 
+dynamics as 
+
+
+where If and Lr are the distances of the front tire and the rear tire 
+respectively from the c.g. of the vehicle. 
+
+
+The next step is to model the lateral tire forces Fyf and Fyr that act on 
+
+the vehicle. Experimental results show that the lateral tire force of a tire is 
+proportional to the "slip-angle" for small slip-angles. The slip angle of a tire 
+is defined as the angle between the orientation of the tire and the orientation 
+of the velocity vector of the wheel (see Figure 2-7). In Figure 2-7, the slip 
+angle of the front wheel is 
+
+
+where OVf is the angle that the velocity vector makes with the longitudinal 
+axis of the vehicle and 6 is the front wheel steering angle. The rear slip 
+angle is similarly given by 
+
+
+A physical explanation of why the lateral tire force is proportional to slip 
+angle can be found in Chapter 13 (in section 13.4). 
+
+
+Chapter 2 
+
+
+longitudinal axis of the 
+vehicle 
+
+
+Figure 2-7. Tire slip-angle 
+
+
+The lateral tire force for the front wheels of the vehicle can therefore be 
+written as 
+
+
+where the proportionality constant C@ is called the cornering stiffness of 
+
+each front tire, 6 is the front wheel steering angle and BVf is the front tire 
+velocity angle. The factor 2 accounts for the fact that there are two front 
+
+wheels. 
+
+
+Similarly the lateral tire for the rear wheels can be written as 
+
+
+(2.26) 
+
+
+Fyr = 2~m (- BVr ) 
+
+
+where C, is the cornering stiffness of each rear tire and Bvr is the rear tire 
+velocity angle. 
+
+
+The following relations can be used to calculate 8vf and Bv : 
+
+
+2. LATERAL VEHICLE DYNAMICS 
+
+
+Using small angle approximations and using the notation Vy = y , 
+
+
+Substituting from Eqs. (2.23), (2.24), (2.29) and (2.30) into Eqs. (2.21) 
+and (2.22), the state space model can be written as 
+
+
+3 2 
+
+
+Chapter 2 
+
+
+Consideration of road bank angle 
+If the influence of road bank angles is included, then Eq. (2.21) can be 
+rewritten as 
+
+
+where Fbank = mgsin(@) and @ is the road bank angle with sign 
+
+convention as shown in Figure 2-8. 
+
+The yaw dynamics of the vehicle are not affected by road bank angle. 
+Hence Eq. (2.22) remains the same even in the presence of a bank angle. 
+
+
+7 
+
+
+CW 
+
+. 
+A " B 
+
+cross-section 9 
+
+
+s4- 
+
+
+b 
+
+
+Figure 2-8. Sign convention for bank angle 
+
+
+Comment on lateral tire forces at larger slip angles 
+
+The assumption that the lateral tire force is proportional to slip angle will 
+
+not hold at large slip angles. In such cases, the lateral tire force will depend 
+
+on slip angle, the normal tire load F,, the tire-road friction coefficient p 
+and also the magnitude of longitudinal tire force that is being simultaneously 
+
+generated. For a more complete lateral tire model that includes the 
+
+
+2. LATERAL VEHICLE DYNAMICS 
+
+
+3 3 
+
+
+influence of all these variables, see chapter 13 of this book. At large slip 
+angles, the tire model will no longer be linear. 
+
+
+2.4 
+
+
+MOTION OF A PARTICLE RELATIVE TO A 
+ROTATING FRAME 
+
+
+This section describes the relation between acceleration in body fixed 
+coordinates and acceleration in inertial coordinates for a general rotating 
+rigid body. This formulation can be used to obtain inertial acceleration 
+values of a vehicle with yaw rate, roll and pitch rotational motion. In this 
+section, the formulation is used to obtain inertial acceleration along the 
+
+lateral axis of a vehicle which has rotational yaw motion. 
+
+
+Consider a rotating body, as shown in Figure 2-9, described in two 
+
+coordinate systems : a coordinate system fixed in inertial space (XYZ) and a 
+coordinate system fixed to the body (xyz). At the time instant under 
+
+consideration, assume that both coordinate systems have the same 
+
+orientation. Let the angular speed of the body be a. 
+
+
+Figure 2-9. Inertial and body-fixed coordinate systems 
+
+
+Consider a particle P with inertial coordinates [X Y z]T and body- 
+
+fixed coordinates [x y z] T located on the body. Let 7 be the vector 
+from the origin of the inertial coordinate system to the point P. The 
+
+
+Chapter 2 
+
+
+acceleration of this particle in inertial coordinates can be related to its 
+acceleration in body-fixed coordinates as follows (Merriam and Kraige, 
+
+1987): 
+
+
+All the vectors on the right-hand side of the above equation are expressed 
+
+in body-fixed coordinates. 
+
+Apply Eq. (2.33) to the case of the lateral vehicle system shown in Figure 
+
+2- 10. 
+Let 1, ?2* J, k be unit vectors in the direction of the x, y, z axes. We have 
+
+
+7 = -Rj * 
+
+
+From Eq. (2.33) 
+
+
+Hence ay =y R+j;=Vxp+j;. 2 
+
+
+Hence the inertial acceleration along the y axis is 
+
+
+2. LATERAL VEHICLE DYNAMICS 
+
+
+3 5 
+
+
+Figure 2-10. The lateral system in terms of rotating coordinates 
+
+
+DYNAMIC MODEL IN TERMS OF ERROR WITH 
+RESPECT TO ROAD 
+
+
+2.5 
+
+
+When the objective is to develop a steering control system for automatic 
+
+lane keeping, it is useful to utilize a dynamic model in which the state 
+
+variables are in terms of position and orientation error with respect to the 
+
+road. 
+
+Hence the lateral model developed in section 2.3 will be re-defined in 
+
+terms of the following error variables: 
+
+el, the distance of the c.g. of the vehicle from the center line of the lane 
+
+e2, the orientation error of the vehicle with respect to the road. 
+Consider a vehicle traveling with constant longitudinal velocity V,on a 
+
+road of constant radius R . Again, assume that the radius R is large so that 
+
+
+Chapter 2 
+
+
+the same small angle assumptions as in the previous section can be made. 
+Define the rate of change of the desired orientation of the vehicle as 
+
+
+The desired acceleration of the vehicle can then be written as 
+
+
+Define el and e2 as follows (Guldner, et. al., 1996): 
+
+
+and 
+
+
+e2 = W- vdes 
+
+
+Define 
+
+
+Eq. (2.42) is consistent with Eq. (2.40) if the velocity Vx is constant. If 
+the velocity were not constant, one would integrate Eq. (2.40) and obtain 
+
+
+This would yield a model that is nonlinear and time varying and would 
+not be useful for control system design. Hence the approach taken is to 
+assume the longitudinal velocity is constant and obtain a LTI model. If the 
+velocity varies, the LTI model is replaced with an LPV model in which 
+longitudinal velocity is a time varying parameter (see section 3.4 in the next 
+
+chapter). 
+
+Substituting from Eqs. (2.41) and (2.42) into (2.21) and (2.22), we find 

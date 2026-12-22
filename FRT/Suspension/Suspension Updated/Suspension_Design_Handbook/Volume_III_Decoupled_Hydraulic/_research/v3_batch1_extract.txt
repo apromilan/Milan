@@ -1,0 +1,1136 @@
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 3.7-3.8 (Bellcrank, Anti-Tension & 6-MR) | PDF Pages: [86 87 88 89 90 91 92]
+====================================================================
+
+--- PDF p.86 ---
+52
+
+
+Suspension Geometry and Mode-Decoupling Architecture
+
+
+of 32.8% and anti-lift of 4.6%. The resultant geometries are represented in Figures 3.15
+
+and 3.16, with the hardpoints of Tables 3.9 and 3.10.
+
+Table 3.9: Second suspension hardpoint coor-
+dinates for the front-left quarter.
+
+
+Point
+
+A
+
+B
+
+C
+
+D
+
+E
+
+F
+
+G
+
+H
+
+
+X [mm]
+243.57
+243.57
+530.48
+168.64
+168.64
+547.43
+182.88
+503.30
+
+
+Y [mm]
+−120.00
+
+152.44
+
+18.54
+−170.00
+
+172.34
+
+1.23
+−68.00
+−68.00
+
+
+Z [mm]
+252.10
+236.92
+286.08
+126.70
+128.94
+121.37
+139.00
+155.00
+
+
+Figure 3.15: Wireframe representation of
+the second front suspension geometry.
+
+
+Table 3.10: Second suspension hardpoint co-
+ordinates for the rear-left quarter.
+
+
+Point
+
+A
+
+B
+
+C
+
+D
+
+E
+
+F
+
+G
+
+H
+
+
+X [mm]
+243.96
+244.00
+538.00
+244.00
+244.00
+555.45
+243.60
+560.91
+
+
+Y [mm]
+1405.31
+1655.50
+1530.00
+1412.49
+1647.50
+1530.00
+1611.25
+1611.25
+
+
+Z [mm]
+244.70
+247.47
+277.74
+125.89
+125.96
+106.50
+170.00
+170.00
+
+
+Figure 3.16: Wireframe representation of
+the second rear suspension geometry.
+
+
+3.6.3
+
+
+Final Suspension Geometry
+
+
+Inclining the wishbone pivots displaced the front suspension instant centres and introduced
+excessive bump steer. To correct it, the wishbone chassis pivots were repositioned so
+that the instant centres return to the line through the tie-rod ends, keeping the tie-rod
+coordinates unchanged; this correction is detailed in Chapter 5. The rear geometry was not
+affected and remains as given in Table 3.10. The resulting front hardpoints are presented
+in Figure 3.17 and Table 3.11.
+
+
+3.7 Bellcrank Layout and Roll–Heave Decoupling Concept
+
+
+53
+
+
+Table 3.11: Final suspension hardpoint coor-
+dinates for the front-left quarter.
+
+
+Point
+
+A
+
+B
+
+C
+
+D
+
+E
+
+F
+
+G
+
+H
+
+
+X [mm]
+243.57
+243.57
+530.48
+168.64
+168.64
+547.43
+182.88
+503.30
+
+
+Y [mm]
+−120.00
+
+154.37
+
+18.54
+−170.00
+
+172.30
+
+1.23
+−68.00
+−68.00
+
+
+Z [mm]
+223.41
+217.75
+286.08
+118.13
+123.15
+121.37
+139.00
+155.00
+
+
+Figure 3.17: Wireframe representation of
+the final front suspension geometry.
+
+
+3.7
+
+
+Bellcrank Layout and Roll–Heave Decoupling Concept
+
+
+Once a feasible baseline geometry is defined, the suspension concept must be connected
+to the inboard elastic system. This integration is achieved through a bellcrank layout
+compatible with the roll–heave decoupled architecture introduced in Chapter 2, as the one
+shown in Figure 3.18.
+
+Each axle carries two bellcranks, one per corner, driven by the respective pushrod.
+The two bellcranks are connected to each other by two elastic paths instead of the single
+spring–damper unit per corner of a conventional layout. The first path is the heave element,
+mounted so that it is displaced only when both wheels move in the same direction; the
+second is the roll element, mounted so that it is displaced only when the wheels move in
+opposite directions. Symmetric wheel travel therefore loads the heave element alone, and
+antisymmetric travel loads the roll element alone, which is what makes the anti-roll bar
+of a conventional suspension unnecessary.
+
+The roll element requires an additional provision. The relative motion of the two
+bellcranks reverses sign between left-hand and right-hand roll, but a coil spring can only
+be loaded in compression. An anti-tension device is therefore used. The damper is held
+between two collars, and a pair of parallel rods connects the two ends of the unit along the
+outside of the dampers. This arrangement inverts the load path in the extension stroke:
+whichever way the unit moves, one collar advances towards the other and the spring is
+compressed. The spring is thus compressed in both the compression and the extension
+stroke.
+
+The reference state is the neutral position, in which both collars rest against their seats
+and the damper sits at its installed length, in the static position (Figure 3.19a). Wheel
+travel in either roll direction compresses the spring from this state, and the collar spacing
+is reduced by the same amount whether the unit shortens (Figure 3.19b) or lengthens
+
+
+54
+
+
+Suspension Geometry and Mode-Decoupling Architecture
+
+
+(Figure 3.19c). When the roll direction reverses, the spring first returns to the neutral
+position, where its force passes through zero, and is then compressed again by the opposite
+collar. The roll rate is therefore symmetric about the neutral position, and the spring never
+sees tension. The damper is used in the same way in both roll directions: its compression
+curve acts as the vehicle rolls away from the neutral position, and its rebound curve acts
+as it returns to it.
+
+Two consequences follow. No preload is required to keep the spring in compression, and
+the full compression stroke is available in each roll direction, which doubles the relative
+bellcrank travel that a given spring length can accommodate. This is what allows the high
+roll motion ratio adopted in Section 3.8.1.
+
+
+Figure 3.18: Concept layout of the roll–heave decoupled mechanism.
+
+
+The layout presented here is the functional concept, with the bellcranks represented
+as rigid bodies of arbitrary shape. Their detailed geometry follows from the load cases of
+Chapter 6, and the final assembly, once the elastic elements are selected and the mechanism
+is packaged against the monocoque, is presented in Chapter 7.
+
+
+3.8
+
+
+Motion-Ratio Framework of the Decoupled Architec-
+ture
+
+
+The bellcrank layout of Section 3.7 routes the wheel motion into two distinct elastic paths,
+each mounted between the two bellcranks of an axle. This has a direct consequence on
+the kinematic description of the suspension. In a conventional four-corner arrangement,
+a single Motion Ratio (MR) per corner, defined as the wheel displacement divided by the
+spring displacement, is sufficient to characterise the elastic behaviour. In the decoupled
+architecture the relationship between wheel motion and element displacement is mode-
+dependent and asymmetric, and six motion ratios are used to describe it, of which four
+are independent. The anti-tension device does not participate in this description: it only
+enforces that the roll element is loaded in compression for either roll direction.
+
+The four individual motion ratios relate each element to the jounce of a single wheel,
+the opposite wheel being held fixed. The bellcrank geometry does not guarantee that the
+
+
+3.8 Motion-Ratio Framework of the Decoupled Architecture
+
+
+55
+
+
+(a) Neutral position
+
+
+(b) Compression stroke
+
+
+(c) Extension stroke
+
+
+Figure 3.19: Anti-tension device: the spring is compressed from the neutral position in
+both directions of relative bellcrank motion.
+
+
+56
+
+
+Suspension Geometry and Mode-Decoupling Architecture
+
+
+two sides are equivalent, so these ratios may take distinct values on the left and right;
+whether they do on the present design is established in Section 5.5:
+
+
+• Individual heave motion ratios MRh,L and MRh,R: jounce of the left and right
+wheel, respectively, per unit displacement of the heave element.
+
+
+• Individual roll motion ratios MRr,L and MRr,R: jounce of the left and right
+wheel, respectively, per unit displacement of the roll element.
+
+
+The heave and roll motion ratios relate each element to the chassis motion it controls,
+and follow from the individual ones. Superposing the contributions of the two wheels gives
+the element displacement in each mode,
+
+
+δh = MRzLh,L + MRzRh,R , δr = MRzLr,L − MRzRr,R ,
+
+from which the heave motion ratio MR, defined for equal wheel displacements, and
+the roll motion ratio MRr, defined for equal and opposite wheel displacements, are the
+harmonic means of the corresponding pair:
+
+
+(3.1)
+
+
+2 2
+MR = 1 1 MRr = 1 1
++ +
+MRh,L MRh,R MRr,L MRr,R
+
+For a symmetric axle the two members of each pair are equal and the heave or roll
+ratio reduces to their common value.
+The heave and roll motion ratios govern the corresponding wheel rates and, through
+them, the natural frequencies of the sprung mass. The individual motion ratios capture
+the left–right asymmetry of the bellcrank geometry and are required whenever a single
+wheel is excited in isolation, as in the load cases of the bellcrank mechanism. The heave
+motion ratio MR is that of the shared heave element, on which both wheels act jointly, so
+that the element displacement under symmetric travel z is 2z/MR, and it is in this sense
+that it is carried through Chapter 4. The motion ratios are evaluated numerically, by
+imposing a finite vertical displacement ±∆z on the wheels in the heave or roll pattern and
+measuring the resulting element displacement. Because they vary along the suspension
+travel, any wheel rate derived from them is position-dependent rather than constant.
+
+
+,
+
+
+.
+
+
+(3.2)
+
+
+3.8.1
+
+
+Design Implications of the Motion Ratios
+
+
+Two consequences of this framework govern the bellcrank geometry.
+
+The first is that the individual roll motion ratio is independent of the heave motion
+ratio. In a conventional suspension the motion ratio is designed to rise with upward
+wheel travel, stiffening the corner towards the end of its stroke, but in roll this couples
+the two wheels unfavourably, since the progression cannot be applied to the loaded side
+alone without disturbing the heave response. The decoupled architecture removes this
+
+
+3.9 Chapter Conclusions
+
+
+57
+
+
+constraint, allowing the individual roll motion ratio to be shaped so that the loaded outer
+wheel becomes softer in roll, which reduces the jacking tendency discussed in Section 2.5.1
+and improves mechanical grip on the wheel carrying the larger share of the lateral load.
+
+The second is that the two elements impose opposite preferences on the pushrod po-
+sition. The roll element benefits from a high motion ratio, since the anti-tension device
+doubles the usable stroke and a high roll motion ratio keeps the roll damper within its
+favourable velocity and displacement window. The heave element benefits from a lower
+motion ratio, since it sees the combined displacement of both wheels, and a high motion
+ratio would demand a disproportionately stiff and long-stroke heave spring. The pushrod
+position is therefore one of the central packaging trade-offs of the bellcrank design, and it
+is resolved with the stiffness targets of Chapter 4.
+
+
+3.9
+
+
+Chapter Conclusions
+
+
+This chapter established the geometric and kinematic basis of the decoupled suspension.
+Starting from the design requirements and packaging constraints, the tyre data and the
+vehicle dynamic targets were defined, including the roll-centre heights justified through
+the load-transfer decomposition and the preliminary kinematic targets for camber, caster,
+and bump steer. From these, the outer hardpoints and the baseline suspension geometry
+were established.
+
+The core of the chapter is the mode-decoupling architecture: the bellcrank layout that
+routes the wheel motion into separate heave and roll elements, the anti-tension device
+that keeps the roll element in compression, and the motion-ratio framework that describes
+the mechanism. Because the bellcranks are not necessarily symmetric, four independent
+motion ratios are needed, from which the heave and roll ratios follow, and together they
+set the pushrod geometry through two opposing requirements. The virtual-work relations
+linking the motion ratios to the wheel rates are derived in Section 4.3, where they are first
+used.
+
+The baseline geometry and the motion-ratio framework provide the inputs for the elas-
+tic and damping definition of Chapter 4 and for the simulation environment of Chapter 5.
+
+
+58
+
+
+Suspension Geometry and Mode-Decoupling Architecture
+
+====================================================================
+SOURCE: Xu et al. (2025) Sec. 2.1-2.2 (Stepped-Shaft Decoupling Mechanism) | PDF Pages: [2 3 4 5]
+====================================================================
+
+--- PDF p.2 ---
+H. Xu, J. Xu, X. Cui, Y.Zhou, X. Sun, and Z.Wang
+
+
+The above analysis shows that the adjustable property of the
+doubleshock absorberand sidestabilizer barsuspension islim-
+ited, the mass is increased, and the third spring design cannot
+completely achieve the decoupling of pitch and roll stiffness.
+Decoupling suspensions designed by some scholars lack evalu-
+ation through full vehicle simulation and real vehicle tests, and
+the improvement of vehicle handling stability by such design
+awaits verification. Therefore, a decoupling suspension design
+scheme is proposed in this paper. Two independent spring shock
+absorbers correspond to the trim and roll conditions, respec-
+tively, in theory achieving the decoupled pitch stiffness and roll
+stiffness. Basedon the ADAMS/CARmodule, asuspension dy-
+namic model is established for simulation and optimization to
+assessthe findingsof thetheoreticalanalysis. Finally,a realve-
+hicle test is conducted to verify the improvement of handling
+stability of the full vehicle by the design.
+
+To determine the impact of suspension on the handling and
+stability performance of the racing, most scholars use virtual
+simulation to study the overall performance of the racing [16].
+Pridie and Antonya designed a formula racing suspension and
+conducted braking and acceleration simulation tests on the vir-
+tual model [17]. The vehicle performance was analyzed by
+Zhang et al., with ADAMS/CAR used for contrast according
+to the evaluation index of minimum time handling and stabil-
+ity [18]. Kim et al. established a virtual prototype model of
+the suspension of a heavy truck. The key hard point coordi-
+nates of the suspension are taken as design variables to optimize
+the suspension characteristics [19]. To improve the suspension
+performance of the racing, Vlad et al. optimized the wheel align-
+ment parameters by identifying hard point coordinates that had
+a significant impact on the optimization objectives [20]. Zhang
+et al. conducted a simulation of the vehicle dynamics model of
+the racing in the eight-shaped ring project, analyzing the perfor-
+mance of theracing on actual tracks [21]. Balena et al. conducted
+an acceleration, braking, and eight-shaped ring project based on
+the racing dynamicsmodel to assess theoverall handling stabil-
+ity of the racing [22]. However, certain subjective factors in the
+evaluationparameters ofthetest cannotbetterassess theoverall
+performance of the racing.
+
+Toassessmoreobjectively whethertherelevantparametersof
+each test of the racing meet the requirements, most researchers
+refer to the Chinese vehicle handling stability test method to
+conduct simulation tests and evaluate them according to the
+Chinese vehicle handling stability index limit and evaluation
+method [23,24]. Chai conducted kinetic simulation optimiza-
+tion on FSAE racing suspension based on ADAMS/CAR soft-
+ware and performed vehicle handling stability simulation and
+score evaluation [25]. Zhang conducted simulation tests such
+as the steady-state slewing test and snake-shaped test on FSAE
+racingand scoredand evaluated each evaluation parameter[26].
+The relevantresearchers refer tothe Chinese test methodto test
+the FSAE racing, but the radius of the steady-state slewing test
+and thepile spacing ofthe snake-shaped test exceedsthe radius
+and pile spacing of the racing competition project. The score
+obtained bythe test canshow thatthe vehicle meetsthe compe-
+tition requirements, but the competition performance cannot be
+better assessed.
+
+
+To better assess the performance of the racing, Zhou from
+Chang’an University proposed an index to evaluate the steady-
+state slewing test, i.e., the maximum lateral acceleration [27].
+Large lateral acceleration means that the lateral limit perfor-
+mance of the vehicle is better, and the control stability of the
+full vehicle is also better. Qiao et al. from Chang’an University
+pointed out that racing with a large lateral acceleration could
+quickly pass through the splayed loop project with a turning
+radius of only 9.125 m [28]. Therefore, the maximum lateral
+acceleration is taken as the evaluation index of the steady-state
+slewing test. Yang and Hong proposed taking the maximum
+lateral acceleration as the evaluation index of the steady-state
+slewing test and determined the upper and lower limits of the
+scoring formula according to the results [29, 30].
+
+The above analysis has significance for the handling stabil-
+ity evaluation of formula racing. This paper comprehensively
+considers the test methods of national standards, industry eval-
+uation standards, and competition project requirements, using
+the maximum lateral acceleration, understeer degree, and body
+roll degree as the test evaluation indicators. In addition, the test
+standards areimproved, difficulties are overcome,and the com-
+prehensive score of the steady-state slewing test is calculated
+for a more comprehensive evaluation of the vehicle handling
+stability.
+
+
+2. DECOUPLED SUSPENSION SCHEME AND DESIGN
+
+The decoupled layout scheme is adopted for the suspension to
+solve the problem of pitch and roll stiffness being difficult to
+adjust, and the motion law of the suspension is analyzed. The
+workflow is shown in Fig.1.
+
+
+Fig. 1. Design and verification of decoupling suspension
+Workflow Diagram 1
+
+
+2.1. Dynamic analysis of decoupling suspension layout
+
+scheme
+
+(1) Layout scheme
+
+The main components and arrangement scheme of decoupling
+suspension are shown in Fig. 2. Due to the approximate hori-
+zontal arrangement of the shock absorber in the FSAE racing
+suspension design, the small ground clearance of the racing, and
+
+
+2
+
+
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+
+
+Handling stability analysis of decoupling suspension for formula racing
+
+
+the low height of the whole vehicle, the rocker arm required for
+the connection between the shock absorber and the cross-arm
+is transformed into a stepped shaft, as shown in Fig. 2a and 2b.
+There are two rotating arms on one stepped shaft, and the con-
+nection points on the rotating arm connect with the push rod and
+two spring shock absorber assemblies, respectively. Both ends
+of the stepped shaft are fixed on the frame through the support.
+
+
+shaftrotatesclockwiseor counterclockwisesimultaneously,the
+distance between the two points connecting the inclined spring
+damper assembly on the ladder shafts on both sides increases
+or decreases. Therefore, the inclined spring damper assembly is
+either compressed or stretched, as shown in Fig. 3b.
+
+It can be seen from motion analysis that the length of the
+inclined spring damper assembly remains unchanged when the
+racing body is in pitching motion. The length of the lateral
+spring damper assembly remains the same when the racing body
+rolls, so the lateral springs provide the pitch stiffness of the
+suspension, and the inclined springs provide the roll stiffness of
+thesuspension; decouplingofsuspensionpitchstiffness androll
+stiffness is theoretically achieved.
+
+
+2.2. Modeling and simulation analysis of decoupling
+
+suspension
+
+The decoupling suspension model is established in the
+ADAMS/CAR module and assembled with the suspension test
+benchtoobtainthesimulationmodelsoffrontandrearsuspen-
+sion test benches, as shown in Fig. 4.
+
+
+(a) Left step shaft
+
+
+(b) Right step shaft
+
+
+(c) General arrangement
+
+
+Fig. 2. Decoupling arrangement
+
+
+(a) Front suspension frame
+
+
+(b) Rear suspensionframe
+
+
+(2) Analysis of motion
+
+Whentheracingis inpitchmotion,pushrodson bothsidespush
+the step shaft and rotate inward simultaneously. The distance
+between the two points connecting the lateral spring damper
+assembly on the ladder shafts on both sides diminishes. There-
+fore, the lateral spring damper assembly is compressed. While
+the step axis rotates inward simultaneously, the distance between
+the two points connecting the inclined spring damper assembly
+on the ladder shafts on both sides remains unchanged. There-
+fore, the inclined spring damper assembly is not compressed, as
+shown in Fig. 3a.
+
+
+Fig. 4. Simulation model
+
+
+The simulation of suspension is performed by inputting ex-
+citation to wheels. First, input the vertical run-out of the same
+size and direction to the left and right wheels of the same axle to
+simulate the wheel run-out caused by the car body when encoun-
+tering obstacles or accelerating and decelerating. Next, enter the
+same but opposite vertical run-out to simulate the wheel run-out
+caused by the car turning. The lateral spring provides rigidity
+under the excitation of two wheels in the same direction. If the
+oblique spring does not work, the change of its length shall be
+as smallas possible. Underthe double-wheelreverse excitation,
+the inclined spring provides rigidity, the horizontal spring does
+not work, and the change of its length is as small as possible.
+
+To further judge whether the decoupled suspension is com-
+pletely decoupled,the frontand rearsuspensions areinput with
+the excitationof two wheelsin thesame direction andthe excita-
+tion of two wheels in the opposite direction. The wheel run-out
+range is [–30 mm, 30 mm]. Observe the spring length change
+that does not provide rigidity when the front and rear suspen-
+sions are jumping and optimize and adjust the hard point co-
+ordinates of the suspension according to the simulation results.
+Through continuous iterative calculation, the final spring length
+change curve that does not provide the rigidity is obtained, as
+shown in Figs. 5 and 6.
+
+
+(a) Pitch motion
+
+
+(b) Rolling motion
+
+
+Fig. 3. Motion law of decoupling suspension
+
+
+When the racing is in roll motion, push rods on both sides
+push the ladder shaft to rotate clockwise or counterclockwise
+simultaneously. The distance between thetwo points connecting
+the lateral spring damper assembly on the ladder shafts on both
+sides remains unchanged. Therefore, the lateral spring damper
+assembly is neither compressed nor extended. While the step
+
+
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+
+
+3
+
+
+H. Xu, J. Xu, X. Cui, Y.Zhou, X. Sun, and Z.Wang
+
+
+Analysis shows that the length change of the oblique spring is
+small under the same direction of double-wheel excitation, and
+the length change of the lateral spring is small under the opposite
+direction of double-wheel excitation. However, the wheel run-
+outin theactualcompetitionis farlowerthanthe simulatedtire
+run-out, so the spring not providing stiffness exhibits a slight
+change, with achieved decoupling of pitch and roll stiffness.
+
+
+(a) Length of oblique spring when the double wheels bounce
+in the same direction
+
+
+2.3. Wheel alignment parameter selection and suspension
+
+geometry design
+
+Based on the simulation results and the competition experi-
+ence over the years, the wheel positioning parameters are se-
+lected [31], and the hard point size of the suspension geometry
+is designed.
+
+
+(1) Selection of wheel alignment parameters
+
+Wheel alignmentparameters include camberangle, toe-in angle,
+kingpin inclination angle, and kingpin caster angle.
+
+Wheel alignment parameters as shown in Table1.
+
+
+(b) Length of lateral spring when the double wheels bounce
+in the opposite direction
+
+
+Fig. 5. Simulation curve of length change of front suspension spring
+
+
+Table 1
+Wheel alignment parameters
+
+
+It can be seen from Fig. 5 that the length variation of the
+front suspension inclined spring is 0.06 mm under the excitation
+of double wheels in the same direction. Under the opposite
+direction excitation of double wheels, the length variation of the
+transversal spring is 0.04 mm, and the length variation of the
+spring is minimal.
+
+It can be seen from Fig. 6 that the length variation of the
+inclined spring of the rear suspension is 0.04 mm under the
+excitationof doublewheels inthe samedirection. Underthe op-
+posite direction excitation of double wheels, the length variation
+of the transversal spring is 0.06 mm, and the length variation of
+the spring is minimal.
+
+
+Kingpin Kingpin
+Camber Toe-in
+
+caster inclination
+
+angle angle
+angle angle
+
+3Ł52◦ 4◦
+
+0 0
+
+
+Positioning parameters
+
+
+1◦
+
+1◦
+
+
+0Ł2◦
+
+0Ł1◦
+
+
+Front suspension frame
+
+Rear suspension frame
+
+
+(2) Suspension geometry design
+
+Based on the simulation results and the entry experience of
+the Shandong University of Technology in formula racing, the
+basicparameters forsettingthe suspensiondesignare shownin
+Table 2.
+
+
+Table 2
+Basic parameters
+
+
+Height
+Offset
+
+of center
+frequency
+of mass
+
+(Hz)
+(mm)
+
+320
+
+
+Wheel
+track
+
+(mm)
+
+
+Axle
+load
+
+ratio
+
+
+Cross
+arm
+
+ratio
+
+
+Wheelbase
+
+(mm)
+
+
+1560
+
+
+1180
+
+
+47:53
+
+
+0.8
+
+
+3.6
+
+
+(a) Length of oblique spring when the double wheels bounce
+in the same direction
+
+
+The frontview of thefront suspension isdesigned according
+to the geometric design knowledge of the vehicle suspension,
+as shown in Fig. 7. Hard point coordinates of front and rear
+suspensions are shown in Table3 and Table 4.
+
+
+(b) Length of lateral spring when the double wheels bounce
+in the opposite direction
+
+
+Fig. 6. Simulation curve of length change of rear suspension spring
+
+
+Fig. 7. Front view geometry of the front suspension
+
+
+4
+
+
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+
+
+Handling stability analysis of decoupling suspension for formula racing
+
+
+Table 3
+Coordinates of initial hard point of front
+
+
+Name
+
+Forward point of step axis
+Rear point of stepaxis
+Front point of lower wishbone
+Outer point of lower wishbone
+Rear point of lower wishbone
+Push rod inner point
+External point of push rod
+Inner point of steering tie rod
+Outer point of steering tie rod
+Front point of upper wishbone
+Outer point of upper wishbone
+Rear point of upper wishbone
+Wheel core point
+Left point of oblique spring damper
+Right point of oblique spring damper
+Left point of lateral spring damper
+Right point of lateral spring damper
+
+
+X
+
+90.765
+10.765
+
+150
+
+0
+150
+10.765
+10.765
+29Ł0031
+58Ł579
+139.235
+10.765
+160.765
+
+0
+90.765
+90.765
+10.765
+10.765
+
+
+Y
+
+–180
+–180
+–200
+–549
+–200
+–215.3
+
+–501.763
+
+–219.933
+–545
+–240.77
+
+–536.763
+–240.77
+–595
+–172
+172
+–172.9
+172.9
+
+
+Z
+
+420
+420
+
+–88.075
+–92
+
+–88.075
+454.8
+100
+–61.7
+–57.53
+50.231
+83
+50.231
+0
+387.7
+454.4
+452
+452
+
+
+hpl_bc
+hpl_bc2
+hpl_lca_front
+hpl_lca_outer
+hpl_lca_rear
+hpl_prod_inboard
+hpl_prod_outboard
+hpl_tierod_inner
+hpl_tierod_outer
+hpl_uca_front
+hpl_uca_outer
+hpl_uca_rear
+hpl_wheel_center
+hps_roll_1
+hps_roll_2
+hps_trim_left.y
+hps_trim_right.y
+
+
+Table 4
+Coordinates of initial hard point of rear
+
+
+Name
+
+Forward point of step axis
+Rear point of step axis
+Drive axle shaft output point
+Front point of lower wishbone
+Outer point of lower wishbone
+Rear point of lower wishbone
+Push rod inner point
+External point of push rod
+Inner point of lower pull rod
+Outer point of lower pull rod
+Front point of upper wishbone
+Outer point of upper wishbone
+Rear point of upper wishbone
+Wheel core point
+Left point of oblique spring damper
+Right point of oblique spring damper
+Left point of lateral spring damper
+Right point of lateral spring damper
+
+
+X
+
+1605
+1525
+1560
+1450
+1525
+1640
+1525
+1525
+1690
+1575
+1440
+1555
+1670
+1560
+1605
+1605
+1525
+1525
+
+
+Y
+
+–200
+–200
+–200.66
+–225.23
+–523
+–225.23
+–235
+–500
+–225.23
+–523
+–270.32
+
+–517.098
+–270.32
+–585
+-195.4
+195.4
+-199.5
+199.5
+
+
+Z
+
+210
+210
+0
+
+–86.621
+–93
+
+–86.621
+240
+–73
+
+–86.621
+–93
+57.559
+76
+57.559
+0
+175.4
+242.6
+242.8
+242.8
+
+
+hpl_bc
+hpl_bc2
+hpl_drive_shaft_inr
+hpl_lca_front
+hpl_lca_outer
+hpl_lca_rear
+hpl_prod_inboard
+hpl_prod_outboard
+hpl_tierod_inner
+hpl_tierod_outer
+hpl_uca_front
+hpl_uca_outer
+hpl_uca_rear
+hpl_wheel_center
+hps_roll_1
+hps_roll_2
+hps_trim_left
+hps_trim_right
+
+
+3. ESTABLISHMENT OF FULL VEHICLE MODEL
+
+Based on the ADAMS/CAR module, the assembly models of
+front suspension, steering, tire, body, power, and brake subsys-
+tem are simulated and analyzed to reflect the racing performance
+in actual operation better.
+
+
+3.1. Steering subsystem
+
+For the racing, a rack-and-pinion steering system and
+ADAMS/CAR software steering system template are adopted.
+The rack angular transmission ratio is set as 0.078 rad/m, cor-
+responding parameters are modified, each node hard point co-
+
+
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+
+
+5

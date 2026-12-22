@@ -1,0 +1,2370 @@
+
+=================================================================
+SOURCE: Guiggiani_2014_Ch8_3_Comfort_vs_RoadHolding | PDF PAGES: [255 256 257 258 259 260]
+=================================================================
+
+--- [PDF p.255] ---
+246
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig. 8.5 One-degree-of-freedom systems for the approximate evaluation of the two natural fre-
+quencies of the quarter car model (road cars only)
+
+
+freedomsystems shownin Fig. 8.5. Indeed,asalso shown in Fig.8.5,the two natural
+modesof the undampedquarter car modelare verypeculiar. For instance,again with
+the same data, the first mode, the one with f1 = 1.2 Hz, has z(t) = 8.9y(t), whereas
+the second mode, with f2 = 12.6 Hz, has y(t)=−89.1z(t). That is, they look pretty
+muchasif onlyone massat the timewere oscillating.
+
+A Formula 1 car exhibits similar figures, although with some noteworthy dif-
+ferences. Typically, the undamped system has f1  5 Hz with z(t) = 2.5y(t) and
+f2  32 Hz with z(t) =−25y(t).
+
+However, it is very important to know that while the first natural mode is quite
+insensitive to damping, the second natural mode is very damping dependent. For
+instance, in a road car having what will be called the optimal damping copt,the
+first mode has f1 = 1.21 Hz, which is very close to f1 = 1.25 Hz with no damping.
+Moreover, the amplitude of z(t) is about 8.4 times the amplitude of y(t), pretty much
+like in the undamped case. The second mode, on the other hand, has f2 = 11.1Hz
+instead of f2 = 12.6 Hz with no damping. But the most striking difference is that
+the amplitude of y(t) is only about 12 times the amplitude of z(t), instead of about
+90 times, as it was with no damping. This is to say that we should not extrapolate
+results obtained with no damping to the real case, when there is a lot of damping
+becauseofthe shock absorbers.
+
+
+8.2.2.2 QuarterCarwith Stuck ShockAbsorber
+
+
+The other theoretical case is c =∞, pretty much as travelling with a stuck shock
+absorber. The system behaves like a one-degree-of-freedom system with only one
+mass√ ms + mn on top of a spring p. There is only one natural frequency ωc =
+
+p/(ms + mn), as shown in Fig. 8.6.
+
+
+8.3 Shock Absorber Tuning
+
+
+247
+
+
+Fig. 8.6 Amplitude of the vertical acceleration of the sprung mass in a typical road car
+(ms = 1 000 kg, mn = 100 kg, k = 70 kN/m and p = 560 kN/m)
+
+
+8.3 Shock Absorber Tuning
+
+
+The quarter car model can now be used as a tool for the selection of the damping
+coefficient c of the shock absorber. Of course, we have first to set up our goal.
+Typically, in road cars we are interested in minimizing the amplitude Ω2Z of the
+vertical acceleration z ̈ = Ω2ZeiΩt of the sprung mass, thus optimizing the passenger
+comfort. On the other hand, in race cars we are more interested in minimizing the
+amplitude N of the oscillating part of the vertical force NeiΩt, thus improving road
+holding.
+
+
+8.3.1 Comfort Optimization
+
+
+To select the right amount of damping to optimize passenger comfort, let us plot
+the normalized acceleration amplitude Ω2Z/H versus the angular frequency Ω of
+the road excitation. This is done in Fig. 8.6 for some values of c, including the
+two extreme cases c = 0 and c =∞. The figure was obtained with ms = 1 000 kg,
+mn = 100 kg, k = 70 kN/m and p = 560 kN/m, that is with ms = 10mn and p = 8k.
+
+The plot for c=0 and the plot for c=∞ have four common points, marked by
+O, A, B and C in Fig. 8.6. Obviously, all other curves, for any value of c, must pass
+through the same points.
+
+The best curve, and hence the best value of the damping coefficient c, is perhaps
+the one with horizontal tangent at point A. It is a good compromise, as suggested in
+1950 by Bourcier de Carbon [2]. As also shown in Fig. 8.6, lower or higher values
+of c wouldyieldless uniform plots.
+
+
+248
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+To obtain this optimal value copt, we have to impose that the derivative at A be
+zero
+
+
+
+∂(Ω2∂ΩZ(c, Ω)) = 0
+
+Ω=ΩA
+
+where Z = Z(c, Ω) is given in (8.24). The result is the sought optimal damping
+
+coefficient copt
+
+
+(8.40)
+
+
+ 
+copt = m2s k p +p 2k
+
+where the second square root is quite close to one. With the data used to draw
+Fig. 8.6 we get copt = 5 916.08 × 1.118 = 6 614.38 Ns/m. With this value of the
+damping coefficient, we have that thetwo natural modes of the quarter car model
+
+have, respectively,ζ1 = 0.34 and ω1 1 − ζ12 = 8.1rad/s for the first mode, and
+
+ζ1 = 0.44 and ω1 1 − ζ12 = 77.0rad/s for the second mode. We see that both
+
+modes are underdamped (ζi < 1), but with a far from negligible amount of damping.
+One observation is in order here. Although the two values of ζi are quite similar, the
+time-rate decaying of the two modes, which depend on ζi ωi , are drastically different
+because the two ωi are quite far apart. For instance, in one second the amplitude of
+the first mode drops from 1 to e−0.34×8.61 = 0.05, while that of the second mode
+drops to e−0.44×85.7 = 10−17. Quite a big difference.
+
+It is worth noting that copt does not depend on the unsprung mass mn. There-
+fore, it is not necessaryto changethe shockabsorbers when,for instance,mounting
+light alloy wheel rims. On the other hand, stiffer springs do require harder shock
+absorbers.
+
+Saying that mn does not affect copt does not imply that the unsprung mass has
+no influence at all. The comfort performances for three different values of the ratio
+mn/ms are shown in Fig. 8.7. The lower the unsprung mass, the better, because the
+resultingcurve ismore uniform.
+
+The formula for the optimal value of the damping coefficient here obtained per-
+haps works to get a close to optimal damping coefficient for a Formula 1 car as
+well. Figure 8.8 is the counterpart of Fig. 8.6. We see that the two figures are quite
+different, but the copt curve is probably the best.
+
+
+(8.41)
+
+
+8.3.2 Road HoldingOptimization
+
+
+Needless to say that we need high vertical loads to have high friction forces. When
+the road is not flat, the vertical force fluctuations may impair road holding. There-
+fore, we are interested in how to determine the best shock absorber tuning to coun-
+teract these force fluctuations as much as possible. The quarter car model can be
+
+
+8.3 Shock Absorber Tuning
+
+
+249
+
+
+Fig. 8.7 Amplitude of the vertical acceleration of the sprung mass for three values of the unsprung
+mass (road car with ms = 1 000 kg, c = copt, k = 70 kN/m and p = 560 kN/m)
+
+
+Fig. 8.8 Amplitude of the vertical acceleration of the sprung mass in a typical Formula 1 car
+
+
+usefully employed to this end. We have already obtained in (8.28) the expression
+of the amplitude of the sinusoidal component of the vertical load. Of course, it is
+superimposed on the vertical load due to weight, load transfers and, possibly, aero-
+dynamic downforces.
+
+The plot of the normalized amplitude N/(pH )versus Ω is shown in Fig. 8.9
+for several values of the damping coefficient c. As before, there are the curves for
+the extreme cases c = 0 and c =∞. In this case there are only three fixed points
+
+
+250
+
+
+8
+
+
+RideComfortand Road Holding
+
+
+Fig. 8.9 Amplitude of the sinusoidal vertical load for a road car (ms = 1 000 kg, mn = 100 kg,
+k =70 kN/m and p =560 kN/m)
+
+
+Fig. 8.10 Amplitude of the sinusoidal vertical load for a road car for three values of the unsprung
+mass and c = copt
+
+
+O, Aˆ and Bˆ . The curve corresponding to c = 21 copt,copt, 2copt are also shown in
+Fig. 8.9. As before, we have assumed ms = 1 000 kg, mn = 100 kg, k = 70 kN/m
+and p = 560 kN/m, that is ms = 10mn and p = 8k.
+
+The curve for c = copt is not as good as it was with respect to comfort. For road
+holding optimization in road cars, it is better to use higher values of the damping
+coefficient c, that is c> copt.
+
+Reducing the unsprung masses is very beneficial for road holding, as shown in
+Fig. 8.10. We see that the lower the unsprung mass, the lower the vertical force
+
+
+8.3 Shock Absorber Tuning
+
+
+251
+
+
+Fig.8.11 Amplitudeof thesinusoidal verticalload fora typicalFormula1 car
+
+
+amplitude,and hencethe betterthe road holding.Therefore, using lightalloy wheels
+iscertainlya way to improveroad holding.
+
+
+8.3.3 The Inerter as aToolfor Road HoldingTuning
+
+
+Formula cars, and Formula 1 cars in particular, have wings that provide fairly high
+downforces at high speed. These devices are most efficient if kept at constant dis-
+tance from the road surface. To reduce the spring deflections under variable aero-
+dynamic loads, very stiff springs have to be used. However, stiff springs are not
+very good to absorb road irregularities. Here is where the inerter comes into play. It
+works as a sort of spring softener at high frequencies, while being almost irrelevant
+with respect to static or slowly varying loads.
+
+Let us have a look at the counterpart of Fig. 8.9 for, e.g., a Formula 1 car. The
+plot of N/(pH )versus Ω for a Formula 1 car is shown in Fig. 8.11. Interestingly
+enough, the value of copt is optimal indeed. Any other value would be worse.
+
+But we are interested in increasing the spring stiffness k without impairing the
+suspension capability to filter down road irregularities. Unfortunately, simply stiff-
+ening the springs brings a worse plot of N/(pH ), as shown in Fig. 8.12 (dashed
+line). However, the inerter can help in balancing the stiffer spring, and, in fact we
+end up with a much better plot (thick solid line in Fig. 8.12). Typically, we can
+increase the stiffness by 10–20 %, with an inertance of 25–100 kg per wheel in a
+Formula Indy car.
+
+It is worth noting that in ordinary road cars the inerter would not be beneficial.
+This is due to the totally different values of mass, stiffnesses, etc. Indeed, Figs. 8.9
+and8.11 are verydifferent.
+
+=================================================================
+SOURCE: Rajamani_2006_Ch10_11_Tradeoffs_InvariantPoints | PDF PAGES: [328 329 330 331 332 333 334 335 336 337 338 356 357 358 359 360 361]
+=================================================================
+
+--- [PDF p.328] ---
+Chapter 10 
+
+
+Figure 10-7. Unsprung Mass Mode 
+
+
+The following approximate transfer functions can then be obtained: 
+
+
+From the sprung mass mode 
+
+The equation of motion of the ldof system shown in Figure 10-6 is 
+
+
+This approximation leads to the transfer function 
+
+
+From the unsprung mass mode 
+
+The equation of motion of the ldof system shown in Figure 10-7 is 
+muzu +k,(z, -zr)+bsiu +ksz, =O 
+
+
+This leads to the relations 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+and 
+
+
+To evaluate the acuracy of the approximate transfer functions of 
+
+equations (10.32) and (10.34), Figures 10-8 and 10-9 show a comparison 
+
+between the actual and approximate transfer functions. It is clear that the 
+approximate transfer function (10.32) matches the actual transfer function 
+
+HA (s) well for the frequency range w 1 2w1. Similarly the approximate 
+
+transfer function (10.34) matches the actual transfer function HTD (s) well 
+
+for the frequency range o 2 0.5~~ 
+
+
+The suspension deflection transfer function can be approximated by 
+
+
+and 
+
+
+Armed with the above knowledge on the decoupled motions of the 
+sprung and unsprung mass, one can now study the effects of specific system 
+parameters on the performance of the suspension system. 
+
+
+Chapter I0 
+
+
+frequency (Hz) 
+
+Figure 10-8. Actual and approximate HA (s) 
+
+
+Tire deflection 
+
+
+- - - original 
+I - reduced model 
+
+
+I 
+
+
+frequency (Hz) 
+
+Figure 10-9. Actual and approximate HTD (s) 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+10.6 ANALYSIS OF VIBRATIONS IN THE SPRUNG 
+MASS MODE 
+
+
+As discussed in the previous section, the approximate transfer functions 
+for vibrations in the sprung mass mode are 
+
+
+and 
+
+
+By inspection of the simple second order transfer functions in equations 
+(10.37) and (10.38) above, it is clear that changes in the suspension stiffness 
+
+k, and in the suspension damping b, will lead to the changes in the transfer 
+
+function HA (s) and H RS (s) as shown in Table 10.1. 
+
+
+From the Table, it can be seen that a softer suspension (lower k, ) leads 
+
+to an improvement in ride quality by reducing the first resonant frequency 
+
+and hence causing the roll-off in the transfer function HA(s) to start at a 
+
+lower frequency. However, a softer suspension leads to increased 
+
+suspension deflection at low frequencies, thus increasing rattle space 
+requirements. 
+
+
+Table 10-1. Influence of Suspension Parameters on Sprung Mass Vibrations 
+
+. - 
+3 06 -- 
+~uspens~un Impact on rmpacr un 
+
+Change Ride Quality Rattle Space 
+
+Decrease GOOD BAD 
+Reduced in the Improved sprung Increased suspension 
+suspension value of mass acceleration deflection at low 
+stiffness k, the first transfer function at frequencies 
+natural high frequencies 
+frequency 
+
+Wl . 
+~etter 1 GOOD ' GOOD 
+Increased damping at Reduces or Reduces or 
+suspension the first eliminates the first eliminates the first 
+damping b, natural resonant peak resonant peak in the 
+frequency resulting in highly suspension 
+a1 improved ride deflection transfer 
+quality at the first function resulting in 
+resonant frequency. improved suspension 
+
+deflection 
+performance at the 
+
+first resonant 
+frequency. 
+
+BAD BAD 
+Deteriorates ride This change has no 
+quality at high detrimental effects 
+
+frequencies by on the suspension 
+causing a slower deflection transfer 
+roll-off and function 
+
+resulting in high 
+frequency 
+"harshness" 
+
+
+Chapter 10 
+
+
+4 
+
+
+" 
+
+
+F, 
+
+
+, 
+
+
+An increase in suspension damping b, reduces or eliminates the 
+
+resonant peak corresponding to the sprung mass natural frequency. Thus 
+the ride quality transfer function HA($) will be significantly improved at 
+
+the sprung mass frequency. However, due to the impact of b, on the 
+
+
+-# 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+numerator in equation (10.37), the higher damping introduces high 
+frequency harshness in HA (s) by causing a slower roll-off . 
+
+
+The increase in suspension damping will have no detrimental effects on 
+the suspension deflection transfer function HRS(s). It reduces or 
+
+eliminates the resonant peak in HRS (s) . 
+
+
+Consider again the decoupled sprung mass mode model of Figure 10-6. 
+
+If the damping b, were placed between the sprung mass and inertial ground, 
+
+instead of being placed between the sprung mass and the road, the resonant 
+peak in the ride quality transfer function would be damped without causing 
+the slower roll off at high frequencies. Thus significant ride quality 
+improvement at the sprung mass frequency could be obtained without any 
+high frequency harshness. Such a damper placed between the sprung mass 
+and inertial ground is called a "sky-hook" damper. While the benefits of a 
+sky-hook damper are clear, it is obviously not directly realizable in a passive 
+suspension system. In the case of an active suspension system, the 
+equivalent effect of a sky-hook damper can be obtained by controlling a 
+hydraulic actuator placed between the sprung and unsprung masses 
+(Redfield and Karnopp, 1989). 
+
+
+10.7 
+
+
+ANALYSIS OF VIBRATIONS IN THE UNSPRUNG 
+MASS MODE 
+
+
+For the case where 1 z, I >> 1 z, I (in the unsprung mass mode), the 
+quarter car system can be replaced by the 1 dof system shown in Figure 10-7 
+
+earlier. As seen earlier, the tire deflection transfer function in this case can 
+
+be approximated by 
+
+
+308 
+
+
+Chapter 10 
+
+
+Influence of tire stiffnes on road holding 
+
+
+By examining the simple second order transfer function in equation 
+
+(10.39), it is clear that an increase in tire stiffness reduces tire deflection by 
+
+reducing the low frequency asymptotte of HTD(s) . Table 10.2 summarizes 
+the influence of an increase in tire stiffness. 
+
+
+Table 10-2. Influence of Suspension Parameters on Unsprung Mass Vibrations 
+
+
+GOOD 
+
+
+Increased tire Increase in the value of 
+
+stiffness k, the second natural Improves tire deflection 
+
+frequency w2. transfer function by 
+reducing its low 
+
+Reduction in the low frequency asymptote 
+
+frequency asymptote of 
+
+the tire deflection 
+
+transfer function. 
+
+
+10.8 
+
+
+VERIFICATION USING THE COMPLETE 
+QUARTER CAR MODEL 
+
+
+10.8.1 Verification of the influence of suspension stiffness 
+
+
+The effects of decreasing suspension stiffness k, are studied in Figures 
+
+10-10, 10-1 1 and 10-12 by reducing k, by a factor of 10. The suspension 
+damping is correspondingly reduced so that the damping ratio remains 0.25. 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+Sprung mass acceleration 
+
+
+frequency (Hz) 
+
+Figure 10-10. 1 HA (jW) I with reduced suspension stiffness 
+
+
+Suspension deflection 
+
+
+frequency (Hz) 
+
+Figure 10-11. I HRS (jW) I with reduced suspension stiffness 
+
+
+Chapter 10 
+
+
+As seen in Figure 10-10, the softer suspension is seen to provide better 
+vibration isolation (reduced sprung mass acceleration). However, as seen in 
+
+Figure 10-11, rattle space requirements are higher. The tire deflection 
+performance with the softer suspension is shown in Figure 10-12. Tire 
+deflection is significantly reduced at the sprung mass natural frequency. 
+
+However, it appears to have a higher peak at the unsprung mass resonant 
+frequency due to the reduced suspension damping, since the tire by itself has 
+very little damping. 
+
+
+frequency (Hz) 
+
+Figure 10-12. 1 HTD ( j~) I with reduced suspension stiffness 
+
+
+10.8.2 Verification of the influence of suspension damping 
+
+
+Next, the effects of increasing suspension damping only are studied by 
+increasing damping coefficient b, by a factor of 2. The new damping ratio 
+
+becomes 0.5 (originally the damping ratio was 0.25). 
+
+
+In Figure 10-13, the higher damping is seen to reduce the sprung mass 
+resonant peak of the acceleration transfer function but at the cost of high 
+
+
+10. Design and Analysis of Passive Automotive Suspensions 
+
+
+frequency harshness ( slower roll-off in sprung mass acceleration at high 
+frequencies). Higher damping reduces both resonant peaks in the suspension 
+deflection transfer function, as seen in Figure 10-14, leading to significant 
+overall improvement in suspension deflection performance. Similarly, 
+
+higher suspension damping also lead to increased damping ratios for both 
+
+resonant peaks in the tire deflection transfer function, as seen in Figure 10- 
+15. 
+
+
+Sprung mass acceleration 
+
+
+I . ,,,,, 1 , . . l...ll . , .,,... 1 , 
+1 
+
+lo-' 1 o0 1 0' 1 02 
+
+frequency (Hz) 
+
+Figure 10-13. 1 HA (j~) I with reduced suspension stiffness 
+
+
+1 
+
+
+1 11.1. 
+. 
+
+1 o3 
+
+
+1 o-~ 
+1 o-~ 
+
+
+Chapter 10 
+
+
+Suspension deflection 
+
+.I ...... ..... ...... 
+1 
+
+
+'-1 
+
+
+'1 
+
+
+frequency (Hz) 
+
+Figure 10-14. 1 HRS ( j W) I with increased suspension damping 
+
+
+Tire deflection 
+
+
+-.-, ........ 
+
+original 
+higher damping 
+
+
+1 
+
+
+I 
+
+
+1 o-~ 
+
+
+10-I 1 oO 1 o1 
+frequency (Hz) 
+
+Figure 10-15. 1 HTD ( j W) I with increased suspension damping 
+
+
+1 02 
+
+
+Chapter 11 
+
+
+with the matrix P being given by the positive semi-definite solution to the 
+Riccati equation 
+
+
+The optimal value of the performance index with the above control input 
+is 
+
+
+In this chapter, the LQR solution of equation (1 1.1 1) will be used as the 
+solution to the H2 optimal control problem of minimizing the variance of 
+
+the variables z in the presence of the white noise disturbance d . 
+
+
+11.2.3 LQR formulation for active suspension design 
+
+
+The original research on which the results presented in sections 11.2 - 
+11.7 of this chapter are largely based are credited to the doctoral dissertation 
+
+of Tetsuro Butsuen (Butsuen, 1989). 
+Define the following quadratic performance index. 
+
+
+(11.14) 
+where the weighting factors p, , p2, p3 and p4 can be chosen so as to 
+emphasize appropriate variables of interest. 
+
+
+11. Active Automotive Suspensions 
+
+
+The performance index J can be put into the standard matrix form of 
+equation (1 1 .lo) as follows (Butsuen, 1989). We have 
+
+
+Hence 
+
+
+where 
+
+
+and 
+
+
+The performance index is then written as 
+
+
+Along the lines of the solution discussed in equation (11.11), the 
+solution to the optimal control problem that minimizes this performance 
+
+
+Chapter 11 
+
+
+index is a state feedback law Fa = -Gx where the feedback gain G is 
+determined by solving the following Riccati equation 
+
+
+The gain matrix G in equation (1 1.17) consists of two parts: R -1 B T P 
+and R-IN. Note that R-IN does not depend on the solution to the Riccati 
+
+equation (1 1.16). It also does not depend on the weights pl , p, , p3 and 
+
+p4 used in the performance index. It turns out that (Butsuen, 1989) 
+
+
+a) the first term R -1 B T P depends on the choice of the weights p, , p2, 
+p3 and p4 used in the performance index 
+
+b) the second term R-IN exactly cancels out the passive force 
+
+k,xl + b, (x2 - x4) due to the passive spring and damper. 
+
+
+Hence the total force that acts on the sprung and unsprung masses in the 
+
+case of this control system is independent of the passive elements k, and 
+
+b,. Even if the passive elements were changed in value, the optimal 
+feedback gains would not change since the force due to the passive elements 
+
+is canceled out by the R-IN part of the control law. 
+
+
+11.2.4 Performance studies of the LQR controller 
+
+
+The performance of the LQR controller has been studied for different 
+
+values of the weights pl , p,, p3 and p4 (Butsuen, 1989). The sprung 
+
+mass acceleration can be heavily penalized without penalizing any of the 
+other variables in the performance index by choosing the weights on the 
+
+
+11. Active Automotive Suspensions 
+
+
+other variables to be very small: pl =0.4, p2 =O. 16, p3 =0.4 and p4 = 0.16. 
+
+The performance of the corresponding controller can be seen in the 
+following figures (Figures 1 1-2, 11 -3 and 1 1-4). One can see that the sprung 
+mass acceleration is reduced considerably over a broad frequency range. 
+However, its value is unchanged compared to the passive suspension at one 
+particular frequency - the unpsrung mass resonant frequency of 10 Hz. No 
+matter how heavily the sprung mass acceleration is weighted, its 
+performance cannot be improved at that frequency. 
+
+
+For these weights the suspension deflection and tire deflection transfer 
+functions are considerably worse than that of the passive suspension at the 
+unsprung resonant frequency. Also, the suspension deflection transfer 
+function has a constant asymptote at low frequencies which is considerably 
+worse than that of the passive suspension. 
+
+
+, . , ,. , . . , , ,,.. . . , . ,, , 
+
+1 oO 1 o1 1 0' 
+frequency (Hz) 
+
+Figure 11-2. Sprung mass acceleration with heavily weighted ride quality 
+
+
+, 
+
+
+, , 
+. . J 
+
+1 o3 
+
+
+lo-61 , , , 
+. ... , 
+
+1 0-' 1 0-I 
+
+
+Chapter 11 
+
+
+Suspension deflection 
+
+7 ' """'I 
+
+
+1 0' 
+
+
+' 
+
+
+"""'t 
+
+
+' ' "" 
+
+open-loop 
+closed-loop 
+
+
+lo0 - 
+
+F - lo-2 - 
+.- 0 c r - 
+
+w 
+
+- a, 0 
+
+5 
+
+u 
+
+
+- 
+
+
+1 o-~ - 
+
+
+Figure 11-3. Suspension deflection with heavily weighted ride quality 
+
+. . 
+. . 
+
+
+Tire deflection 
+
+
+, . 
+
+
+1 oO [ 
+
+
+open-loop 
+closed-loop 
+
+
+.,.,, ,1 ,,.,,,/ 
+. 
+1 1 
+
+1 oO 1 o1 
+
+frequency (Hz) 
+
+Figure 11-4. Tire deflection with heavily weighted ride quality 
+
+
+I 
+1 
+
+lo-' 
+
+
+1 
+
+
+11 
+
+
+,,,.,I 
+1 
+
+1 02 
+
+
+I 
+
+
+ll.l.L 
+
+1 o3 
+
+
+1 0'' 
+
+
+11. Active Automotive Suspensions 
+
+
+The following plots (Figures 1 1-5, 1 1-6 and 1 1-7) show performance 
+
+using a LQR controller in which the sprung mass acceleration (ride quality) 
+was more heavily weighted and the other states were less weighted. The 
+
+weights used were p, =400, p2 =l6, p3 =4OO and p4 = 16 (Butsuen, 
+
+1989). 
+
+
+One can see that the sprung mass acceleration is considerably reduced at 
+the sprung mass resonant frequency of 1 Hz. However, no improvement in 
+ride quality is obtained at the unsprung mass resonant frequency compared 
+to the passive suspension. Further, at high frequencies, the above LQR 
+controller results in a roll off at 20 dB/dec instead of 40 dB/dec in the sprung 
+mass acceleration transfer function. This high frequency "harshness" can 
+potentially be eliminated by introducing a low-pass filter into the controller 
+transfer function. The suspension deflection is considerably increased at 
+low frequencies compared to the passive suspension. The tire deflection is 
+reduced at the sprung mass frequency but unchanged at the unsprung mass 
+frequency. 
+
+
+Sprung mass acceleration 
+"11 1 11""1 ''lL"lt 
+
+
+' 
+1""': 
+
+open-loop 
+
+closed-loop 
+
+
+4 
+
+
+L 
+
+
+I, 
+, I. /, '. - C 
+
+
+\ 
+
+\ 
+
+
+\ 
+- 
+
+
+frequency (Hz) 
+
+
+Figure 11-5. Sprung mass acceleration with moderately weighted ride quality 
+
+=================================================================
+SOURCE: Cambiaghi_Gadola_1998_SAE983023_CPLV_FourPost | PDF PAGES: [197 198 199 200 201 202 203 204 205 206]
+=================================================================
+
+--- [PDF p.197] ---
+Mean Roll Center 
+
+
+Mass Centroid 
+
+
+FIGURE6-2 
+
+
+MEAN LOCATION OF ROLL CENTER 
+
+
+The mean 1/2 track X1m is found using EQ (6-39): 
+
+
+_LM =O=F;LXl,.-F;RXl,.- MPx<Z.g. -Ygm) 
+(EQ 6-40) 
+
+-Mpytan~(Z.g_-Y81)-Fj1 X8111 
+
+
+(EQ 6-39) 
+
+
+In EQ 6-40, 11 F;L 11 & 11 F;R 11 are the left and right tire 
+
+reaction forces 11 M 11 is the sprung mass G 11 & 11 G 11 are 
+' .'i ' II X y 
+
+the lateral and vertical accelerations in G's, and 11 Fj1" is the 
+
+total front & rear jacking force. 
+
+
+where A is the longitudinal distance from the e.g. to the front 
+axle, and B is the longitudinal distance from the e.g. to the 
+
+rear axle. 
+
+
+The resulting mean rollover moment can then be 
+found using (EQ 6-41) (CW=+) 
+
+
+Once these mean values are known, the moment 
+
+about the point on the centerline at the mean roll center height 
+(as seen in Figure 6-3) can be calculated using (EQ 6-40) 
+(CW=+): 
+
+
+(EQ 6-41) 
+
+
+Roll Angle 
+
+
+Static Centerline 
+
+
+I 
+
+----"-'-"-'--'~'"" - - - G X I I 
+
+I 
+
+I 
+
+I 
+/ 
+
+
+\ 
+
+\ 
+
+\ 
+
+Sprung Mass transferred 
+from e.g. to Centerline 
+
+at DRC height with 
+accompanying Mean 
+Rollover Moment 
+
+
+Resulting Mean 
+Rollover Moment 
+
+
+Dynamic Roll Center 
+
+
+{> Fhu 
+
+
+Xrm 
+
+. :xsm I 
+1-14,__ _____ 
+
+X 1m ------------~~------------X1m--~------~· 
+
+Note: 1) All values are given at the mean location 
+
+2) The Mean Rollover Moment is the result of the accelerated Sprung 
+
+Mass at the e.g. acting over the Roll Moment Arm (Yrm, Xrm) and 
+
+The Jacking force acting over X8 
+
+
+FIGURE 6-3 
+
+
+MEAN ROLLOVER MOMENT DIAGRAM 
+
+
+182
+
+
+Step #2 - The second step is to calculate the mean 
+sprung mass load transferred from the inner two tires to the 
+outer two tires using the known mean rollover moment. This 
+is accomplished by simultaneously solving for the left and 
+
+right tire reaction forces F,L and F,R using (EQ 6-42) and (EQ 
+6-43); and summing vertical forces to zero: MsGy = F,L + F,R. 
+
+
+Step #3 - The front and rear load transfers due to the 
+roll moment can now be calculated as a product of the mean 
+
+load transfer (step #2) and the ratio of front to rear roll 
+
+resistance. (EQ 6-44) cannot be used to directly calculate the 
+front or rear load transfer due to the roll moment because the 
+
+roll resistance of each suspension determines the percent of 
+
+the mean roll moment that is distributed to the each end of the 
+
+vehicle. This only applies for a torsionally stiff chassis. The 
+
+front LI;_1 and rear LI;_r load transfers are then calculated by 
+
+equations (EQ 6-45) and (EQ 6-46) respectively. 
+
+L~f =( ~ )(F,L ;F,R} 
+
+=[RR~J[M.,(oJ~.g. -YgJ+GY tan<l>(~.g. -Y8m))+FJ1 X8ml 
+
+RRI 2XIm 
+
+
+MG 
+
+F =_!___I_ 
+
+tL 2 
+
+M,,(~.g.- Yg111 ){ Gx +GY tan<I>)+F,X1 8111 
++----~--------~------~---
+
+2XIm 
+
+
+(EQ 6-42) 
+
+
+MsGy 
+
+F,R=-2-
+
+Ms( ~.g.- Yg,J( Gx +GY tan<!>)-Fj,X
+8111 
+
+2Xlm 
+
+
+(EQ 6-43) 
+
+
+(EQ 6-45) 
+
+
+The resulting sprung mass load transferred from the 
+unladen to laden tires due to the mean rollover moment is 
+therefore defined by (EQ 6-44): 
+
+
+LT. = F tL -F tR 
+lm 2 
+
+M_,( Gx(~.g.- Yg111 )+Gy tan<!>(~.g. -Yg,))+ F1,X8n, 
+
+2Xu" 
+
+
+(EQ 6-46) 
+
+RR f , RRr and RR, are defined as the front, rear and 
+
+total roll resistance of the vehicle (see EQ 6-65). The 
+resulting front rollover moment diagram is shown in Fig. 6-4. 
+
+
+(EQ 6-44) 
+
+
+Roll Angle 
+
+
+Static Centerline 
+
+
+I 
+
+--- Gx I 1 I o;,,,;~::::,~:o~~~: tGy G x 
+
+Rollover Moment 
+Center 
+
+
+\ 
+
+\ 
+
+Left ' 
+
+Unsprung Mass \ 
+
+\ 
+
+...... 
+1"'"..0~--Gx \ ---
+
+F rant Sprung Mass 
+
+located on the Centerline 
+
+at F-ront DRC height with 
+
+Yu I accompanying 
+
+Rollover Moment 
+
+
+Gy 
+
+
+Yu 
+
+
+f-------------
+
+
+X 1f --------------r~----------- X 1f -------------! 
+
+
+Ftl 
+Left Tire Reaction Force 
+
+
+FtR 
+Right Tire Reaction Force 
+
+
+Note: 1) All values are given for the front suspension 
+
+2) The Rollover Moment is distributed to the front 
+suspension based on the front/total roll resistance ratio 
+
+
+FIGURE 6-4 
+
+DISTRIBUTED (FRONT) ROLLOVER MOMENT DIAGRAM 
+183
+
+
+Step #4 - The fourth step is to calculate the sprung 
+mass load transfer due to the non-rollover moment. This 
+moment is created when the sprung mass at each end of the 
+vehicle is laterally accelerated over the moment arm formed 
+between the roll center and ground. Note: The sprung mass of 
+
+the respective suspension and the accompanying rollover 
+moment are now located at the point on the vehicle center-line 
+at the height of their respective roll center. We have already 
+calculated the load transfer due to the rollover moment and are 
+now only concerned with the effects which the sprung mass 
+(which has been transferred to the point on the center-line at 
+the roll center height) has on the load transfer( described in 
+section 4.3l.B). 
+
+
+The moment equation (front suspension shown) of 
+
+the unsprung mass about the ground is calculated using (EQ 6-
+52) (CW=+): 
+
+
+(EQ 6-52) 
+
+
+The third component of the tire reaction forces F;3L 
+and F;3R are then solved simultaneously by summing vertical 
+
+forces equal to zero: M111G Y = F;3L + F;3R. The vertical force 
+
+(for the front suspension) on the left and right tires from the 
+
+unsprung mass is defined by (EQ 6-53) and (EQ 6-54): 
+
+
+(EQ 6-53) 
+
+
+The moment equation (front shown) of the sprung 
+mass about the ground is calculated by (EQ 6-47) (CW=+): 
+
+
+MG 
+F = uf y 
+
+13R 2 
+
+
+(EQ 6-47) 
+
+
+(EQ 6-54) 
+
+
+The second component of the tire reaction forces 
+
+F;2L and F;2R are then solved simultaneously by summing 
+
+vertical forces equal to zero: M.!fGy =F12L +F;2R. The vertical 
+
+force (for the front suspension) on the left and right tires from 
+the non-roll moment is given by (EQ 6-48) and (EQ 6-49): 
+
+
+Therefore, the unsprung mass load transferred from 
+the unladen to laden tires is defined for the front and rear by 
+(EQ 6-55 and (EQ 6-56): 
+
+
+F;3L- F;3R 
+
+2 
+
+
+(EQ 6-55) 
+
+
+F =-M_,_if_G_Y +-M_.if~· _G_xY.:_8~f 
+' 2£ 2 2X If 
+
+
+(EQ 6-48) 
+
+
+(EQ 6-56) 
+
+
+(EQ 6-49) 
+
+
+The total lateral load transferred due to lateral and 
+vertical accelerations for the front and rear suspensions is then 
+found by (EQ 6-57) and (EQ 6-58) 
+
+
+Therefore, the sprung mass load transferred from the 
+unladen to laden tires due to the non-roll moment is defined 
+for the front and rear by (EQ 6-50) and (EQ 6-51 ): 
+
+
+F -F 
+Lrr _ 12L 12R 
+
+~2!- 2 
+
+
+(EQ 6-50) 
+
+
+F -F 
+LT. = 12L t2R 
+
+2r 2 
+
+
++ M_ifGxYg.f + M,!fGxY,if 
+
+2X11 2X1.f 
+
+
+(EQ 6-51) 
+
+
+(EQ 6-57) 
+
+
+Step #5 - The final step in calculating the lateral load 
+
+transfer is to determine the unsprung mass load transfer. This 
+load transfer is generated when the unsprung mass is 
+accelerated over the moment arm formed between the e.g. of 
+the unsprung mass (~) and the ground. Note: the moment 
+
+arm created by increasing camber angle will be ignored here. 
+The equations are similar to those of the non-rollover moment 
+
+sprung mass transfer. 
+
+
++ M.,rGxYgr + MurGxY,1r 
+
+2X1r 2X1r 
+
+
+(EQ6-58) 
+
+
+184
+
+
+6.22 Roll Resistance - The roll moment generated 
+when the sprung mass is laterally accelerated must be resisted 
+to maintain stability. This resisting couple (as seen in Figure 
+6-5) is generated through the tire contact patches by the 
+
+springs and anti-roll bars. These tire forces form a couple 
+around the vehicle center-line which limits the roll angle for a 
+
+given lateral acceleration. Roll resistance and its distribution 
+therefore affects the entire suspension design. For example, 
+the load transferred from the inner rear tire to the outer front 
+tire at tum entry has a large effect on the acceptable levels of 
+camber and roll center movements. The suspension design 
+process requires both experience and many iterations of the 
+model to obtain the required balance. 
+
+
+where "F;s" is the static tire reaction force for one side, "o wfL " 
+
+& "o wfll " are the left and right front wheel deflections, and 
+
+"KwfL " & "K"fll " are the instantaneous left and right front 
+
+wheel rates. Through substitution, the roll resistance couple 
+for the front suspension then becomes (EQ 6-62): 
+
+
+(EQ 6-62) 
+
+
+where the front wheel rate in roll is defined (using the average 
+of the left & right motion ratios) by (EQ 6-63): 
+
+
+(EQ 6-63) 
+
+
+Using Figure 6-5, the roll resistance couple RRC1 
+(front suspension shown) is found to be (EQ 6-59): 
+
+
+In (EQ 6-63) the wheel rate is defined as a function 
+of square of the motion ratio, because the spring and wheel 
+rates must be converted to forces using their respective 
+deflections before their moments can be balanced. This can 
+be easily understood by performing a moment balance on a 
+balance beam or "see-saw" which has an asymmetrical pivot 
+point; using rates and deflections instead of forces. 
+
+
+(EQ 6-59) 
+
+
+where the left and right total tire reaction forces F;L and F;11 
+are calculated using (EQ 6-60) and (EQ 6-61): 
+
+
+F;L = F;s + O u:P" KufL 
+
+= F;s +sin~(x11 +tan~(~1 - Ysr ))K"fL 
+
+
+The front roll resistance couple is then defined by 
+(EQ 6-64) as a function of the spring and anti-roll bar rates 
+
+"K_1 " & "Kr~f " and their respective (left & right average) 
+
+motion rations "MR1 " & "MRrlif ", where the springs and 
+
+anti-roll bars act in parallel: 
+
+
+(EQ 6-60) 
+
+
+F;ll = F,,,.-0 wfll Kwjll 
+
+= F;s -sin~(X11 -tan~(~/- Yg1 ))Kwfll 
+
+
+(EQ 6-61) 
+
+
+Roll Angle 
+
+
+-- Stotic Centerline 
+
+
+I 
+
+( 
+
+---Gx1 I 
+( 
+
+
+\ 
+
+\ 
+
+\ 
+
+\ 
+
+
+Roll Resistance Couple 
+
+
+Distributed F rant 
+Rollover Moment 
+
+
+Dynamic Roll Center 
+
+----
+
+FtR 
+Right Tire Reaction Force --· 
+
+
+FtLZ*Ul r 
+Ftl 
+
+Left Tire Reaction Force 
+
+
+FIGURE 6-5 
+
+
+ROLL RESISTANCE COUPLE 
+185
+
+
+Equation 6-64 is exact at any roll angle. At small 
+angles, we can simplify this equation by assuming that 
+
+sin~rad~~rad where "~rad" is a small roll angle in radians. 
+
+This simplification essentially linearizes the roll resistance 
+
+couple by removing the "sin" dependency, therefore 
+
+producing a constant value for all angles. This assumption is 
+only reasonably accurate for small roll angles. For small roll 
+angles then, the simplified version of (EQ 6-64) can be 
+
+converted from "lbinfrad" to "lbinfdeg" by multiplying by 
+
+"n/180 ". The front roll resistance per degree can now be 
+
+closely approximated (for small roll angles only) using (EQ 
+6-65): 
+
+
+In EQ 6-67 "F " & "F " are defmed as the 
+' if tr 
+
+additional front and rear tire reaction forces due to load 
+
+transfer, "Gz" & "Gy" are the longitudinal and vertical 
+
+accelerations in "G's", "lg" is the acceleration due to gravity 
+
+in "G's" ' "M uf " &" M ur " are the front and rear unsprung 
+
+masses, and "~if " & " ~~r" are the front and rear unsprung 
+
+mass e.g. heights. 
+
+
+The front and rear tire reaction forces are then solved 
+simultaneously by summing vertical forces equal to zero: 
+
+Ftf + F,r = ( G Y -lg )( Ms + M,if + MJ. The front and rear tire 
+
+forces are defined by (EQ 6-68) and (EQ 6-69): 
+
+
+27tX1/(Ks1 MR/ +K,b1 MR,b/) !bin 
+
+180 deg 
+
+
+(EQ 6-65) 
+
+
+,w:,(G.~.g. -(Gy -lg)B)+ M,if(G.J;if -(Gy -lg)(A+B))+ MIIPZJ;Ir 
+A+B 
+
+
+The resulting vehicle roll angle when laterally 
+accelerated is then defined by (EQ 6-66) (CW=+ ): 
+
+
+(EQ 6-68) 
+
+
+F =-----------------------------------------~,(Gz~g +(Gy -lg)A)+ M11,(G.~" +(Gy -Ig)(A+B))+M, 1G.J-;1 
+• A+B 
+
+(EQ 6-69) 
+
+
+Ms( Gx(~.g.-Yg,.)+Gy tan~(J~.g.-Y81,) )+ F1X8 ] 
+~=-[ =~g 
+
+RR1 jdeg+RR,jdeg 
+
+
+(EQ 6-66) 
+
+
+The longitudinal load transfer from the front to the 
+rear is calculated by (EQ 6-70): 
+
+LT z = ...!!__!!_ F -F 2 B) )• M.r[ a,r.,-(a, -lgy, (A+ B) l 
+
+M{ a,Y'<+ (a, -lgy, (A-
+
+M.[ G,Y, +(a, -lgy, (A+ B) l A+B 
+
++--~--------------~ A+B 
+
+
+6.23 Longitudinal Load Transfer - Load is 
+
+transferred longitudinally during braking & acceleration and 
+in bump & droop. Pitching moments about the ground plane 
+
+are created when the sprung and unsprung masses are 
+longitudinally accelerated (seen in Figure 6-6). Pitching 
+moments are also created about the middle of the wheelbase at 
+ground level, when the sprung mass of a vehicle with a 
+forward or rearward weight bias is vertically accelerated. 
+
+
+The pitching moment equation (taken about the e.g. 
+
+at ground level) is defined as (EQ 6-67) (CW=+): 
+
+L M =0 = Ftf A- F,,B + aJ ~.~.g.+ Muff,!+ Mu,r,J 
+-( G y -lg )( M,if A- MII,B) 
+
+
+(EQ 6-70) 
+
+
+(EQ 6-67) 
+
+
+Rear Unsprung 
+
+
+Front Unsprung Moss 
+
+
+Mass Centroid 
+
+
+Tire Reaction Forces 
+
+
+Ftr 
+
+
+Ftf 
+
+
+FIGURE6-6 
+
+
+LONGITUDINAL LOAD TRANSFER DIAGRAM 
+186
+
+
+Static Vehicle Centerline 
+
+
+Sprung Mass 
+
+
+Resulting Jacking Force 
+
+
+Lateral Tire Force 
+
+
+Dynamic Roll Center ----+------. 
+
+
+_ --- _ _ Fb u j' /Force Right Tire Reaction 
+Vector 
+
+Y8 -- J 
+
+PR ------
+
+
+Left Tire Reaction \ 
+
+Force Vector ~ __ j _____ ---
+
+---- p 
+-------- L 
+
+~----------X-1L--r-------~·~-·-X8j, 
+
+r X1L+X8---------------I--~-----X1R-X8------~ 
+
+Ftl FtR 
+
+
+Tire Reaction Forces = Ft (static) +/- Load Transfered 
+
+
+FIGURE 6-7 
+
+
+LOAD REDUCTION THROUGH JACKING FORCES 
+
+
+6.24 Jacking Forces - Jacking force is the vertical 
+component of the force vector formed between the tire contact 
+
+patch and the roll center. As a vehicle is laterally accelerated, 
+the front & rear tires generate reaction force vectors which act 
+on the vehicle at their respective roll centers. If the roll center 
+
+is above ground, the laden tire will produce an upward force 
+vector which is greater in magnitude than the downward force 
+vector produced by the unladen tire (as seen in Figure 6-7). 
+
+The resulting upward vertical component of these reaction 
+forces raises the respective sprung mass, and produces an 
+
+additional rollover moment when acting on a laterally 
+displaced roll center. Since these forces are transmitted to the 
+vehicle through the suspension links, they are internally 
+resolved, and do not change the tire loading. 
+
+
+(EQ 6-73) 
+
+
+(EQ 6-74) 
+
+
+The resulting jacking force can now be found as the sum of 
+these vertical components using (EQ 6-75): 
+
+
+VII 
+
+
+SPRINGS & ANTI-ROLL BARS 
+
+
+The left and right incident angles between the ground 
+and the tire reaction force vectors "pL" & "pR" are defined by 
+
+(EQ 6-71 & 6-72): 
+
+
+The springs and anti-roll bars act on the vehicle 
+through the tire contact patches to generate a roll resistance 
+
+couple. The spring constants of each need to be calculated to 
+determine the roll resistance of the pair. 
+
+
+(EQ 6-71) 
+
+
+7.10 SPRING RATES- The spring constant Ks of a 
+helically wound spring is calculated using (EQ 7-1): 
+
+
+(EQ 6-72) 
+
+
+(EQ 7-1) 
+
+
+Equations 6-71 & 6-72 can be rewritten to develop a 
+formula for the left and right vertical components of these tire 
+
+force vectors "FJL" & "FJR" as follows (front shown): 
+
+
+where "N' is the number of active spring coils, "d' is the 
+
+diameter of the spring wire, "D" is the center to center 
+
+diameter of the spring, and "G" is the modulus of rigidity of 
+
+the spring material. 
+
+187
+
+
+where 11b11 is the thickness of the blade, 11/ 11 is the length of the 
+
+blade, 11 Hr 11 is the blade height at the root, and 11 H 11 is the 
+1 
+
+height of the blade at the tip. 
+
+
+7.20 ANTI-ROLL BAR RATES- An anti-roll bar is 
+a combination of two springs acting in series. The first spring 
+is the torque tube which produces resistance per degree of 
+rotation. The second spring is the blade which transmits the 
+
+linear motion of the suspension to the torsional rotation of the 
+torque tube. Anti-roll bars are typically adjustable in race cars 
+to fme tune the balance of the vehicle during a race. One 
+method of achieving this adjustability (as seen in Figure 7-1) 
+
+is accomplished by rotating one of the tapered blades about its 
+longitudinal axis at its attachment point to the torque tube. 
+This reduces or increases its spring constant by effectively 
+changing the blades moment of inertia with respect to the load 
+at the tip of the blade. 
+
+
+The deflection at the tip of the blade 11 8 ht 11 due to the 
+
+load P 11can now be found by substituting (EQ 7-3) into (EQ 
+II 
+
+7-2) and integrating along the length of the blade. This 
+
+equation is found to be (EQ 7-4): 
+
+
+(EQ 7-4) 
+
+
+The spring constant Kbl of the tapered blade in its stiffest 
+
+vertical position is calculated by solving for the tip deflection 
+caused by a unit load using Castigliano's Theorem. Per 
+
+Castigliano's Theorem, the deflection in this elastic tapered 
+
+beam, can be found by obtaining the partial derivative of the 
+
+total strain energy with respect to the load at the end of the 
+
+beam. Because this particular beam is tapered, the sum of the 
+
+strain energies due to shear and bending must be integrated 
+
+along the length of the tapered blade. The deflection at the tip 
+
+of the blade 11 0ht 11 for a unit load 11 P 11 is found using (EQ 7-2): 
+
+
+The resulting spring rate of the tapered blade can 
+
+now be calculated using (EQ 7-5): 
+
+p 
+
+Kb,=-
+
+0bt 
+
+
+(EQ 7-5) 
+
+
+The linear spring constant of the torque tube· K is 
+11 
+
+found to be (EQ 7-6) 
+
+
+(EQ 7-2) 
+
+
+K =_!l!_=2GI 
+
+II 
+p L/2 PL 
+
+
+(EQ 7-6) 
+
+
+In this equation, 11 k 11 is the correction coefficient for 
+
+strain energy due to shear and equals 1.5 for a beam of 
+rectangular cross section. 11 V " is the shear force, 11 G 11 is the 
+modulus of rigidity, 11 A 11 is the cross sectional area of the 
+blade (equal to 11 bH'), 11 111 is the length of the blade, 11 M 11 is 
+the bending moment, 11E11 is the modulus of elasticity, and 11f' 
+is the moment of inertia as some point 11 X 11 from the blade tip. 
+
+
+For a tube in torsion, the linear spring constant of the 
+torque tube is found to be (EQ 7-7): 
+
+
+(EQ 7-7) 
+
+
+The moment of inertia at a point 11 x II from the blade 
+tip along its length is defined by (EQ 7-3): 
+
+
+where 11G11 is the torsional modulus, 11 d 11 and 11 d; 11 are the 
+0 
+
+outer and inner tube diameters, 11 111 is the length of the blade 
+
+and 11L11 is the true length of the torque tube. 
+
+
+(EQ 7-3) 
+
+
+For an anti-roll bar, the effective length of the torque 
+
+tube equals 1/2 of the true length, because only 112 of the tube 
+
+resists each wheel motion. This is due to the fact that (if the 
+tube bearings are assumed to be frictionless) each end of the 
+
+torque tube resists an equal but opposite moment and forms a 
+
+couple. This couple is formed after the left and right moments 
+have equalized. This equilibrium is achieved once the center 
+
+of the torque tube has rotated by an amount equivalent to the 
+
+difference between the left and right wheel displacements. 
+
+This symmetry is equivalent to fixing the center of tube and 
+
+using 112 of the torque tube to resist each wheel motion. 
+
+
+The resulting spring constant for the anti-roll bar 
+assembly Krb is then found to be (EQ 7-8): 
+
+
+FIGURE 7-1 
+
+ADJUSTABLE ANTI-ROLL BAR 
+
+
+(EQ 7-8) 
+
+
+188
+
+
+7.30 MOTION RATIOS - Motion ratio is an 
+important part of any discussion of vehicle dynamics, because 
+this ratio determines the effective wheel rates for a given 
+spring rate. Motion ratio has classically been defined as the 
+displacement of the spring divided by the displacement of the 
+
+respective wheel, and is usually represented as a constant 
+fraction. While this classic definition is often quoted, it is 
+actually not particularly accurate and can be very misleading. 
+
+
+(EQ 7-9) 
+
+
+where "F; " is the force at the center of the tire contact patch, 
+
+& "F,,P" is the force at the upper ball joint perpendicular to the 
+moment arm formed between the upper and lower ball joints. 
+
+
+Note: This force is not necessarily the same as the 
+
+one at the upper ball joint which acts along the upper control 
+
+arm axis "F, ", because the angle between the upper control 
+
+arm and the line which connects the upper and lower ball 
+joints is not always perpendicular. 
+
+
+As a ratio of the spring displacement over the wheel 
+
+displacement, this classic definition actually represents the 
+average of the instantaneous motion ratios over the 
+displacement range measured. For example, if a spring is 
+
+displaced .75 inches from its static length for a drop in the 
+
+chassis of 1.0 inch, the average of the instantaneous motion 
+ratios between the static ride height and the ride height which 
+has been displaced downward 1.0 inch would be 0.75. 
+
+
+The resulting perpendicular force found in (EQ 7-9) 
+must therefore be resolved into the force at the upper ball joint 
+which acts parallel to the control arm "~"using (EQ 7-10) 
+
+(CW=+): 
+
+
+It becomes clear, when looked at as a function of 
+these gross displacements, that this classic definition cannot 
+
+generate the instantaneous motion ratio at I inch of chassis 
+
+deflection, because the resulting answer by definition depends 
+
+on some starting point over which to measure the wheel and 
+
+spring displacements. 
+
+
+F;(X1-iX4i)= F,,cos(sAl-f3-(e-e'))~(x4 -X5)2 +(J;-l~J 
+
+
+(EQ 7-10) 
+
+
+where "SA/ " is the static steering axis inclination, "8 " & 
+
+"8'" are the instantaneous & static camber angles. The angle 
+which the upper control arm makes with horizontal "f3 ", is 
+defined by (EQ 7-11 & 7-12): 
+
+
+This classic definition actually produces a number 
+which represents the instantaneous wheel rate at some point 
+between the starting and final displacements. Assuming that 
+the change in motion ratio stays linear over this range, this 
+classic definition will in fact give the instantaneous motion 
+ratio at the middle of this range. However, since motion ratios 
+are rarely linear, this method is not acceptably accurate. 
+
+
+f3 L =arctan ( r.: sL -Y.: JL ) 
+-(X5L -X3L) 
+
+
+(EQ 7-11) 
+
+
+For accurate modeling of vehicle dynamics then, a 
+
+definition of motion ratio is required which represents the true 
+motion ratio of a suspension at any instant of time regardless 
+ofthe suspension's geometric linearity. 
+
+
+(EQ 7-12) 
+
+
+The forces at the lower kingpin ball joint can now be 
+found by summing the horizontal & vertical components of 
+
+the forces present at the upper & lower ball joints using (EQ 
+7-13 & 7-14): 
+
+
+The equation for the instantaneous motion ratio can 
+be developed by balancing the forces present in the 
+suspension components & spring against the forces present at 
+the tire contact patch. Since the forces acting on the tire & 
+spring are directly proportional to their displacements, an 
+
+equation can be written for the instantaneous motion ratio 
+using a tire force of unity by balancing these forces & 
+moments. This method will be used to calculate the 
+instantaneous motion ratios for the outboard spring/damper, 
+
+push-rod, pull-rod, and rocker arm types of suspensions. 
+
+
+(EQ 7-13) 
+
+
+Fix = F,,x = F, cosf3 
+
+
+(EQ 7-14) 
+
+
+The vertical & horizontal forces at the lower kingpin 
+ball joint can now be balanced against the resistive spring 
+forces by taking moments about the lower control arm inner 
+pickup point using (EQ 7-15) (CW=+): 
+
+
+7.31 Outboard Spring/Damper Motion Ratio -
+Figure 7-2 describes the nomenclature which will be used to 
+calculate the instantaneous motion ratio for an outboard 
+spring/damper type suspension. 
+
+
+(EQ 7-15) 
+
+
+The vertical unity force at the tire contact patch must 
+first be resolved into the horizontal & vertical components 
+acting on the kingpin ball joints. This force will be resolved 
+by taking moments about the lower kingpin ball joint because 
+the upper control arm is the only two force member connected 
+to the kingpin. This moment balance is given by (EQ 7-9) 
+(CW=+): 
+
+
+Note: the directions of "F. " & "F. " displayed in 
+lx ly 
+
+Figure 7-2 are correct for studying the hub carrier free body 
+
+diagram, but must be reversed when analyzing the forces 
+
+acting on the lower control arm at the lower kingpin ball joint. 
+
+
+189
+
+
+Fuy 
+
+
+Outboard Spring/Damper 
+
+
+Vehicle Centerline 
+
+
+Fup 
+Fu "J----------
+
+Fux 
+
+
+X5 
+
+
+X9 
+
+
+X3 
+
+
+I 
+
+
+c_} 
+
+
+I 
+I 
+
+
+Y5 
+
+
+Fs 
+
+
+--------- ------
+
+
+FIGURE 7-2 
+
+
+OUTBOARD SPRING MOTION RATIO CALCULATION PARAMETERS 
+
+
+The spring force can now be defined as a function of 
+the tire force by substituting (EQ 7-1 0) into (EQ 7 -17) to yield 
+
+(EQ 7-18): 
+
+
+where "F,." is the spring force acting along the spring/damper 
+
+axis. "ArmS" is the moment arm through which the spring 
+produces its resisting torque about the lower control arm inner 
+
+pick up point. "ArmS'' is defined as the distance from the 
+lower control arm inner pick up point to the line of action of 
+the spring axis. This moment arm is found through the law of 
+cosines to be (EQ 7-16): 
+
+
+(EQ 7-18) 
+
+
+The instantaneous motion ratio for an outboard 
+spring/damper suspension is defined as a ratio of the tire & 
+
+spring forces to be (EQ 7-19) (left shown, right is similar): 
+
+
+(EQ 7-16) 
+
+
+II II 
+where Ll II is the lower control arm length, II s(J is the offset 
+
+of the lower spring mount from the end of the control arm, & 
+
+II sf II is the instantaneOUS length of the spring. 
+
+
+By substituting (EQ 7-13) & (EQ 7-14) into (EQ 7-
+15) the spring force is found to be (EQ 7 -17): 
+
+
+F = (F; +Fusin~)IX4 -X2 1-Fucos~(~ -I;) 
+
+,,. ArmS (EQ 7 -17) 
+
+= (F;)IX4 -X2I+~,(sin~IX4 -X21-cos~(~ -~)) 
+ArmS 
+
+
+(EQ 7-19) 
+
+
+190
+
+
+Vehicle Centerline 
+
+
+Y5 
+
+
+---------
+
+
+~---------------------------X4----------------------------~ 
+
+~-------------------------------X1--~--------------------------~ 
+t 
+
+
+FIGURE 7-3 
+
+
+PUSH-ROD MOTION RATIO CALCULATION PARAMETERS 
+
+
+where 11 P "is the offset of the lower push-rod mount from the 
+(} 
+
+end of the control arm. "~ 11 is the push-rod length & 
+
+"X9 &~" is the location of the upper push-rod connection to 
+
+the bell crank. 
+
+
+7.32 Push-Rod Suspension Motion Ratio- Figures 
+7-3 & 7-4 describe the nomenclature which will be used to 
+calculate the instantaneous motion ratio for push-rod type 
+
+suspensions. 
+
+
+The same equations used to determine the forces at 
+the lower kingpin pickup point in the outboard spring 
+
+suspension are used to determine these forces for a push-rod 
+suspension. Therefore, equations 7-9 through 7-14 will not be 
+repeated. 
+
+
+The location of the upper push-rod connection 
+
+follows similar naming conventions used for the outboard 
+spring pickup, however its location is determined by the 
+rotation of the bell-crank, as defined by (EQ 7-22 & 23): 
+
+
+(EQ 7-22) 
+
+
+The forces present at the lower kingpin ball joint are 
+
+balanced against the force in the push-rod by taking moments 
+about the lower inner pickup point using (EQ 7-20) (CW=+): 
+
+
+(EQ 7-22A) 
+
+
+(EQ 7-23) 
+
+
+(EQ 7-20) 
+
+
+In the previous equations, "RP 11 is the crank arm 
+
+length on the push-rod side of the bell crank and ""A. 11 is the 
+angular position of the push-rod crank relative to horizontal. 
+
+
+where "F " is the push-rod force acting along its axis. 
+
+p 
+
+"ArmP 11 is the moment arm through which the push-rod 
+
+produces its resisting torque about the lower control arm inner 
+
+pickup point. This moment arm is found through the law of 
+
+cosines to be (EQ 7-21): 
+
+( ) . [ {(L1-Pj +~2 -(~-J;)2 -(X9-XJ]] 
+ArmP . = L1-P " sm arcco 2L-PP. ( ) 
+
+I o I 
+
+
+The push-rod force can now be found by substituting 
+
+(EQ 7-13) & (EQ 7-14) into (EQ 7-20) to produce (EQ 7-24): 
+
+F = (F;+F;,sin~)IX4 -X2 !-F;,cos~(~ -r;) 
+
+P ArmP 
+(EQ 7-24) 
+
+(F;)IX4 -X2I+F;,(sin~IX4 -X2!-cos~(~ -r;)) 
+
+ArmP 
+
+
+(EQ 7-21) 
+
+
+191

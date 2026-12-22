@@ -74,8 +74,10 @@ function res = opt_sweep_kinematics(model_type, C, K, WC_init, rk_pts, arb_pts, 
     end
 
     % --- HEAVE SWEEP (warm-start zw-bol kifele) ---
-    [~, q0_L] = opt_eval_state(model_type, C,   K,   WC_init, 0, 0, 0, settings, opts, 0);
-    [~, q0_R] = opt_eval_state(model_type, C_R, K_R, WC_R,    0, 0, 0, settings, opts, 0);
+    [st0_L, q0_L] = opt_eval_state(model_type, C,   K,   WC_init, 0, 0, 0, settings, opts, 0);
+    [st0_R, q0_R] = opt_eval_state(model_type, C_R, K_R, WC_R,    0, 0, 0, settings, opts, 0);
+    toeL0 = 0; if st0_L.ok, toeL0 = st0_L.toe; end
+    toeR0 = 0; if st0_R.ok, toeR0 = st0_R.toe; end
     h_orders = {zw:nW, zw-1:-1:1};
     for br = 1:2
         q_cur = q0_L;
@@ -186,7 +188,7 @@ function res = opt_sweep_kinematics(model_type, C, K, WC_init, rk_pts, arb_pts, 
             if stR.ok, qR = qR_n; end
             res.states_steer_R{k} = stR;
             if abs(dy) > 1e-4 && stR.ok
-                [res.Ackermann(k), res.Ackermann_OptG(k)] = u.ackermann_pct(stL.toe, stR.toe, settings.Wheelbase, settings.Trackwidth);
+                [res.Ackermann(k), res.Ackermann_OptG(k)] = u.ackermann_pct(stL.toe, stR.toe, settings.Wheelbase, settings.Trackwidth, toeL0, toeR0);
             elseif abs(dy) <= 1e-4
                 res.Ackermann(k) = 100;
                 res.Ackermann_OptG(k) = 100;

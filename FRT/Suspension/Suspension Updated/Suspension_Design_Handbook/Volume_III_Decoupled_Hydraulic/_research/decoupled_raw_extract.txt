@@ -1,0 +1,3291 @@
+=== KÖNYVEK DECOUPLED — RAW EXTRACTION (4 files) ===
+
+====================================================================
+FILE #1 | 799361.pdf | Pages: 238 | Size: 26653.000 MB
+====================================================================
+TYPE: TEXT-BASED PDF (front-matter chars: 42446)
+
+--- Page 1 ---
+Faculdade de Engenharia da Universidade do Porto
+Design of a Roll-Heave Decoupled
+Suspension for a Formula Student
+Prototype
+Gabriel Peixoto
+Master in Mechanical Engineering
+Specialization Machine Design
+Supervisor: Prof. Pedro Leal Ribeiro
+September 28, 2026
+Design of a Roll-Heave Decoupled Suspension for
+a Formula Student Prototype
+Gabriel Peixoto
+Master in Mechanical Engineering
+Specialization Machine Design
+September 28, 2026
+Abstract
+This dissertation presents the design, simulation, and structural verification of a roll-
+heave decoupled suspension for future Formula Student prototypes of the FSFEUP team.
+In a conventional suspension, a single elastic element at each corner reacts to the heave,
+pitch, and roll modes simultaneously, so its selection is always a compromise; a decoupled
+architecture routes the wheel motion into separate heave and roll elements, allowing the
+corresponding stiffnesses to be set independently.
+The work follows a simulation-driven design process. Ride, pitch, and roll targets
+are derived from the aerodynamic operating envelope and translated into a suspension
+geometry, a set of motion ratios, and the corresponding elastic elements: heave springs
+of 83 and 100 N/mm at a motion ratio of 2.20, and roll springs of 50 N/mm at 2.08,
+meeting the roll gradient target of 0.94 deg/g. A seven-degree-of-freedom vehicle model in
+MATLAB returns heave, pitch, and roll modes at 3.57, 3.40, and 5.51 Hz, and shows that a
+four-corner layout at the same heave damping would leave the roll mode at a damping ratio
+of 0.17 against the 0.46 obtained here, the quantitative case for the decoupled architecture.
+A multibody model in Adams reproduces the derived rates within four per cent and
+measures a decoupling efficiency above 98 per cent on both elastic paths. The bellcrank
+mechanismisthendesignedinSiemensNXand verifiedinAbaqus. Thegeometryis driven
+by compliance and not by stress: the peak value of 313 MPa leaves a safety factor of 1.6 in
+7075-T6 and a fatigue life three orders of magnitude longer than the duty requires, while
+the deflection of the roll path uses nearly its whole allowance. Integration into a surface
+model of the monocoque converts the remaining compliance into a requirement on the
+chassis, namely an attachment stiffness of 19 400 N/mm at the front and 25 900 N/mm at
+the rear, which holds the total loss in ride rate below two per cent. The architecture is
+finally compared with the conventional suspension of the FSFEUP03 prototype.
+The elastic definition and the mechanism are carried to the level of detail the next
+design stage requires, while the kinematics should continue to be iterated as some charac-
+teristics, such as the lateral migration of the roll centre through roll, may warrant revision.
+Everyelasticandgeometricparameterisderivedfromadeclaredsetoftargets, soachange
+in those targets, be it a different aerodynamic map, a different roll gradient, or a different
+tyre, propagates through the same procedure, and the analytical and multibody models
+return the corresponding design without being rebuilt. The contribution is therefore both
+methodological and pedagogical: a documented and repeatable design procedure, a con-
+sistent set of vehicle dynamics parameters, and a simulation environment on which the
+team can iterate as the concept is developed into a prototype.
+Keywords: Roll-heave decoupled suspension, Formula Student, Vehicle dynamics, Sus-
+pension kinematics, Ride and roll damping, Multibody simulation, Finite element analysis
+i
+ii
+Resumo
+Esta dissertação apresenta o projeto, a simulação e a verificação estrutural de uma sus-
+pensão desacoplada em adornamento e oscilação vertical, destinada a futuros protótipos
+da equipa FSFEUP. Numa suspensão convencional, um único elemento elástico em cada
+canto reage em simultâneo aos três modos da massa suspensa, pelo que a sua seleção é
+sempre um compromisso; uma arquitetura desacoplada encaminha o movimento da roda
+para elementos separados, permitindo definir independentemente as rigidezes de oscilação
+vertical e de adornamento.
+O trabalho segue um processo de projeto orientado por simulação. Os alvos de oscilação
+vertical, arfagem e adornamento derivam do envelope aerodinâmico e traduzem-se numa
+geometria, em relações de movimento e nos elementos elásticos: molas de oscilação vertical
+de 83 e 100 N/mm para uma relação de 2,20 e de adornamento de 50 N/mm para 2,08,
+cumprindo o gradiente de adornamento alvo de 0,94 °/g. Um modelo de sete graus de
+liberdade em MATLAB devolve estes três modos a 3,57, 3,40 e 5,51 Hz e mostra que
+uma arquitetura de quatro cantos, ao mesmo amortecimento vertical, deixaria o modo
+de adornamento a 0,17 contra os 0,46 aqui obtidos, o argumento quantitativo a favor do
+desacoplamento. Um modelo multicorpo em Adams reproduz as rigidezes derivadas a
+menos de quatro por cento e mede uma eficiência de desacoplamento superior a 98 por
+cento nos dois caminhos. O mecanismo de balancim, projetado em Siemens NX e verificado
+em Abaqus, é condicionado pela deformação e não pela tensão: o valor de pico de 313 MPa
+deixa um fator de segurança de 1,6em 7075-T6 e uma vida à fadiga três ordens de grandeza
+acima do exigido, enquanto a deformação do caminho de adornamento consome quase toda
+a tolerância. A integração no modelo do monocoque converte a restante flexibilidade num
+requisito de rigidez das fixações ao chassis: 19 400 N/mm à frente e 25 900 N/mm atrás,
+mantendo a perda total de rigidez vertical abaixo de dois por cento. A arquitetura é por
+fim comparada com a suspensão convencional do protótipo FSFEUP03.
+A definição elástica e o mecanismo estão ao nível de detalhe exigido pela fase seguinte,
+enquanto a cinemática deve continuar a ser iterada: a migração lateral do centro de
+adornamento é a primeira candidata a revisão. Todos os parâmetros elásticos e geométricos
+derivam de um conjunto declarado de alvos: alterá-los, seja o mapa aerodinâmico, o
+gradiente de adornamento ou o pneu, propaga-se pelo mesmo procedimento e os modelos
+devolvem o projeto correspondente. O contributo é, por isso, metodológico e pedagógico:
+um procedimento de projeto repetível, parâmetros de dinâmica de veículos coerentes e um
+ambiente de simulação sobre o qual a equipa pode iterar.
+Palavras-chave: Suspensão desacoplada em adornamento e oscilação vertical, Formula
+Student, Dinâmica de veículos, Cinemática de suspensão, Amortecimento vertical e de
+adornamento, Simulação multicorpo, Elementos finitos
+iii
+iv
+UN Sustainable Development
+Goals
+The United Nations Sustainable Development Goals (SDGs) establish a shared global
+agenda for sustainability, innovation, and human development. This dissertation develops
+a suspension architecture for a student motorsport prototype, and its relation to that
+agenda is indirect but specific: it lies in how the design was arrived at, in the engineer-
+ing capability it transfers to a student team, and in the material that a duty-derived
+verification avoids committing.
+SDG 4.4 By 2030, substantially increase the number of youth and adults who have
+relevant skills, including technical and vocational skills, for employment, decent jobs and
+entrepreneurship
+SDG 9.5 Enhance scientific research and upgrade the technological capabilities of in-
+dustrial sectors, encouraging innovation
+SDG 12.2 By 2030, achieve the sustainable management and efficient use of natural
+resources
+Discussion. The contribution of this work to the SDG agenda is methodological rather
+than material. Its most defensible effect is educational (SDG 4.4): a student team is left
+with a design procedure, a set of verified parameters, and a simulation environment that
+can be re-run against new targets, which is a durable capability instead of a single artefact.
+The engineering contribution (SDG 9.5) lies in submitting an unconventional architecture
+to quantitative assessment instead of adopting it on reputation. The material contribution
+(SDG 12.2) is real but modest, and is stated as such: deriving the fatigue requirement
+from the service duty avoids the over-specification that a conventional life assumption
+would impose, and resolving the design in simulation reduces the hardware consumed in
+reaching it. The architecture itself is the heavier of the two compared here, by 1.2kg on
+an assembly of 5.4kg, so no claim of material saving is made for it. No claim is made
+regarding vehicle energy consumption, which this work neither targets nor measures.
+v
+vi
+SDG
+4
+Target
+4.4
+Contribution in this thesis
+The work is written as a trans-
+ferable design procedure rather
+than as a single result: a docu-
+mented chain from aerodynamic
+targets to geometry, stiffness,
+and damping, supported by
+a parametric multibody model
+and a MATLAB implementation
+reported in full. It equips suc-
+cessive generations of the FS-
+FEUP team with a method they
+can apply and question.
+A suspension architecture un-
+common in Formula Student is
+assessed against a conventional
+one on quantitative grounds,
+and the elastic and kinematic
+behaviour is verified in simula-
+tion before any hardware is com-
+mitted. The decoupling is quan-
+tified through simulation.
+Component sizing is derived
+from the duty the vehicle actu-
+ally sees: the fatigue life follows
+from a simulated lap and the
+design distance, and the alloy
+is selected against the stresses
+the component develops. Ver-
+ification in simulation reduces
+the number of physical iterations
+needed to reach a sound design.
+Performance indicators
+Documented design work-
+flow; parametric models
+handed over; number of
+team members and subse-
+quent prototypes using the
+procedure.
+9
+9.5
+Decoupling efficiency above
+98% on both elastic paths
+over the full travel; agree-
+ment between analytical
+and multibody rates within
+4%; requirements verified
+against independently com-
+puted values.
+12
+12.2
+Fatigue life derived from
+a 585km service history;
+alloy selected against a
+computed peak stress of
+313MPa; design iterations
+resolved in simulation be-
+fore manufacture.
+Agradecimentos
+A elaboração desta dissertação não teria sido possível sem o contributo, incentivo e pre-
+sença de várias pessoas, a quem gostaria de expressar a minha mais profunda gratidão.
+Em primeiro lugar, deixo um agradecimento muito especial aos meus pais, à minha
+irmã e a toda a minha família pelo apoio constante que me deram, não apenas durante
+os momentos de maior exigência da realização desta dissertação, mas ao longo de todo o
+meu percurso académico.
+Gostaria de expressar o meu sincero agradecimento ao meu orientador, Professor Pedro
+Leal Ribeiro, por toda a orientação, partilha de conhecimento e disponibilidade demon-
+strada ao longo deste trabalho.
+Um agradecimento muito especial à equipa da Formula Student FEUP. Quero agrade-
+cer, em particular, aos líderes dos departamentos de Suspensão, Nuno Martins, de Chassis,
+Miguel Monteiro, de Aerodinâmica, Pedro Neutel e de Dinâmica Veicular, Luísa Carmo,
+pela contribuição para o desenvolvimento e enrequicimento deste projeto. Estendo também
+este agradecimento a todos os restantes membros destes departamentos e aos Mechanical
+Chief Engineers, Rui Soares e João Cardoso, pela ajuda ao longo desta jornada.
+Gabriel Peixoto
+vii
+viii
+“ You must always strive to be the best, but you must never believe that you are.
+”
+Juan Manuel Fangio
+ix
+x
+Contents
+1 Introduction
+1.1 Context . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.1.1 Formula Student . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.1.2 Formula Student FEUP . . . . . . . . . . . . . . . . . . . . . . . . .
+1.1.3 Roll-Heave Decoupled Suspensions . . . . . . . . . . . . . . . . . . .
+Goal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Methodology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Structure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1
+1
+2
+3
+4
+5
+5
+1.2
+1.3
+1.4
+2 Literature Review 7
+2.1 Types of Suspensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+2.2 Basic Vehicle Dynamics Concepts . . . . . . . . . . . . . . . . . . . . . . . . 8
+2.2.1 Wheelbase and Track Width . . . . . . . . . . . . . . . . . . . . . . 8
+2.2.2 Wheel Camber . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+2.2.3 Toe Angle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+2.2.4 Kingpin Inclination, Scrub Radius and Spindle Length . . . . . . . . 10
+2.2.5 Caster Angle and Mechanical Trail . . . . . . . . . . . . . . . . . . . 12
+2.2.6 Ackermann Steering Geometry . . . . . . . . . . . . . . . . . . . . . 13
+2.2.7 Slip Angle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+2.2.8 Tyre Load Sensitivity . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+2.2.9 Ride and Roll Rate . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+2.2.10 Bellcrank Function, Motion Ratio and Wheel Rate . . . . . . . . . . 16
+2.2.11 Load Transfer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+2.2.12 Jacking . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.2.13 Bump Steer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Double-Wishbone Suspension . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+2.3.1 Parallel equal-length double wishbones . . . . . . . . . . . . . . . . . 22
+2.3.2 Converging equal-length double wishbones . . . . . . . . . . . . . . . 22
+2.3.3 Parallel unequal-length double wishbones . . . . . . . . . . . . . . . 23
+2.3.4 Converging unequal-length double wishbones . . . . . . . . . . . . . 23
+Suspension Modes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+2.4.1 Heave . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+2.4.2 Roll . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+2.4.3 Pitch . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+2.4.4 Warp . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Suspension Movement Control Mechanisms . . . . . . . . . . . . . . . . . . 27
+2.5.1 Anti-Features . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+2.5.2 Conventional Suspension System . . . . . . . . . . . . . . . . . . . . 28
+2.3
+2.4
+2.5
+xi
+xii
+CONTENTS
+2.5.3 Roll-Heave Decoupling Mechanism . . . . . . . . . . . . . . . . . . . 30
+Roll-Heave Decoupled Suspensions in Formula Student . . . . . . . . . . . . 30
+Formula Student Relevant Rules . . . . . . . . . . . . . . . . . . . . . . . . 33
+Multibody Simulation in Suspension Design . . . . . . . . . . . . . . . . . . 35
+2.8.1 Formulation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+2.8.2 Numerical Solution . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+2.8.3 The ADAMS Formulation . . . . . . . . . . . . . . . . . . . . . . . . 36
+2.8.4 Applications to Suspension Analysis . . . . . . . . . . . . . . . . . . 37
+Chapter Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+2.6
+2.7
+2.8
+2.9
+3 Suspension Geometry and Mode-Decoupling Architecture 39
+3.1 Development Workflow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+3.2 Design Requirements and Packaging Constraints . . . . . . . . . . . . . . . 39
+3.3 Vehicle Data and Dynamic Targets . . . . . . . . . . . . . . . . . . . . . . . 42
+3.3.1 KPI and Caster Influence on Camber Gain . . . . . . . . . . . . . . 44
+3.3.2 Roll Centre Height Justification . . . . . . . . . . . . . . . . . . . . . 44
+Preliminary Kinematic Targets . . . . . . . . . . . . . . . . . . . . . . . . . 48
+Outer Hardpoint Definition . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+Suspension Geometry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+3.6.1 First Suspension Geometry . . . . . . . . . . . . . . . . . . . . . . . 49
+3.6.2 Second Suspension Geometry . . . . . . . . . . . . . . . . . . . . . . 51
+3.6.3 Final Suspension Geometry . . . . . . . . . . . . . . . . . . . . . . . 52
+Bellcrank Layout and Roll–Heave Decoupling Concept . . . . . . . . . . . . 53
+Motion-Ratio Framework of the Decoupled Architecture . . . . . . . . . . . 54
+3.8.1 Design Implications of the Motion Ratios . . . . . . . . . . . . . . . 56
+Chapter Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+3.4
+3.5
+3.6
+3.7
+3.8
+3.9
+4 Elastic and Damping Definition 59
+4.1 Sizing Philosophy and Design Constraints . . . . . . . . . . . . . . . . . . . 59
+4.1.1 Displacement Limits . . . . . . . . . . . . . . . . . . . . . . . . . . . 59
+4.1.2 Load Cases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+Ride Rates from the Aerodynamic Constraint . . . . . . . . . . . . . . . . . 61
+Heave Path Kinematics and Motion-Ratio Bounds . . . . . . . . . . . . . . 62
+4.3.1 Kinematic Lower Bound . . . . . . . . . . . . . . . . . . . . . . . . . 63
+4.3.2 Static Position and the Adopted Motion Ratio . . . . . . . . . . . . 63
+Anti-Features . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+4.4.1 Anti-Dive from the Nose-Dive Constraint . . . . . . . . . . . . . . . 64
+4.4.2 Anti-Lift and Anti-Squat from the Rebound Constraint . . . . . . . 65
+Spring Rates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+4.5.1 Heave Springs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+4.5.2 Roll Gradient Target from the Skidpad Aeromap . . . . . . . . . . . 67
+4.5.3 Required Total Roll Stiffness and its Distribution . . . . . . . . . . . 68
+4.5.4 Roll Spring and Motion-Ratio Selection . . . . . . . . . . . . . . . . 69
+4.5.5 Sensitivity to the Roll Gradient Target . . . . . . . . . . . . . . . . . 70
+Vehicle Models . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+4.6.1 Quarter-Car Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+4.6.2 Seven-Degree-of-Freedom Model . . . . . . . . . . . . . . . . . . . . 73
+4.6.3 Modal Behaviour and the Decoupling Argument . . . . . . . . . . . 75
+Damping Definition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+4.2
+4.3
+4.4
+4.5
+4.6
+4.7
+CONTENTS
+xiii
+4.7.1 Attainable Damping Ratios . . . . . . . . . . . . . . . . . . . . . . . 76
+4.7.2 Nominal Coefficients . . . . . . . . . . . . . . . . . . . . . . . . . . . 77
+4.7.3 The Roll Path and the Antisymmetric Modes . . . . . . . . . . . . . 79
+4.7.4 Verification Against the Selected Damper . . . . . . . . . . . . . . . 79
+4.7.5 Distribution of the Roll Damping . . . . . . . . . . . . . . . . . . . . 80
+4.7.6 Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 82
+Response at the Nominal Operating Point . . . . . . . . . . . . . . . . . . . 82
+Travel, Clearance and Requirement Verification . . . . . . . . . . . . . . . . 84
+4.9.1 Combined Roll and Heave Travel . . . . . . . . . . . . . . . . . . . . 84
+4.9.2 Verification of the Derived Requirements . . . . . . . . . . . . . . . . 85
+4.9.3 Outputs for the Multibody Model . . . . . . . . . . . . . . . . . . . 86
+4.10 The Case for the Decoupled Architecture . . . . . . . . . . . . . . . . . . . 87
+4.10.1 The Two Architectures Share One Set of Equations . . . . . . . . . . 87
+4.10.2 Stiffness: a Constraint that Depends on the Targets . . . . . . . . . 88
+4.10.3 Damping: a Constraint with no Corrective Device . . . . . . . . . . 89
+4.10.4 Independence of Adjustment . . . . . . . . . . . . . . . . . . . . . . 90
+4.11 Chapter Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 91
+4.8
+4.9
+5 Multibody Model and Kinematic Verification 93
+5.1 Modelling Scope and Objectives . . . . . . . . . . . . . . . . . . . . . . . . . 93
+5.2 Model Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 95
+5.3 Motion Ratio Verification . . . . . . . . . . . . . . . . . . . . . . . . . . . . 97
+5.4 Rate Verification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 98
+5.5 Decoupling Efficiency . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 99
+5.5.1 Single-Wheel Input and Left–Right Symmetry . . . . . . . . . . . . 101
+Roll Centre Position and Migration . . . . . . . . . . . . . . . . . . . . . . . 103
+Camber Behaviour . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 104
+Steering Kinematics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 106
+Steering Axis Geometry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 109
+5.9.1 Ackermann Geometry . . . . . . . . . . . . . . . . . . . . . . . . . . 110
+5.10 Chapter Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112
+5.6
+5.7
+5.8
+5.9
+6 Bellcrank Design, Structural Verification and Manufacturing Consider-
+ations 115
+6.1 Design Requirements and Design Loads . . . . . . . . . . . . . . . . . . . . 115
+6.1.1 Kinematic Requirements . . . . . . . . . . . . . . . . . . . . . . . . . 115
+6.1.2 Design Load Case . . . . . . . . . . . . . . . . . . . . . . . . . . . . 116
+6.1.3 Stiffness Requirement . . . . . . . . . . . . . . . . . . . . . . . . . . 117
+Pivot Bearing Selection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 119
+6.2.1 Duty and Design Load . . . . . . . . . . . . . . . . . . . . . . . . . . 120
+6.2.2 Candidate Bearing Types . . . . . . . . . . . . . . . . . . . . . . . . 120
+6.2.3 Selection Criterion . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121
+6.2.4 Selection and Revision of the Bore . . . . . . . . . . . . . . . . . . . 121
+Concept and Layout . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 122
+6.3.1 Material Class and Manufacturing Route . . . . . . . . . . . . . . . 122
+6.3.2 Arrangement of the Attachment Points . . . . . . . . . . . . . . . . 123
+6.3.3 Form of the Body . . . . . . . . . . . . . . . . . . . . . . . . . . . . 124
+6.3.4 Assembly . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 125
+Structural Verification by FEA . . . . . . . . . . . . . . . . . . . . . . . . . 125
+6.2
+6.3
+6.4
+xiv
+CONTENTS
+6.4.1 Strength Criterion . . . . . . . . . . . . . . . . . . . . . . . . . . . . 125
+6.4.2 Load Case . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 126
+6.4.3 Model and Boundary Conditions . . . . . . . . . . . . . . . . . . . . 126
+6.4.4 Mesh . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 127
+6.4.5 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 128
+6.4.6 Stiffness of the Two Load Paths . . . . . . . . . . . . . . . . . . . . . 129
+6.4.7 Fatigue Assessment . . . . . . . . . . . . . . . . . . . . . . . . . . . . 131
+Selection of the Alloy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 133
+6.5.1 Strength at the Governing Location . . . . . . . . . . . . . . . . . . 133
+6.5.2 Machining Behaviour and Surface Finish . . . . . . . . . . . . . . . . 134
+6.5.3 Corrosion and Temper . . . . . . . . . . . . . . . . . . . . . . . . . . 134
+Drawing Specification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 135
+Chapter Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 135
+6.5
+6.6
+6.7
+7 Monocoque Integration and Compliance Requirements 137
+7.1 Packaging . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 137
+7.1.1 Installed Layout and Chassis Interfaces . . . . . . . . . . . . . . . . 138
+7.1.2 Clearance over the Travel Range . . . . . . . . . . . . . . . . . . . . 139
+7.1.3 Mass of the Installed Assembly . . . . . . . . . . . . . . . . . . . . . 141
+Compliance Budget . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 142
+7.2.1 Axial Compliance of the Links . . . . . . . . . . . . . . . . . . . . . 142
+7.2.2 Allocation of the Budget . . . . . . . . . . . . . . . . . . . . . . . . . 143
+Sensitivity to Attachment Stiffness . . . . . . . . . . . . . . . . . . . . . . . 144
+7.3.1 Ride Rate: Closed-Form Sensitivity . . . . . . . . . . . . . . . . . . 144
+7.3.2 Compliance Steer and Camber . . . . . . . . . . . . . . . . . . . . . 146
+Chapter Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 149
+7.2
+7.3
+7.4
+8 Results, Comparative Analysis and Discussion 151
+8.1 Results against the Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . 151
+8.2 Comparison with the Formula Student FEUP 03 (FSFEUP03) Suspension . 153
+8.2.1 Kinematic Equivalence . . . . . . . . . . . . . . . . . . . . . . . . . . 153
+8.2.2 Reachable Stiffness and Damping . . . . . . . . . . . . . . . . . . . . 154
+8.2.3 Coupling of Adjustment . . . . . . . . . . . . . . . . . . . . . . . . . 155
+Discussion of Trade-offs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 156
+8.3.1 Mass, Parts and Volume . . . . . . . . . . . . . . . . . . . . . . . . . 156
+8.3.2 Ease of Adjustment . . . . . . . . . . . . . . . . . . . . . . . . . . . 157
+8.3.3 Complexity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 157
+Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 158
+Chapter Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 159
+8.3
+8.4
+8.5
+9 Conclusions and Future Work 161
+9.1 Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 161
+9.2 Future Work . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 162
+References
+165
+A Camber Change with Steering: Isolated Effects
+169
+CONTENTS
+xv
+B Aerodynamic Maps 171
+B.1 Straight-Line Aeromap . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 171
+B.2 Skidpad Roll Sensitivity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 172
+C Assembly of the 7-DOF Modal Model Matrices
+175
+D MATLAB Implementation of the 7-DOF Modal Model 179
+D.1 Implementation Choices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 181
+D.2 The Routines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 181
+D.3 Listings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 184
+E Derivation of the Rocker Design Loads 193
+E.1 Frame and Notation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 193
+E.2 Load Cases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 193
+E.3 Contact-Patch Forces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 194
+E.3.1 Vertical Load . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 194
+E.3.2 Longitudinal and Lateral Forces . . . . . . . . . . . . . . . . . . . . 194
+E.3.3 Aligning Torque . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 195
+E.4 Equilibrium of the Upright . . . . . . . . . . . . . . . . . . . . . . . . . . . 195
+E.5 From the Pushrod to the Two Elements . . . . . . . . . . . . . . . . . . . . 196
+E.6 Verification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 196
+E.7 Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 197
+F Modelling Entities in ADAMS/Car 199
+F.1 Model Hierarchy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 199
+F.2 Geometry and Parameterisation . . . . . . . . . . . . . . . . . . . . . . . . . 200
+F.3 Parts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 200
+F.4 Constraints and Compliant Connections . . . . . . . . . . . . . . . . . . . . 200
+F.5 Force Elements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 201
+F.6 Communicators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 201
+F.7 Test Rigs and Analyses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 202
+G Front Left Bellcrank Technical Drawing
+203
+xvi
+CONTENTS
+List of Figures
+1.1
+1.2
+Formula Student competitions around the world - ©FSSwitzerland . . . . .
+FSFEUP02 competing at Formula Student Portugal 2025. ©Formula Stu-
+dent Portugal. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+FSFEUP at Formula Student Switzerland 2026. ©Formula Student Switzer-
+land. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Mode-decoupled damper arrangement, in which the heave and roll paths
+are actuated by separate units . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+2
+1.3
+3
+1.4
+4
+2.1 Wheelbase representation . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+2.2 Front view of the suspension track . . . . . . . . . . . . . . . . . . . . . . . 9
+2.3 Camber angle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+2.4 The effect of camber on wheel grip . . . . . . . . . . . . . . . . . . . . . . . 10
+2.5 Positive, Neutral, and Negative toe angle . . . . . . . . . . . . . . . . . . . 11
+2.6 Kingpin Inclination, Scrub Radius and Spindle Length Illustration . . . . . 12
+2.7 Caster Angle and Mechanical Trail . . . . . . . . . . . . . . . . . . . . . . . 13
+2.8 Ackermann Kinematic relationships during cornering . . . . . . . . . . . . . 14
+2.9 Slip angle representation at the tyre contact patch . . . . . . . . . . . . . . 15
+2.10 Simplified representation of the suspension system . . . . . . . . . . . . . . 17
+2.11 Bellcrank displacements from which the motion ratio is obtained . . . . . . 17
+2.12 Paths of the lateral load transfer at an axle . . . . . . . . . . . . . . . . . . 19
+2.13 Geometric condition for the absence of bump steer . . . . . . . . . . . . . . 21
+2.14 Parallel equal-length double wishbones . . . . . . . . . . . . . . . . . . . . . 22
+2.15 Converging equal-length double wishbones . . . . . . . . . . . . . . . . . . . 23
+2.16 Parallel unequal-length double wishbones . . . . . . . . . . . . . . . . . . . 24
+2.17 Converging unequal-length double wishbones . . . . . . . . . . . . . . . . . 25
+2.18 The four suspension modes . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+2.19 T-bar mechanism for warp control . . . . . . . . . . . . . . . . . . . . . . . 27
+2.20 Anti-feature geometries at full compensation . . . . . . . . . . . . . . . . . 29
+2.21 Conventional Formula Student suspension . . . . . . . . . . . . . . . . . . . 30
+2.22 Mercedes-AMG One suspension . . . . . . . . . . . . . . . . . . . . . . . . . 31
+2.23 Mode-decoupled inboard layouts in Formula Student . . . . . . . . . . . . . 32
+3.1
+3.2
+3.3
+3.4
+3.5
+3.6
+Suspension development workflow . . . . . . . . . . . . . . . . . . . . . . . . 40
+Control Volume of the wheel . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+Control Volume dimensions . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+Front suspension monocoque restrictions alongside the initial hardpoints. . 42
+Rear suspension monocoque restrictions alongside the initial hardpoints. . . 42
+Front suspension monocoque restrictions alongside the final hardpoints. . . 43
+xvii
+xviii
+LIST OF FIGURES
+Rear suspension monocoque restrictions alongside the final hardpoints. . . . 43
+Isolated effect of the Kingpin Inclination (KPI) (caster = 0◦) on camber
+change across the steering range. . . . . . . . . . . . . . . . . . . . . . . . . 45
+Isolated effect of the caster angle (KPI = 0◦) on camber change across the
+steering range. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+3.10 Outer hardpoints within the rim envelope . . . . . . . . . . . . . . . . . . . 49
+3.11 Wireframe representation of the existing front FSFEUP03 suspension ge-
+ometry. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+3.12 Wireframe representation of the existing rear FSFEUP03 suspension geom-
+etry. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+3.13 Wireframe representation of the first front suspension geometry. . . . . . . . 51
+3.14 Wireframe representation of the first rear suspension geometry. . . . . . . . 51
+3.15 Wireframe representation of the second front suspension geometry. . . . . . 52
+3.16 Wireframe representation of the second rear suspension geometry. . . . . . . 52
+3.17 Wireframe representation of the final front suspension geometry. . . . . . . 53
+3.18 Concept layout of the roll–heave decoupled mechanism. . . . . . . . . . . . 54
+3.19 Anti-tension device: the spring is compressed from the neutral position in
+both directions of relative bellcrank motion. . . . . . . . . . . . . . . . . . . 55
+3.7
+3.8
+3.9
+4.1
+Two-Degree of Freedom (DOF) quarter-car model. The wheel-referred rate
+WR and damping coefficient cw represent the suspension seen at the wheel,
+and the tyre is modelled as an undamped vertical spring Kt. . . . . . . . . 72
+Seven-DOF model of the roll-heave decoupled suspension. Each axle carries
+a heave element, acted on by both wheels jointly, and a roll element, acted
+on by their difference; the rear axle is identical in form to the front axle
+shown in (a). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+Modal damping ratios of the seven-DOF model as a function of the front
+heave damping coefficient referred to the wheel, with ch,R held in propor-
+tion to the ride rates. The sprung ratios reach a ceiling well below the
+conventional target, while the wheel-hop modes reach the critically damped
+condition before that ceiling is attained. . . . . . . . . . . . . . . . . . . . . 77
+Front share of the elastic lateral load transfer during a lateral acceleration
+ramp, for three roll damping distributions (above), and the peak departure
+from the steady-state value across the sweep (below). The total roll damp-
+ing is constant. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 81
+Frequency response to a road displacement applied at all four wheels, at
+the damping of Table 4.11. Ride height above, dynamic tyre load below. . . 83
+Transient responses at the nominal damping: lateral acceleration ramp,
+single-wheel kerb strike, and braking ramp. . . . . . . . . . . . . . . . . . . 84
+Combinations of axle heave rate and mechanical axle roll stiffness reachable
+by each architecture. The four-corner layout is confined to the shaded region. 88
+Combinations of heave and roll damping ratio reachable by each architec-
+ture. The four-corner layout is confined to a curve; the decoupled layout
+reaches the whole area. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 90
+4.2
+4.3
+4.4
+4.5
+4.6
+4.7
+4.8
+5.1
+Full-vehicle model of the decoupled suspension implemented in MacNeal-
+Schwendler Corporation (MSC) Adams/Car, in the static position. . . . . . 95
+Topology of the decoupled mechanism in the multibody model . . . . . . . 96
+5.2
+LIST OF FIGURES
+xix
+Heave element displacement in parallel travel, from which the heave motion
+ratio is obtained. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 98
+Roll element displacement in opposite travel, from which the roll motion
+ratio is obtained. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 99
+Ride rate against wheel travel in parallel travel. . . . . . . . . . . . . . . . . 100
+Wheel rate against wheel travel in parallel travel. . . . . . . . . . . . . . . . 101
+Roll element displacement in parallel travel . . . . . . . . . . . . . . . . . . 102
+Heave element displacement in opposite travel . . . . . . . . . . . . . . . . . 102
+Element displacement at the front axle for a single-wheel input, with the
+left and right wheels driven in turn. . . . . . . . . . . . . . . . . . . . . . . 103
+5.10 Element displacement at the rear axle for a single-wheel input. . . . . . . . 104
+5.11 Vertical migration of the roll centre through opposite travel. . . . . . . . . . 105
+5.12 Lateral migration of the roll centre through opposite travel, measured from
+the vehicle centre plane . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+5.13 Camber angle against wheel travel in parallel travel. . . . . . . . . . . . . . 106
+5.14 Camber angle against roll angle in opposite travel. . . . . . . . . . . . . . . 107
+5.15 Toe angle against wheel travel at the front axle, before and after the instant
+centres were aligned with the tie-rod axis. . . . . . . . . . . . . . . . . . . . 108
+5.16 Toe angle against wheel travel in parallel travel . . . . . . . . . . . . . . . . 108
+5.17 Toe angle of each wheel against roll angle in opposite travel. . . . . . . . . . 109
+5.18 Caster angle against wheel travel in parallel travel. . . . . . . . . . . . . . . 110
+5.19 Kingpin inclination angle against wheel travel in parallel travel. . . . . . . . 111
+5.20 Steer angle of each front wheel against steering wheel input. . . . . . . . . . 111
+5.3
+5.4
+5.5
+5.6
+5.7
+5.8
+5.9
+6.1
+Ride rate of the front axle as a function of the stiffness of the bellcrank,
+with the spring, motion ratio and tyre rate of the adopted design. The
+dashed line marks the stiffness adopted as the requirement. . . . . . . . . . 118
+The front left bellcrank . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 124
+Load and restraint arrangement of the structural model. The two applied
+forces are shown at the pushrod and roll element attachments, each along
+the axis of its link; the heave element attachment is restrained along its
+own axis and reacts the third force; the two bearing seats are coupled to
+reference points on the pivot axis and permit only rotation about it. . . . . 127
+Von Mises stress in the rear right bellcrank under the design case, which is
+the most highly stressed of the four. . . . . . . . . . . . . . . . . . . . . . . 129
+Displacement field of the front left bellcrank under the load used to char-
+acterise the heave path (left) and the roll path (right). The scales differ by
+an order of magnitude. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 130
+Logarithm of the life of the front left bellcrank, in repetitions of the lap,
+from the Brown–Miller assessment. The design requirement is 585 repetitions.133
+6.2
+6.3
+6.4
+6.5
+6.6
+7.1
+7.2
+The roll–heave decoupling mechanism . . . . . . . . . . . . . . . . . . . . . 138
+The assembly installed on the vehicle, at both axles. The bodywork is
+shown as a surface and the monocoque structure itself is not represented . . 140
+The two smallest clearances found over the travel range. . . . . . . . . . . . 141
+Front ride rate against wishbone pickup stiffness. The closed form is Equa-
+ 
+tion (7.3) evaluated with t2 = 0.320 over the swept pickups; the marker
+j
+is the requirement of Section 7.3.1. The departure of the lowest point from
+the curve is discussed in the text. . . . . . . . . . . . . . . . . . . . . . . . . 147
+7.3
+7.4
+xx
+LIST OF FIGURES
+7.5
+Camber compliance of the front wheel against pickup stiffness. The marker
+is the requirement of Section 7.3.1, at which the compliance is 0.019 deg/kN.148
+Toe compliance of the front wheel against pickup stiffness. The horizontal
+line is the kinematic bump steer over the full travel, referred to the same
+braking load so that the two are comparable on one axis. The marker is
+the requirement of Section 7.3.1, at which the compliance is 0.0136 deg/kN. 148
+7.6
+D.1 Computational workflow. Blue denotes input, red the verification steps,
+and amber the stages that produce results reported in Chapter 4. . . . . . . 180
+List of Tables
+Baseline vehicle dimensions and mass properties used in the present work. . 44
+Inertial properties of the sprung mass adopted as inputs to Chapter 4. The
+aerodynamic conditions on which the elastic sizing rests are established in
+Table 4.1. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+3.3 Roll-centre height iterations and corresponding lateral load-transfer metrics. 47
+3.4 Preliminary suspension design targets adopted as baseline references. . . . . 48
+3.5 FSFEUP03 suspension hardpoint coordinates for the front-left quarter. . . . 50
+3.6 FSFEUP03 suspension hardpoint coordinates for the rear-left quarter. . . . 50
+3.7 First suspension hardpoint coordinates for the front-left quarter. . . . . . . 51
+3.8 First suspension hardpoint coordinates for the rear-left quarter. . . . . . . . 51
+3.9 Second suspension hardpoint coordinates for the front-left quarter. . . . . . 52
+3.10 Second suspension hardpoint coordinates for the rear-left quarter. . . . . . . 52
+3.11 Final suspension hardpoint coordinates for the front-left quarter. . . . . . . 53
+3.1
+3.2
+Design constraints and load cases adopted for the elastic definition. . . . . . 61
+Aerodynamic and inertial loads at the two conditions used in this chapter. . 61
+Anti-dive requirement as a function of the clearance limit and of the end-
+of-straight lift coefficient. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+Designed heave springs. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+Relative downforce variation with roll angle at the skidpad operating point,
+from the Computational Fluid Dynamics (CFD) aeromap. . . . . . . . . . . 67
+Roll motion ratio and stroke limit for the available roll spring rates, 50/50
+distribution. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+Effect of the front/rear roll spring choice on the front lateral load transfer
+distribution. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+Selected roll stiffness configuration. . . . . . . . . . . . . . . . . . . . . . . . 70
+Roll-side sizing re-evaluated for a range of roll gradient targets. The last
+column is the fraction of the mechanical roll stiffness that survives the series
+connection with the tyre. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+4.10 Natural frequencies of the seven-DOF model at the adopted elastic config-
+uration. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 75
+4.11 Nominal damping coefficients of the decoupled suspension. . . . . . . . . . . 78
+4.12 Modal damping ratios at the nominal operating point. . . . . . . . . . . . . 78
+4.13 Corner damping ratios of the same coefficients under the two conventions
+used in the literature. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 78
+4.14 Modal damping ratios with each damping path disabled in turn. The heave
+and roll paths partition the seven modes with no overlap. . . . . . . . . . . 79
+4.1
+4.2
+4.3
+4.4
+4.5
+4.6
+4.7
+4.8
+4.9
+xxi
+
+--- FULL DOCUMENT CHAPTER/SECTION HEADING SCAN (Pages 1..238) ---
+
+====================================================================
+FILE #2 | BPASTS_2025_73_3_4581.pdf | Pages: 12 | Size: NaN MB
+====================================================================
+TYPE: TEXT-BASED PDF (front-matter chars: 48895)
+
+--- Page 1 ---
+BULLETIN OF THE POLISH ACADEMY OF SCIENCES
+TECHNICAL SCIENCES, Vol. 73(3), 2025, Article number: e153829
+DOI: 10.24425/bpasts.2025.153829
+MECHANICAL AND AERONAUTICAL ENGINEERING, THERMODYNAMICS
+Handling stability analysis of decoupling suspension
+for formula racing
+Han XU ∗, Jiachuan XU, Xuemin CUI, Yang ZHOU, Xinyu SUN, and Zongqi WANG
+Shandong University of Technology, China
+Abstract. In this paper, a university formula racing suspension is taken as the research object. Based on the requirements of racing suspension,
+the double wishbone suspension is improved, and a new arrangement scheme based on the stepped shaft is proposed, which theoretically realizes
+the decoupling of the pitch stiffness and the roll stiffness of the suspension. Based on the ADAMS/Car module, the front and rear suspension
+models are established. By simulating the motion of formula racing, it is further judged whether the pitch and roll stiffness of the suspension are
+decoupled. According to this, the hard point coordinates of the suspension are adjusted to ensure that the length of each spring changes within
+the ideal range. Based on the optimized suspension, according to the national standard test method and the scoring standard of the automobile
+industry, combined with the university formula racing project, the vehicle handling stability test and scoring evaluation are carried out, and the
+vehicle handling stability is verified by the real vehicle test. A set of decoupling suspensions is obtained, which can have pitch stiffness and roll
+stiffness separately adjusted, with improved vehicle handling stability.
+Keywords: decoupling suspension; ADAMS/CAR; formula racing.
+1. INTRODUCTION
+Formula SAE of China (FSAE) is a car design and manufactur-
+ing event. The main participants are college students majoring in
+vehicle engineering and related fields. The participating teams
+areallcomposedof schoolsasunits.Additionally, withtherapid
+development of the university formula racing competition, peo-
+plehaveincreasingly highrequirementsforthe handlingstability
+ofthe racing[1–3].Mostdomestic andforeignfleets utilizethe
+conventional suspensionwith doubleshock absorbersand lateral
+stabilizer bars,and the pitchand roll solution ofthe suspension
+is implemented by adding a third spring or a lateral stabilizer
+bar [4,5]. However, the adjustable upper limit of scheme suspen-
+sion is relatively low, and the suspension mass is significantly
+increased, which is not conducive to improving the handling
+stability of the racing.
+When it is the main springs on both sides that ensure the
+suspension pitch and roll stiffness of the racing, to improve its
+steady-state steering characteristics the spring stiffness needs to
+be increased to enhance the roll stiffness. However, as the pitch
+stiffness increases, the comfort of the ride deteriorates. Con-
+versely, when the comfort of the ride is improved by reducing
+the spring stiffness to lower the pitch stiffness, the roll stiffness
+is reduced, leading to the deterioration of the racing steering
+characteristics.
+To improve the suspension angle stiffness without affecting
+the suspension line stiffness, Sindhwani et al. proved that anti-
+roll bars can reduce the amplitude of body roll during wheel
+turns and improve racing stability [6]. Kumar et al. discov-
+ered that adding anti-roll bars in suspension systems reduced
+the change in camber angle, which can enhance control corner-
+ing [7]. Javanshir et al. minimized suspension system camber
+angle variations by adding anti-roll bars and optimizing torsion
+bars [8]. Kelkar et al. investigated the importance of an anti-roll
+bar device to tune the car roll stiffness without interfering with
+the ride stiffness [9]. Ke Ma added lateral stabilizer bars to the
+front and rearair suspension systems. The resultsshow that the
+comprehensive evaluation score of handling stability increased
+from 80.38to 85.05,and thehandling stabilityof thefull vehicle
+improved [10]. Todecouple suspensionline stiffnessand angular
+stiffness, some scholars proposed adding a third spring to pro-
+vide additional line stiffness. Liu et al. explained the geometric
+design of the racing suspension and the calculation process of
+the stiffness of each spring after adding the third spring [11],
+while Shi et al. studied the working principle of adding a third
+spring and conducted a kinematic simulation [12]. Yang et al.
+of Wenzhou University designed a three-spring decoupling sus-
+pension to achieve the decoupling of suspension and adjust the
+pitch stiffness and roll stiffness separately [13]. Based on the
+double wishbone non independent suspension, Dongmei Wu et
+al. changed the hard point design of the spring position and
+adopted the geometric suspension layout form of one spring
+transversely placed and one spring oblique placed to realize the
+decouplingbetweenthe rollmotionandpitchmotion ofthefor-
+mula racing [14]. Shuanglu Quan et al. connected the rotating
+centers of the two shock absorbers to the frame through bearings
+and rotated the rotating shaft through the push rod to compress
+the shock absorber and inhibit the tendency of vehicle trim, re-
+sulting in the decoupling of suspension pitch stiffness and roll
+stiffness [15].
+∗e-mail: 19806142195@163.com
+Manuscript submitted 2024-07-04, revised 2025-01-21, initially
+accepted for publication 2025-02-03, published in May 2025.
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+1
+© 2025 The Author(s). This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/)
+H. Xu, J. Xu, X. Cui, Y.Zhou, X. Sun, and Z.Wang
+The above analysis shows that the adjustable property of the
+doubleshock absorberand sidestabilizer barsuspension islim-
+ited, the mass is increased, and the third spring design cannot
+completely achieve the decoupling of pitch and roll stiffness.
+Decoupling suspensions designed by some scholars lack evalu-
+ation through full vehicle simulation and real vehicle tests, and
+the improvement of vehicle handling stability by such design
+awaits verification. Therefore, a decoupling suspension design
+scheme is proposed in this paper. Two independent spring shock
+absorbers correspond to the trim and roll conditions, respec-
+tively, in theory achieving the decoupled pitch stiffness and roll
+stiffness. Basedon the ADAMS/CARmodule, asuspension dy-
+namic model is established for simulation and optimization to
+assessthe findingsof thetheoreticalanalysis. Finally,a realve-
+hicle test is conducted to verify the improvement of handling
+stability of the full vehicle by the design.
+To determine the impact of suspension on the handling and
+stability performance of the racing, most scholars use virtual
+simulation to study the overall performance of the racing [16].
+Pridie and Antonya designed a formula racing suspension and
+conducted braking and acceleration simulation tests on the vir-
+tual model [17]. The vehicle performance was analyzed by
+Zhang et al., with ADAMS/CAR used for contrast according
+to the evaluation index of minimum time handling and stabil-
+ity [18]. Kim et al. established a virtual prototype model of
+the suspension of a heavy truck. The key hard point coordi-
+nates of the suspension are taken as design variables to optimize
+the suspension characteristics [19]. To improve the suspension
+performance of the racing, Vlad et al. optimized the wheel align-
+ment parameters by identifying hard point coordinates that had
+a significant impact on the optimization objectives [20]. Zhang
+et al. conducted a simulation of the vehicle dynamics model of
+the racing in the eight-shaped ring project, analyzing the perfor-
+mance of theracing on actual tracks [21]. Balena et al. conducted
+an acceleration, braking, and eight-shaped ring project based on
+the racing dynamicsmodel to assess theoverall handling stabil-
+ity of the racing [22]. However, certain subjective factors in the
+evaluationparameters ofthetest cannotbetterassess theoverall
+performance of the racing.
+Toassessmoreobjectively whethertherelevantparametersof
+each test of the racing meet the requirements, most researchers
+refer to the Chinese vehicle handling stability test method to
+conduct simulation tests and evaluate them according to the
+Chinese vehicle handling stability index limit and evaluation
+method [23,24]. Chai conducted kinetic simulation optimiza-
+tion on FSAE racing suspension based on ADAMS/CAR soft-
+ware and performed vehicle handling stability simulation and
+score evaluation [25]. Zhang conducted simulation tests such
+as the steady-state slewing test and snake-shaped test on FSAE
+racingand scoredand evaluated each evaluation parameter[26].
+The relevantresearchers refer tothe Chinese test methodto test
+the FSAE racing, but the radius of the steady-state slewing test
+and thepile spacing ofthe snake-shaped test exceedsthe radius
+and pile spacing of the racing competition project. The score
+obtained bythe test canshow thatthe vehicle meetsthe compe-
+tition requirements, but the competition performance cannot be
+better assessed.
+To better assess the performance of the racing, Zhou from
+Chang’an University proposed an index to evaluate the steady-
+state slewing test, i.e., the maximum lateral acceleration [27].
+Large lateral acceleration means that the lateral limit perfor-
+mance of the vehicle is better, and the control stability of the
+full vehicle is also better. Qiao et al. from Chang’an University
+pointed out that racing with a large lateral acceleration could
+quickly pass through the splayed loop project with a turning
+radius of only 9.125 m [28]. Therefore, the maximum lateral
+acceleration is taken as the evaluation index of the steady-state
+slewing test. Yang and Hong proposed taking the maximum
+lateral acceleration as the evaluation index of the steady-state
+slewing test and determined the upper and lower limits of the
+scoring formula according to the results [29, 30].
+The above analysis has significance for the handling stabil-
+ity evaluation of formula racing. This paper comprehensively
+considers the test methods of national standards, industry eval-
+uation standards, and competition project requirements, using
+the maximum lateral acceleration, understeer degree, and body
+roll degree as the test evaluation indicators. In addition, the test
+standards areimproved, difficulties are overcome,and the com-
+prehensive score of the steady-state slewing test is calculated
+for a more comprehensive evaluation of the vehicle handling
+stability.
+2. DECOUPLED SUSPENSION SCHEME AND DESIGN
+The decoupled layout scheme is adopted for the suspension to
+solve the problem of pitch and roll stiffness being difficult to
+adjust, and the motion law of the suspension is analyzed. The
+workflow is shown in Fig.1.
+Fig. 1. Design and verification of decoupling suspension
+Workflow Diagram 1
+2.1. Dynamic analysis of decoupling suspension layout
+scheme
+(1) Layout scheme
+The main components and arrangement scheme of decoupling
+suspension are shown in Fig. 2. Due to the approximate hori-
+zontal arrangement of the shock absorber in the FSAE racing
+suspension design, the small ground clearance of the racing, and
+2
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+Handling stability analysis of decoupling suspension for formula racing
+the low height of the whole vehicle, the rocker arm required for
+the connection between the shock absorber and the cross-arm
+is transformed into a stepped shaft, as shown in Fig. 2a and 2b.
+There are two rotating arms on one stepped shaft, and the con-
+nection points on the rotating arm connect with the push rod and
+two spring shock absorber assemblies, respectively. Both ends
+of the stepped shaft are fixed on the frame through the support.
+shaftrotatesclockwiseor counterclockwisesimultaneously,the
+distance between the two points connecting the inclined spring
+damper assembly on the ladder shafts on both sides increases
+or decreases. Therefore, the inclined spring damper assembly is
+either compressed or stretched, as shown in Fig. 3b.
+It can be seen from motion analysis that the length of the
+inclined spring damper assembly remains unchanged when the
+racing body is in pitching motion. The length of the lateral
+spring damper assembly remains the same when the racing body
+rolls, so the lateral springs provide the pitch stiffness of the
+suspension, and the inclined springs provide the roll stiffness of
+thesuspension; decouplingofsuspensionpitchstiffness androll
+stiffness is theoretically achieved.
+2.2. Modeling and simulation analysis of decoupling
+suspension
+The decoupling suspension model is established in the
+ADAMS/CAR module and assembled with the suspension test
+benchtoobtainthesimulationmodelsoffrontandrearsuspen-
+sion test benches, as shown in Fig. 4.
+(a) Left step shaft
+(b) Right step shaft
+(c) General arrangement
+Fig. 2. Decoupling arrangement
+(a) Front suspension frame
+(b) Rear suspensionframe
+(2) Analysis of motion
+Whentheracingis inpitchmotion,pushrodson bothsidespush
+the step shaft and rotate inward simultaneously. The distance
+between the two points connecting the lateral spring damper
+assembly on the ladder shafts on both sides diminishes. There-
+fore, the lateral spring damper assembly is compressed. While
+the step axis rotates inward simultaneously, the distance between
+the two points connecting the inclined spring damper assembly
+on the ladder shafts on both sides remains unchanged. There-
+fore, the inclined spring damper assembly is not compressed, as
+shown in Fig. 3a.
+Fig. 4. Simulation model
+The simulation of suspension is performed by inputting ex-
+citation to wheels. First, input the vertical run-out of the same
+size and direction to the left and right wheels of the same axle to
+simulate the wheel run-out caused by the car body when encoun-
+tering obstacles or accelerating and decelerating. Next, enter the
+same but opposite vertical run-out to simulate the wheel run-out
+caused by the car turning. The lateral spring provides rigidity
+under the excitation of two wheels in the same direction. If the
+oblique spring does not work, the change of its length shall be
+as smallas possible. Underthe double-wheelreverse excitation,
+the inclined spring provides rigidity, the horizontal spring does
+not work, and the change of its length is as small as possible.
+To further judge whether the decoupled suspension is com-
+pletely decoupled,the frontand rearsuspensions areinput with
+the excitationof two wheelsin thesame direction andthe excita-
+tion of two wheels in the opposite direction. The wheel run-out
+range is [–30 mm, 30 mm]. Observe the spring length change
+that does not provide rigidity when the front and rear suspen-
+sions are jumping and optimize and adjust the hard point co-
+ordinates of the suspension according to the simulation results.
+Through continuous iterative calculation, the final spring length
+change curve that does not provide the rigidity is obtained, as
+shown in Figs. 5 and 6.
+(a) Pitch motion
+(b) Rolling motion
+Fig. 3. Motion law of decoupling suspension
+When the racing is in roll motion, push rods on both sides
+push the ladder shaft to rotate clockwise or counterclockwise
+simultaneously. The distance between thetwo points connecting
+the lateral spring damper assembly on the ladder shafts on both
+sides remains unchanged. Therefore, the lateral spring damper
+assembly is neither compressed nor extended. While the step
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+3
+H. Xu, J. Xu, X. Cui, Y.Zhou, X. Sun, and Z.Wang
+Analysis shows that the length change of the oblique spring is
+small under the same direction of double-wheel excitation, and
+the length change of the lateral spring is small under the opposite
+direction of double-wheel excitation. However, the wheel run-
+outin theactualcompetitionis farlowerthanthe simulatedtire
+run-out, so the spring not providing stiffness exhibits a slight
+change, with achieved decoupling of pitch and roll stiffness.
+(a) Length of oblique spring when the double wheels bounce
+in the same direction
+2.3. Wheel alignment parameter selection and suspension
+geometry design
+Based on the simulation results and the competition experi-
+ence over the years, the wheel positioning parameters are se-
+lected [31], and the hard point size of the suspension geometry
+is designed.
+(1) Selection of wheel alignment parameters
+Wheel alignmentparameters include camberangle, toe-in angle,
+kingpin inclination angle, and kingpin caster angle.
+Wheel alignment parameters as shown in Table1.
+(b) Length of lateral spring when the double wheels bounce
+in the opposite direction
+Fig. 5. Simulation curve of length change of front suspension spring
+Table 1
+Wheel alignment parameters
+It can be seen from Fig. 5 that the length variation of the
+front suspension inclined spring is 0.06 mm under the excitation
+of double wheels in the same direction. Under the opposite
+direction excitation of double wheels, the length variation of the
+transversal spring is 0.04 mm, and the length variation of the
+spring is minimal.
+It can be seen from Fig. 6 that the length variation of the
+inclined spring of the rear suspension is 0.04 mm under the
+excitationof doublewheels inthe samedirection. Underthe op-
+posite direction excitation of double wheels, the length variation
+of the transversal spring is 0.06 mm, and the length variation of
+the spring is minimal.
+Kingpin Kingpin
+Camber Toe-in
+caster inclination
+angle angle
+angle angle
+3Ł52◦ 4◦
+0 0
+Positioning parameters
+1◦
+1◦
+0Ł2◦
+0Ł1◦
+Front suspension frame
+Rear suspension frame
+(2) Suspension geometry design
+Based on the simulation results and the entry experience of
+the Shandong University of Technology in formula racing, the
+basicparameters forsettingthe suspensiondesignare shownin
+Table 2.
+Table 2
+Basic parameters
+Height
+Offset
+of center
+frequency
+of mass
+(Hz)
+(mm)
+320
+Wheel
+track
+(mm)
+Axle
+load
+ratio
+Cross
+arm
+ratio
+Wheelbase
+(mm)
+1560
+1180
+47:53
+0.8
+3.6
+(a) Length of oblique spring when the double wheels bounce
+in the same direction
+The frontview of thefront suspension isdesigned according
+to the geometric design knowledge of the vehicle suspension,
+as shown in Fig. 7. Hard point coordinates of front and rear
+suspensions are shown in Table3 and Table 4.
+(b) Length of lateral spring when the double wheels bounce
+in the opposite direction
+Fig. 6. Simulation curve of length change of rear suspension spring
+Fig. 7. Front view geometry of the front suspension
+4
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+Handling stability analysis of decoupling suspension for formula racing
+Table 3
+Coordinates of initial hard point of front
+Name
+Forward point of step axis
+Rear point of stepaxis
+Front point of lower wishbone
+Outer point of lower wishbone
+Rear point of lower wishbone
+Push rod inner point
+External point of push rod
+Inner point of steering tie rod
+Outer point of steering tie rod
+Front point of upper wishbone
+Outer point of upper wishbone
+Rear point of upper wishbone
+Wheel core point
+Left point of oblique spring damper
+Right point of oblique spring damper
+Left point of lateral spring damper
+Right point of lateral spring damper
+X
+90.765
+10.765
+150
+0
+150
+10.765
+10.765
+29Ł0031
+58Ł579
+139.235
+10.765
+160.765
+0
+90.765
+90.765
+10.765
+10.765
+Y
+–180
+–180
+–200
+–549
+–200
+–215.3
+–501.763
+–219.933
+–545
+–240.77
+–536.763
+–240.77
+–595
+–172
+172
+–172.9
+172.9
+Z
+420
+420
+–88.075
+–92
+–88.075
+454.8
+100
+–61.7
+–57.53
+50.231
+83
+50.231
+0
+387.7
+454.4
+452
+452
+hpl_bc
+hpl_bc2
+hpl_lca_front
+hpl_lca_outer
+hpl_lca_rear
+hpl_prod_inboard
+hpl_prod_outboard
+hpl_tierod_inner
+hpl_tierod_outer
+hpl_uca_front
+hpl_uca_outer
+hpl_uca_rear
+hpl_wheel_center
+hps_roll_1
+hps_roll_2
+hps_trim_left.y
+hps_trim_right.y
+Table 4
+Coordinates of initial hard point of rear
+Name
+Forward point of step axis
+Rear point of step axis
+Drive axle shaft output point
+Front point of lower wishbone
+Outer point of lower wishbone
+Rear point of lower wishbone
+Push rod inner point
+External point of push rod
+Inner point of lower pull rod
+Outer point of lower pull rod
+Front point of upper wishbone
+Outer point of upper wishbone
+Rear point of upper wishbone
+Wheel core point
+Left point of oblique spring damper
+Right point of oblique spring damper
+Left point of lateral spring damper
+Right point of lateral spring damper
+X
+1605
+1525
+1560
+1450
+1525
+1640
+1525
+1525
+1690
+1575
+1440
+1555
+1670
+1560
+1605
+1605
+1525
+1525
+Y
+–200
+–200
+–200.66
+–225.23
+–523
+–225.23
+–235
+–500
+–225.23
+–523
+–270.32
+–517.098
+–270.32
+–585
+-195.4
+195.4
+-199.5
+199.5
+Z
+210
+210
+0
+–86.621
+–93
+–86.621
+240
+–73
+–86.621
+–93
+57.559
+76
+57.559
+0
+175.4
+242.6
+242.8
+242.8
+hpl_bc
+hpl_bc2
+hpl_drive_shaft_inr
+hpl_lca_front
+hpl_lca_outer
+hpl_lca_rear
+hpl_prod_inboard
+hpl_prod_outboard
+hpl_tierod_inner
+hpl_tierod_outer
+hpl_uca_front
+hpl_uca_outer
+hpl_uca_rear
+hpl_wheel_center
+hps_roll_1
+hps_roll_2
+hps_trim_left
+hps_trim_right
+3. ESTABLISHMENT OF FULL VEHICLE MODEL
+Based on the ADAMS/CAR module, the assembly models of
+front suspension, steering, tire, body, power, and brake subsys-
+tem are simulated and analyzed to reflect the racing performance
+in actual operation better.
+3.1. Steering subsystem
+For the racing, a rack-and-pinion steering system and
+ADAMS/CAR software steering system template are adopted.
+The rack angular transmission ratio is set as 0.078 rad/m, cor-
+responding parameters are modified, each node hard point co-
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+5
+H. Xu, J. Xu, X. Cui, Y.Zhou, X. Sun, and Z.Wang
+ordinates are adjusted, and the steering subsystem based on the
+template in the standard mode is generated.
+taining the racing vehicle parameters is necessary. The vehicle
+parameters measured are shown in Table5.
+3.2. Tire subsystem
+The tires used by the Shandong University of Technology every
+year are Hoosier hot-melt tires, which have an excellent grip.
+The tire system template of ADAMS/CAR software is used to
+modify the tire geometry and relevant parameters and generate
+the tire subsystem based on the template.
+4. SIMULATION AND EVALUATION OF VEHICLE
+HANDLING STABILITY TEST
+By GB/T6326-2014 Automobile Handling Stability Test
+Method (2014) and QC/T 480-1999 Limits and Evaluation
+Methods of Automobile Handling Stability Index (1999) and
+in combination with the University Formula Racing Project, the
+vehicle is subjected to thesteady-state slewing test, snaking test
+and scoring evaluation. The workflow is shown on Fig. 9.
+3.3. Body subsystem
+In the actual body system, there are many mechanical parts, the
+establishment of the model is more complex, and the complex
+vehicle body system is simplified into a spherical object. This
+paper mainly studies the influence of suspension systems on
+vehicle handling stability,so the influence of airon the kinematic
+model is ignored. The spherical automobile body subsystem of
+ADAMS/CARsoftware is adopted. It adds vehicle bodylocation
+information, quality information, communicator information,
+etc., and generates the vehicle body subsystem based on the
+template.
+3.4. Power assembly and brake subsystem
+In ADAMS/CAR software, the power system is different from
+othermodelsbecause thereisnoneedtoestablish arealmodel.
+Instead, external characteristic curve of an engine of the racing
+andtransmissionratios atalllevelsofthe transmissionareedited
+into the property file of the power module in the setting, data,
+and mathematical functions simulate the powertrain to drive
+the vehicle movement. The brake system is also set by setting
+parameters such as braking force and friction area.
+Fig. 9. Simulation and evaluation of vehicle handling stability test
+Workflow diagram 2
+3.5. Full vehicle model
+In standard mode, each subsystem is assembled into a full vehi-
+cle simulation model through assemblyand test stand, as shown
+inFig. 8,toproperly matchthesuspension withthe vehicle,ob-
+4.1. Steady-state slewing test
+The steady-state slewing test assesses the stability and control
+performance of the vehicle and analyzes whether the car is stable
+under the steering input.
+The figure of the eight-shaped ring project in the FSAE com-
+petition is similar to the steady-state slewing test, but its turning
+radiusisfarlowerthan15 minthenationalstandardsteady-state
+slewing test. In this paper, according tothe national standard and
+the actual situation of the FSAE race, the steady-state slewing
+test of the car is conducted, so that the car runs along a cir-
+cle with a radius of 9.125 m. Therefore, the final score of the
+Fig. 8. Full vehicle model
+Table 5
+Basic parameters of full vehicle
+Parameter name
+Parameter value
+Parameter name
+Parameter value
+Total length (mm)
+Total width (mm)
+Total height (mm)
+Wheelbase (mm)
+Front wheel track (mm)
+Rear wheel track (mm)
+3001
+1417
+1190
+1580
+1190
+1170
+Curb weight (kg)
+Quality of driver (kg)
+Height of center of mass (mm)
+Axle load ratio
+Distance between center of mass and front axle (mm)
+Distance between center of mass and rear axle (mm)
+240
+70
+300
+47:53
+826.8
+733.2
+6
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+Handling stability analysis of decoupling suspension for formula racing
+steady-state slewing test is lower than that of the test with a
+radius of 15 m.
+(1) Steady-state slewing test method
+The racing runs at 10 km/h (minimum stable speed) along the
+circumference with a radius of 9.125 m. The vehicle is driven
+along the circumference by continuously adjusting the steer-
+ing wheel angle, and the speed is gradually increased until the
+maximum lateral acceleration is reached (the maximum lateral
+acceleration of thevehicle is 1.03 gthrough multiple tests). The
+whole test process is recorded.
+(a) Lateral acceleration variation curve
+(2) Steady-state slewing test setup and simulation results
+In thevehicle simulation of theADAMS/CAR software module,
+select the turning test with the radius unchanged, set relevant
+parameters accordingto the testmethod, and allow thevehicle to
+shift gears. The simulation duration is 15 s, and the simulation
+path is shown in Fig. 10.
+(b) Steering wheel angle change curve
+(c) Change curve of body roll angle
+Fig. 10. Roadmap of steady-state slewing test track
+(d) Relation curve between steering wheel angle and lateral
+acceleration
+Figure 11a–11c shows the steady-state slewing test simulation
+results. Based on the test data, the relation curve between the
+steering wheel angle, the difference between the front and rear
+axle lateral deflectionangles, and the lateralacceleration of the
+bodycan beobtained,asshown inFig.11d–11f,it providesthe
+basis for the corresponding scoring evaluation formula.
+Figure 11d showsthat the lateral accelerationincreases from
+–0.9 m/s2 to –9.7 m/s2. To maintain a pre-determined path, the
+steering angle is increased by 7Ł4◦ , and the racing shows a
+slight understeer. At present, most cars pass through various
+curves quickly to improve the vehicle handling flexibility, and
+the steering characteristics are designed to be slightly understeer.
+(e) Relation curve between front and rear lateral deflection angle
+difference and lateral acceleration
+(3) Scoring evaluation of steady-state slewing test
+Due to the small turning radius and track width of the eight-
+shaped ring project in FSAE racing events, the vehicles par-
+ticipating in the event must have a large lateral acceleration
+to improve the sensitivity of the racing when turning, to pass
+through the curve at a higher stable speed. In the evaluation
+method of automobile industry standards, the lateral accelera-
+tion of the neutral steering point is one of the evaluation indica-
+tors of the steady-state slewing test [12]. However, the car has
+(f) Relation curve between body roll angle and lateral acceleration
+Fig. 11. Simulation curve of steady-state rotation test
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+7
+H. Xu, J. Xu, X. Cui, Y.Zhou, X. Sun, and Z.Wang
+When the evaluation score exceeds 100, the comprehensive
+score is calculated as 100, so # q = 100.
+a slightly understeer characteristic with no neutral point. Based
+on the evaluation method of automobile industry standard, in
+this case, the least square method shall be adopted, and the cal-
+culation shall be conducted according to the cubic polynomial
+fitting curve of the variable term. The calculated side accelera-
+tion score for neutral steering is full, but cars need a greater side
+acceleration to improve the race.
+Therefore, the maximum lateral acceleration is taken as one
+of the evaluation indicators of the test. The understeer degree
+and the body roll degree are scored according to the automo-
+bile industry standard, and the comprehensive score is finally
+calculated.
+4. Comprehensive scoring of steady-state slewing test
+The formula for calculating the comprehensive score of the
+steady-state slewing test is
+# , = # 0 = + #3* + # q Ł
+By substituting each parameter into (4) we obtain the compre-
+hensive score # , = 84Ł1 for the steady-state slewing test.
+The steady-state slewing simulation curve and test scores
+show that the body roll score is high, and the understeer degree
+also meets the requirements. The final score of the steady-state
+slewing test is 84.1.
+(4)
+1.Maximum lateral acceleration score
+Calculation formula of maximum lateral acceleration score
+40
+# 0 = = 60 + 0 100 0 60 (0
+where # 0= is the evaluation score of maximum lateral acceler-
+ation, 0 is the test value of maximum lateral acceleration; 0 60,
+0100 are the lower limit and upper limit of maximum lateral
+acceleration, respectively.
+0 60 and 0 100 are determined according to previous FSAE
+racing results, 060 is 0.9 g, 0100 is 1.4 g. From Fig. 11a, it can
+be seen that the maximum lateral acceleration 0 is 1.03 g. By
+substituting each parameter into (1) we obtain the evaluation
+score # 0 = = 70Ł4 of the maximum lateral acceleration of the
+steady-state slewing test.
+0 60)Œ
+(1)
+4.2. Snake-shaped test
+The snake-shaped test, also known as the S-shaped pile wind-
+ing test, makes the vehicle continuously simulate the serpentine
+passing through the piles with specified spacing. The test can
+accuratelyreflect thehandling stabilityof theracing undercon-
+tinuous sharp turns and near-side slip conditions.
+In the high-speed obstacle avoidance project in the FSAE
+competition, the minimum pile distance is 10 m, which is far less
+than 30 m in the snake-shaped test pile distance in the national
+standard. To meet the standard and achieve higher scores in
+the dynamic project, the pile distance is modified to 10 m, and
+the speed is the average speed of our formula racing in the
+high-speed obstacle avoidance project of 45 km/h. Because the
+distance between the snake-shaped test piles is far lower than the
+30 m specified in the national standard, the final comprehensive
+score of the snake-shaped test is lower than that when the pile
+distance is 30 m.
+2. Scoring of understeer
+The formula for calculating the understeer score is
+# * = 60 + * 100*(*(*6060 * *100) )(_(_ * *)100) × 40Œ
+where # * is the evaluation score of the understeer degree, * is
+the test value of insufficient steering degree, _ is the coefficient
+calculated by the ratio of * 60 to * 100, _ = *2 ×60*š*60100š* 1002 , * 60 and
+* 100 are the lower and upper limits of understeer respectively.
+* 100 = 0Ł4(◦ )š(mšs2), * 60 = 1Ł0(◦ )š(mšs2).
+As shown in Fig. 11e, the insufficient steering angle * =
+0Ł15(◦ )š(mšs2). Substituting each parameter into (2) yields an
+evaluation score of # * = 81Ł8 for insufficient steering degree.
+(2)
+(1) Serpentine test method
+The snake-shaped test consists of 10 stakes to form an obstacle,
+thestakedistance! is10 m,andthespeedis45 km/honaverage
+in the high-speed obstacle avoidance project of the Shandong
+University of Technology formula racing, which includes fol-
+lowing the route shown in Fig. 12 to pass through the marking
+area in a snake-like manner and recording the entire test process.
+3. Body roll rating
+The calculation formula for car body roll degree score is
+40 
+# q = 60+  q60  q100 ×  q60  q Œ
+(3)
+Fig. 12. Layout of serpentine test road piles
+where # q istheevaluationscoreofcarbodyroll,  q isthetest
+valueofcarbodyinclination,  q60 and  q100 arethelowerand
+upper limits of the body roll.  q 100 = 0Ł7(◦ )š(mšs2),  q 60 =
+1Ł2(◦ )š(mšs2).
+It can be seen from Fig. 11f that the body roll  q is
+0Ł11(◦ )š(mšs2). Substitute each parameter into (3) to obtain
+the evaluation score # q = 147Ł2.
+(2) Snake-shaped setup and simulation results
+In the vehicle simulation of ADAMS/CAR, Event Builder is
+used to set the track route and the driving events, such as steering,
+accelerator,braking, etc.according tothe testmethod. Thetrack
+route is set as shown in Fig. 13a, and the simulation results of
+the snake-shaped test are shown in Fig. 13b and 13c.
+8
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+Handling stability analysis of decoupling suspension for formula racing
+lower and upper limits of the mean yaw rate peak, respectively.
+A100 = 10(◦ )šs, A60 = 25(◦ )šs.
+From Fig. 13b, the average yaw rate peak value A is
+19Ł01(◦ )šs. Each parameter is substituted into (5) to obtain the
+evaluation score # A = 75Ł97 of the average yaw rate peak value
+of the snake-shaped test.
+2. Average steering wheel angle peak score
+Calculation formula of average steering wheel angle peak score
+40
+# \ = 60 + \60 \100 (\60
+\)Œ
+(6)
+where # \ is the evaluation score of the average steering wheel
+angle peak value, \ is the test value of the average steering
+wheel angle peak value, \60 and \100 are the lower and upper
+limits of the average peak steering wheel angle, respectively.
+\100 = 60◦ , \60 = 180◦ . In Fig. 13c, it can be seen that the average
+peak value of the steering wheel angle \ is 11Ł6◦ . When each
+parameter is substituted into (6), the evaluation score of the
+average peak value of the steering wheel angle of the snaking
+test is # \ = 116Ł11.
+If theevaluation scoreexceeds 100, thecomprehensive score
+is calculated as 100, so # \ = 100.
+(a) Setup of snake-shaped test track route
+(b) Yaw rate versus time curve
+3. Comprehensive scoring of the serpentine test
+The formula for calculating the comprehensive evaluation score
+of the snake-shaped test is
+# ( = 2# A 3+ # \ Ł
+(7)
+(c) Change curve of steering wheel angle with time
+Each parameter is substituted into (7) and the comprehensive
+score of the shaped test is # ( = 83Ł98.
+It can be seen from the simulation curve and test score of
+the snake-shaped test that the change range of the yaw rate is
+relatively small, and the stability and safety of driving can be
+maintained in case of sharp steering. The average peak value of
+the steering wheel angle is relatively small, the maneuverability
+of racing is good, and the steering is flexible in continuous
+steering. All scores meet the requirements.
+Fig. 13. Simulation diagram of serpentine test
+Figure 13c shows that the average steering wheel angle peak
+\ ratio is small at 11Ł67◦ . This is because the steering ratio of
+the steering system is small in racing design, and the maximum
+single-side steering angle of the steering wheel is only 134Ł6◦ .
+This is designed to give the racing a more flexible turn and allow
+it to pass faster through the short track.
+4.3. Comprehensive evaluation of vehicle handling
+stability
+The calculation formula for the objective evaluation score of
+manipulation stability is
+(3) Scoring evaluation of serpentine test
+The average yaw rate peak A and the average steering wheel peak
+\ atthereferencespeed are scored and finally, the comprehensive
+score is calculated.
+# = # , + # ( Ł
+2
+(8)
+1. Average yaw rate peak score
+Calculation formula of average yaw rate peak score
+Substitute the evaluation score of each handling stability test
+into (8) to obtain the comprehensive evaluation score of the ve-
+hicle handling stability equal to 84.04, complying withnational
+standards. While the test difficulty is higher than the national
+standard, the final score is still more than 80 points, whichindi-
+cates that the vehicle handling stability is good.
+40
+# A = 60 + A60 A100 (A60
+A)Œ
+(5)
+where # A is the average yaw rate peak evaluation score, A is
+the test value of the average yaw rate peak, A60 and A100 are the
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+9
+H. Xu, J. Xu, X. Cui, Y.Zhou, X. Sun, and Z.Wang
+5. VERIFICATION OF REAL VEHICLE TEST
+The decoupling suspension studied in this paper is used in the
+design and manufacture of the Shandong University of Tech-
+nology. A real vehicle test was conducted after the racing was
+manufactured to verify the relevant evaluation indicators of the
+snake-shapedtest andthemaximumlateral accelerationreflect-
+ing the ultimate lateral performance of the racing. The decou-
+pling suspension race is shown in Fig.14.
+(a) Original data of serpentine test
+(a)Decoupling suspension system
+(b) Real vehicle
+Fig. 14. Decoupling suspension racing
+Thistime,thetestsystemis toreadtheyawratedatathrough
+the MPU-6050 gyroscope, store it in the SD card, and obtain
+the test process data through the computer. The test system is
+installed, as shown in Fig.15.
+(b) Yaw rate comparison
+Fig. 17. Contrast curve of yaw rate between the original data
+of snake-shaped test and virtual simulation
+Due to the influence of sensor error, environment, and other
+factors during the actual vehicle test, the signal noise will be gen-
+erated, and some “burrs” will appear on the curve. To improve
+effective data analysis, the yaw rate comparison curve between
+the real vehicle test and the virtual simulation is obtained after
+filtering the original data, as shown in Fig. 17b.
+From Fig. 17b it can be concluded that the yaw rate curve of
+the virtual simulation in the snake-shaped test agrees with the
+curve obtained by the real car running of the real racer. However,
+there are some errors between the test and simulation caused
+by factors such as the long service time of the tire, assembly
+error, and site pavement, and the error is within the acceptable
+range.
+The test further verifies that the stability of the racing is
+good, and the racing can have good directional stability under
+continuous turning conditions.
+Fig. 15. Installation drawing of test system
+5.1. Snake-shaped test
+Based on the snake-shaped test method and the use of a pile
+barrel to form an obstacle, an experienced racer conducted a
+real vehicle test, and the running of the real vehicle is shown in
+Fig. 16.
+5.2. Maximum lateral acceleration test
+Because the racing needs a large lateral acceleration to turn
+quickly, keep the racing running continuously around a 9.125 m
+radius and observe whether it can maintain a large lateral accel-
+eration during driving. Experienced racers conduct the real car
+test, and the real car running is shown on Fig. 18.
+Fig. 16. Running of snake-shaped test
+At the end of the test, the computer is used to obtain the
+original data and fit it to get the curve of yaw rate changing with
+time, as shown in Fig.17a.
+10
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+Handling stability analysis of decoupling suspension for formula racing
+6. CONCLUSIONS
+To ensure the decoupling of suspension, a new decoupling ar-
+rangement scheme for spring damper assembly is designed in
+this paper. The rocker arm is transformed into a stepped shaft,
+and a decoupledsuspension model is established. Through kine-
+matic simulation analysis, the decoupled suspension attains the
+decoupling of pitch stiffness and roll stiffness.
+1. In this paper, the maximum lateral acceleration, understeer
+degree and body roll degree are taken as the evaluation
+indicators of the test, and the test standard and difficulty
+are improvedto evaluatethe vehicle handlingstability more
+comprehensively.
+2. The decoupling suspension was applied to the Shandong
+University of Technology. The test was conducted in a field
+meeting the competition requirements. The data was read
+by the MPU-6050 gyro test system and stored in an SD
+card. The test process data was obtained by a computer
+and fitted. To improve the effective analysis of data, the
+original data is filtered. The results show that the yaw angle
+velocity curve of the virtual simulation in the snake-shaped
+test is in good agreement with the curve obtained by the real
+car. The maximum lateral acceleration of the car can reach
+0.91 g in continuous circular driving, slightly lower than
+the simulation value, and the error is within the acceptable
+range. It is further verified that the decoupling suspension
+system can make the vehicle have a large ultimate lateral
+acceleration, and the driving stability of the car is good.
+In this paper, there is no in-depth lightweight research on the
+design ofdecouplingsuspension. Therefore, topology optimiza-
+tion and new materials can be used in the lightweight design of
+uncoupled suspension to further reduce the suspension mass and
+improve the vehicle performance.
+Fig. 18. Running of real vehicle
+At the end of the test, the original data is acquired by the
+computer, and the data after the stable driving of the racing is
+selected to fit and obtain the curve of lateral acceleration with
+time. The original fitting curve is shown in Fig. 19a, and the
+filtered curve is shown in Fig. 19b.
+(a) Original data of lateral acceleration
+REFERENCES
+[1] S.Song,“JointStudyonAerodynamicsandHandlingStabilityof
+FSAERacingCarunderUnsteadyWind,”M.A.thesis,JilinUni-
+versity, China, 2021, doi: 10.27162/d.cnki.gjlin.2021.003384.
+[2] T.J. Yuen and S.M. Foong, “Ramli R. Optimized suspension
+kinematic profiles for handling performance using 10-degree-of-
+freedom vehiclemodel,” J. Multi-BodyDyn., vol.228, no.1, pp.
+82–99, 2014, doi: 10.1177/1464419313516436.
+[3] J.GaoandP.Han,“Analysis andoptimizationofvehiclehandling
+stability with considering front and rear suspension hard point
+coordinates,” J. Mech. Eng.Sci., vol. 236,no. 10, pp. 5318–5341,
+2022, doi: 10.1177/09544062211060732.
+[4] S. Ramakrisna et al., “A Review on Anti-Roll Bar used in Loco-
+motives and Vehicles,” Int. J. Curr. Eng. Technol., vol. 7, no. 3,
+pp. 838–841, 2017.
+[5] J. Zhou and S. He, “Design of third spring decoupling suspension
+system,” Third International Conference on Control and Intelli-
+gent Robotics (ICCIR 2023), vol. 12940, pp. 244–251,2023,doi:
+10.1117/12.3011143.
+[6] R.Sindhwani,A.Bhatnagar,andA.Soni,“Designandoptimiza-
+tion of suspension for formula Society of Automotive Engineers
+(FSAE) vehicle,” Mater. Today, vol. 38, pp. 229–233,2021,doi:
+10.1016/j.matpr.2020.07.077.
+(b) Processed lateral acceleration
+Fig. 19. Curve of lateral acceleration with time
+Figure 19b shows that the maximum lateral acceleration of a
+race can reach 0.91 g during continuous circular driving. This
+value is slightly lower than the simulation value. Still, the error
+iswithin theacceptablerange,which iscausedby acombination
+of factors such as long tire use time, assembly error, and ground
+surface. The ability of the race to last for a long time, around
+0.65 g,suggeststhatthereal carcan maintain alarge continuous
+lateral acceleration.
+The test further verifies that the decoupling suspension system
+can give thevehicle a large ultimate lateralacceleration, and the
+riding stability is good.
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+11
+H. Xu, J. Xu, X. Cui, Y.Zhou, X. Sun, and Z.Wang
+[19] B.M. Kim, J.W. Kim, I.D. Moon, and Ch.Y. Oh, “Optimal com-
+binationofdesignparametersforimprovingthekinematicschar-
+acteristics of a midsize truck through design of experiment,”
+J. Mech. Sci. Technol, vol. 28, no. 3, pp. 963–969, 2014, doi:
+10.1007/s12206-013-1167-7.
+[20] T. Vlad and C. Alexandru, “Multi-Criteria optimization of an
+innovative suspension system for race cars,” Appl. Sci., vol. 11,
+no. 9, pp. 4167, 2021, doi: 10.3390/app11094167.
+[21] Z. Zhang et al, “Joint Research on Aerodynamic Characteris-
+tics and Handling Stability of Racing Car under Different Body
+Attitudes,” Energies, vol. 15, no. 1, p. 393, 2022, doi: 10.3390/
+en15010393.
+[22] M. Balena, G. Mantriota, and G. Reina, “Dynamic handling char-
+acterization and Set-Up optimization for a Formula SAE race car
+via Multi-Body simulation,”Machines, vol. 9, no. 6, p. 126, 2021,
+doi: 10.3390/machines9060126.
+[23] Standards of the People’s Republic of China. 2014. GB/T6326-
+2014 Automobile Handling Stability Test Method.
+[24] Standards of the People’s Republic of China. 1999. QC/T 480-
+1999 Limits and Evaluation Methods of Automobile Handling
+Stability Index.
+[25] Y. Chai, “Simulation Optimization and Evaluation of FSAE
+Racing Suspension Based on Adams,” M.A. thesis, North Uni-
+versity of China, China, 2020, doi: 10.27470/d.cnki.ghbgc.
+2020.000790.
+[26] H. Zhang, “Handling Stability Optimization of FSEC Racing
+Suspension Based on Virtual Prototype Technology,” M.A. the-
+sis, Yangzhou University, China, 2022, doi: 10.27441/d.cnki.
+gyzdu.2022.000541.
+[27] D. Zhou, “FSAE Racing Car Layout, Suspension Design and
+Handling Stability Analysis,” M.A. thesis, Chang’an University,
+China, 2013.
+[28] J. Qiao et al, “Simulation of FSAE Racing Car Control Sta-
+bility,” Beijing Automot. Eng., vol. 4, pp. 7–9+20, 2023, doi:
+10.14175/j.issn.1002-4581.2023.04.002.
+[29] C. Yang, “Research on Modeling and Optimal Design of Dou-
+ble Wishbone Front Suspension System for Baja Racing Car,”
+M.A. thesis, Chongqing Jiaotong University, China, 2021, doi:
+10.27671/d.cnki.gcjtc.2021.000981.
+[30] C. Hong, “Tire Model Parameter Identification and Vehicle Han-
+dling Stability Simulation Analysis of Formula Student Racing
+Car,” M.A. thesis, Chang’an University, China, 2019.
+[31] H. Cheng, B. Wu, and D. He, “Optimization Design of Sus-
+pension and Steering System for FSAE Racing Car,” J. Eng.
+Mech. Mach., vol. 8, pp. 67–81, 2023, doi: 10.23977/jemm.2023.
+080108.
+[7] Y. Kumar, R.A. Siddiqui, Y. Upadhyay, and S. Prajapati, “Kine-
+matic and Structural Analysis of Independent type suspension
+system with Anti-Roll bar for Formula Student Vehicle,” Mater.
+Today, vol. 56, pp. 2672–2679, 2022, doi: 10.1016/j.matpr.
+2021.09.247.
+[8] I. Javanshir et al., “Optimization of suspension system of heavy
+off-road vehicle for stability enhancement using integrated anti-
+roll bar and coiling spring mechanism,” J. Cent. South Univ., vol.
+25, no. 9,pp. 2289–2298, 2018, doi: 10.1007/s11771-018-3913-
+6.
+[9] S.S. Kelkar, P. Gautam, S. Sahai, P.S. Agrawal, and R. Manoha-
+ran, “A detailed study on design, fabrication, analysis, and testing
+of the anti-roll bar system for formula student cars,” SN Appl. Sci.,
+vol. 3, pp. 1–14, 2021, doi: 10.1007/s42452-021-04279-z.
+[10] Ke Ma, “Design and optimization of electric vehicle Air sus-
+pension Structure based on handling stability,” M.A. thesis, Xi-
+hua University, China, 2023, doi: 10.27671/d.cnki.gcjtc.2021.
+000981.
+[11] Z. Liu et al. “Suspension Design of Formula Racing Vehicle with
+Roll Independent Control Function,”Proc. China SAE Congress
+2020: Selected Papers. Lecture Notes in Electrical Engineering,
+2022, vol. 769, pp. 35–56, doi:10.1007/978-981-16-2090-4_3.
+[12] X. Shi, Y. Ye, and Y. Peng, “Pitch Motion Analysis of Front
+Suspension Based on The Third Spring Structure,” Auto Time,
+vol. 08, pp. 79–82, 2020.
+[13] S. Yang et al. “Optimization Analysis of a Decoupling Suspen-
+sion Based on Adams,” Automob. Appl. Technol., vol. 03, pp.
+49–54, 2021, doi: 10.16638/j.cnki.1671-7988.2022.003.011.
+[14] D. Wu, Ning Gao, and Sheng Hong, “Design and Simulation
+ResearchonDecouplingSuspensionofFSAERacing Car Based
+on ADAMS/CAR,” J. Wuhan Univ. Technol., vol. 06, pp. 77–84,
+2020.
+[15] S. Quan, S. Wei, and F. Fei, “Decoupled Suspension De-
+sign and Motion Simulation Analysis of Chines Formula
+SAE,” Automob. Appl. Technol., vol. 15, pp. 59–62, 2024, doi:
+10.16638/j.cnki.1671-7988.2024.015.012.
+[16] Y. Li et al., “The Application of ADAMS Software to Vehicle
+Handling Stability: A Review,” Perform. Eng. Mainten. Eng., vol.
+117, pp. 785–795, 2021, doi:10.1007/978-3-030-99075-6_63.
+[17] A. Pridie and C. Antonya, “The theoretical study of an intercon-
+nected suspension system for a formula student car,” Appl. Sci.,
+vol. 11, no. 12, pp. 5507, 2021, doi:10.3390/app11125507.
+[18] L. Zhang et al., “Multi-objective optimization study of vehicle
+suspension based onminimum time handling and stability,” Proc.
+Inst. Mech. Eng. Part D-J. Automob. Eng., vol. 234, no. 9, pp.
+2355–2363, 2020, doi:10.1177/0954407020909663.
+12
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+
+====================================================================
+FILE #3 | main.pdf | Pages: 113 | Size: NaN MB
+====================================================================
+TYPE: TEXT-BASED PDF (front-matter chars: 51362)
+
+--- Page 1 ---
+Degree thesis
+Bachelor's degree in Industrial Technology Engineering (GETI)
+Design and Optimization of a
+Mode-Decoupled Suspension System
+for a Formula Student Single-Seater
+Report
+January 20, 2025
+Author: Marc Ventura Lecha
+Director: Lluís Roger Casals
+Summon: January, 2024
+Escola Tècnica Superior
+d'Enginyeria Industrial de Barcelona
+Design and Optimization of a Mode-Decoupled Suspension
+page 1
+Abstract
+This thesis presents the design and analysis of a mode-decoupled suspension system for a Formula
+Student single-seater. The advantages and potential drawbacks of this system are explored
+from the perspectives of vehicle dynamics and packaging considerations related to its integration
+within the car's chassis. The design process encompasses the denition of wishbone and bellcrank
+kinematics, the establishment of dynamic performance requirements, and a substantial portion
+of the mechanical design.
+Suspension kinematics were designed using an existing black-box optimization algorithm, en-
+abling ecient exploration of the design space and constraint denition. Previously developed
+MATLAB scripts were employed to model the wishbone kinematics, while new scripts were
+created to evaluate the bellcrank kinematics.
+Dynamic performance requirements were dened through a combination of analytical calcula-
+tions, a 7-Degrees of Freedom full vehicle model, and a data-driven approach. Various damper
+settings were analyzed to maximize tire grip and ensure optimal load distribution during corner-
+ing maneuvers.
+A study on wishbone compliance was conducted to optimize suspension tube diameter, accompa-
+nied by new designs for attachments and inserts to enhance stiness, reduce weight, and improve
+system reliability. Additionally, a detailed analysis of the bellcrank loads is performed, providing
+a robust foundation for a future topological optimization of these parts.
+page 2
+Report
+Resum
+Aquesta tesi presenta el disseny i l'anàlisi d'un sistema de suspensió desacoblada per a un mono-
+plaça de Formula Student. S'exploren els avantatges i possibles inconvenients d'aquest sistema
+des de les perspectives de la dinàmica del vehicle i les consideracions relacionades amb la seva
+integració dins del xassís del cotxe. El procés de disseny inclou la denició de la cinemàtica dels
+triangles i els balancins, l'establiment dels requisits de rendiment dinàmic i una part substancial
+del disseny mecànic.
+La cinemàtica de la suspensió s'ha dissenyat utilitzant un algoritme d'optimització "black-box"
+existent, que permet l'exploració ecient de l'espai de disseny i la conguració de les restriccions.
+S'han fet servir programes de MATLAB ja existents per modelar la cinemàtica dels triangles,
+mentre que se n'han creat de nous per avaluar la cinemàtica dels balancins.
+Els requisits de rendiment dinàmic s'han denit mitjançant una combinació de càlculs analítics,
+un model de vehicle complet de 7 graus de llibertat i un enfocament basat en dades. S'analitzen
+diversos ajustos de l'amortidor per maximitzar l'adherència del pneumàtic i assegurar una dis-
+tribució òptima de càrrega durant les corbes.
+S'ha realitzat un estudi sobre la deformació dels triangles per optimitzar el diàmetre dels tubs
+de suspensió, acompanyat de nous dissenys de les peces per millorar-ne la rigidesa, reduir el pes
+i millorar la abilitat del sistema. A més, s'ha dut a terme una anàlisi detallada de les càrregues
+dels balancins, proporcionant una base sòlida per a una futura optimització topològica d'aquestes
+peces.
+Design and Optimization of a Mode-Decoupled Suspension
+page 3
+Contents
+Abstract
+1
+Resum
+2
+List of Figures
+6
+List of Tables
+9
+1 Introduction
+1.1 Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.2 Project Background . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.3 Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.4 Project Scope . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10
+10
+10
+10
+10
+2 General Vehicle Dynamics Concepts
+2.1 The tire . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.1.1 Slip Angle & Slip Ratio . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.1.2 Inclination Angle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.1.3 Tire Load sensitivity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Suspension Geometry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2.1 Chassis movements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2.2 Camber Gain . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2.3 Toe Angle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2.4 Ride Steer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2.5 Ackermann . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2.6 Roll Axis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2.7 Jacking . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2.8 Anti-Features . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Suspension Dynamics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.3.1 Lateral Load Transfer Distribution . . . . . . . . . . . . . . . . . . . . . .
+2.3.2 Cross Load transfer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.3.3 Aerodynamic Balance . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.3.4 Natural Frequency . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.3.5 Damping Ratio . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+12
+12
+13
+14
+14
+15
+15
+16
+18
+18
+19
+20
+22
+24
+24
+25
+26
+27
+29
+2.2
+2.3
+3 Heave-Roll Decoupled Suspension System
+3.1 System Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.1.1 Working principles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.1.2 Components . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.1.3 Motion Ratios . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Benets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.2.1 Individual Motion Ratios . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.2.2 Tuning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.2.3 Independent Roll and Pitch Damping Ratios . . . . . . . . . . . . . . . .
+Downsides . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.3.1 Design Complexity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.3.2 Wheel Travel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.3.3 Packaging . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+31
+32
+32
+32
+33
+34
+34
+35
+35
+39
+39
+39
+39
+3.2
+3.3
+page 4
+Report
+3.3.4
+Changing Stiness Distribution . . . . . . . . . . . . . . . . . . . . . . . .
+40
+4 CAT17x Suspension Concept
+4.1 Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.2 Requirements and Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.3 Methodology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+42
+43
+44
+44
+5 Steady-State Vehicle Dynamics
+5.1 Longitudinal Dynamics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.1.1 Heave Wheel Rate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.1.2 CAT17x Anti-Features . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.1.3 Heave Wheel Travel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Lateral Dynamics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2.1 Roll Axis Position . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2.2 Roll Stiness . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2.3 Roll Stiness Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2.4 Roll Wheel Travel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2.5 Required Clearance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+46
+46
+46
+47
+49
+50
+50
+50
+51
+51
+51
+5.2
+6 Kinematics
+6.1 Wishbone Kinematics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.1.1 Front Suspension Objectives . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.1.2 Front Suspension Restrictions . . . . . . . . . . . . . . . . . . . . . . . . .
+6.1.3 Front Suspension Results . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.1.4 Rear Suspension Objectives . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.1.5 Rear Suspension Restrictions . . . . . . . . . . . . . . . . . . . . . . . . .
+6.1.6 Rear Suspension Results . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Bellcrank Kinematics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.2.1 Design Space and Variable Denitions . . . . . . . . . . . . . . . . . . . .
+6.2.2 Simulating the Kinematic behavior of the bellcranks . . . . . . . . . . . .
+6.2.3 Physical Damper Selection . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.2.4 Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.2.5 Restrictions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.2.6 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+53
+53
+55
+56
+57
+59
+60
+60
+62
+62
+64
+65
+66
+67
+67
+6.2
+7 Mechanical Design
+7.1 Wishbones Mechanical Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.1.1 Wishbone Load Calculations . . . . . . . . . . . . . . . . . . . . . . . . .
+7.1.2 Wishbone Tubes Sizing . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.1.3 Wishbone Inserts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.1.4 Monocoque Attachments . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Bellcranks Mechanical Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.2.1 Physical Spring Selection . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.2.2 Required Preload . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.2.3 Bellcrank Loads Calculations . . . . . . . . . . . . . . . . . . . . . . . . .
+7.2.4 Bellcranks Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+71
+71
+71
+72
+75
+76
+76
+77
+77
+78
+79
+7.2
+8 Transient Vehicle Dynamics
+8.1 Damper Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+81
+81
+Design and Optimization of a Mode-Decoupled Suspension
+page 5
+8.1.1 Damper Force-Velocity Relationship . . . . . . . . . . . . . . . . . . . . .
+8.1.2 Simulink Modelization of the Dampers . . . . . . . . . . . . . . . . . . . .
+Roll Damper . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8.2.1 Roll Frequential Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8.2.2 Corner entry and Corner Exit LLTD . . . . . . . . . . . . . . . . . . . . .
+Heave Damper . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8.3.1 Pitch Frequential Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8.3.2 Controlling Pitch Oscilations . . . . . . . . . . . . . . . . . . . . . . . . .
+81
+82
+83
+84
+87
+89
+90
+92
+8.2
+8.3
+9 Planication
+96
+10 Budget
+97
+11 Environmental Impact
+98
+12 Social Impact and Gender Equality
+99
+13 Conclusion
+100
+14 Future Work
+102
+Acknowledgments
+103
+References
+104
+A Derivation of the 7-DOF Model Equations
+106
+B CAT17x Front Wishbone Kinematics
+107
+C CAT17x Rear Wishbone Kinematics
+109
+D CAT17x Rear Bellcrank Kinematics
+111
+page 6
+Report
+List of Figures
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+Vehicle Axis System . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Hoosier R20 16' Slip Angle curves . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Hoosier R20 16' Slip Ratio curves . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Hoosier R20 16' Inclination Angle curves . . . . . . . . . . . . . . . . . . . . . . .
+Hoosier R20 16' Tire Sensitivity . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Chassis Modes [14] . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+CAT16x Camber Gain in steering . . . . . . . . . . . . . . . . . . . . . . . . . . .
+YMD for dierent toe congurations . . . . . . . . . . . . . . . . . . . . . . . . .
+Laser based method for toe measurements . . . . . . . . . . . . . . . . . . . . . .
+Inertial forces decomposition [4] . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Roll Center eect on transient Load Transfer . . . . . . . . . . . . . . . . . . . .
+Decomposition of the contact patch forces during a right hand turn . . . . . . . .
+Analysis of jacking forces for the CAT16x . . . . . . . . . . . . . . . . . . . . . .
+Side View braking forces representation [4] . . . . . . . . . . . . . . . . . . . . . .
+CAT16x Anti-Dive vs Heave . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+CAT16x Front Lower wishbone chassis pickup points . . . . . . . . . . . . . . . .
+YMD analysis for dierent LLTD . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Lateral Load Transfer model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+CAT16x Cross Load Transfer . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+LLT without steering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+LLT with steering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2-DOF Quarter Car vehicle model . . . . . . . . . . . . . . . . . . . . . . . . . .
+Quarter Car step response and frequential analysis for dierent wheel dampings .
+Anti-Pitch-Bar from UGent Racing team [6] (left) and a fully decoupled hydraulic
+suspension by AMZ racing team [7] [8] (right) . . . . . . . . . . . . . . . . . . . .
+Displacements in Heave . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Displacements in Roll . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Anti-Tension device prototype . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Multimatic Roll Damper . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Sprung mass model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Unsprung mass model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Comparison of Heave, Roll and Pitch damping ratios for dierent cw . . . . . . .
+Step response of a heave-optimized four corner suspension (Conguration 1) com-
+pared to a roll-optimized four corner suspension (Conguration 2) . . . . . . . . .
+Step response of the decoupled suspension (Conguration 3) compared to the
+heave-optimized four corner suspension (Condifuration 1) . . . . . . . . . . . . .
+Space comparison between decoupled and four-corner suspension systems . . . . .
+Comparison between CAT13e monocoque (left) and CAT14x monocoque (right) .
+CAT16x, from BCN eMotorsport (left), FEST23, from FS Team Tallin [12] (mid-
+dle), and eax03 from FS Team Ecurie Aix [13] (right) . . . . . . . . . . . . . . . .
+CAT16x Attachments distance to the monocoque . . . . . . . . . . . . . . . . . .
+CAT17x suspension design workow . . . . . . . . . . . . . . . . . . . . . . . . .
+Impulse response of a quarter car vehicle model with the front ride frequency
+10% higher than rear (Above) and the rear ride frequency 10% higher than front
+(Below) [16] . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Quarter Car wishbone design space . . . . . . . . . . . . . . . . . . . . . . . . . .
+Parameters used to dene a wishbone axis of rotation . . . . . . . . . . . . . . . .
+12
+13
+13
+14
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+23
+23
+24
+24
+26
+26
+26
+28
+30
+31
+32
+32
+33
+33
+36
+36
+38
+25
+26
+27
+28
+29
+30
+31
+32
+38
+33
+39
+40
+42
+34
+35
+36
+42
+43
+45
+37
+38
+39
+47
+53
+54
+40
+41
+Design and Optimization of a Mode-Decoupled Suspension
+page 7
+42
+43
+Comparison of the FSG AutoX laptime (s) for dierent coecients of friction . .
+Denitive pickup points for the CAT17x front left suspension (Left) and their 3D
+representation (Right) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Inclination of the CAT16x attachments . . . . . . . . . . . . . . . . . . . . . . . .
+Illustration of the attachment and wisbone tube axis . . . . . . . . . . . . . . . .
+Results of the attachment optimization for the front left suspension of CAT17x .
+Denitive pickup points for the CAT17x rear left suspension (Left) and their 3D
+representation (Right) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Results of the attachment optimization for the rear left suspension of CAT17x . .
+Toe vs Heave for dierent bumpsteer congurations . . . . . . . . . . . . . . . . .
+Toe-link Attachment with three bumpsteer congurations . . . . . . . . . . . . .
+Quarter Car bellcrank design space . . . . . . . . . . . . . . . . . . . . . . . . . .
+Parameters used to dene a bellcrank . . . . . . . . . . . . . . . . . . . . . . . . .
+Multimatic Roll and Heave Dampers . . . . . . . . . . . . . . . . . . . . . . . . .
+Denitive pickup points for the CAT17x front bellcranks (Left) and their 3D
+representation (Right) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Denitive pickup points for the CAT17x rear bellcranks (Left) and their 3D rep-
+resentation (Right) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Front bellcrank spring displacements vs roll . . . . . . . . . . . . . . . . . . . . .
+Front bellcrank spring displacements vs heave . . . . . . . . . . . . . . . . . . . .
+Front bellcrank Spring Motion Ratios vs roll . . . . . . . . . . . . . . . . . . . . .
+Front bellcrank Individual Roll Spring Motion Ratios vs roll . . . . . . . . . . . .
+Front Bellcrank Spring Motion Ratios vs heave . . . . . . . . . . . . . . . . . . .
+Front Bellcrank Individual Motion Ratios vs jounce . . . . . . . . . . . . . . . . .
+Vehicle Acceleration Load Cases . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Magnitude of the loads acting on the CAT17x wishbones . . . . . . . . . . . . . .
+Camber and toe compliance against wishbone tube cross-sectional area . . . . . .
+Safety factors for the denitive tube diameters of the CAT17x wishbones . . . . .
+Redesigned CAT17x wishbone inserts . . . . . . . . . . . . . . . . . . . . . . . . .
+Threaded insert with a double-threaded screw and a female rod-end . . . . . . .
+New monocoque attachment design . . . . . . . . . . . . . . . . . . . . . . . . . .
+Bellcrank loads under pure braking and a pure lateral left turn . . . . . . . . . .
+Final design of the topologically optimized front bellcranks . . . . . . . . . . . . .
+Multimatic heave damper force-velocity curves for dierent settings . . . . . . . .
+Heave Damper Simulink Implementation . . . . . . . . . . . . . . . . . . . . . . .
+Roll Damper Simulink Implementation . . . . . . . . . . . . . . . . . . . . . . . .
+Roll Damper force-velocity curves for dierent valving options . . . . . . . . . . .
+θ over time for VC03, C5 R5 damper conguration . . . . . . . . . . . . . . . . .
+∆ F z over time for VC03, C5 R5 damper conguration . . . . . . . . . . . . . . .
+Envelope of θ vs frequency for dierent roll damper settings . . . . . . . . . . . .
+Envelope of ∆ F z vs frequency for dierent roll damper settings . . . . . . . . . .
+Roll performance metrics achievable for each roll valving architecture . . . . . . .
+Roll performance metrics achieved by the damping settings of valve VC03 . . . .
+C3 R8 location in the performance envelope of valve VC03 . . . . . . . . . . . . .
+Roll moment input and resulting roll angle for the LLTD analysis . . . . . . . . .
+Front LLTD variation over time for the initial damper conguration (C3 R8 on
+both axles) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 88
+Front and rear Roll Damper moments over time for the initial damper conguration 89
+Spring and damper contribution to roll moment over time . . . . . . . . . . . . . 89
+55
+58
+59
+59
+59
+44
+45
+46
+47
+61
+61
+62
+62
+63
+63
+66
+48
+49
+50
+51
+52
+53
+54
+68
+55
+69
+69
+69
+70
+70
+70
+70
+71
+72
+74
+74
+75
+76
+76
+79
+80
+81
+83
+83
+84
+85
+85
+85
+85
+86
+86
+87
+88
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+page 8
+Report
+̃F variation over time for the optimized damper conguration . . . . . . . . . .
+Front and rear Roll Damper moments over time for the optimized damper cong-
+uration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 90
+88 Heave Damper force-velocity curves for dierent valving options . . . . . . . . . . 91
+89 Envelope of φ vs frequency for dierent heave damper settings . . . . . . . . . . . 92
+90 Envelope of ∆ F z vs frequency for dierent heave damper settings . . . . . . . . . 92
+91 Pitch performance metrics achievable for each heave valving architecture . . . . . 92
+92 Pitch performance metrics achieved by the damping settings of valve VC03 . . . 93
+93 C5 R10 location in the performance envelope of valve VC01 . . . . . . . . . . . . 93
+94 Pitch angle and ∆ Fz for a pitch moment input . . . . . . . . . . . . . . . . . . . 93
+95 Optimized heave damper settings responses when subjected to a Pitch moment step 95
+96 Gantt Diagram of the project timeline . . . . . . . . . . . . . . . . . . . . . . . . 96
+97 3D CAD model of the CAT17x suspension system . . . . . . . . . . . . . . . . . . 101
+98 CAT17x front wishbone heave kinematics . . . . . . . . . . . . . . . . . . . . . . 107
+99 CAT17x front wishbone roll kinematics . . . . . . . . . . . . . . . . . . . . . . . . 108
+100 CAT17x front wishbone steering kinematics . . . . . . . . . . . . . . . . . . . . . 108
+101 CAT17x rear wishbone heave kinematics . . . . . . . . . . . . . . . . . . . . . . . 109
+102 CAT17x rear wishbone roll kinematics . . . . . . . . . . . . . . . . . . . . . . . . 110
+103 CAT17x rear bellcrank kinematics . . . . . . . . . . . . . . . . . . . . . . . . . . 111
+86
+87
+90
+Design and Optimization of a Mode-Decoupled Suspension
+page 9
+List of Tables
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+Control and Stability values for dierent toe congurations . . . . . . . . . . . .
+Inertia values for CAT16x including a 68kg driver . . . . . . . . . . . . . . . . . .
+Stiness values for CAT16x . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Natural frequencies of a 7-DOF model of CAT16x . . . . . . . . . . . . . . . . . .
+Damping values for CAT16x . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Damping Ratios of a 7-DOF model of CAT16x . . . . . . . . . . . . . . . . . . .
+Damping Ratios for two dierernt four corner congurations . . . . . . . . . . . .
+Inertia values for CAT17x including a 68kg driver . . . . . . . . . . . . . . . . . .
+Denitive heave wheel rates and ride rates for CAT17x . . . . . . . . . . . . . . .
+Denitive anti-features for CAT17x . . . . . . . . . . . . . . . . . . . . . . . . . .
+Wheel displacements for CAT17x . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Variables used for the front wishbones optimization . . . . . . . . . . . . . . . . .
+Variables used for the rear wishbones optimization . . . . . . . . . . . . . . . . .
+Denitive iteration of the front wishbone parameters for CAT17x . . . . . . . . .
+Denitive iteration of the rear wishbone parameters for CAT17x . . . . . . . . . .
+Variables used for the front bellcranks optimization . . . . . . . . . . . . . . . . .
+Variables used for the rear bellcranks optimization . . . . . . . . . . . . . . . . .
+Multimatic damper parameters . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Denitive iteration of the front bellcrank parameters for CAT17x . . . . . . . . .
+Denitive iteration of the rear bellcrank parameters for CAT17x . . . . . . . . . .
+CFRP tubes and adhesive properties . . . . . . . . . . . . . . . . . . . . . . . . .
+Final spring characteristics for CAT17x . . . . . . . . . . . . . . . . . . . . . . .
+Optimized Roll Damper conguration . . . . . . . . . . . . . . . . . . . . . . . .
+Optimized Heave Damper conguration . . . . . . . . . . . . . . . . . . . . . . .
+Design Phase Costs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Material Costs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17
+36
+36
+37
+37
+37
+38
+46
+48
+48
+52
+55
+55
+57
+60
+64
+64
+66
+68
+68
+73
+78
+88
+94
+97
+97
+page 10
+Report
+1
+Introduction
+This project presents the design of a decoupled suspension system for the CAT17x racecar,
+developed by the Formula Student team BCN eMotorsport.
+The thesis is organized into ve main sections. First, a theoretical background on general vehicle
+dynamics and mode-decoupled suspension systems is provided. Next, the desired steady-state
+vehicle dynamics are discussed. The following section focuses on the development of the wish-
+bone and bellcrank kinematics. After that, the mechanical design of the suspension system is
+addressed. Finally, the transient vehicle dynamics are analyzed and optimized.
+1.1 Motivation
+After several car generations without signicant changes to the suspension system, the CAT17x
+project required a complete overhaul due to the adoption of a new monocoque design. This
+redesign provided the team with the freedom to explore various suspension concepts, including
+a third-element, a mode-decoupled system, and a conventional four-corner system. After careful
+evaluation, the team decided to implement a decoupled suspension design.
+Moreover, advancements in design methodologies allowed for integrating tools and techniques
+developed by previous team members into a unied approach, resulting in a cohesive and ecient
+methodology for designing the entire suspension system.
+1.2 Project Background
+This project was developed within the Formula Student team BCN eMotorsport, which represents
+the engineering faculties of ETSEIB and ETSETB at the Polytechnic University of Catalonia
+(UPC). Formula Student is an international engineering design competition where university
+students from around the world design, build, and race formula-style single-seater cars. The
+competition provides a platform for young engineers to gain practical experience and showcase
+their skills in a highly competitive and collaborative environment.
+1.3 Objectives
+The objective of this thesis is to provide a comprehensive theoretical foundation for suspension
+design, supplemented by real-world applications relevant to the Formula Student context. Ad-
+ditionally, the thesis aims to justify the need for developing a new suspension system for the
+CAT17x, highlighting the advantages and rationale for adopting a decoupled suspension design.
+Another key goal is to establish a unied design methodology that consolidates and builds upon
+the work of previous team generations, ensuring a streamlined and cohesive approach to suspen-
+sion development.
+Detailed objectives and performance targets specic to the suspension design itself are presented
+in Section 4.2.
+1.4 Project Scope
+This project focuses on the vehicle dynamics concepts necessary to develop a successful suspen-
+sion design, alongside the analysis and optimization of the kinematics for both the wishbones
+Design and Optimization of a Mode-Decoupled Suspension
+page 11
+and bellcranks. It also addresses the performance of the suspension system in both steady-state
+and transient vehicle dynamics.
+Regarding the mechanical design, the scope includes a compliance analysis of the suspension
+system using a simplied approach, as well as the design of updated suspension components.
+However, nite element analysis (FEA) of the components and the manufacturing processes
+required to produce them are explicitly excluded from this thesis.
+page 12
+Report
+2
+General Vehicle Dynamics Concepts
+This section explains the fundamental concepts that will be applied during the suspension design
+process. To establish a consistent reference, the coordinate system used is shown in Figure 1.
+The origin of the coordinate system is located at the intersection of the vehicle's symmetry plane,
+the ground plane and the contact patch of the front tires.
+Figure 1: Vehicle Axis System
+2.1 The tire
+The tire is solely responsible for transmitting forces from the road to the car, making it a critical
+factor in the vehicle's overall performance. Tire analysis and design are highly complex topics,
+and while this thesis does not aim to cover them in detail, a basic understanding of tire behavior
+is essential for eective suspension design.
+To simulate tire behavior, the team utilizes a tire model based on the Pacjeka Magic Formula.
+The creation and tment of the model is not within the scope of this thesis, however, the design
+of the suspension is built upon it.
+2.1.1 Slip Angle & Slip Ratio
+A free-rolling wheeldened as a wheel rolling in straight line, with no driving torque on a at,
+level roadexhibits all slip components equal to zero [1]. When this condition is disrupted,
+wheel slip occurs, leading to tire deformation. Since tires are elastic elements, the deformation
+results in the buildup of forces at the contact patch.
+There are two types of slip: lateral and longitudinal, each contributing to dierent force dynamics.
+Lateral slip, known as Slip Angle, is dened by the angle between the orientation of the wheel
+and the direction the wheel is traveling. Slip Angle causes two main eects on the wheel; Lateral
+Force and a self-aligning M z Moment. Typical curves depicting these interactions are shown in
+Figure 2 for the 16 Hoosier R20 using the tire model. It is worth noting that the relationship
+between F y and SA starts as linear, however, as the Slip Angle increases, the tire begins to skid
+and ultimately saturates. The peak lateral force occurs slightly after the peak of the self-aligning
+torque (M z ), allowing drivers to sense when the tire is nearing its grip limit through the steering
+wheel.
+Longitudinal slip, referred to as slip ratio, is what generates the longitudinal forces on the tire.
+Design and Optimization of a Mode-Decoupled Suspension
+page 13
+Figure 2: Hoosier R20 16' Slip Angle curves
+It is dened by equation 1, where ω represents the angular velocity of the wheel, R c its radius,
+and V x the longitudinal speed of the car.
+SR = ω ·R c
+V x
+1
+(1)
+A typical curve for the SR vs F x relationship is shown in Figure 3. Similar to the Slip Angle, the
+relationship between Slip Ratio and Longitudinal Force begins as linear but ultimately saturates,
+leading to a decrease in force as the tire loses grip.
+Figure 3: Hoosier R20 16' Slip Ratio curves
+2.1.2 Inclination Angle
+The inclination angle, dened as the angle between the ground plane and the wheel plane,
+signicantly aects the maximum loads the wheel is able to transmit to the road. The suspension
+system aims to keep this angle within an optimal range to ensure peak performance. Figure 4
+demonstrates the eect of the inclination angle on the maximum lateral load that the wheel is
+capable of generating.
+page 14
+Report
+Figure 4: Hoosier R20 16' Inclination Angle curves
+It is important to distinguish between the inclination angle and camber angle, as even though
+they reference the same orientation, the inclination angle is considered positive according to the
+right-hand rule for the X+ axis, while the camber angle is positive when the tires converge above
+the ground (ISO 8855).
+2.1.3 Tire Load sensitivity
+As the tire gets loaded, the amount of forces it is able to generate increases at a progressively
+lower rate. Figure 5 shows the normalized lateral force against the vertical load on the tire,
+illustrating how it diminishes as the tire is subjected to more vertical load. This mechanism is
+one of the ways the balance of the car can be inuenced.
+Figure 5: Hoosier R20 16' Tire Sensitivity
+2.2 Suspension Geometry
+Suspension geometry refers to the spatial arrangement of the various pickup points in the sus-
+pension system. Small changes to said points can signicantly impact both the kinematics and
+dynamics of the car. This section aims to explain the key concepts required to do an eective
+suspension design, while also providing examples that illustrate the eects each of them has on
+the vehicle.
+Design and Optimization of a Mode-Decoupled Suspension
+page 15
+2.2.1 Chassis movements
+The suspension system of a car allows the wheels to move up and down relative to the chassis as
+the springs compress or decompress. The movement of an individual wheel is known as jounce,
+dened positive if the wheel moves upward relative to the chassis. Positive Jounce is referred to
+as bump, while negative is called rebound. However, in many cases, it is more useful to consider
+combinations of the jounces on each wheel, which correspond to the four fundamental vibration
+modes of the vehicle shown in Figure 6.
+Figure 6: Chassis Modes [14]
+ Heave refers to the vertical movement in the Z+ axis of the chassis Center of Gravity
+(CoG).
+ Pitch describes the rotational angle of the chassis around the Y+ axis relative to the
+ground
+ Roll is the rotational angle of the chassis around the X+ axis relative to the ground.
+ Warp corresponds to a torsion in the chassis or road; where one axle experiences positive
+roll and the opposite axle experiences negative roll, creating a twisting eect. This mode
+is usually ignored as it only happens on highly irregular terrain
+To simplify calculations and facilitate the design process, the suspension system is often analyzed
+in terms of each axle individually. In such cases, heave refers solely to the vertical motion of the
+specied axle. Since this approach isolates one axle, pitch and warp are disregarded, as there is
+no information about the relative movement of the other axle.
+2.2.2 Camber Gain
+As explained in Section 2.1.2, one of the key objectives of suspension design is to maintain the
+camber angle within a specic range to maximize tire grip. To achieve this, two characteristics
+can be adjusted: Static Camber and Camber Gain.
+ Static Camber refers to the inclination angle of the tires when the car is stationary. In
+Formula Student cars, it can easily be modied by adding or removing shims from the
+upright.
+ Camber Gain, on the other hand, is determined by the geometry of the wishbones and
+describes how the camber angle changes as the suspension undergoes heave or roll. Roll
+camber and bump camber are inversely related, as reducing one tends to increase the other.
+This relationship can be understood by considering that bump camber can be measured relative
+page 16
+Report
+to the chassis (since in heave, the chassis remains parallel to the ground, making camber mea-
+surements the same in both references). In contrast, roll camber is always measured relative to
+the ground. The rotational dierence between these two references is independent of the suspen-
+sion geometry, meaning the dierence between bump camber and roll camber is also independent
+of the suspension's design. This interdependency means it is impossible to design a suspension
+that maintains constant camber under all conditions. Instead, a balance between bump camber,
+roll camber, and static camber must be found to optimize tire performance.
+If the car's King Pin Inclination axisdened as the axis around which the wheel rotates when
+steeredis not perpendicular to the ground, steering inputs will also induce camber changes.
+Optimizing said axis helps keep the camber angle of the front wheels closer to optimal during
+cornering. Figure 7 shows the camber angle variation in response to a steering input for CAT16x.
+Figure 7: CAT16x Camber Gain in steering
+2.2.3 Toe Angle
+Toe angle refers to the angle between the direction a wheel is pointing and the longitudinal axis
+of the vehicle when viewed from above. It is typically measured in degrees and is categorized
+into toe-in if the wheels converge in front of the axle, and toe-out if they converge behind. Toe
+angle directly inuences slip angle and is highly sensitive; small changes can signicantly aect
+the car's balance, responsiveness, and stability. The eect toe has on the car is best visualized
+using a Yaw Moment Diagram [5] which illustrates its inuence on two key metrics of vehicle
+dynamics:
+ Control: Represented as the yaw moment per degree of steering input. A higher control
+value indicates a more responsive car.
+ Stability: Dened as the yaw moment per degree of sideslip. The more negative this value
+is, the easier it will be for the car to recover from external perturbations.
+Figure 8 presents four Yaw Moment Diagrams for CAT16x, each with a dierent toe cong-
+uration. The control and stability values are directly derived from these diagrams and are
+summarized in Table 1 for comparison.
+These results demonstrate that rear toe-in enhances stability but reduces control, while the front
+axle exhibits the opposite eect. Notably, the magnitude of the rear axle's impact is greater than
+Design and Optimization of a Mode-Decoupled Suspension
+page 17
+Figure 8: YMD for dierent toe congurations
++0.5° Front
+0° Rear
+122.6
+-866.1
+-0.5° Front
+0° Rear
+126.8
+-812.6
+0° Front
++0.5° Rear
+138.4
+-747.8
+0° Front
+-0.5° Rear
+122.9
+-854.9
+Control (Nm/◦ δ)
+Stability (Nm/◦ β )
+Table 1: Control and Stability values for dierent toe congurations
+that of the front.
+Given the signicant impact of toe angle on car behavior, accurately tuning it is essential in
+a racing environment. In the CAT16x, as in most race cars, the toe angle can be adjusted by
+shortening or lengthening the tie rods using a double-screw mechanism. To improve precision
+in toe angle measurements, a new laser-based method has been developed, shown in Figure 9.
+Toe measurements are obtained by gauging the distance between the laser's contact point and a
+xed reference on the opposing hub.
+The new method has improved the accuracy on toe readings from ± 0.3°/mm to ± 0.04°/mm,
+while also signicantly reducing Set-Up time. This improvement allowed the team to perform an
+exhaustive toe testing session to nd the optimal Set-Up for the car. Due to time constraints,
+only the rear toe was tested. The testing showed that the Driver feedback on control and
+page 18
+Report
+Figure 9: Laser based method for toe measurements
+stability closely aligned with the predictions from the YMD, conrming the validity of the model.
+Furthermore, the optimal rear toe angle was found to be 0.2° toe-in, with the option to adjust it
+to 0.4° for enhanced stability depending on track conditions.
+2.2.4 Ride Steer
+Ride steer is a phenomenon caused by suspension geometry, particularly the position of the tie
+rod relative to the instantaneous axis of the wheel assembly. It causes the steering angle of the
+wheel to change throughout the suspension movement. Depending on whether the suspension
+movement is due to heave or roll, the phenomenon is classied as bump steer or roll steer. Unlike
+Camber Gain, the eects of ride steer can be measured in relation to the chassis without signi-
+cant dierences between the two types of movement; thus, analyzing a single wheel is generally
+sucient. While ride steer is often viewed as undesirable due to its potential to introduce unpre-
+dictable behaviorespecially when traversing bumpsA small, intentional amount can enhance
+vehicle performance. This eect mimics that of toe adjustment, however, it allows for dierent
+toe angles on each side of the car, as one wheel is in bump while the other is in rebound during
+cornering. Ride-Steer adjustability can be achieved by installing dierent tie rod pickup points
+and changing between them.
+2.2.5 Ackermann
+Depending on the steering geometry, the inner wheel may steer at a greater or lesser angle than
+the outer wheel, which inuences the Slip Angle for each tire. A 100% Ackermann geometry
+aligns the instant center (IC) of all wheels at a common point, ensuring that in very slow
+cornerswhere only kinematics are consideredthe tires do not experience slip. The team uses
+equation 2 to calculate the Ackermann percentage of the car, where δ represent the steered angle
+of each wheel, L and T dene the wheelbase and track respectively and R is the tire's radius.
+· δInner δOuter
+δInner arctan (R + LT / 2 )
+Ackermann
+% = 100
+(2)
+If the Ackermann percentage is positive, the car is said to have Pro-Ackermann, while a nega-
+tive value indicates Anti-Ackermann. Pro-Ackermann is common in street cars to prevent tire
+Design and Optimization of a Mode-Decoupled Suspension
+page 19
+skidding at low speeds, however, in racing, the focus shifts to optimizing Slip Angles at the tire's
+grip limit. This leads to the adoption of dierent Ackermann percentages depending on the tire
+model and desired driving characteristics of the racecar.
+During cornering, the outer wheel is loaded while the inner wheel is unloaded. The optimal slip
+angle at the lateral force peak helps determine whether Pro-Ackermann or Anti-Ackermann is
+more suitable for the vehicle. It's also important to note that if the inner wheel generates a
+higher Slip Angle, it will produce more drag, contributing to a yaw moment that helps the car
+rotate through the corner. This can enhance the car's control and responsiveness, especially in
+tight, low-speed turns where more steering is applied.
+2.2.6 Roll Axis
+The RollAxis is the instantaneous axisaround whichthe chassis tends torotate during cornering.
+The axis shifts as the suspension moves and can be determined by connecting the front and rear
+Roll Centers. The Roll Centers themselves can be found using various methods; in this thesis,
+the approach from [3] is used, as it accounts for the 3D nature of the suspension geometry.
+The position of the Roll Axis signicantly aects how much of the inertial force of the sprung
+mass during cornering is transmitted through the springs versus how much is directly transferred
+through the chassis. Figure 10 decomposes the total inertial force received by the sprung mass
+during cornering into a force applied at the Roll Axis, and an additional Roll Couple generated
+by the distance between the center of gravity and the Roll Axis. The Roll Couple is what must
+be counteracted by the springs and dampers. Since the front and rear axle work as parallel
+springs, it is possible to change how much Load Transfer will recieve each axis by adjusting their
+Roll Stinessdened as Nm of Roll Couple per degree of Roll. On the other hand, the force
+acting directly on the Roll Axis itself does not induce roll, but as discussed in 2.2.7, it introduces
+jacking forces that aect the car's heave.
+Figure 10: Inertial forces decomposition [4]
+While positioning the Roll Axis closer to the CoG might seem benecial as it reduces roll without
+needing stier springs, jacking forces also increase. It limits as well the ability to tune the vehicle's
+handling, as less Roll couple will be avaiable to be distributed between the front and rear axles.
+Furthemore, as more load bypasses the springs, load transfer becomes more abrupt, leading to
+sharper vertical load peaks during the transient phase of cornering, which negatively impacts the
+grip.
+To understand the last point, it is important to note that load transfer, typically considered
+during steady-state cornering, does not build up instantly. The rotational inertia of the chassis
+around the Roll Axis means that the Roll Couple is absorbed by the roll motion before contribut-
+page 20
+Report
+ing fully to load transfer. As the rotational inertia around the Roll Axis grows quadratically with
+its distance to the CoG, while the Roll Couple grows linearly, increasing the Roll Couple can
+slow down the buildup of Load Transfer
+To ilustrate the last point, a transient 2D multibody simulation of a single axis of a car is used
+to compare two geometries with dierent Roll Center Heights. To make a proper comparison,
+they have the same Roll gradient (degrees of Roll per Lateral G) and the same Roll Damping
+(see 2.3.5). Figure 11 shows the evolution of Load Transfer over time for both geometries.
+Figure 11: Roll Center eect on transient Load Transfer
+2.2.7 Jacking
+Jacking is an often undesirable phenomenon that occurs during cornering, characterized by the
+lifting of the chassis. It is primarily caused by two factors: progressive wheel rates and unequal
+lateral forces at the contact patches of the wheels on the axle.
+Progressive wheel rates mean that loaded wheels are harder to compress than unloaded wheels
+are to extend. This causes that applying an equal amount of ∆ Fz on each wheel of an axle, the
+wheel that is being loaded will compress less. As a result, the heave, which is the mean of the
+displacements on both wheels, will be positive, and the chassis will rise.
+To understand the eect of the unequal lateral forces, Figure 12 represents a single axle of the
+car during cornering. The following approximations are assumed: The friction coecient of the
+tires  is constant, there is no chassis movement, the unsprung mass is not considered and there
+are no aerodynamic forces. CoG height > Roll Center height (RC z ) > 0.
+Each tire recieves a vertical load F z equal to its static load ± Load Transfer (LT), and a lateral
+load F y equal to  ·F z , which has been decomposed into F y =  ·F z static ±  ·LT
+Taking the moments done by these loads around the IC of each wheel, the initial vertical load
+compresses the springs as could be expected. The Load transfer produces equal eects on both
+springs, but of opposite direction, and the same can be said about the  ·F z static , meaning these
+forces only contribute to roll. However, the last component, ±  ·LT , produces a moment around
+the IC of each wheel that opposes the initial vertical load, unloading the springs. Considering the
+springs are mounted completly vertical at the wheelhub, we can nd how much force is unloaded
+from them by taking moments about the IC of each wheel:
+Design and Optimization of a Mode-Decoupled Suspension
+page 21
+Figure 12: Decomposition of the contact patch forces during a right hand turn
+Since there is no chassis movement, IC z = RC z , with F V SAL being the Front-view swing
+FV SAL T/ 2
+arm length. Furthermore,  = ay/g since neither aero or load sensitivity are considered. With
+these simplifcations, the expresion of the force at the springs coming from the ±  ·LT term can
+be written as:
+= mass ·CoG z · RC z · a y2
+g ·T 2
+F sLT
+(3)
+Which would equivalent to the chassis being pushed upwards by 2 times this load. Equation 3
+illustrates that the Jacking Force is quadratic with respect to the acceleration, and linear with
+respect to Roll Center height.
+While this example gives a formula to calculate the jacking forces, several approximations were
+made, mainly the the suspension is considered completely rigid, two dimensional, there is no
+unsprung mass and no steering. To approach all the challenges at the same time, a MATLAB
+program was developed that calculates the jacking forces for a given suspension geometry, roll,
+steering and lateral acceleration. The way the program works is the following:
+1. Calculate the 3D position of the suspension points given an initial geometry, the jounce of
+each wheel and a steering angle
+2. Locate the instantaneous axis of rotation of each wheel assembly
+3. Calculate the moment the contact patch forces and the inertia of the unsprung mass do
+about the IC axis
+4. Calculate the vertical force that needs to be applied at the wheelhub to counteract the
+previously calculated moment
+5. Calculate the jacking force as the sum of the forces on each wheelhub
+To simulate the suspension movement in the last graph, an iterative process is done to recalculate
+the jounce on the wheel given the vertical force reaction of the wheelhub, taking into acount the
+wheel rate.
+Figure 13 shows the jacking forces calculated for the front suspension of CAT16x during a left
+page 22
+Report
+turn. The conclusions extracted from the model are:
+ The steering does not have a signicant impact on the jacking forces
+ Relationships between jacking and Roll Center height and Lateral acceleration are the same
+as in the simplied model (linear and quadratic)
+ Jacking decreases linearly as the Roll Center migrates towards the unloaded wheel
+Figure 13: Analysis of jacking forces for the CAT16x
+2.2.8 Anti-Features
+Anti-features reduce the load on the springs during acceleration or braking by using longitudinal
+forces at the tire contact patch to counteract the moment generated by load transfer about the
+side-view instant center of the wheel hub, as illustrated in Figure 14.
+Anti-features are categorized into four distinct values depending on whether they relate to the
+front or rear of the vehicle, and whether they aect braking or acceleration loads:
+ Anti-Dive: The percentage of Load Transfer that bypasses the front springs during brak-
+ing.
+ Anti-Rise: The percentage of Load Transfer that bypasses the front springs during accel-
+Design and Optimization of a Mode-Decoupled Suspension
+page 23
+Figure 14: Side View braking forces representation [4]
+eration. It only applies if the front wheels are driven.
+ Anti-Lift: The percentage of Load Transfer that bypasses the rear springs during braking.
+ Anti-Squat: The percentage of Load Transfer that bypasses the rear springs during ac-
+celeration. It only applies if the rear wheels are driven.
+Formulas for calculating these values can be found in [4]. However, it is crucial to consider how
+they vary throughout suspension travel. For this reason, a program similar to the one used for
+calculating jacking forces has been developed to compute the vertical force required at the wheel
+hub to balance the forces at the contact patch during braking or acceleration. The percentage
+of anti-features is then calculated as: Anti % = (1 Fz WheelHub ) ·100 .
+LT
+Analysis of the CAT16x suspension using the MATLAB scripts revealed a signicant decrease
+in Anti-Dive when the car pitches under braking, as shown in Figure 15. The reduction of the
+Anti-Dive may be a signicant factor contributing to front wing clearance issues during braking
+encountered during past seasons. Further investigation indicated that the Anti-Dive reduction
+was caused by the wide separation of the lower wishbone chassis pickup points in the Y-direction,
+a result of packaging constraints, as illustrated in Figure 16.
+Figure 16: CAT16x Front Lower wishbone chassis
+pickup points
+Figure 15: CAT16x Anti-Dive vs Heave
+Similar to the Roll Center, both the front and rear axles dene a pitch center. If the pitch center
+is located above ground, it will generate a jacking eect, lifting the car under longitudinal accel-
+
+--- FULL DOCUMENT CHAPTER/SECTION HEADING SCAN (Pages 1..113) ---
+
+====================================================================
+FILE #4 | tesi.pdf | Pages: 142 | Size: 11353.000 MB
+====================================================================
+TYPE: TEXT-BASED PDF (front-matter chars: 34383)
+
+--- Page 1 ---
+POLITECNICO DI TORINO
+Master’s Degree Course in Automotive Engineer ing
+Master’s degree The sis
+Modelling and simulation of a
+hydraulic interconnected suspension
+system for automotive applications
+Supervisors:                                                                                                    Candidate:
+Prof. Alessandro Vigliani                                                           Francesco Carlomagno
+Prof.  Enrico Galvagno
+December 2020
+Ai miei Genitori
+iii
+iv
+Abstract
+The design of a vehicle’s suss pethnes imona in tassyks ttoem fi nd thhea best trade-off
+between the handling capability of the vehicle and the ability to filter the road irregularities.
+Since the early stage of the automotive industry, different types of solutions have been
+introduced to maximize at same time both requirements and, one of these, are the passive
+interconnected suspensions that provide a linkage between the front and the rear axle.
+This work proposes a fluid-mechanical interconnected suspension system with the aim to
+uncouple the pitch and heave modes from the roll and warp ones, and to realize a soft warp
+mode.
+The initial part of the document presents a detailed description of the different archetypes
+presented up to now in the literature and in the industry, highlighting the tests and the
+results declared.
+Afterwards, the main part of the thesis’s project reg-arding the modelling of the fluid
+mechanical system is illustrated: a physical model that replicate the whole interconnected
+suspension system is elaborated in Simscape environment.
+The analysis of the system on the vehicle dynamics has been carried out in co-simulation
+environment between Simscape and Vi-CarRealTime package, where a comparison
+between a high-performance vehicle model in conventional configuration and with the
+interconnected suspensions is evaluated in standard manoeuvres and in lap time
+simulations.
+v
+vi
+Contents
+Abstract ................................ ................................ ................................ ................................ .......  v
+Contents ................................ ................................ ................................ ................................ .....vii
+1.    Introduction ................................ ................................ ................................ ...........................  9
+1.1 Background ................................ ................................ ................................ .........................  9
+1.2 Applications ................................ ................................ ................................ .......................  13
+1.2.1 Mechanical interconnections ................................ ................................ ........................  13
+1.2.2 Hydro-pneumatic interconnections  ................................ ................................ ...............  17
+1.2.3 Hydraulic interconnected s uspension (HIS)  ................................ ................................ ....  18
+1.3 Proposed Modelling in Literature................................ ................................ .........................  26
+1.3.1 Ideal interconnection Modelling ................................ ................................ ....................  26
+1.3.2 Hydraulic System Modelling ................................ ................................ ..........................  27
+1.4 Experimental results ................................ ................................ ................................ ...........  33
+1.5 Objectives of the Thesis project  ................................ ................................ ...........................  37
+2. Suspension modelling ................................ ................................ ................................ ..........  39
+2.1 Interconnection Layout ................................ ................................ ................................ .......  39
+2.1 Simscape Model ................................ ................................ ................................ .................  42
+2.1.1 Hydraulic Circuit ................................ ................................ ................................ ..........  42
+2.1.2 Spring-damper system for controlling pitch and heave motion  ................................ ........  45
+2.1.3 Central lever arm ................................ ................................ ................................ .........  46
+2.1.4 Complete model ................................ ................................ ................................ ..........  48
+3. Simulation Environment ................................ ................................ ................................ ...... 51
+3.1 Introduction to Vi-CarRealTime ................................ ................................ ...........................  51
+3.2 Vehicle model ................................ ................................ ................................ ....................  53
+3.2.1 General vehicle data ................................ ................................ ................................ .... 53
+3.2.2 Damper characteristics ................................ ................................ ................................ . 56
+3.3 Definition of roll and damping properties for interconnected vehicle................................ ......  59
+vii
+3.3.1 Roll spring definition ................................ ................................ ................................ .... 59
+3.3.2 Roll damper characteristic  ................................ ................................ ............................  60
+3.4 Integration of Simscape model with Vi-CarRealTime................................ ..............................  62
+3.4.1 Models integration ................................ ................................ ................................ ......  62
+3.4.2 Acceleration manoeuvre ................................ ................................ ..............................  65
+3.4.3 Constant radius cornering manoeuvre  ................................ ................................ ...........  69
+3.4.4 Sine-steer manoeuvre ................................ ................................ ................................ .. 72
+4. Results................................ ................................ ................................ ................................  76
+4.1 Introduction to results ................................ ................................ ................................ ........  76
+4.2 Step-steer manoeuvre ................................ ................................ ................................ ........  77
+4.2 Fishhook manoeuvre ................................ ................................ ................................ ..........  87
+4.3 Sine road excitation ................................ ................................ ................................ ............  95
+4.4 Passage over a right bump ................................ ................................ ................................ .105
+4.5 Lap-time simulation................................ ................................ ................................ ........... 113
+5.     Conclusions ................................ ................................ ................................ ........................ 121
+APPENDIX A................................ ................................ ................................ ............................... 124
+System Modelling  ................................ ................................ ................................ ...................... 124
+A.1 Kinematic subsystem................................ ................................ ................................ ......... 125
+A.2 Stiffness subsystem ................................ ................................ ................................ ........... 128
+A.2.1 Matrix Formulation................................ ................................ ................................ ..... 128
+A.2.2 Roll stiffness................................ ................................ ................................ ............... 129
+A.2.3 Stiffness matrix ................................ ................................ ................................ .......... 129
+A.3 Damping subsystem ................................ ................................ ................................ .......... 131
+A.3.1 Damping matrix................................ ................................ ................................ .......... 131
+A.3.2 Interconnected damping matrix  ................................ ................................ ................... 134
+Bibliography ................................ ................................ ................................ .............................. 137
+Acknowledgements  ................................ ................................ ................................ ................... 141
+viii
+1 Introduction
+The present chapter is organized in five paragraphs where the first is dedicated to an
+introduction at the interconnected suspensions, for the purpose of introduce at the lector what
+the word ‘interconnected’ means and which are their features; in the second chapter are
+described the different solutions proposed by Universities and Industry. The third paragraph
+illustrate the interconnection modelling solutions exposed in literature while the f ourth describe
+the results coming from tests or simulations published. Finally, this chapter ends with a
+paragraph dedicated to the introduction at present work and to its purposes.
+1.1 Background
+The suspension is a system that has two functions, the first is to isolate the vehicle body from
+road irregularities and the second is to control the relative motion, forces and moments between
+the tires and the sprung mass. These functions are explicated by mechanical linkages, restoring
+and damping element, such as springs and dampers.
+The suspension system has a fundamental role in the definition of vehicle handling and ride
+behaviour. Generally, in a conventional suspension system these two requirements are
+opponent, such as to improve the handling is required high stiffness and high damping in order
+to minimize the tire vertical load variation, while to improve the comfort is required a softer
+setup to filter the excitations coming from the road surface. So, in this scenario, since the
+beginning of automotive industry have appeared the interconnected suspensions and more
+recently active/semi-active suspensions, in order to find a trade-off between these two
+objectives.
+The interconnected suspensions are a system in which the displacement of a wheel induces a
+force on another wheel station [1], so their application allows to the designers to get a deeper
+control over the stiffness and damping of each suspension mode, instead of being completely
+defined by the  single-wheel stiffness and damping. In general, these solutions are passive, so it
+means that no power must be supplied by a hydraulic or electric unit and no electronic control
+units are used.
+9
+The term suspension mode describes the simultaneous vertical motion of wheels (unsprung
+masses) relative to the vehicle body (sprung mass) [2]. For a vehicle it is possible to define four
+modes (Fig.1):
+• Heave, when all wheels are in phase;
+• Pitch, when the wheels of the same axle (front/rear) are in phase each other but out of the
+phase with wheels of the other axle;
+• Roll, when wheels of the same side (right/left) are in phase each other but out of the phase
+with wheels of the other side;
+• Warp or articulation mode, when the wheel of one diagonal are in phase each other but out
+of the phase with the wheels of the other diagonal.
+To each of the mode some characteristics of the vehicle dynamics behaviour can be associated
+and a suspension that is able to decouple the different modes, so that for each mode is possible
+to assign a proper value of stiffness and damping, represent the optimal way to reach the trade-
+off between ride and handling.
+Heave is the mode that carry the static load due to the mass of the vehicle and the aerodynamic
+downforce. In general, for all type of vehicle it is desired a slight rising rate for low wheel travel
+to improve the comfort, while a rigid progressive springing is preferable in case of highly loaded
+vehicle to avoid abrupt contact at end of suspension travel. In case of race cars, a rigid heave
+mode is always desirable, due the fact that aerodynamic downforces generation is very sensitive
+to ride heights variations.
+Fig. 1. Suspension modes [3]
+10
+Pitch is the mode that is activated when a vehicle is accelerating or decelerating due the fact that
+generally the suspensions are designed with the pitch centre below the centre of gravity of the
+vehicle and so the body tends to ‘dive’ or- axis ‘of a vsqeuhaticl’e)  (angular movements around y
+as a consequence of the inertial longitudinal acceleration. Pitch mode is the most suited to  absorb
+road bumps and for this reason is strictly linked with the ride and comfort of the vehicle and so,
+in case of passenger car a quite soft configuration with a linear behaviour is preferred. For the
+race cars is still valid what said for heave mode.
+Roll mode is the most important for car directional stability and handling performance. When a
+vehicle is in a cornering phase, the centrifugal force generates a moment that act on longitudinal
+axis of the vehicle body. The designers want a stiff roll mod e with a linear and symmetric trend
+to eliminate the roll angle due the fact that it is uncomfortable and it is the cause of wheel camber
+variation and roll steer that reduce the contact area between the tire and the road and so, the
+capability of the tire to applicate a force on the road surface. Also, in case of vehicle with a high
+centre of gravity as the SUVs or commercial vehicles, a stiffer roll mode allows to reduce the
+roll-over risk.
+Warp mode is quite different with respect the others. Indeed, it is activated only by road
+irregularities or by the presence of banking and inclination angle of the road surface; so, in case
+of an ideally perfectly flat road it is not present.  An ideal warp mode should be free to move
+and totally unsprang, so that no spring or damper displacement must occurs. A stiff warp mode
+penalizes the handling and the grip capabilities of the tires because it induces vertical wheel
+load variation and avoid the tire to follow the road irregularities reducing the contact with the
+road surface (Fig.2).  In a vehicle with a conventional suspension system the warp stiffness is
+the same of the roll stiffness, so it means that a vehicle in a cornering phase on an irregular road
+will be subjected to a non-controllable vertical load variations between the axles that will change
+its balance, inducing understeer or oversteer as function of road profile. Also to give better the
+idea, when a car with a stiff twist mode is parked on uneven ground, then the pair of diagonally
+opposite wheels that are on the high ground will carry most of the weight of the car, while the
+other pair of wheels will carry less weight. A soft twist-mode allows the four wheels contact
+patch to accommodate to any unevenness of the ground, and thus share the vertical loads that
+act on the car [3].
+11
+a)
+b)
+Fig.2 a) An off-road warp excitation.  b) differences of the same vehicle provided ad not provided with the
+KDSS system capable to reduce warp stiffness: a soft warp mode allows to increase the wheel travel and as
+consequence the tire contact area with road surface. [4]
+In normal vehicle operation is not possible to individuate a single mode of operation, but a
+combination of the four mode, so that the stiffness and the damping of each wheel is always the
+linear combination of the four different modes.
+While layouts that allow to interconnect all vehicle corners are uncommon, some typologies of
+two-wheels interconnections are used in all vehicles. The interconnections typologies are
+divided by Ortiz [5] in:
+• Anti-synchronous interconnections, made through Z-bars, that stiffen in-phase suspension
+motion;
+• Anti-oppositional interconnections, by means of U-bars, that stiffen out-of-phase suspension
+motion;
+In table 1 is possible to find the effects of these interconnections.
+Table 1. Wheel pair interconnections developed by Ortiz [5]
+12
+1.2 Applications
+Since the beginning of automotive industry different kinds of solutions to increase the ride and
+handling capabilities of the vehicles have been introduced:  the interconnected suspensions are
+one of them. Referring to passive solutions, it is possible to individuate three typologies of
+interconnections:
+• Mechanical;
+• Hydro-pneumatic;
+• Hydraulic.
+1.2.1 Mechanical interconnections
+Referring to front-rear interconnections, one of the most famous and earlier solution it is the
+suspension system installed on the Citroen 2 CV (Fig.3); this car has been built from 1948 to 1990
+and it has become known for its simplicity, low maintenance costs and versatility. Both the front
+and the rear have been provided with two trailing arms connected each other through a bell-
+crank and push rod to a cylinder installed horizontally with respect the vehicle body. The coil
+springs gives the stiffness to the system, while the damping is given by friction dampers.
+Fig.3 Real scheme of 2 CV interconnected suspension [2]
+Fig.4 Conceptual scheme of interconnection [9]
+The benefit of these scheme is to have a soft pitch mode that improves the ride and the bump
+absorption capability and, at same time, a rigid heave mode that increase the load capacity.
+These results have been possible by the interconnection scheme, where front and rear wheels
+are connected to element C through two springs, A and B, of different stiffness. The A spring is
+13
+softer and allows to have a low pitch ride frequency, while B is stiffer in order to have a high
+load carry capability. As it possible to see from the conceptual scheme of Fig.4, in case of front
+bump the soft A spring is compressed at front and the rotation of the plate C compres ses the A
+spring on the rear: the pitch motion is -barr’edu,ced.  alsoA lso,the  rowllo rkinmg ode as is a ‘Z
+stiffened, increasing the stability in corners.
+In the 1968 the inventor William Allison proposed a front-rear interconnection using torsion
+bars (Fig.4). The vehicle is provided with simple trailing arms both at front and rear, but on each
+side a torsion bar (24 and 22 in the Figure) that link them is installed in order to stiffen the roll
+and the bounce mode.
+3
+Fig. 4 The front-rear interconnection proposed by Allison [10]
+Going to more recent applications, the anti-roll bar is a kind of two-wheels mechanical
+interconnection that is widespread in all kind of vehicle and it is possible to classify it as U -bar,
+due the fact that it acts when the wheels of the same axle moves out of phase, while, in case of
+in-phase motion, it has a null effect on the total stiffness of a single wheel. Its application is
+motivated by the fact that in a conventional suspension system with a damper -coil spring
+element for each vehicle corner, the designers decide the stiffness of the coil spring as function
+of the natural ride frequency desiderated (a common passenger car suspension has a front ride
+frequency from 1,2÷2,0 Hz, lower value could cause sickness while higher values bring to a
+unpleasant ride comfort), and then increase the roll stiffness by means of the roll bar to improve
+the stability in corners and the handling. The anti-roll bars in general are very simple, in fact the
+interconnection is realized through torsion bar activated by links jointed to suspension arms
+(Fig.5). In the last decades some active anti-roll bar that exploit hydraulic or electro-mechanic
+system have been introduced in premium cars.
+14
+Another type of two-wheel mechanical interconnection is what is called in motorsport
+environment ‘-elethmirednt’: it has -bara  fanundct cioonn nectso ft he wa heZels on the same
+axle to stiffen the pitch and the heave mode. As stated before, in racecars there are completely
+different requirement to fulfil with respect passenger cars, indeed the comfort is no longer a
+requirement, but all choices are directed to the improvement of the performances and so, as in
+the case of high downforce race cars, an important aspect is to maintain a low ride he ights
+variation as function of the speed, and for this reason the third springs is used.  The third
+element can be actuated directly by the push/pull rods (Fig. 6a) or by a set of rods and a rocker
+arm (Fig. 6b).
+Fig. 5 Torsion bar [6]
+Fig 6a) A typical F1 heave spring-damper installation with disc spring elements, Red Bull F1 team 2019 [7];
+6b) A third spring-damper (black) actuated by rods and rocker arm mechanism [8].
+a)
+b)
+15
+Another interesting mechanical application is what is proposed by Mercedes AMG with the
+Project 1 road legal hyper-car, whose concept was presented in 2017. This car abandons the
+conventional scheme of a spring-damper system for each wheel in favour of a Z-bar and a T-bar
+for each axle to control respectively the pitch and the roll of the axle in an independent way (Fig.
+7).  Indeed, the bars are represented by two spring-damper system which activation is
+demanded to an appropriate rocker arm mechanism, that in case of symmetric wheel travel can
+compress the heave spring-damper while the point of actuation of the roll-spring damper are
+subjected to a rotation so that this element is not compress. The opposite happens in case of roll.
+This solution has the advantage to set two different springing and damping characteristic
+between roll and damping, increasing the freedom for the designers to optimize the
+performance of the vehicle, considering the different requirements for aerodynamics, handling
+and comfort.
+Figure 7 Mercedes-AMG Project 1 front suspension system, 2017. The horizontal element is the pitch
+spring-damper, while the oblique is the roll one [29].
+16
+1.2.2 Hydro-pneumatic interconnections
+In the ‘70sntrodu ce a Mneowu lktoinnd  of iinterconnection between front and rear axle, using
+hydraulic connection pipes and pneumatic accumulators. The scope of this system is the same
+of the 2 CV suspension, so to reduce the stiffness of the pitch mode and improve the comfort in
+case of road irregularities. The system is made by a piston linked t o suspension arm that act on
+cylinder fill with oil and connected with a pipe to the front axle wheel; a flexible membrane
+separates the cylinder from a pneumatic accumulator filled with high pressure gas.
+The work modalities are represented in Fig. 8: in case of pitch or warp (front wheel up and rear
+wheel down) the oil goes from the front chamber to the rear chamber without acting on the
+membrane, so low stiffness is obtained; in case of bounce or roll (front and rear wheels both up
+or down) t fhleo w beotiwl een ctanhe’ twot cylinders, then the it press against the lower side of
+the membrane which deflection is contrasted by the high pressure gas, so higher stiffness is
+obtained.
+Fig. 8 Moulton’s Hydragas behaviour o n pitch and bounce mode [11]
+Experimental tests, conducted by authors in [11] on different kinds of car segments to evaluate
+the vertical acceleration perceived by passengers with and without the Hydragas suspensions,
+have showed a significant improvement of ride performances at low frequencies of excitation,
+while, for higher frequencies (above 15 Hz) not a unique trend is evident.
+17
+1.2.3 Hydraulic interconnected suspension (HIS)
+These types of interconnections are the most diffused in the different applications due to their
+greater flexibility in the vehicle packaging and installation.
+The first concept dates back even in the 1927 with the idea of an American engineer called
+Hawley, who patent a system composed by double acting cylinders, in place of shock absorbers,
+connected on the same axle through pipes (Fig.8). The author’s declared aim was to increase the
+energy absorption capability of the shock absorbers and to compensate the movement of one
+corner wheel with which of the other side wheel, reducing the roll mot ion [12].
+Fig. 8 Hawley’s shock absorbers intercon nection patent, 1927 [12]
+More recently E. Zapletal proposed a new concept of suspension, called ‘Balanced Suspension’,
+that theoretically can fully decouple the suspension modes and to set in an independent way
+the stiffness and the damping of each mode. The system exploits hydraulic pipes to connect the
+front shock-absorbers to a mechanical central unit, that using specific linkages is able to
+guarantee an independent control of each mode, such as high roll stiffness and soft warp mode
+(Fig. 9).
+Fig.9 Balanced suspension proposed by E. Zapletal [3]
+18
+In 2002 J. Fontdecaba in [13] proposed a Hydraulic scheme that is able to decouple the modes
+and evaluated the potential benefits through experimental tests on a SUV. The system consists
+of four hydro-pneumatic accumulators actuated by suspension linkages that defines the
+stiffness and daming for roll mode; all accumulators are hydraulically connected by means of
+pipes to a hydraulic central unit, also provided with hydro-pneumatic accumulators,  that is
+able to reduce the pitch and heave stiffness, and by a means of a iso -static valve, it is able to free
+the articulation motion.
+The scheme of the system is illustrated in Fig. 10.
+Fig. 10 Fontdecaba’ s suspension [13].
+Smith and Walker, of the Cambridge University, presented in [14] a hydro-mechanical
+connection that ideally should be capable to decouple suspension modes. They substitute the
+classical shock-absorber with a hydraulic actuator activated by suspension rockers, that send oil
+to a central unit, where, by mechanical leverage called kinematic constraint mechanism (KCM),
+they are able to activate four spring-damper system, each one for each suspension mode (Fig.
+14).
+A similar concept was applied by the members of AMZ Formula Student team of ETH of Zurich
+for the 2017 race car design. They used a passive hydraulic system to fully decouple the
+suspension modes, by using hydraulic actuators connected on the suspension push rods that
+send fluid in four double acting hydraulic cylinders where
+19
+Fig. 14 Interconnection by means of kinematic constrain mechanism (1 acturator; 2 Hydraulic circuit; 3
+KCM; 4-7 damper-spring elements for bounce, pitch, roll and warp; 8 rocker mechanism; 9 pre-load spring;
+10 suspension rods; 11 central unit) [14]
+pistons can move axially activating three air spring elements. The movement of the pistons is
+controlled by the pressure and the amount of oil sent by each wheel corners and by the kind of
+interconnection (Fig. 15a). Three translational spring-damper elements are used to control the
+springing and the damping of heave, pitch and roll mode while the warp mode is integrated in
+the roll element,  where they substitute the warp element with a lever arm that is able to free
+the articulation mode cancelling the warp springing and that is used also to change the front -
+rear roll balance[15]. Furthermore, they install a rotational damper to suppress the warp
+oscillation coming from tires behaviour.
+An interesting video of the system in action is available at [16].
+A widely diffused application is the KDSS (Kinetic Dynamic Suspension System) developed by
+the australian Kinetic Pty LTD, nowadays acquired by Tenneco. This system is appeared in the
+late ‘00s and is still present on some SUVs of the Toyota group. It allows to engage and
+disengage the front and the rear anti-roll bar through a hydraulic system composed by two
+double acting cylinders (one for axle) improving both the performances on roads and on off -
+road condition (Fig. 16)
+20
+a)
+b)
+Fig 15 a) Schematic of hydraulic connection and spring-damper unit activation;  b) Real system application
+(1 Pitch spring-damper, 2 heave spring-damper, 3 Roll spring-damper, 4 lever arm mechanism). [15]
+In case of roll on flat road, the fluid remains still inside the circuit and the pressure of the oil is
+the same of which of pneumatic accumulators, so the anti-roll bars are engaged, improving
+handling capability and safety. In case of off-road, the movement of the wheels induce the oil to
+move from rear to front, pushing down the pistons that disengage the anti-roll bars, allowing a
+higher wheel travel and a better contact with the ground (Fig. 2). In case of small irregularities,
+the dampers inside the accumulators dampen the vibration increasing the ride performances.
+Fig. 16 KDSS suspension system [17]
+21
+The same company Kinetics Pty LTD has over 100 patents on different hydraulic
+interconnection schemes, including both interconnection in the roll plane and in the pitch plane.
+One of the most common schemes is the ‘H2’, an interconnection in the roll plane obtained with
+two side-symmetric hydraulic circuits, represented in the Fig.17:
+Fig. 17 H2 hydraulic arrangement [2]
+The H2 kinetic configuration is composed by four double acting cylinders connected to wheels
+by suspension rods, ten damping valve, two nitrogen accumulators and pipes. Generally, the
+vehicle on which is installed can maintain the restoring elements to carry the weight of the body,
+but the damping is given by the compression and rebound valve integrated into the cylinders.
+In heave mode the oil flows from the upper chamber of each cylinder to t he lower chamber of
+the opposite side cylinder; due the presence of the rod, the volume of oil outgoing and ingoing
+are different, so the remaining volume flows through the roll valve into the accumulators,
+slightly contributing to heave damping.
+In roll mode the top chambers of one side have outgoing flow, the bottom ingoing, while, in the
+other circuit the opposite situation; the only way where the displaced volume can go is into the
+22
+roll accumulators: the roll dynamic properties are given by the roll valve setting and the
+pressure of the nitrogen inside the accumulator.
+In pitch and warp mode the flow is displaced by the different chambers and not inside the roll
+accumulators, so these modes are not affected.
+A schematic illustration of what has been said above is in Fig.18.
+Fig. 18 Ideally actuation in the different suspension mode: (a) heave, (b) roll, (c) pitch, (d) warp. [2]
+23
+Based on the H2 configuration, McLaren has developed a semi-active suspension system called
+‘-Pacrotive Chassis Control’, installed on more extreme passenger cars starting from 2017 thanks
+to the collaboration with the company Tenneco. The main differences with H2 layout o f Fig. 17
+are that there are four accumulators instead of two, and, that the bound and rebound dampers’
+rates are continuously adjustable by means of a needle valves and solenoids electronically
+controlled.
+This solution has different benefits: increase of roll stiffness, so better performances and stability
+in corners without penalize the comfort; soft articulation mode, so the road surface irregularities
+have not effects on the vertical load distribution to all vantage of a neutral dynamic behaviour.
+The overall scheme layout is presented in Fig. 19.
+Fig. 19 McLaren hydraulic interconnection applied on 720S [18].
+Just as a mention, interconnection configurations between front and rear were also present in
+the most acclaimed racing championships.  Citroen and Mitsubishi developed hydraulic
+interconnected suspension respectively for the World Rally car series and for the Dakar Rally
+series, but due the huge advantages given by these systems, starting from 2006 were banned.
+24
+In 2013 interconnected suspensions appeared also in F1 with the name “FRICS” (Front Rear
+InterConnected Suspension). This system has become famous with the Mercedes W05 but also
+other teams, as Red Bull, have it. It was developed in order to increase the pitch stiffness in order
+to reduce the ride height variations: aerodynamics designer could optimize the downforces
+around a small window of ride heights, reducing compromises, as done in the ‘90s with active
+suspensions. The system was banned in 2014 due its complexity and because judged as an
+‘active’ aerodynamic  component.
+25
+
+--- FULL DOCUMENT CHAPTER/SECTION HEADING SCAN (Pages 1..142) ---
+

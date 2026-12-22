@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="220.133mm" height="110.067mm"
+ viewBox="0 0 624 312"
+ xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1">
+<title>Qt SVG Document</title>
+<desc>MATLAB, The MathWorks, Inc. Version 26.1.0.3203278 R2026a</desc>
+<defs>
+</defs>
+<g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="9" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M0,0 L1457,0 L1457,729 L0,729 L0,0"/>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(4.28571e-05,0,0,4.28571e-05,0,0)"
+font-family="Segoe UI" font-size="9" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.89e+06,430000 L1.89e+06,5.04e+06 L1.317e+07,5.04e+06 L1.317e+07,430000 L1.89e+06,430000"/>
+</g>
+
+<g fill="#d1dae3" fill-opacity="0.74902" stroke="#d1dae3" stroke-opacity="0.74902" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="9" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="189,43 189,504 " />
+<polyline fill="none" vector-effect="none" points="330,43 330,504 " />
+<polyline fill="none" vector-effect="none" points="471,43 471,504 " />
+<polyline fill="none" vector-effect="none" points="612,43 612,504 " />
+<polyline fill="none" vector-effect="none" points="753,43 753,504 " />
+<polyline fill="none" vector-effect="none" points="894,43 894,504 " />
+<polyline fill="none" vector-effect="none" points="1035,43 1035,504 " />
+<polyline fill="none" vector-effect="none" points="1176,43 1176,504 " />
+<polyline fill="none" vector-effect="none" points="1317,43 1317,504 " />
+<polyline fill="none" vector-effect="none" points="189,504 1317,504 " />
+<polyline fill="none" vector-effect="none" points="189,388.75 1317,388.75 " />
+<polyline fill="none" vector-effect="none" points="189,273.5 1317,273.5 " />
+<polyline fill="none" vector-effect="none" points="189,158.25 1317,158.25 " />
+<polyline fill="none" vector-effect="none" points="189,43 1317,43 " />
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,286.714,241.714)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >Oldalgyorsulás A</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,344.571,245.571)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >y</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,347.571,241.714)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ > [g]</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="189,504 1317,504 " />
+<polyline fill="none" vector-effect="none" points="189,43 1317,43 " />
+<polyline fill="none" vector-effect="none" points="189,504 189,492.72 " />
+<polyline fill="none" vector-effect="none" points="189,54.28 189,43 " />
+<polyline fill="none" vector-effect="none" points="330,504 330,492.72 " />
+<polyline fill="none" vector-effect="none" points="330,54.28 330,43 " />
+<polyline fill="none" vector-effect="none" points="471,504 471,492.72 " />
+<polyline fill="none" vector-effect="none" points="471,54.28 471,43 " />
+<polyline fill="none" vector-effect="none" points="612,504 612,492.72 " />
+<polyline fill="none" vector-effect="none" points="612,54.28 612,43 " />
+<polyline fill="none" vector-effect="none" points="753,504 753,492.72 " />
+<polyline fill="none" vector-effect="none" points="753,54.28 753,43 " />
+<polyline fill="none" vector-effect="none" points="894,504 894,492.72 " />
+<polyline fill="none" vector-effect="none" points="894,54.28 894,43 " />
+<polyline fill="none" vector-effect="none" points="1035,504 1035,492.72 " />
+<polyline fill="none" vector-effect="none" points="1035,54.28 1035,43 " />
+<polyline fill="none" vector-effect="none" points="1176,504 1176,492.72 " />
+<polyline fill="none" vector-effect="none" points="1176,54.28 1176,43 " />
+<polyline fill="none" vector-effect="none" points="1317,504 1317,492.72 " />
+<polyline fill="none" vector-effect="none" points="1317,54.28 1317,43 " />
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,76.5,230.186)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >-2</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,133.286,230.186)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >-1.5</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,197.357,230.186)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >-1</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,254.143,230.186)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >-0.5</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,320.143,230.186)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >0</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,376.929,230.186)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >0.5</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,441,230.186)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >1</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,497.786,230.186)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >1.5</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,561.857,230.186)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >2</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,51.8571,181.286)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ >Normalizált legyezési nyomaték C</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,55.7143,67.2857)"
+font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="14" font-weight="400" font-style="normal" 
+ >N</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-0.428571,0.428571,0,51.8571,63)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+ > [-]</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="18" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="189,504 189,43 " />
+<polyline fill="none" vector-effect="none" points="1317,504 1317,43 " />
+<polyline fill="none" vector-effect="none" points="189,504 200.28,504 " />
+<polyline fill="none" vector-effect="none" points="1305.72,504 1317,504 " />
+<polyline fill="none" vector-effect="none" points="189,388.75 200.28,388.75 " />
+<polyline fill="none" vector-effect="none" points="1305.72,388.75 1317,388.75 " />
+<polyline fill="none" vector-effect="none" points="189,273.5 200.28,273.5 " />
+<polyline fill="none" vector-effect="none" points="1305.72,273.5 1317,273.5 " />
+<polyline fill="none" vector-effect="none" points="189,158.25 200.28,158.25 " />
+<polyline fill="none" vector-effect="none" points="1305.72,158.25 1317,158.25 " />
+<polyline fill="none" vector-effect="none" points="189,43 200.28,43 " />
+<polyline fill="none" vector-effect="none" points="1305.72,43 1317,43 " />
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,68.1,219.857)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >-1</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,60.8143,170.464)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >-0.5</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,71.9571,121.071)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >0</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,64.6714,71.6786)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >0.5</text>
+</g>
+
+<g fill="#334155" fill-opacity="1" stroke="#334155" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,71.9571,22.2857)"
+font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+>
+<text fill="#334155" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="22" font-weight="400" font-style="normal" 
+ >1</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,127.929,14.6786)"
+font-family="Segoe UI" font-size="25" font-weight="700" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="25" font-weight="700" font-style="normal" 
+ >Milliken Moment Method (MMM) diagram: Grip, Balance, Control és Stability</text>
+</g>
+
+<g fill="none" stroke="#2663eb" stroke-opacity="0.54902" stroke-width="2.56667" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="25" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="803.977,488.81 914.929,443.465 1108.84,364.216 1254.25,304.791 1307.2,283.149 1316.85,279.203 1312.92,280.81 1305.63,283.79 1298.11,286.862 1291.26,289.663 1285.25,292.121 " />
+<polyline fill="none" vector-effect="none" points="768.848,499.64 811.218,482.324 939.423,429.928 1135.76,349.689 1263.96,297.293 1306.33,279.977 1312.4,277.496 1307.49,279.502 1300.04,282.549 1292.6,285.589 1285.88,288.334 " />
+<polyline fill="none" vector-effect="none" points="733.378,490.218 743.032,486.272 795.986,464.63 941.392,405.205 1135.3,325.956 1246.26,280.611 1279.59,266.989 1282.73,265.704 1277.06,268.023 1269.5,271.109 1262.16,274.11 " />
+<polyline fill="none" vector-effect="none" points="648.029,452.969 645.331,454.072 659.354,448.341 724.527,421.705 886.148,355.653 1073,279.287 1167.39,240.712 1193.09,230.208 1193.86,229.894 1187.59,232.456 1180,235.561 " />
+<polyline fill="none" vector-effect="none" points="486.735,382.319 480.016,385.065 478.862,385.537 498.183,377.641 577.21,345.343 753,273.5 928.79,201.657 1007.82,169.359 1027.14,161.463 1025.98,161.935 1019.27,164.681 " />
+<polyline fill="none" vector-effect="none" points="326.005,311.439 318.406,314.544 312.139,317.106 312.906,316.792 338.607,306.288 432.996,267.713 619.852,191.347 781.473,125.295 846.646,98.6591 860.669,92.928 857.971,94.0306 " />
+<polyline fill="none" vector-effect="none" points="243.839,272.89 236.496,275.891 228.944,278.977 223.269,281.296 226.413,280.011 259.745,266.389 370.697,221.044 564.608,141.795 710.014,82.3699 762.968,60.7279 772.622,56.7824 " />
+<polyline fill="none" vector-effect="none" points="220.115,258.666 213.399,261.411 205.961,264.451 198.506,267.498 193.598,269.504 199.668,267.023 242.038,249.707 370.242,197.311 566.577,117.072 694.782,64.676 737.152,47.3598 " />
+<polyline fill="none" vector-effect="none" points="220.754,254.879 214.74,257.337 207.887,260.138 200.37,263.21 193.077,266.19 189.146,267.797 198.8,263.851 251.755,242.209 397.16,182.784 591.071,103.535 702.023,58.1899 " />
+</g>
+
+<g fill="none" stroke="#73808f" stroke-opacity="0.45098" stroke-width="2.33333" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="25" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="803.977,488.81 768.848,499.64 733.378,490.218 648.029,452.969 486.735,382.319 326.005,311.439 243.839,272.89 220.115,258.666 220.754,254.879 " />
+<polyline fill="none" vector-effect="none" points="914.929,443.465 811.218,482.324 743.032,486.272 645.331,454.072 480.016,385.065 318.406,314.544 236.496,275.891 213.399,261.411 214.74,257.337 " />
+<polyline fill="none" vector-effect="none" points="1108.84,364.216 939.423,429.928 795.986,464.63 659.354,448.341 478.862,385.537 312.139,317.106 228.944,278.977 205.961,264.451 207.887,260.138 " />
+<polyline fill="none" vector-effect="none" points="1254.25,304.791 1135.76,349.689 941.392,405.205 724.527,421.705 498.183,377.641 312.906,316.792 223.269,281.296 198.506,267.498 200.37,263.21 " />
+<polyline fill="none" vector-effect="none" points="1307.2,283.149 1263.96,297.293 1135.3,325.956 886.148,355.653 577.21,345.343 338.607,306.288 226.413,280.011 193.598,269.504 193.077,266.19 " />
+<polyline fill="none" vector-effect="none" points="1316.85,279.203 1306.33,279.977 1246.26,280.611 1073,279.287 753,273.5 432.996,267.713 259.745,266.389 199.668,267.023 189.146,267.797 " />
+<polyline fill="none" vector-effect="none" points="1312.92,280.81 1312.4,277.496 1279.59,266.989 1167.39,240.712 928.79,201.657 619.852,191.347 370.697,221.044 242.038,249.707 198.8,263.851 " />
+<polyline fill="none" vector-effect="none" points="1305.63,283.79 1307.49,279.502 1282.73,265.704 1193.09,230.208 1007.82,169.359 781.473,125.295 564.608,141.795 370.242,197.311 251.755,242.209 " />
+<polyline fill="none" vector-effect="none" points="1298.11,286.862 1300.04,282.549 1277.06,268.023 1193.86,229.894 1027.14,161.463 846.646,98.6591 710.014,82.3699 566.577,117.072 397.16,182.784 " />
+<polyline fill="none" vector-effect="none" points="1291.26,289.663 1292.6,285.589 1269.5,271.109 1187.59,232.456 1025.98,161.935 860.669,92.928 762.968,60.7279 694.782,64.676 591.071,103.535 " />
+<polyline fill="none" vector-effect="none" points="1285.25,292.121 1285.88,288.334 1262.16,274.11 1180,235.561 1019.27,164.681 857.971,94.0306 772.622,56.7824 737.152,47.3598 702.023,58.1899 " />
+</g>
+
+<g fill="none" stroke="#007a53" stroke-opacity="1" stroke-width="5.6" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="25" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="486.735,382.319 480.016,385.065 478.862,385.537 498.183,377.641 577.21,345.343 753,273.5 928.79,201.657 1007.82,169.359 1027.14,161.463 1025.98,161.935 1019.27,164.681 " />
+</g>
+
+<g fill="none" stroke="#c8102e" stroke-opacity="1" stroke-width="5.6" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="25" font-weight="700" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="1316.85,279.203 1306.33,279.977 1246.26,280.611 1073,279.287 753,273.5 432.996,267.713 259.745,266.389 199.668,267.023 189.146,267.797 " />
+</g>
+
+<g fill="#d97706" fill-opacity="1" stroke="none" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="25" font-weight="700" font-style="normal" 
+>
+<circle cx="1316.85" cy="279.203" r="10.5"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="4.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="25" font-weight="700" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1327.35,279.203 C1327.35,273.404 1322.65,268.703 1316.85,268.703 C1311.06,268.703 1306.35,273.404 1306.35,279.203 C1306.35,285.002 1311.06,289.703 1316.85,289.703 C1322.65,289.703 1327.35,285.002 1327.35,279.203 "/>
+</g>
+
+<g fill="#1b365d" fill-opacity="1" stroke="#1b365d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,497.895,125.419)"
+font-family="Segoe UI" font-size="19" font-weight="700" font-style="normal" 
+>
+<text fill="#1b365d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="700" font-style="normal" 
+ >Balance &lt; 0</text>
+</g>
+
+<g fill="#1b365d" fill-opacity="1" stroke="#1b365d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,497.895,136.561)"
+font-family="Segoe UI" font-size="19" font-weight="700" font-style="normal" 
+>
+<text fill="#1b365d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="700" font-style="normal" 
+ >(Alulkormányozott csúcs)</text>
+</g>
+
+<g fill="#c8102e" fill-opacity="1" stroke="#c8102e" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,353.143,90.8571)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#c8102e" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+ >Túlkormányozott zóna (C</text>
+</g>
+
+<g fill="#c8102e" fill-opacity="1" stroke="#c8102e" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,424.286,93.8571)"
+font-family="Segoe UI" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#c8102e" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="12" font-weight="400" font-style="normal" 
+ >N</text>
+</g>
+
+<g fill="#c8102e" fill-opacity="1" stroke="#c8102e" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,428.143,90.8571)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#c8102e" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+ > &gt; 0)</text>
+</g>
+
+<g fill="#2563eb" fill-opacity="1" stroke="#2563eb" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,353.143,146.143)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#2563eb" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+ >Alulkormányozott zóna (C</text>
+</g>
+
+<g fill="#2563eb" fill-opacity="1" stroke="#2563eb" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,426.857,149.143)"
+font-family="Segoe UI" font-size="12" font-weight="400" font-style="normal" 
+>
+<text fill="#2563eb" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="12" font-weight="400" font-style="normal" 
+ >N</text>
+</g>
+
+<g fill="#2563eb" fill-opacity="1" stroke="#2563eb" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,430.714,146.143)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#2563eb" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+ > &lt; 0)</text>
+</g>
+
+<g fill="#334155" fill-opacity="0.701961" stroke="#334155" stroke-opacity="0.701961" stroke-dasharray="10,6" stroke-dashoffset="0" stroke-width="2.8" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="189,273.5 1317,273.5 " />
+</g>
+
+<g fill="#334155" fill-opacity="0.701961" stroke="#334155" stroke-opacity="0.701961" stroke-dasharray="1,3" stroke-dashoffset="0" stroke-width="1.16667" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="753,504 753,43 " />
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(4.28571e-05,0,0,4.28571e-05,0,0)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M3.43e+06,5.96e+06 L3.43e+06,6.55e+06 L1.163e+07,6.55e+06 L1.163e+07,5.96e+06 L3.43e+06,5.96e+06"/>
+</g>
+
+<g fill="#007a53" fill-opacity="1" stroke="#007a53" stroke-opacity="1" stroke-width="5.6" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="349.996,612.47 419.959,612.47 " />
+</g>
+
+<g fill="#c8102e" fill-opacity="1" stroke="#c8102e" stroke-opacity="1" stroke-width="5.6" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="349.996,638.913 419.959,638.913 " />
+</g>
+
+<g fill="#d97706" fill-opacity="1" stroke="none" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<circle cx="684.006" cy="612.47" r="9.68333"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="4.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M693.689,612.47 C693.689,607.122 689.353,602.787 684.006,602.787 C678.658,602.787 674.322,607.122 674.322,612.47 C674.322,617.818 678.658,622.153 684.006,622.153 C689.353,622.153 693.689,617.818 693.689,612.47 "/>
+</g>
+
+<g fill="#334155" fill-opacity="0.701961" stroke="#334155" stroke-opacity="0.701961" stroke-dasharray="10,6" stroke-dashoffset="0" stroke-width="2.8" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="649.024,638.913 718.987,638.913 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,182.143,264)"
+font-family="mwb_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="mwb_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+ >-</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,186.857,264)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ > = 0° (Control: </text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,239.571,264)"
+font-family="mwa_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="mwa_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+ >@</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,243.857,264)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ >C</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,249,267.857)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+ >N</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,253.714,264)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ >/</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,256.714,264)"
+font-family="mwa_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="mwa_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+ >@</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,261,264)"
+font-family="mwb_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="mwb_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+ >/</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,264.429,264)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ >)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,182.143,275.571)"
+font-family="mwb_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="mwb_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+ >/</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,185.571,275.571)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ > = 0° (Stability: </text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,239.571,275.571)"
+font-family="mwa_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="mwa_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+ >@</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,243.857,275.571)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ >C</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,249,279.429)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+ >N</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,253.714,275.571)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ >/</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,256.714,275.571)"
+font-family="mwa_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="mwa_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+ >@</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,261,275.571)"
+font-family="mwb_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="mwb_cmmi10" font-size="19" font-weight="400" font-style="normal" 
+ >-</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,265.714,275.571)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ >)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,310.386,265.916)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ >Csúcs: Grip = 2.00 g, Balance = -0.025 (alulkorm.)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,310.286,275.571)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ >Állandósult egyensúly (C</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,399,279.429)"
+font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="15" font-weight="400" font-style="normal" 
+ >N</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.428571,0,0,0.428571,403.714,275.571)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+ > = 0)</text>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.428571,0,0,0.428571,0,0)"
+font-family="Segoe UI" font-size="19" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M343,655 L343,596 L1163,596 L1163,655 L343,655"/>
+</g>
+</g>
+</svg>

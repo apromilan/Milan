@@ -1,0 +1,1800 @@
+
+====================================================================
+SOURCE: Carlomagno (2020) Ch. 1.3.2 (Hydraulic System Modelling in Literature) | PDF Pages: [28 29 30 31 32 33 34]
+====================================================================
+
+--- PDF p.28 ---
+Fig. 20 Half-car schematic with HIS [19] 
+
+
+ 
+
+One of the first analytic analysis in time domain was proposed by P. Liu in [20], where a half -
+
+car 4-DOF model provided with a hydro-pneumatic interconnection in the roll plane was 
+
+considered for study the anti-rollover and ride performance on heavy vehicles.  The 
+
+interconnection scheme is of ‘H2’ typology with a pneumatic accumulator on each wheel corner 
+
+(Fig.21). 
+
+The analytical model is derived from vertical suspension movement coming from ro ad 
+
+irregularities and from roll moment acting on the sprung mass. The heave and roll motion 
+
+equations of the sprung mass are described by: 
+
+ 
+
+
+￿̈−￿−￿=0  ￿′ ￿′
+
+
+ 
+
+
+￿−￿−￿= ̈ ′ ′
+ ￿￿ ￿￿ ￿
+
+
+ 
+
+Where  is the sprung mass,  the vehicle’s roll mome annt  d  tohfe  ￿ froinnte anrtida, r ear 
+
+half-track and  t￿he roll moment generated on the vehicle sprung mass; 
+
+Fl Fr are the left and right dynamic strut forces through the suspension, given by the sum of 
+
+restoring (Frs and Fls ) and damping forces (Frc and Flc ): 
+
+ 
+
+
+￿=￿+￿ ￿′ ￿￿′ ′  and  ￿=￿+￿ ￿′ ￿￿′ ′
+
+
+ 
+
+ 
+
+
+28 
+
+
+ 
+
+
+a)            
+
+
+b) 
+
+
+ 
+
+Fig. 20 a) Schematic half-plane interconnection proposed by Liu   b) suspension strut [20] 
+
+
+ 
+
+ 
+
+ 
+
+The dynamic struct forces are obtained solving the hydro-pneumatic system, using static 
+
+equilibrium equations, fluid flow equations, mass-conservation equations, pressure equilibrium 
+
+equations and evaluating the damping forces through the restrictors and the pipes.  
+
+In such analysis, the flow through the restrictors is considered as turbulent, that through the 
+
+pipes as laminar and the processes of gas into accumulator as polytropic; fluid compressibility,  
+
+fluid inertia and leakages are neglected. Finally, the damping forces are: 
+
+ 
+
+
+￿=￿′ 2 ￿￿1322[(￿̇−￿̇￿̇−￿̇−￿̇−￿̇￿̇−￿̇−￿ ￿)2 (￿ ￿)(￿ ￿)2 (￿ ￿)]128￿ ￿￿412￿̇ ￿
+
+
+  
+
+
+29 
+
+
+ 
+
+
+￿3 128￿ ￿2
+
+￿=′ 1 [(￿̇−￿̇￿̇−￿̇−￿̇−￿̇￿̇−￿̇−)2 ( )( )2 ( )] 1 ￿̇ 
+￿2 ￿22 ￿ ￿ ￿ ￿ ￿ ￿ ￿ ￿ ￿4 ￿
+
+
+
+
+ 
+
+With β=￿/￿, 2 1A1 is the lower cylinAde2 rt’he usp per; ar￿ė ￿a,an d ￿̇ ￿are the vertical rate of 
+
+suspension struts, D and L the diameter and the length of the hydraulic pipe; Nu is a coefficient 
+
+that represent the number of strut for each side, Cd and a are respectively orifice’s discharge 
+
+coefficient and flow area.  
+
+The restoring forces are: 
+
+ 
+
+
+￿=￿￿′ 02[(−￿￿+￿￿0 1￿0 2￿)−1−￿] 01[(−￿￿+￿￿0 1￿0 2￿)−1 ]
+
+
+ 
+
+
+￿=￿′ [( 0 )−1−￿] [( 0 )−1 ]
+￿ 02−￿￿+￿￿ 01−￿￿+￿￿
+
+0 1￿ 2￿ 0 1￿ 2￿
+
+
+ 
+
+Where p0 is the pressure due to the static load on v0 tthhee  statics uspension’s struts in the, 
+
+volume,  ￿ and ￿ the vertical displacements of the struts, and n the polytropic coefficient related 
+￿ ￿
+
+to the gas inside the accumulators. 
+
+ 
+
+Starting from the pressure inside the cylinder chamber, the restoring moment developed by 
+
+suspension’s fo rces is:
+
+ 
+
+
+1 1
+
+=(−)￿= ￿ { − } 
+￿ ￿ 2 00 2[+￿−￿￿( )] [+￿+￿￿( )]
+
+0 2 0 2
+
+
+ 
+
+With x and φ the vertical movement and the roll angle of the sprung mass and l the half-track. 
+
+ 
+
+So, the roll stiffness can be defined as the roll moment change as function of the roll angle:  
+
+ 
+
+
+￿ ￿
+ 1−￿/ 1+￿/
+
+￿=￿ ￿=￿00222{[+￿−￿￿0 ( )]2+1+[+￿+￿￿0 ( )]2+1} 
+
+
+ 
+
+ 
+
+ 
+
+After Liu, D. Cao et al. in [21] proposed a similar formulation of a full vehicle model, where the 
+
+axle interconnection is substituted with a front-rear interconnection provided with a ‘X’ layout 
+
+30 
+
+
+ 
+
+
+(Fig.21), but also in this case only two struct connections are present. A 14 DOF model is used 
+
+to study the roll and vertical dynamics of heavy vehicles.  
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. 20 X-coupled arrangement proposed by Gao [21]. 
+
+ 
+
+To evaluate the stiffness properties of each mode, a method that consider the sprung mass fixed 
+
+is used, so the coupling vibration modes effects have been neglected. For example, to evaluate 
+
+the roll stiffness, it has been assumed that all the wheel displacements are equal: 
+
+ 
+
+
+=−==−= 
+￿ ￿￿ ￿￿
+
+
+ 
+
+And then the front and real roll stiffness is evaluated with:  
+
+ 
+
+
+￿=￿￿=−(￿−￿)￿￿ 2
+
+(￿−￿)
+￿=￿￿￿￿￿=− ￿￿￿￿ ￿2
+
+
+ 
+
+Where lsf lsr are the front and rear half-tracks, ￿ and ￿ ￿the front and rear roll axle. 
+
+ 
+
+Another formulation in time domain is proposed by W.A. Smith et al. in [22] where a 9 DOF 
+
+half car vehicle model is presented to evaluate vehicle dynamics in standard manoeuvres, while 
+
+the fluid dynamic system is modelled considering fluid compressibility and leakages through 
+
+cylinders. The relation between the pressure and the flowrate is described by a first order 
+
+nonlinear differential equations solved using a finite-element approach that brings to the 
+
+determination of the pressure and flowrate values in each point (A, B, C, etc..) of Fig. 21.  
+
+ 
+
+
+31 
+
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. 21) H2 interconnection scheme [22]. 
+
+ 
+
+ 
+
+The integrated mechanical-hydraulic system is:  
+
+ 
+
+
+￿+￿￿+￿￿=￿￿+￿() () ()̇̈ () ()
+1 
+
+
+  
+
+Where Z is the vector of the DOF parameters; M, C, K the mass, damping and stiffness matrix 
+
+respectively; D is a linear transformation matrix; A is the area matrix of cylinder chambers; P is 
+
+the pressure vector that describe the pressure level in top and bottom cylinder chambers and F 
+
+which of the external forces applied to the vehicle. 
+
+ 
+
+The hydraulic circuit is modelled as: 
+
+ 
+
+
+=￿￿+￿()￿() () 2̇() ̇
+
+Where Q is the vector of the flow rate into cylinder chamber, D a linear transformation matrix 
+
+and V a time-variant matrix as function of cylinder volume and bulk modulus. 
+
+ 
+
+ 
+
+For what concern the frequency domain analysis, as said before, it is used to evaluate the r ide 
+
+performance due the fact that when a wheel is subjected to a motion, the pistons inside the 
+
+chambers drive the fluid into the circuit and a pressure ripple is generated. These vibrations can 
+
+
+32 
+
+
+ 
+
+
+propagates from the cylinder mounts to the body, so the frequency response of the hydraulic 
+
+circuit is studied to individuate the resonance frequency due the fact that the vibrations 
+
+propagation other than get worse the comfort feeling, can induce a fatigue stress on the 
+
+hydraulic system mounts. 
+
+Also, the frequency domain allows to better study some nonlinear effect that with time domain 
+
+is difficult to consider. 
+
+ 
+
+Zhang et al. in [23] make a free and forced vibration analysis for bounce and pitch mode using 
+
+the impedance modelling method on the same model described in [22] and illustrated in Fig. 21. 
+
+This method, that exploit the electromagnetic analogy, allows to use linear equations for the 
+
+circuit pressure losses, the fluid inertia and the fluid compressibility, describing them 
+
+respectively as resistance, inductance and capacitance (Fig. 22) 
+
+ 
+
+
+ 
+
+
+ 
+
+Fig. 22) Analogies representation between hydraulic and electric elements: a) hydraulic resistance; b) 
+
+hydraulic inertia; c) hydraulic capacitance. [24] 
+
+
+ 
+
+ 
+
+ 
+
+1.4 Experimental results 
+In this section will described different results coming from experimental test aimed to evaluate 
+
+potential benefit of interconnected suspension system. It is worth to underline that almost all 
+
+the tests (the same for the simulations) are performed only on standard steady state manoeuvre .  
+
+
+33 
+
+
+ 
+
+
+ The first official results, coming from experimental test of Kinetic ‘H2’ system application, were 
+
+published by Wilde et al. in collaboration with Tenneco in [25]. A SUV in different 
+
+configurations (with and without Kinetic system) is tested on a standard Fishhook manoeuvre,  
+
+used generally to replicate the vehicle behaviour in emergency driving situations, to verify the 
+
+effect of interconnected suspension on vehicle stability and its anti-rollover capability. 
+
+The comparison of the results has showed that the vehicle with the Kinetic system has a lower 
+
+roll-angle and a more stable behaviour: roll rate, lateral acceleration and yaw rate signals, 
+
+although comparable in modulus, have lower oscillations. Furthermore, the yaw rate 
+
+comparison demonstrates a more rapid steering response and the analysis of the radius path 
+
+have showed that the vehicle with the Kinetic is capable to perform lower path radius, sign of 
+
+higher obstacle avoidance capability. (Fig. 23) 
+
+ 
+
+
+  
+Fig. 23) Photo taken from the experimental test, illustrating the differences during standard Fishhook 
+
+manoeuvre between the standard vehicle (on the left) and the Kinetic vehicle (on the right) [25].  
+
+
+ 
+
+ 
+
+The same authors in [26], using a ADAMS model of the vehicle (which include tire modelling) 
+
+validated with the manoeuvre descripted above, investigated also the dynamic behaviour on a 
+
+sinusoidal sweep steering manoeuvre and the ride performance through the analysis of the 
+
+frequency response functions to pitch and bounce, conducted simulating the transitio n of the 
+
+vehicle on a highway at constant speed. The results show that the ride performance of the 
+
+standard and kinetic vehicle have a very similar ride behaviour despite of a better road holding. 
+
+The same results were confirmed by Wang et al. in [27], where a standard and a ‘kinetic’ SUV is 
+
+tested on a steady-state constant turn manoeuvre. The analysis of lateral acceleration and of the 
+
+roll angle show that the vehicle with the kinetic system has a more stable behaviour; the analysis 
+
+of vertical displacement and of the vertical acceleration of the sprung mass, in time domain have 
+
+the same trend for both vehicles, while, in frequency domain a slightly better performance of 
+
+the kinetic system is outlined. 
+
+
+34
+
+====================================================================
+SOURCE: Carlomagno (2020) Ch. 2 (Suspension Modelling & Simscape Circuit) | PDF Pages: [39 40 41 42 43 44 45 46 47 48 49 50]
+====================================================================
+
+--- PDF p.39 ---
+2 Suspension modelling 
+ 
+
+
+ 
+
+
+2.1 Interconnection Layout 
+The suspension layout proposed abandon the classical scheme with a spring-damper for each 
+
+wheel corner in favour of one spring-damper to control the pitch at each axle and another to 
+
+control the roll of the whole car. The conceptual scheme is shown in Fig. 2.1.  
+
+ 
+
+ 
+
+
+             
+
+
+ 
+
+
+ 
+Fig. 2.1 Overall suspension architecture with interconnection mechanism: 1 Rockers – 2 - 3 - 8 - 9 hydraulic 
+
+actuators – 4 front heave spring-damper – 5 front double hydraulic cylinder actuator –6 rear double 
+hydraulic actuator – 7 roll spring-damper – 10 rear heave spring-damper – 11 gas-charged accumulator and 
+orifice group 
+
+39 
+
+
+ 
+
+
+The elements 1 are simple mechanical rocker arms to transfer the vertical motion of the wheels 
+
+to the suspension components; the elements 2-3-8-9 are hydraulic actuators that allow to send 
+
+oil to the central hydraulic double acting cylinders 5 and 6 (the two chamber of each cylinder 
+
+have the same area): them in turn are able to activate the roll spring-damper 7 by a lever arm. 
+
+The elements 4 and 10 are simple spring-dampers that work as ‘-btarhi rtod  contsrpolr ing’ or Z
+
+the pitch and the heave of the axle where they are installed. The segment AB represent a  lever 
+
+arm with a fulcrum in the point O that can be subjected to a roto-translational motion. 
+
+The accumulators 11 serve as compensation volume, to allow the flow coming from actuators 
+
+2-3-8-9 to be stored during pitch motion of the suspension; at the inle t of the accumulators is 
+
+installed an orifice to improve the dynamics of the hydraulic system.  
+
+ 
+
+Depending the suspension mode, the system has a different behaviour:  
+
+• In pure pitch mode, the elements that work are 4 and 10; in fact, assuming a pure braking 
+
+motion, at front axle the symmetric wheel displacements cause that the oil in the 
+
+actuators 2 and 3 is moved in appropriate accumulators (collocated before the 5 element, 
+
+not represented in the Figure) so that the piston inside the hydraulic cylinder not 
+
+undergo any significant displacement because only a very low quantity of oil slows in it 
+
+in such a way that the 7 element is not activated. At rear, the oil inside the accumulators 
+
+flows into the actuators 8 and 9 to compensate the drop travel of the rear wheels; 
+
+• In heave mode, it is possible to see the same behaviour as pitch mode with the only 
+
+difference that front and rear axle are in phase; 
+
+• In pure roll mode, the rocker arm on the same axle rotate in the opposite direction so that 
+
+the spring and the damper in 4 and 10 are not compressed or extended; meanwhile, 
+
+assuming a roll of the sprung mass towards left, the opposite motion of the wheel on the 
+
+same axle comports that the left chamber of the elements 5 and 6 receive oil from 2-8 
+
+while the right chamber discharge oil into 3 and 9: in this way the pistons of the elements 
+
+5 and 6 move axially dragging the point O of the central lever arm that as consequence 
+
+extends the roll-spring damper 7. In case of roll toward right, the element 7 is compressed 
+
+instead of being extended. 
+
+• In pure warp mode, the roll direction is opposed between front and rear axle such as the 
+
+cylinders’ 5 and 6 pistons moves axially in opposite direction causing the rotation of the 
+
+arm AB: the point O is still and the element 7 is not compressed or extend: in this way is 
+
+realized a soft warp mode. Generally, to have a pure rotation of the AB lever arm and 
+
+not a roto-translation motion it is required that the roll stiffness distribution at wheels is 
+
+the same between front and rear axle. 
+
+40 
+
+
+ 
+
+
+• In single-wheel bump, it is possible to note a combination between the roll and the pitch 
+
+mode; in case of a conventional vehicle provided with anti-roll bars, both the coil springs 
+
+that the anti-roll bar are actuated. Instead, with this solution it is possible to reduce the 
+
+contribution of the roll element reducing the wheel’s  elasticity and consequently
+
+increasing the capability of road irregularities absorption.  
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+ 
+
+
+ 
+
+
+41 
+
+
+ 
+
+
+2.1 Simscape Model 
+
+
+To model the whole suspension system, it is chosen to use Simscape model because it can easily 
+
+interact with Vi-CarRealTime by means of Simulink environment. Also, Simscape is a very 
+
+intuitive and it is provided of considerable libraries capable to describe the physical laws of 
+
+most of basic component regarding mechanics, hydraulic, multibody, electrics and electronics 
+
+system and so on. 
+
+For this work have been used three libraries: the ‘Mechanical’ and ‘Hydraulic’ belonging to the 
+
+‘Foundation library’ and the ‘Hydraulic e Iso‘therFmlualid’  Libbrareloyn’ging  thtato  tihs one 
+
+of the Add-on of MATLAB and general not available for the basic version of the software.  
+
+The physical model can be divided in three parts: 
+
+• Hydraulic circuit (front and rear); 
+
+• Spring-damper system for the control of pitch and heave (front and rear) 
+
+• Central lever arm. 
+
+
+ 
+
+
+2.1.1 Hydraulic Circuit 
+
+
+ 
+
+
+ 
+
+
+Fig. 2.2 Front hydraulic scheme on Simscape. 
+
+
+ 
+
+The figures above represent the hydraulic scheme for the front axle, and it is composed by:  
+
+• Ideal translational velocity sources, where are connected the rockers’ rates coming from 
+
+Vi-CarRealTime that represent the input signal of the system;  
+
+
+ 
+
+• Hydraulic actuators (Actuator FL and Actuator FR subsystems in Fig. 2.2, whose detail 
+
+is shown in Fig. 2.3 a) connected mechanically to the rockers and hydraulically at front  
+
+
+42 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+Fig. 2.3 a) FR actuator subsystem detail; b) Front-cylinder subsystem detail. 
+ 
+
+
+ 
+
+
+cylinder. For this analysis it is chosen the simpler version that neglect the fluid 
+
+compressibility and the leakages, while the hard stops are assumed to be inelastic to 
+
+eliminate oscillations at end of the stoke; this solution permits to increase the numerical 
+
+computation and make available the model for real time or HIL simulations.  
+
+ 
+
+• Cylinder friction block, linked in parallel with the actuators to represent the friction in 
+
+the contact between the moving bodies in the cylinders; in particular, it allow to  describe 
+
+the friction as function of the pressure and of the relative velocity : the friction force is 
+
+calculated  as the sum of a viscous component, the Stribeck component and the Coulomb 
+
+one that consists in the pre load force generated due to the contact with seals. The 
+
+presence of this friction is useful to reduce  the flowrate’s oscillations. 
+
+
+ 
+
+
+• A double acting hydraulic cylinder (Fig. 2.3) provided with two chambers of the same 
+
+area and same volume. The chamber A is connected to the actuator FL while the chamber  
+
+B with actuator FR. The body of the cylind er is fixed to the vehicle’s chassis, 
+
+
+ 
+
+
+while the one ends of the piston is connected to the central system that is shown the next 
+
+paragraph. For this cylinder is also valid the simplifications done for t he single actuators 
+above. 
+
+
+ 
+
+
+• Two gas-charged hydraulic accumulators that work as compensation volume to store the 
+
+flow coming from actuators during the pitch motion: without them the suspension 
+
+would be locked. The accumulators also fix the pre-charge pressure level in the circuit. 
+
+The amount of flow entering inside the accumulators, depends on the pressure level of 
+
+the flow acting against the pre-charge pressure of the accumulators. The process in the 
+43 
+
+
+ 
+
+
+gas chamber is assumed as polytropic and the fluid compressibility and the separators 
+
+properties are not evaluated. 
+
+ 
+• Fixed-area orifices, that act as dynamic orifices to improve, together with the 
+
+accumulator, the dynamic of the hydraulic system reducing the amplitude of the 
+
+flowrate ripple. 
+
+ 
+• Flowrate, pressure and force sensors to control the system expressed respectively in l/s, 
+
+bar and N. 
+
+ 
+• A mechanical reference and the solver configurator block that are necessary for Simscape 
+
+coding. 
+
+ 
+
+The piston of the front hydraulic cylinder is subjected to a displacement toward left or right only 
+
+in roll condition of the axle, otherwise the oil flows into the accumulators.  
+
+The aim of this project is not to size each component rigorously, because this operation depends 
+
+on different practical issues, such as the architecture of the vehicle involved, the available space, 
+
+the desired weight or the material employed for different components. For these reasons, the 
+
+Table 2.1 at end of the chapter gives the values used for this modelling operation but t hey are 
+
+not so important for the results. What it is important it is the behaviour of the system, that can 
+
+be achieved with different parameter’s size, evaluated as function of the different practical 
+
+requirements to satisfy. 
+
+On the other side, there are some constraints to consider into the design phase: the stroke of the 
+
+wheel’s hydraulic actuator has to take into account the maximum travel of the wheel; also, the 
+
+maximum volume of the accumulator should be equal to the  maximum volume that each 
+
+actuators can displace. Furthermore, the ratio between the area of the wheel’s actuators and the 
+
+area of the central cylinder define the transmission ratio between the wheel displacement and 
+
+the which of the roll spring, so the evaluation of the spring stiffness has be done considering 
+
+this parameter; in this work it is chosen a transmission ratio equal to 1 in pure roll motion, so 
+
+the area of the central cylinder is slightly lower than which of the actuators to take in considering 
+
+the flow that goes into the accumulators. 
+
+ 
+
+ 
+
+ 
+
+
+44 
+
+
+ 
+
+
+2.1.2 Spring-damper system for controlling pitch and heave motion 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+Fig. 2.4 Mechanical system for heave and pitch on the front axle. 
+
+
+ 
+
+ 
+
+ 
+
+The model woks in parallel with one described in the previous paragraph and it is constituted 
+
+by the following components: 
+
+• Ideal translational source generations, where it is connected the rocker rate signal that is 
+
+the input of the system; 
+
+
+ 
+
+
+• Spring-damper system to control heave and pitch mode at front axle: this substitute the 
+
+conventional configuration with a spring-damper for each wheel of the axle. The damper 
+
+model is the non-linear type to emulate the same damper characteristics of the standard 
+
+vehicle model chosen as reference in Vi-CarRealTime; the nonlinear curve it is 
+
+parametrized with a lookup table. 
+
+ 
+
+• Force and motion sensors. 
+
+ 
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+45 
+
+
+ 
+
+
+2.1.3 Central lever arm 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+Fig. 2.4 Central lever arm 
+ 
+
+
+ 
+The system has been modelled with the ‘free lever’ block present in the Mechanical library: it 
+
+allows to describe the roto-translational dynamics of the lever AB with the C point as a fulcrum. 
+
+The point A is mechanically connected with the front central cylinder while the point B with the 
+
+rear. The point C is also part of an arm that activate the roll spring-damper. 
+
+The system it is described by the following equations: 
+
+ 
+
+
+￿= ￿ +￿ ￿￿+￿           (2.1) 
+
+ 
+
+  ￿=  ￿               (2.2) 
+￿ +
+
+￿
+
+
+ 
+
+
+   ￿=  ￿ ￿               (2.3)  
+ +
+
+￿
+
+
+ 
+
+
+￿=arctan (￿−  ￿￿)        (2.4) 
++￿
+
+
+ 
+
+Where ￿,￿,￿ ￿ are the lever joints displacements in points  A, B, C;  , ￿the length of the 
+
+arms AB and BC;   ￿, ￿ ￿,  ￿  the lever joints forces and ￿ the angle that represent the rotational 
+
+motion of the AB lever arm. 
+
+ 
+
+
+46 
+
+
+ 
+
+
+The length of the arm AB and BC allows to set the front-rear roll stiffness distribution:  
+
+ 
+
+
+%￿=         ()2.5 
+
++
+￿
+
+
+ 
+
+
+ 
+%= ￿       ()2.6 
+
++￿
+
+
+ 
+
+For the present work, as said in 2.2.2 paragraph, is not important the absolute values of  and 
+￿
+
+ but only their ratio: their values have been selected in order to have the same front -rear roll 
+
+
+distribution as the model selected in Vi-CarRealTime, corresponding at 43.64% at front and 
+
+56.36% at rear axle. 
+
+ 
+
+
+47 
+
+
+ 
+
+
+2.1.4 Complete model 
+
+
+ 
+
+
+ 
+
+
+Fig. 2.5 Complete suspension system model in Simscape environment. 
+
+
+ 
+
+Before to integrate this system with Vi-CarRealTime environment, it is tested with constant and 
+
+sinusoidal input to set all the parameters with the aim to obtain the desired behaviour described 
+
+in the first paragraph. 
+
+The design parameters attributed to the components are described in Table 2.1: the value of the 
+
+spring stiffnesses, damping coefficient will be explained in the fourth chapter.  
+
+
+48 
+
+
+ 
+
+
+Parameter  
+
+
+Component  
+
+
+Value 
+
+133 
+
+150 
+
+
+Unit 
+
+[cm2] 
+
+[mm] 
+
+
+piston area 
+
+
+actuators FL, FR, RL, RR 
+
+
+piston stroke 
+
+initial piston distance from cap 
+
+
+actuators FL, FR, RL, RR 
+
+actuators FL, FR, RL, RR 
+
+
+75 
+
+
+[mm] 
+
+
+  
+
+0.5 
+
+
+  
+
+[cm2] 
+
+
+pre-load force 
+
+
+cylinder friction FL, FR, RL, RR 
+
+
+orifice area 
+
+discharge coefficient 
+
+
+orifice FL, FR, RL, RR 
+
+orifice FL, FR, RL, RR 
+
+
+0.9 
+
+
+- 
+
+
+[cm2] 
+
+[cm2] 
+
+
+130 
+
+130 
+
+
+piston area A 
+
+
+front, rear double acting cylinder 
+
+
+piston area B 
+
+piston stroke 
+
+
+front, rear double acting cylinder 
+
+front, rear double acting cylinder 
+
+
+150 
+
+
+[mm] 
+
+
+75 
+
+1 
+
+5.00E-05 
+
+
+[mm] 
+
+[l] 
+
+[l] 
+
+
+piston initial distance from cap 
+
+
+front, rear double acting cylinder 
+
+
+accumulator volume 
+
+minimum gas volume 
+
+
+accumulator FL, FR, RL, RR 
+
+accumulator FL, FR, RL, RR 
+
+
+8 
+
+47.5 
+
+
+[bar] 
+
+[N/mm] 
+
+
+pre-charge pressure  
+
+
+accumulator FL, FR, RL, RR 
+
+
+spring stiffness 
+
+
+front pitch spring  
+
+
+52.5 
+
+
+[N/mm] 
+
+
+spring stiffness 
+
+spring stiffness 
+
+  
+
+Table 2.1 Description oPf aramtehete rs nopat mraemnteitoenrse’d in t his tavablleu aesr.e left  as the default 
+
+value of each block. 
+
+
+rear pitch spring 
+
+roll spring 
+
+
+282.3 
+
+
+[N/mm] 
+
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+49 
+
+
+ 
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+50
+
+====================================================================
+SOURCE: Carlomagno (2020) Ch. 4.4 (Right Bump & Peak Pressures) | PDF Pages: [105 106 107 108 109 110 111 112 113]
+====================================================================
+
+--- PDF p.105 ---
+4.4 Passage over a right bump 
+ 
+The aim of this test is to evaluate the ride comfort in case of crossing over a bump collocated 
+
+only on one side of the track to see how the system behaves in case , oanf d ‘single wheel bump’
+
+if the increase of the roll stiffness causes a degradation of the ride performances. The test is 
+
+constituted by a mild acceleration on a straight-line path, where at 20 m from the starting point, 
+
+it is collocated an obstacle 4 cm high and 75 cm wide that the vehicles impact at 65 km/h (Fig. 
+
+4.52); considering that the Italian traffic laws states that the artificial bumps, for speeds equal or 
+
+lower than 50 km/h, must be at maximum 3 cm high and minimum 60 cm wide [33], it is possible 
+
+to affirm that the obstacle selected is quite severe, also taking into consideration the type of 
+
+vehicle model adopted. 
+
+ 
+
+ 
+
+
+ 
+
+
+Figure 4.52 Obstacle’s charac teristics.
+
+
+ 
+
+Looking at the figures, it is possible to see that, during the crossing over the bump, the virtual 
+
+driver of the interconnected vehicle has to apply a higher steer wheel angle to correct the path 
+
+(Fig. 4.53). One of the main things that this test has revealed it is the presence of heavy 
+
+oscillations in the vertical displacements of the wheels that have repercussions in the tire normal 
+
+forces (Fig. 4.55). We have already seen them in the previous test, but in this case, they are more 
+
+pronounced. As said before, it is reasonably to think that the road’s irregularities cause the 
+
+resonance of the unsprung masses that the interconnected suspension system is not able to 
+
+damp; for this are required further investigations that lie outside the aim of this work. On the 
+
+other side, looking at other signals reported, as which of the longitudinal acceleration (Fig. 4.56 
+
+), or the vehicle speed (Fig. 4.54), it is easy to see that these oscillations have not a significant 
+
+influence on the vehicle dynamics, in fact the two trends are almost overlapped, meaning that 
+
+the handling capabilities are not wasted (both vehicles observe the lift of the right wheels in the 
+
+same way). 
+
+
+105 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+Figure 3.53 Driver input, from above the steering wheel, the accelerator position pedal and the gear engaged  
+
+(interc – base). 
+
+
+ 
+ 
+
+
+ 
+
+
+Figure 4.54 Vehicle speed (interc – base). 
+
+
+106 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+Figure 4.55 Tire’s normaablo ve theloa fd ro(nt axle) - (interc – base). 
+
+
+ 
+ 
+
+ 
+
+
+ 
+
+
+ 
+
+
+Figure 4.56 Longitudinal acceleration (interc – base). 
+
+
+ 
+
+
+107 
+
+
+ 
+
+
+    
+
+
+ 
+
+
+   
+
+
+ 
+
+
+ 
+
+
+Figure 4.57 Force at springs in the time instants near the passage over the bump (interc – base). 
+
+
+ 
+ 
+ 
+
+The Figure above (4.57) describe the elastic forces at spring level: it is possible to see that, thanks 
+
+to the interconnection, the wheel elasticities are reduced and as consequence the peaks of the 
+
+spring’s forces; this allows to reduce the forcanes d enpabrolep agthate ion due to the impact 
+
+wheels to better follow the profile of the obstacle. This phenomenon is due to the hydraulic 
+
+system, where the flowrate, exiting from the right wheels’ ac tasuat coornssequence of the 
+
+impact, flows inside the accumulators instead to activate the roll spring that is practically not 
+
+deformed (Fig. 4.58) : the central lever am of the interconnection is subjected at a rotation that 
+
+avoid to activate the roll spring making possible to null the warp stiffness and reduce the wheel 
+
+elasticities as seen into the 1.3.1 paragraph. The rotation of the centre lever arm it is also helped 
+
+by the counter-phase motion of the piston inside the front and the rear double cylinder, as 
+
+shown in Fig.4.58. 
+
+ 
+
+
+108 
+
+
+ 
+
+
+ 
+
+
+ 
+
+Figure 4.58 Are represented, respectively, the piston’displs acement of the front double acting cylinder, the 
+roll spring deformation and the piston’s displacement of the re ar double acting cylinder.
+
+
+ 
+
+Finally, looking at the vertical acceleration comparison (Fig. 4.59), it is possible to affirm that 
+
+the ride performances of the two vehicles are practically the same, so, also in this case the 
+
+effect of the higher roll stiffness has not significative negative effects on the comfort. 
+
+ 
+
+In the Fig. 4.60 are shown the roll and the pitch angle of the vehicle: both movement are more 
+
+pronounced and the roll angle presents higher oscillations for the interconnected vehicle at time 
+
+instant 2.13 s that correspond with the instant in which the right rear tire has just passed the 
+
+bump. 
+
+ 
+
+In Fig. 4.61 are illustrated the pressure trends in the hydraulic lines between the wheels’ 
+
+actuators and the central double cylinders; also in this case, it is possible to see the effect of the 
+
+oscillations that the orifice-accumulator groups are not able to damp. In this simulation has been 
+
+observed the peaks values for the pressure levels, corresponding to 283 bar for the right front 
+
+hydraulic line and 368 bar for the rear. 
+
+
+109 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+Figure 4.59 Vertical acceleration (interc – base). 
+
+
+ 
+ 
+
+ 
+
+
+ 
+
+
+ 
+
+
+ 
+
+
+Figure 4.60 Roll angle (above) and pitch angle (interc – base). 
+
+
+110 
+
+
+ 
+
+
+ 
+Figure 4.61 Pressure in the hydraulic lines between the wheels’ actuators an d the central double cylinders.
+
+
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+In the next page are shown two graphs that represent the flowrate that goes into to the central 
+
+double acting cylinders (Fig. 4.62) and the flowrate that goes throught the hydraulic 
+
+accumulators (Fig.4.63). It is interesting to note the comparison between the two figures and the 
+
+fact that the flowrate into the right wheels is higher with respect the flow rate in the left wheel 
+
+(more accentuated at rear): this, as said before, represent the hydraulic contribution in the 
+
+realization of the soft warp mode, because reduce the motion of the pistons inside the central 
+
+double acting cylinders that acts on the roll spring. 
+
+
+111 
+
+
+ 
+
+
+ 
+Figure 4.62 Flowrate in the hydraulic lines between the wheels ’actuators an d the central double cylinders.
+
+
+ 
+ 
+
+
+ 
+Figure 4.63 Flowrate into the hydraulic accumulators collocated between the wheels’ actuators and the 
+
+double acting cylinders. 
+
+112 
+
+
+ 
+
+
+4.5 Lap-time simulation 
+In this paragraph will be shown the results obtained from the comparison between the two 
+
+models in a lap-time simulation. For this simulation has been important the modelling of the 
+
+road: to see the effect of the soft warp mode, it is not enough to use an ideal flat road, and for 
+
+this reason the idea was to start with a defined track path already defined in the Vi-CarRealTime 
+
+library and then add, through the Vi-Road toll kerbs, bank angles and an elevation profile. The 
+
+selected track -Triacs k’‘ Viand in order to have a reference for the elevation profile, has been 
+
+chosen the initial portion of the -‘CatalCuinrcyua’it,  de charBacartceerliozenda by high 
+
+variations in the elevation profile. The elevation profile has been acquired by Google Earth 
+
+application and then implemented in the selected track, copying the height vector in the .rdf 
+
+road file. Then, in each corner is added a bank angle of 2.5 deg in the corner apex and fina lly, 
+
+have been added the kerbs, of triangular shape wide 1 m and characterized by a slope ok 15%. 
+
+Then, by means of Vi-Road it has been generated a path to optimize the driving line and make 
+
+sure that the trajectory pass over the kerbs. With this implement ation, it was possible to include 
+
+in the analysis of the lap-time the combined effect of longitudinal slope, bank angle and road 
+
+irregularities as the kerbs.   
+
+ 
+
+ 
+
+
+Track elevation profile
+
+
+12
+
+
+10
+
+
+8
+
+
+6
+
+
+4
+
+
+2
+
+
+0
+
+
+-2
+
+
+-4
+
+
+-6
+
+
+-8
+
+
+-10
+0
+
+
+200
+
+
+400
+
+
+600
+
+
+800 1000
+
+Distance [m]
+
+
+1200
+
+
+1400
+
+
+1600
+
+
+ 
+
+
+ 
+
+
+Figure 4.64 Elevation of the track [m]. 
+
+
+113 
+
+
+ 
+
+
+Elevation [m]

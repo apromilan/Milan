@@ -1,0 +1,814 @@
+
+=================================================================
+SOURCE: Szucs_2015_Ch4_TrackWidth_Corridor_Inertia | PDF PAGES: [50 51 52 53 54 55 56 57 58 59 60 61 62]
+=================================================================
+
+--- [PDF p.50] ---
+A kapott értékeket egy kör megtétele során a következő diagramon ábrázoltam. 
+
+
+ 
+
+
+38. ábra: FSG-n 1 kör megtétele során a hosszanti átterhelődések különböző tengelytáv es etén
+
+
+A 38. ábrán látható, hogy fékezés esetén az 1650 mm-es tengelytáv esetén az átterhelődés 
+
+750 N, míg például az 1525 mm-es tengelytáv esetén ez az érték eléri a 810 N értéket is. Táb-
+
+lázatban összefoglalva a csúcsértékeket: 
+
+
+Max. Longitudinal 
+Weight Transfer  
+[N] 
+
+
+Wheelbase 
+[mm] 
+
+
+1650 748.2 
+1625 759.7 
+1600 771.6 
+1575 783.8 
+1550 796.5 
+
+1525 809.5 
+
+5. táblázat: Hosszanti átterhelődések egy erőteljes fékezés s oa rteánngelytáv függvényében 
+
+
+Ezután megnéztem, hogy ez az átterhelődés mekkora hatással van egy erőtelfékjes ezés so-
+
+rán. A számítás menetét az 1600 mm-es tengelytávra mutatom be. 
+
+A kerekeken a normálerők álló helyzetben, feltételezve, hogy a súlypont középevan n az autó 
+
+felülnézetében: 
+
+ 
+
+
+￿￿280 ∙9.81
+￿=￿0 4 = 4 = 686.7 [N] 
+
+Az átterhelődés az egyik első kerékre  a5z. táblázatban összefoglalt érték fele, így az első, 
+
+illetve hátsó kerekeken: 
+
+ 
+
+
+(7) 
+
+
+￿￿,￿￿￿￿￿￿0= ￿+ ∆￿￿,￿￿￿￿2 = 686.7 + 7712 .6 = 1072.5 [N] 
+
+￿￿,￿￿￿￿0￿= ￿−∆￿￿,￿￿￿￿2 = 686.7 F7712 .6 = 300.9[N] 
+
+A gumimodellünk alapján adott vertikális terheléshez tartozó fékerők (konstans hosszanti 
+
+slip, SR = -0.04 esetén – itt van maximális fékerő az Fx-SR diagramon): 
+
+
+(8.1) 
+
+(8.2) 
+
+
+34 
+
+
+ 
+
+
+ 
+
+
+39. ábra: A Hoosier gumi |Fx|-Fz diagramja (SR = -0.04) 
+
+
+￿￿=1￿0.572= 1579.4 [￿] 
+￿,￿￿￿￿￿
+
+￿￿=3￿.509= 474.57 [￿] 
+￿,￿￿￿￿
+
+Átterhelődés nélkül a fékerő: 
+
+￿￿0=￿6.786= 1073.54 [￿] 
+
+￿,0
+
+Ezáltal az átterhelődés során a teljes fékerő veszteség: 
+
+ 
+
+
+￿￿h￿￿￿￿￿=1￿6￿00= 4 ￿￿0=￿6.786−2 �￿￿=1￿0.57￿2=3￿.509+ ￿ �= 
+￿,￿￿￿￿ ￿,0 ￿,￿￿￿￿￿￿,￿￿￿￿
+
+                   = 4 ∙1073.54 −2∙1579( .4 + 474.57 ) = 186.22 [N] 
+
+A többi pontra is elvégezve a számítást, az eredményeket táblázatba fogla lva:
+
+
+(9) 
+
+
+Long. 
+Wheelbase Weight 
+Transfer 
+
+[mm] [N] [N] [N] [N] [N] [N] [N] 
+1650 748.2 1060.8 312.6 1566.0 493.3 4118.6 175.6 
+1625 759.7 1066.6 306.9 1572.6 484.2 4113.5 180.6 
+1600 771.6 1072.5 300.9 1579.4 474.6 4107.9 186.2 
+1575 783.8 1078.6 294.8 1586.3 464.8 4102.3 191.9 
+1550 796.5 1085.0 288.5 1593.5 454.8 4096.5 197.7 
+1525 809.5 1091.5 282.0 1600.8 444.4 4090.2 203.9 
+6. táblázat: A teljes fékerő veszteség az átterhelődés során különböző tengelytáv eset én
+
+A 6. táblázat alapján azt mondhatjuk, hogy a vizsgált tartományon a tengelytáv mérete nem 
+
+hat számottevően a hosszanti átterhelődésből származó fékerő veszteségre.  
+
+
+Fz,Front 
+
+
+Fz,Rear 
+
+
+Fx,Front 
+
+
+Fx,Rear 
+
+
+Fx,total 
+
+
+Fx,loss 
+
+
+35 
+
+
+4.4.3. HELYKIHASZNÁLÁS A PÁLYÁN 
+
+
+A szabályzat szerint a legszűkebb kanyar 4.5 m külső sugarú és 3.5 m széles. Egy kanyar 
+
+során néztem meg geometriai úton az autó haladási sugarát és ezáltal a lehetséges kanyaron 
+
+átvihető sebesség et.
+
+
+ 
+
+
+40. ábra: A geometriai vizsgálat vázlata 
+
+
+A súlypont sugarának alakulását a tengelytáv függvényében geometriai úton határoztam meg. 
+
+Ezután a kanyarsebességet a maximálisan elérhető oldalgyorsulás (becsült súrlódási tényező g 
+
+= 9.81-szerese) értékébőszáml oltam, állandó nyomtáv mellett, melyet 1180 [mm]-re vettem. A 
+
+súrlódási tényezőt 1.65re- becsültem. 
+
+
+ 
+
+
+41. ábra: A súlypont haladási sugara, illetve a maximális kanyarsebesség 
+
+
+A tengelytáv az 1525 – 1650 [mm]-es tartományon nemigen befolyásolja az autó haladási 
+
+ívét, illetve sebességét, így ennek tekintetében nem jelentős a kisebb tengelytáv előnye. 
+
+
+36 
+
+
+ 
+
+4.5. Nyomtávot befolyásoló tényezők 
+
+
+4.5.1. TILT TEST 
+
+
+A sikeres tilt test érdekében az autónak nem szabad felborulnia a 60 fokos lejtőn. Ez kb. 
+
+megegyezik 1.7 G oldalirányú erőhatásnak.  A 33. ábra alapján: 
+
+ ￿> 2 h￿￿ 
+tan 30°
+
+A súlypont magasságát (mely tavaly 280mm volt) idén lejjebb tervezzük, így a 300 mm-es 
+
+magasságot tűztükik  felső határnak. Ehhez a 300 mm-es súlypontmagassághoz tartozó mini-
+
+mális nyomtáv érték 1040 mm. 
+
+
+(10) 
+
+
+ 
+
+
+42. ábra: Minimális nyomtáv a súlypontmagasság függvényében a tilt test alapján 
+
+
+4.5.2. OLDALIRÁNYÚ ÁTTERHELŐ DÉS 
+
+
+Az OptimumLap program segítségével szimulációt futtattam az FSG pályáján. A kapott ol-
+
+dalgyorsulás adatokból, a becsült tömegből, súlypontmagasságból, illetve nyomtávból az egyes 
+
+kanyarok során az átterhelődésekre kaptam kezdetleges értékeket. 
+
+
+37 
+
+
+ 
+
+
+43. ábra: Az oldalirányú átterhelődés számítása 
+
+
+∆￿￿,￿￿￿= h￿￿￿∙￿ ￿ ￿￿￿
+
+
+ 
+
+
+(11) 
+
+
+ 
+
+ahol: 
+
+
+∆￿￿,￿￿￿− ￿ ￿￿￿￿ ￿￿￿￿￿￿á￿￿￿ú ￿á￿￿h￿￿￿￿￿￿ é￿ő
+
+h≅280 ￿￿ [￿￿− ￿￿￿ü￿￿ ￿ú￿￿￿￿￿] ￿￿￿￿ ￿￿￿￿￿á
+
+￿−￿￿￿á￿￿￿ 
+
+￿≅280 [￿￿−￿￿￿ó ￿￿￿ö]  ￿￿
+
+￿− ￿ ￿￿￿￿á￿￿￿ ￿￿ó ￿￿￿á￿￿ ￿ ￿￿￿￿￿￿￿￿￿￿￿￿￿á￿ ￿
+
+A kapott értékeket a 44. ábra mutatja különböző nyomtáv esténe. 
+
+
+ 
+
+
+44. ábra: Egy kör során az átterhelődés alakulá,s külaönböző nyomtávok esetén 
+
+
+A fenti két ábrán jól látható, hogy kanyarodás során az 1350 mm-es nyomtáv esetén az átter-
+
+helődés 854 N, míg például az 1100 mm-es nyomtáv esetén ez az érték eléri az 1048 N értéket 
+
+is. Táblázatban összefoglalva a csúcsértékeket: 
+
+ 
+
+ 
+
+ 
+
+
+38 
+
+
+ 
+
+
+Max. Lateral 
+Weight Transfer 
+[N] 
+
+1350 854 
+
+1300 887 
+
+1250 922 
+
+1200 961 
+
+1150 1002 
+
+1100 1048 
+
+7. táblázat: Oldalirányú átterhelődések a nyomtáv függvényében 
+
+
+Track [mm] 
+
+
+Ezután megnéztem, hogy ez az átterhelődés mekkora hatással van a teljes oldalerőre. A szá-
+
+mítás menete az 1200 mm-es nyomtávra: 
+
+A kerekeken a normálerők álló helyzetben, feltételezve, hogy a súlypont középen van az autó 
+
+felülnézetében: 
+
+ 
+
+
+￿ ￿280 ∙9.81
+￿=￿0 4 = 4 = 686.7 [N] 
+
+Az átterhelődés a kanyarkülsőgu mira a táblázatban összefoglalt értékek fele, így a külső, 
+
+illetve belső keréke:n 
+
+ 
+
+
+(12) 
+
+
+￿￿,￿￿￿￿0￿￿= ￿+ ∆￿2￿,￿￿￿= 686.7 + 9612 = 1167.2 [N] 
+
+￿￿,￿￿￿￿￿0￿= ￿−∆￿2￿,￿￿￿= 686.7 F9612 = 206.2 [N] 
+
+A gumimodellünk alapján adott vertikális terheléshez tartozó oldalerők( konstans kúszási 
+
+szög esetén): 
+
+
+(13.1) 
+
+(13.2) 
+
+
+ 
+
+
+45. ábra: A Hoosier gumi Fy-Fz diagramja adott kúszási szög esetén 
+
+
+39 
+
+
+￿￿=1￿167= 1695 [￿] 
+￿,￿￿￿￿￿
+
+￿￿=2￿06= 377 [￿] 
+￿,￿￿￿￿￿
+
+Átterhelődés nélkül az oldalerő :
+
+￿￿0=￿6.786= 1231 [￿ ]
+￿,0
+
+Ezáltal az átterhelődés során a teljesol dalerő veszteség :
+
+ ￿￿￿￿=1￿￿200= 4 ￿￿0=￿6.786−2 �￿￿=1￿167+ ￿￿=2￿06�= 
+￿,￿￿￿￿ ￿,0 ￿,￿￿￿￿,￿￿￿￿￿￿￿
+
+                        = 4 ∙1231 −2∙1695( + 377) = 780 [N] 
+
+A többi nyomtáv esetében is elvégezve a számítást, az eredményeket táblázatfoba glaltam: 
+
+Lat. 
+Weight 
+Transfer 
+
+[N] [N] [N] [N] [N] [N] 
+854 259.7 1113.7 476 1674 4300 
+887 243.2 1130.2 445 1681 4252 
+922 225.7 1147.7 412 1688 4200 
+961 206.2 1167.2 377 1695 4144 
+1002 185.7 1187.7 341 1701 4084 
+
+1048 162.7 1210.7 299 1706 4010 
+
+8. táblázat: Az oldalerő veszteség a nyomtáv függvényébe n
+
+
+(14) 
+
+
+Track 
+
+
+Fz,inner 
+
+
+Fz,outer 
+
+
+Fy,inner 
+
+
+Fy,outer 
+
+
+Fy,total 
+
+
+Fy,loss 
+
+
+[mm] 
+1350 
+1300 
+1250 
+1200 
+1150 
+
+1100 
+
+
+[N] 
+624 
+672 
+724 
+780 
+840 
+
+914 
+
+
+Mint látható az 8. táblázatban, elég nagy befolyása van a nyomtávnak az átterhelődésekre, 
+
+így a gumikon átvihető oldalerő nagyságára .
+
+
+4.5.3. HELYKIHASZNÁLÁS A PÁLYÁN 
+
+
+A 4.4.3 bekezdésben bemutatott modell alapján, az autó súlypontjának fordulási sugarát, il-
+
+letve a maximális oldalgyorsulásból számított kanyarsebességet határoztam meg a nyomtáv 
+
+függvényében, adott tengelytáv mellett. A súlypont kanyarodási sugara, illetve a kanyarsebes-
+
+ség alakulása a nyomtáv függvényében 46. ábrán látható, állandó tengelytáv mellett, melyet 
+
+1570 mm-re vettem. 
+
+
+40 
+
+
+ 
+
+
+ 
+
+
+46. ábra: A súlypont haladási sugara, illetve a maximális kanyarsebesség a nyomtáv függvényében 
+
+
+A nyomtáv az 1100 – 1400 mm-es tartományon nemigen befolyásolja az autó kanyarsebes-
+
+ségét, így ennek tekintetében nem jelentős a kisebb tengelytáv előnye. 
+
+
+4.6. Súlypontmagasság és inercia hatása 
+
+
+Az alacsony súlypontmagasság járműdinamikai szempontból az átterhelődések  mfontiatost té-
+
+nyező, míg a kis legyező inercia az autó mozgékonyságára van hatásAsa nal. gyobb nyomtáv, 
+
+illetve tengelytáv esetén, az alkatrészeket minél jobban szétterítve alacsonyan tartható a súly-
+
+pont, viszont ekkor a legyező inercia nagyobb lesz. A keskenyebb nyomtáv és rövidebb ten-
+
+gelytáv esetében, ennek ellenkezője érhető el, így azvol t a célom, hogy megállapítsam, me-
+
+lyiknek van nagyobb befolyása az autó menetdinamikájára.  
+
+
+4.6.1. SÚLYPONTMAGASSÁG 
+
+
+A súlypontmagasság hatása a Skidpad versenyszámban a legjelentősebb, ezért a tavalyi autó 
+
+paramétereivel szimulációkat futtattam különböző súlypontmagasságok mellet ADAMtS/Car 
+
+környezetben. Az átterhelődés mértéke ebben a számban jelentős, hiszen ekkor kapja az autó a 
+
+legnagyobb oldalterhelést, a leghosszabb időintervallumon. Ebben a pontban megvizsgáltam, 
+
+hogy a súlypont magasságának csökkentésére (vagyis az átterhelődést csökkentve - lásd (11) 
+
+egyenlet) a köridő hogyan változik, tehát érdemes-e az autó tervezésénél a súlypontot minél 
+
+alacsonyabbra szorítani. Ezt az autó korlátainak letapogatásával tudjuk megfigyelni.  
+
+A Skidpad szimulációnál csak egyik, illetve csak másik irányba végeztem el a szimulációt, 
+
+az irányváltást a két kör között elhanyagoltam. A számítás során bemenetként kezdősebességet 
+
+
+41 
+
+
+(40 km/h) adtam a járműnek, amit a program folytonosan növet az láltalam ugyancsak megadott 
+
+végső éékrt ig. Ezzel a módszerrel el lehet jutni az autó határáig, ugyanis ha az autó eléri a 
+
+tapadási határt, az lecsúszik az ívről (lásd 47. ábra és 48. ábra). A lecsúszás pillanatában, az 
+
+autó által elért maximális sebességéből és a kör sugarából visszatudt am számítani az ideális 
+
+körülmények között teljesíthető köridőt. 
+
+
+ 
+
+
+47. ábra: Az autó gyorsulása, sebessége és kanyarodási sugara 
+
+
+ 
+
+
+48. ábra: A pálya (fehér) és a mozgás trajektóriája (fekete vonal) 
+
+
+Az ideális köridő úgy jöhet össze, hogy az autót folyamatosan a tapadás határán tartjuk. A 
+
+számításhoz a megcsúszás előtti pillanatban a sebességet vesszük alapul (lásd47 . ábra), mely 
+
+40.68 km/h. 
+
+
+￿￿￿￿￿= 9 [￿ ]
+
+￿￿ ￿
+
+￿=40.68 ��=11.3 �� 
+h ￿
+
+
+Egy kör teljesítése során megtett út: 
+
+ ￿=2 ∙￿￿￿￿￿∙￿=56.55 [m] 
+
+ 
+
+
+(15) 
+
+
+42 
+
+
+ 
+
+Ha azt vesszük alapul, hogy az autó képes tartani mindvégig a 40.68 km/h-ás sebességet, 
+
+akkor a köridő: 
+
+ 
+
+
+￿
+￿=￿￿￿ ￿= 5.004 [s] 
+
+Ennek alapján különböző súlypontmagasságok melletlte futtattam a szimulációt. A végse-
+
+bességeket a megcsúszás előtt49 a . ábra mutatja. 
+
+
+(16) 
+
+
+ 
+
+
+49. ábra: A súlypont magasság hatása a sebességek alakulására 
+
+
+ A diagramról leolvashatóak a sebességek a megcsúszás pillanata előtt, melyből az ideális 
+
+köridő számítható a fentebb részletezett módon. Az ideális köridőket 9a. t áblázat foglalja össze. 
+
+CG height [mm] 170 220 250 280 300 330 
+
+Speed [km/h] 41.695 41.405 41.214 41.008 40.775 40.699 
+Lap time [s] 4.883 4.917 4.939 4.964 4.993 5.002 
+
+9. táblázaStki: dpad köridők a súlypontmagasság függvényében 
+
+
+Skidpad
+
+
+5,020
+5,000
+4,980
+4,960
+4,940
+4,920
+4,900
+4,880
+4,860
+
+160
+
+
+210
+
+
+260
+CG Height [mm]
+
+
+310
+
+
+ 
+
+
+50. ábra: Skidpad köridők a súlypontmagasság függvényébe n
+
+43 
+
+
+Lap Time [s]
+
+
+Az eredményeket megfigyelve megállapítható, hogy a súlypont minél alacsonyabb elhelye-
+
+zése rendkívül fontos, hiszen egyetlen kanyarban is már elég nagy hatása van az idő tekinteté-
+
+ben, hiszen 1 cm már 1 század másodpercet jelent, mely egy több kanyarból álló pályán a ti-
+
+zedmásodperces nagyságrendet is eléri. 
+
+
+4.6.2. LEGYEZŐ I NERCIA – YAW INERTIA 
+
+
+A minél alacsonyabb legyezőin ercia az irányváltások során fontos, amikor az autó mozgás-
+
+állapota megváltozik. Ennél fogva ennek hatását nem a Skidpad versenyszámban szimuláltam, 
+
+mivel az stacioner állapot. Minél nagyobb a legyező inercia, annál kevésbé változik meg az 
+
+autó sebességvektora, tehát az irányváltásokra lassabban reagál az autó. Ez a dinamika alapté-
+
+teléből er ed(a pörgettyűhatást elhanyagolva) : 
+
+ ￿=￿ ∑￿￿￿,￿￿￿_ ￿￿ 
+
+A számszerűsítés érdekében Mathematica programbanké szítettem egy modellt, mely az 
+
+alábbi ábrán látható: 
+
+
+(17) 
+
+
+ 
+
+
+51. ábra: Az inercia hatásának számszerűsítésére használt mod ell
+
+
+A modell egyenleteit a másodfajú Lagrange egyenlet segítségével írtam fel. A kerekek és a 
+
+kasztni dőlési merevségét (kereekt helyettesítő csavarrugó és torziós rugó) a tavalyi adatok 
+
+alapján adtam meg. Ennek oka, hogy a modell az átterhelődés hatását is figyelembe vegye (bár 
+
+nem ez az elsődleges cél). Gumimodellként is a tavalyi adatokat használtam. Ezek nem befo-
+
+lyásolták nagymértékben az eredményeket, mivel, a különböző eseteket egymáshoz viszonyítva 
+
+figyeltem meg. 
+
+
+44 
+
+
+ 
+
+A gyors irányváltások főként az Autocross versenyszámban fontosak, azon belül is a pálya 
+
+szlalom részén. A szabályzat [1] szerint a bóják minimálisan 7.2 [m] távolságra tehetők le egy-
+
+más után, így egy ilyen pályán vezettem végig a modellt. A szimulációt 3 s ideig futtattam, 8.5-
+
+9 m/s kezdősebességet megadva és azt mindvégig tartva. Ez az iterációk során kapott érték, 
+
+amikoris az autó határait letapogattam, így ez a 8.5-9 m/s sebesség, kvázi a lehető legmagasabb 
+
+sebességérték ezekhez a gumikhoz, a szlalom során. Az inercia becsléséhez egy Excel fájlt 
+
+hoztunk létre, mely a főbb alkatrészek tömegét és helykoordinátáját tartalmazza, így abból szá-
+
+mítható egy közelítő legyező inercia érték: 
+
+ ￿
+￿￿,￿￿ ≈�￿∙￿+￿( ￿2 ￿ ￿2)
+￿=1
+
+
+(18) 
+
+
+ahol: 
+
+
+￿− az i￿ −edik alkatrész becsült tömege 
+
+￿,￿￿￿− az i −edik alkatrész becsült ￿ és ￿ koordinátája 
+
+￿− a főbb alkatrészek száma 
+
+Az FSAE fórumokat olvasva megtalálható, hogy ezzel a becsléssel körülbelül 5%-os hibával 
+
+számolunk a mérési adatokhoz viszonyítva. 
+
+Az Excel alapján az inercia érték körülbelül 110 kgm2-re adódott. Modellünket a szlalom 
+
+pályán különböző inercia értékekkevl ezettem át, a már említett 3 s ideig, és kiszámítattam a 
+
+megtett utat. A következő ábra az eredményeket hasonlítja össze .
+
+
+ 
+
+
+52. ábra: A szlalom pályán 3s alatt megtett út különböző inerciák esetén  
+
+45 
+
+
+A fenti 52. ábrán megfigyelhető, hogy az inercia csökkenésével a 3 s alatt nagyobb táv tehető 
+
+meg. Lekérdeztem az egyes szimulációk során a megtett utat, ezután a 115 kgm2-hez tartozó, 
+
+26.48 m megtett úthoz viszonyítva egy átlagsebességet állapítottam meg, mely alapján a meg-
+
+tett útbeli különbséget időbeli különbségre számoltam át. 
+
+
+Yaw Inertia [kgm2] 140 115 90 
+
+Distance [m] 26.15 26.48 26.95 
+
+Time [s] 3 3 3 
+
+Average velocity [m/s] 8.717 8.827 8.983 
+
+Time to 26.48 m [s] 3.038 3.000 2.948 
+
+Δ
+
+10. táblázat: A szlalom pályán az időkülönbözet a 115 kgm2 inerciához viszonyítva 
+
+
+ A 10. táblázat alapján elmondható, hogy az inercia csökkentésével időt nyerünk a gyorsabb 
+
+irányváltásokat megkövetelő kanyarokban, ám ez egy bizonyos érték után súlypontmagasság 
+
+növekedést eredményezne, amire az autó érzékenyebben reagál a köridők tekintetében, így az 
+
+inercia növelése a súlypont magasságának minél lejjebb szorítása mellett „csak” másodlagos 
+
+szempont. Ugyancsak e döntés mellett szól a nyomatékszabályozás (torque vectoring), melynek 
+
+köszönhetően különböző nagyságú nyomatékot adva a kanyarkülső, illetve belső ker, ea kekre
+
+legyezőnyomaték növelhető a nagy inercia ellenére is. Ennél fogva a legyező szöggyorsulás 
+
+értéke nem csökken a nagyobb inercia hatására, így az autó ugyanolyan mozgékony marad. 
+
+
+ 
+
+
+53. ábra: Nyomatékszabályozás - torque vectoring [6] 
+
+
+ 
+
+
+ 
+
+
+46 

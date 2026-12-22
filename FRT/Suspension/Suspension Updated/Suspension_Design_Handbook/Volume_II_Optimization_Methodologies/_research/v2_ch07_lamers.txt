@@ -1,0 +1,2428 @@
+
+--- [PDF p.55] ---
+4.5. Suspension kinematic characteristics
+
+
+CHAPTER 4. Kinematic suspension design
+
+
+In this example the left instant centre, IC l, migrates beneath the road surface. The resulting vertical
+(jacking) force will therefore be negative. The right tyre generates a much smaller lateral force in the
+same direction. This forces is ’pulling’ on the vector pointing to the instant centre. This contributes
+also to a negative jacking force. The combination of instant centre migration paths results in a netto
+vertical force. Some people in the past claimed to have a method which could be used to calculate
+this jacking force and to design a suspension which will not have any jacking effect at all, see [17], [18]
+and [19]. In reality it is impossible to calculate this because the lateral tyre forces are behaving very
+non-lineair at high acceleration levels. Another problem is that the spring/damper configuration is
+often behaving in a non-lineair way too.
+
+
+The migration ofinstant centers in the suspensiondesign is investigated by thechange of the anti-roll
+percentage. The amount of jacking is validated with dynamical simulations, this is described in more
+detail in section 5.5.
+
+
+Steering characteristics
+
+
+Thespatial characteristicofa multi-linksuspension introducesanotherway ofcalculatingthe conven-
+tional steering characteristics. The derivations of the equations given in the remainder of this section
+can be found in [14]. The steer angle, δ, is often used in these equations and is given by 4.4. Figure 4.11
+illustrates these conventional steering characteristics. In this case of a double wishbone suspension,
+where theuprightis’fixed’totheconnection rods with single ball joints.
+
+
+Figure 4.11: Conventional steering characteristics
+
+
+The kingpin inclination, denoted with  ̇, is inclined with respect to the vertical z-axis in the y-z plane.
+The castor angle, denoted with  ̋, is inclined with respect to the vertical z-axis in the x-z plane. This
+definition still holds when the wheel is steered. This means that they are calculated in the cross sec-
+tional view of the chassis. Both angles are responsible for the camber change relative tot the steering
+angle. This will be discussed later.
+
+
+The kingpin, or steering axis, d, intersects the road surface at point D . The lateral projected distance
+fromthispointtillthepointA , thetyrecontactpoint,isdefinedasthescrubradius, orkingpinoffset,
+rs . In the side view, the distance between D and A is defined as the castor offset, n . The corresponding
+distances measured at the height of the wheel centre , M , are the wheel centre offset, rc and the castor
+offset at wheel centre, n  ̋. These characteristics refer to the wheel coordinate system, unlike the castor
+and kingpinanglewhicharedefinedisthe cross section view of the chassis.
+
+
+50
+
+
+4.5. Suspension kinematic characteristics
+
+
+CHAPTER 4. Kinematic suspension design
+
+
+The steering characteristics of a spatial suspension system such as a multi-link can not be calculated
+by the geometrical projection of the suspension linkage on the cross sectional plane in side and rear
+views. Thereasonforthisis, asalreadydiscussedbefore, thatthevirtualsteeringaxisaninstantaneous
+screw axis is. This axis cannot be considered as a reference axis for forces and moments in the same
+way as the instant axis cannot be used to do so. Therefore an alternative method is used.
+
+
+The angular velocity vector ω K of the upright and the velocity vector vM
+the upright can be used to calculate the steering characteristics.
+
+
+of a reference point, M , on
+
+
+The kingpin inclination and castor angles can be calculated using the angular velocity of the upright
+according to:
+
+
+ 
+
+arctan ω Ky
+ω Kz
+
+
+(4.13)
+
+
+ ̇=
+
+
+ 
+
+arctan ω Kx
+ω Kz
+
+
+ ̋=
+
+
+(4.14)
+
+
+The steering velocity, ω δ, around the virtual steer axis is often used to calculate the steering character-
+istics. It isdefinedby:
+
+
+ω δ = ω Kz ((tan ( ̋)sin (δ)
+
+
+tan ( ̇)cos (δ)) tan (γ ) + 1)
+
+
+(4.15)
+
+
+It appears that this velocity is only equal to ω Kz when the camber angle γ is zero or when the steering
+angle is equal to δ = arctan (tan ( ̇)/tan ( ̋)). The deviation between the z-component of the upright
+angular velocity and the steering velocity is often smaller than 2%. ω Kz could be used instead of ω δ ,
+but for the sake of completeness ωδ is used.
+
+
+Another velocity vector which is used to calculate the steering characteristics is the virtual velocity of
+the tyre contact point, vA (see figure 4.11). This point is imaginary fixed to the upright and therefore
+called virtual. Thevelocityatthetyrecontact point can be calculated with:
+
+
+vA = vM + ω K × rMA
+
+
+(4.16)
+
+
+Where rM A
+
+
+thevectorpointingfromthe wheel centreM to the virtual tyre contact point is.
+
+
+The scrub radius of a multi-link suspension, which corresponds in magnitude with the scrub radius
+of a conventionalsuspension,canthanbe calculated with:
+
+
+(vAx cos (δ) + vAy sin (δ))
+ω δ
+
+
+rs =
+
+
+(4.17)
+
+
+The scrub radius can be used to calculate the influence of braking and driving forces on the steering
+wheel. These forces generate a moment around the virtual steer axis which is felt by the driver when
+moment on the left steer axis does not correspond with the moment around the right steer axis.
+
+
+51
+
+
+4.5. Suspension kinematic characteristics
+
+
+CHAPTER 4. Kinematic suspension design
+
+
+However, the definition is given for the moment around the global z-axis which originates at the
+point where the virtual steering axis (screw axis) crosses the road surface. This is done to correspond
+to the definition used for conventional suspensions.
+
+
+When the wheel is driven with a drive shaft, the wheel centre offset rc would be regarded as the lever
+armwhichgeneratesamomentdependingon thetractionforce. The wheelcentreoffsethas astrong
+analogy with the scrub radius. It is calculated with:
+
+
+(vMx cos (δ) + vMy sin (δ))
+ω δ
+
+
+(4.18)
+
+
+rc =
+
+
+The castor offset (sometimes referred as mechanical trail) generates a moment around the steering
+axis during cornering. The pneumatic trail, denoted with nr is figure 4.11, adds up with this value.
+The castor offset can be calculated according to:
+
+
+n = (vAx sin (δ) + vAy cos (δ))
+ω δ
+
+
+(4.19)
+
+
+The castor offset at wheel centre, n ̋can be calculated according to:
+
+
+n  ̋ = (vM x sin (δ)ω+δ vM y cos (δ))
+
+
+(4.20)
+
+
+A less common suspension parameter is the wheel load lever arm which is defined as the ability to
+restore thesteeringangleatacertainwheel load with the lever armw :
+
+
+vAz
+ω δ
+
+
+w =
+
+
+(4.21)
+
+
+The kingpin inclination  ̇and castor angle  ̋are, as already mentioned, responsible for the change of
+camber anglewhensteering. Thisrelation is defined according to:
+
+
+dγ tan ( ̋)cos (δ) + tan ( ̇)sin (δ)
+=
+
+dδ tan (γ ) ·(tan ( ̋)sin (δ) tan ( ̇)cos (δ)) + 1
+
+
+(4.22)
+
+
+52
+
+
+4.6. Numerical optimization
+
+
+CHAPTER 4. Kinematic suspension design
+
+
+4.6
+
+
+Numerical optimization
+
+
+Thekinematics ofasuspension conceptarenormally designedaccordingto akinematicdesign target.
+This design target consists of an objective for the calculated suspension parameters. This can be
+accomplished by relocation the suspension coordinates. A multi-link suspension has, as discussed
+earlier, 36 degrees of freedom. The design target consists often of less objectives. But the available
+spaceandvehicle geometriclayout restricts therange ofadaptation of adegree offreedom. Figure 4.12
+shows the rear space frame of the vehicle which restricts the placement of the chassis points strongly
+(red circles).
+
+
+Figure 4.12: Space restriction rear suspension
+
+
+Another problem is that the suspension characteristics have mutual dependencies. This complexity
+requires a different design approach than used previously to design a double wishbone suspension.
+The design approach of a double wishbone, or an even more conventional suspension layout, is often
+based on graphical methods and manual iterations to accomplish the design objectives. Section 3.6
+already discussed a method to handle more complex problems. Numerical optimization techniques
+are a verysuitablemethodtodothis.
+
+
+Unconstrained minimization
+
+
+The suspension design has a lot of geometrical constraints. For this reason it looks obvious to de-
+fine a constraint optimization problem [20]. A constraint optimization problem is characterized as a
+problemwheretheoptimizationvariables(inputs)cannotbefreelyandindependentlychosen. Math-
+ematical equations restrict the choice of inputs. This can be expressed as equality or inequality con-
+straints. An equality constraint has to be exactly fulfilled by the optimization algorithm. This could
+be, for example, a constraint which says that the z-coordinates of two suspension points have to be
+equal. An inequality constraint has to be equal or smaller than zero. An inequality constraint can, for
+example, be used to constrain the suspension coordinates in such a way that a connection rod would
+not intersect with the wheel rim. It sounds obvious to do this, but this would be mathematically very
+complex. Especially since thesuspension is moving in 3dspace regarding two statesof motion (bump
+and steer).
+
+
+53
+
+
+4.6. Numerical optimization
+
+
+CHAPTER 4. Kinematic suspension design
+
+
+It is also possible to set a boundary for the suspension coordinates (input variables) when using an
+unconstrainedoptimizationproces. Thissimplifiesthedefinitionoftheoptimizationprocesalot. The
+boundary sets a valid region for the suspension coordinates. This defines a box shaped boundary for
+everysuspension pointsincea suspensionpoint consists of3 degreesoffreedom (3translationsin x,y
+andzdirection). Thismeansthateveryvariablecanstillbechosenindependently. Thiscouldresultin
+a design which does not satisfies the space restrictions. A new design iteration has to be done when
+this happens.
+
+
+Two multi-variable algorithms are compared to find the most effective one. The first algorithm is
+called the Broyden-Fletcher-Goldfarb-Shanno (BFGS, MATLAB : fminunc) method and the second the
+generalized pattern search (GPS, MATLAB : patternsearch) algorithm which was also used in section
+3.6. The last one appears to be in most cases the fastest and most robust algorithm since it does not
+depend on local gradients. The working principle behind it is discussed in appendix B.
+
+
+Optimization proces example
+
+
+The optimization proces starts by defining the inputs. These are the 36 suspension coordinates with
+thecorresponding upperandlower boundaries. Thestartingpointsarechosenbyaveragingtheupper
+and lowerboundaries.
+
+
+Figure 4.13illustratesthecalculationsequence of the optimization proces.
+
+
+Figure 4.13: Optimization calculation sequence
+
+
+The optimizationroutine initiates bothmulti-body kinematic models(bump and steer)and calculates
+the suspension characteristics discussed earlier. These characteristics are used for the objective func-
+tion. Mostsuspensioncharacteristicsusedintheobjectivefunctionarecomparedforthewholerange
+ofthesuspensionmovementandnotonly astheinitial staticvalue. The objectivefunctionconsists of
+the following suspension characteristics:
+
+
+54
+
+
+4.6. Numerical optimization
+
+
+CHAPTER 4. Kinematic suspension design
+
+
+suspension characteristic
+
+
+objective
+
+
+weighting factor
+(priority)
+
+high
+
+high
+
+high
+
+
+bump steer
+camber inclination angle
+anti roll
+
+
+toe curve versus bump travel
+zero at all times
+slightly negative and progressive with bump
+travel to reduce jacking (validation with
+dynamic vehicle model)
+constant value along
+the bump travel range
+constant value along the steering range
+constant value along the steering range
+zero at all times
+zero at all times
+high at the static
+position and degressive with steer angle
+28 deg steer angle by 120 deg
+steering wheel angle
+further than 1 meter
+awayfrom the vehicle center line
+toreduce scrub
+depending on the front
+orrearsuspension to reduce the
+castorchange rate and wheel path
+closeto zero to reduce
+steering wheel torque, validated
+withdynamic vehicle model for
+steering returnability
+
+
+anti dive (front), or
+anti squat and rise (rear)
+scrub radius
+castor offset
+castor offset at wheel centre
+wheel centre offset
+camber change with
+steer angle
+steering ratio
+
+
+middle
+
+
+high
+high
+low
+low
+middle
+
+
+high
+
+
+instant center location
+
+
+low
+
+
+anti centerlocation
+
+
+low
+
+
+wheel load lever arm
+
+
+middle
+
+
+The objective values are not mentioned exactly in the table, and most consist of a curve which is
+dependent either on the bump travel or steer angle. The objectives and results are discussed in detail
+in chapter5.
+
+
+Not every characteristic is equally important. The progress is monitored during the optimization
+proces by evaluating the static values of the characteristics. This is done to make it possible to tune
+the weighting factors more easily. The above table includes a priority as the weighting factor. In
+reality is the weighting factor a value, but to compare the objectives in a table a priority is showed.
+Most objectives indicate an optimization direction for the algorithm. It is not possible to fulfill every
+objective exactly since the number of optimization variables (suspension coordinates) is limited and
+restricted by boundaries.
+
+
+The optimization proces changes the input variables iteratively by the proces mentioned in appendix
+B toaccommodatetheobjectivesascloseaspossible. Theendcriteriumissatisfiedwhenthedecrease
+oftheobjective valueis tosmall. Theresults willbe plottedwhen theroutine isended tovalidate them.
+The result of the optimization proces is not guaranteed to be valid to fit both the suspension targets
+and the space boundaries. Therefore will it be necessary to adjust the input boundaries, weighting
+factors andsuspensiontargetsduringthe design proces.
+
+
+One of the problems which can occur during the optimization proces is that the kinematic model is
+aborted because it runs into a mechanical lock. This can happen when a combination of suspension
+coordinates causes the linkage to lock. This is not noticed by the optimization routine because it
+simply continues to change the input variables. This problem is solved by adding an objective which
+says thatthesimulationtimeperformed has to be equal to the simulation time chosen.
+
+
+55
+
+
+4.7. Dynamic vehicle model
+
+
+CHAPTER 4. Kinematic suspension design
+
+
+4.7
+
+
+Dynamic vehicle model
+
+
+A dynamic vehicle model is developed to validate the suspension behaviour. The model has also the
+possibilitytoanalysedynamicvehiclebehaviourandtodeterminesuspension forces. Thesuspension
+forces can be used to design optimal vehicle components with the use of finite element methods.
+
+
+The dynamic vehicle model is modeled in the multi-body package of MATLAB which is called SIMME-
+CHANICS . This means that most elements of the model act as rigid bodies except the spring elements.
+This does not represent the reality exactly, but since most components are designed with a very high
+stiffness in mind it is valid to assume infinite stiff bodies.
+
+
+The concept of the model is kept rather simple since it is primary used to validate the suspension
+behaviour. Aspects such as a driver model and aerodynamics are neglected. The model consists of 7
+major parts:
+
+
+• chassis
+
+• 4 wheel/upright subsystems
+
+• drive line subsystem
+
+• visualizationsubsystem
+
+
+The model is equipped with several subsystems which are used to control the model. It is possible to
+change static model parameters such as suspension settings and spring and damper parameters via
+a model data file. The model is equipped with three time dependent inputs: the longitudinal speed,
+braking andsteering.
+
+
+The speed of the vehicle in controlled with a simple cruise control. The longitudinal speed of the
+vehicle is measured and compared with the speed input. The difference is fed trough a PI controller.
+The controlleristunedmanually. Theoutputofthecruisecontrolsubsystemisusedasaninputfora
+simpledrivelinemodel. Thedrivelinemodelconsistsofaconstantgearboxratio, anenginewhichis
+limited byaconstantpowerandasimple differential.
+
+
+Thebrakingsystemisthesecondinput. Itdistributesabrakemomenttothefrontandrearwheelvia
+the brake moment distribution p. A static brake gain can be defined which is used to apply a negative
+moment betweentheuprightandwheel depending on the angular velocity of the tyre.
+
+
+The steering system is modeled as a single steer rack which is translated is the y-direction. The steer
+wheel angle is related to the translation of the steer rack via the steering ratio is .
+
+
+Rotational inertia’s
+
+
+Most inertia’s of the vehicle are estimated. It appears that the rotational inertia’s of the tyres and
+engine cause an extra lateral load transfer. This load transfer (see figure 4.14 is dependent on the
+rotational speed of the wheels or engine, ω y , the yaw velocity, ψ ̇and the rotational inertia of the object,
+Iy :
+
+
+M x = Iy ω y ψ ̇
+
+
+(4.23)
+
+
+The model is equipped with the tyre model discussed in chapter 2 which includes tyre mass and
+inertia’stoaccommodatethemulti-bodymodel. Thetyreandrimmassesaremeasured. Thetyreand
+
+
+56
+
+
+4.7. Dynamic vehicle model
+
+
+CHAPTER 4. Kinematic suspension design
+
+
+Figure 4.14: Gyroscopic moment
+
+
+riminertia’saremeasuredusingthetimeperiod forawheelswingingattheendofapendulum. From
+the time period of a swing it is possible to calculate the rotational inertia of the wheel about the point
+of rotation of the pendulum. The rotational inertia about the point of rotation of the pendulum can
+be transformed into the rotational inertia at the centre of gravity of the wheel. This can be calculated
+with (4.24). The rotational inertia at the rotation axis of the pendulum can then be translated to the
+rotation axis of the wheel centre with (4.25).
+
+
+ 
+t 2
+
+Io = mgr 2ˇ
+
+
+(4.24)
+
+
+mr 2
+
+
+Ic = Io
+
+
+(4.25)
+
+
+Where:
+
+
+t
+
+Io
+
+Ic
+m
+
+g
+
+r
+
+
+= period of one oscillation of the swing
+= rotationalinertiaofthewheelaround the axis of rotation of the pendulum
+= rotationalinertiaofthewheelaround the wheel centre
+= mass of the wheel (tyre + rim)
+= gravitationalacceleration
+= distancefromtherotationalaxisof the pendulum to the centre of the wheel
+
+
+This method gives an indication of the rotational inertia and is definitely not an exact method since a
+measurementerror willoccurin theperiodmeasurement, evenwhenthe periodperiodis averagedon
+multipleswings. Therotationalinertiaaroundthey-axisoffaHoosier20.5x7.0-R13tyrewithaKeizer
+rim is estimated on 1.0552 kgm 2 and 4.950 kg . The rotational inertia around the x and z-axis is not
+that importantsinetherotationalspeeds around those axis’s will be low.
+
+
+Equation4.23impliesthat thegeneratedrollmomentofthe tyresaddsupwiththe lateral loadtransfer.
+This means that the rotational inertia of the tyres and rims have to be as low as possible. This is both
+beneficialfortheacceleratinganddecelerating of the wheels and the lateral load transfer.
+
+
+57
+
+
+4.8. Suspension collisions
+
+
+CHAPTER 4. Kinematic suspension design
+
+
+The engine inertia in measured on a engine test bench and is appropriately equal to 0.03 kgm 2 . This
+inertia is quite small but is of large influence since the rotational speed of the engine can be quite
+high. The rotational speed of the used engine has the same sign as the wheels. This implies that a
+counter rotating engine would have a positive influence on the lateral load transfer!
+
+
+Spring-damper concept
+
+
+The spring-damper concept consists of rocker actuated spring/dampers at every wheel. The spring-
+damper configuration is a damper with a coil-over spring. The left and right wheels are coupled with
+an anti-roll bar to assist the roll stiffness. The system is designed with a motion ratio which is as
+lineair as possible. This results in a more predictable roll behaviour. A progressive motion ratio
+causes the chassis to rise more during cornering (jacking). The is caused because the outside wheel
+has a higher stiffness in comparison with a linear motion ratio during cornering, the inner wheel has
+a lowerstiffness. This resultsin a chassisthat movesless tothe groundat the outsidean liftsmore on
+theinside. Adegressivemotionratioresultsinandecreaseofthejackingeffect. Alinearmotionratio
+is also beneficial for the calculation of the damper curve which defines the generated damper force
+depending on the shaft velocity. The motion ratio is defined as:
+
+
+= vA
+vshaft
+
+
+(4.26)
+
+
+M R
+
+
+The dampers are designed such that they can handle a motion ratio up to 0.5. This means that the
+speed of the damper is half of the speed of the tyre contact patch. Lowering the shaft speed of the
+damper reduces inertia forces and also shortens the damper since the required shaft travel is halved.
+This requires a rigid damper design and damper seals which can cope with higher pressures in the
+damper chambers. Themotionratiosare designed at 0.5 for both the front and rear suspension.
+
+
+The dynamic vehicle model is also used to find the initial suspension settings. The will be discussed
+in section5.9.
+
+
+4.8
+
+
+Suspension collisions
+
+
+The last tool in the kinematic suspension design is a method to visualize suspension collisions. The
+optimization proces in only restricted with upper and lower boundaries of the optimization variables.
+This results ina box shaped boundary forevery suspension point. The calculated suspension locations
+could causeasuspensioncollisionwith, for example, the connection rods and the rim.
+
+
+A potential collision could be analyzed by drawing the suspension in a CAD package but this has two
+drawbacks, namelythatallextremesuspensionmovementsaredifficulttodrawandthatitwouldtake
+alotof timetodothis foreverydesigniteration. Thesolutionisfoundinavirtualrealityworldwhich
+is coupled to the dynamic vehicle model. The most important CAD designs of the vehicle are used to
+visualizeitinavirtualrealityworld. The visualization consists of the next items:
+
+
+1. chassis
+
+2. 4 rims
+
+3. 4 tyres
+
+
+4. 4 uprights
+
+
+58
+
+
+4.8. Suspension collisions
+
+
+CHAPTER 4. Kinematic suspension design
+
+
+5. suspension connection rods
+
+6. tyre force arrows
+
+
+Most objects are static, but the connection rods are automatically generated depending on the sus-
+pension design. The model is actuated to analyse all possible extremes of the suspension movement.
+Potential collisions are easily visualized. A collisions would result in a new iteration of the design by
+adjusting the boundaries of the optimization proces.
+
+
+Figure 4.15: Suspension collision
+
+
+Figure 4.15 illustrates a collision with the rim. The upper front connection rods collides with the rim
+and tyre during a combined steer and bump movement. Such a constraint is difficult to describe in
+a mathematical equation. In reality will the tyre (transparent in the figure) deflect under an infla-
+tion pressure and tyre forces which could cause a collision also. The clearance between the tyre and
+connectionrodsiskeptlargeenoughto incorporate tyre deflections.
+
+
+The visualizationis also usedto visualize thedynamical behaviour ofthe vehicle duringthe performed
+maneuverssuchasaccelerating,braking,corneringandslaloming. Thetyreforcesinlongitudinal, lat-
+eral andvertical directionare shown as3d arrows whichchange inlength depending onthe generated
+forces.
+
+
+59
+
+
+Chapter 5
+
+
+Suspension design considerations
+and results
+
+
+5.1
+
+
+Introduction
+
+
+The chapterdiscussesthesuspensiondesignconsiderationsandresults. Thenumericaloptimization
+proces is used to accomplish the design targets. The mutual dependencies of the suspension charac-
+teristicsare animportant reasonto useoptimization techniquesto design thesuspension kinematics.
+Some of the discussed behaviour is part of an iteration process where the dynamic vehicle model is
+used to validateoranalyseparameters.
+
+
+Firstly the allowable suspension settings will be given. Then the design considerations will be dis-
+cussed in detail. This part of the chapter is dived in the pitch attitude, roll attitude, tyre orientation
+anglesand driverfeedback. Thedepictedfigures inthispart area result fromthe optimizationproces
+and calculatedwiththetheorydiscussed in chapter 4.
+
+
+The calculated suspension forces are discussed in section 5.8. This section also discusses the impact
+forces exerted on the suspension when driving over a bump with the use of an estimated SWIFT
+(Short WavelengthIntermediateFrequency Tire) model.
+
+
+The dynamic vehicle model is also used to find the initial bump and roll spring stiffness’s, which is
+discussed in section 5.9. This reduces test time and cost and gives a good initial vehicle balance. The
+last section comparesthe performance of a double wishbone suspension with the designed multi-link
+suspension. The double wishbone suspension was used on the URE03 vehicle in the 2006-2007
+season.
+
+
+Allthedepictedresultsinthe chapterareplottedforthelefttyres, meaningthat anegativesteerangle
+represents the outside tyre during cornering.
+
+
+5.2
+
+
+Allowable suspension settings
+
+
+The suspension layout has the ability to adjust some suspension settings for alignment purposes or
+to change the vehicle behaviour. This has to be done with precaution because every adjustment could
+ruin the intendedkinematics. Thiswill be shown later in some examples.
+
+
+60
+
+
+5.3. Contact patch pressure fluctuationCHAPTER 5. Suspension design considerations and results
+
+
+The only allowable settings are the static camber angles and the static toe angles. The static camber
+angle is changed by placing material between the upper two connection rods and the upright. The
+upright is designed to accommodate as less as possible kinematic change when changing the static
+camber angle. The static toe angles can be adjusted also. This is done by changing the length of
+the steer rods (front) and the tie rods (rear). This setting will also have a minimal influence on the
+kinematic behaviour.
+
+
+On the front it is possible to make small adjustments to the steering linkage. The steering linkage is
+designed asparallel steering geometry where thesteer angles ofthe left andright tyre willbe identical.
+It is possible to change this to a situation where the inner tyre will be steered more or less than the
+outer. This is often called the Ackerman geometry [14]. The adjustment of this setting will have a
+negative influence on the overal kinematic behaviour and will probably also have very little influence
+on the driving behaviour. This will be discussed in more detail in section 5.6.
+
+
+The ride height can also easily be changed, but this has to discouraged because this causes the sus-
+pension to operate in a totally different region than intended.
+
+
+5.3
+
+
+Contact patch pressure fluctuation
+
+
+An important choice for the design strategy is the choice of chassis movement, which is analog to
+the suspension stiffness’s. This section explains the influence of suspension spring stiffness’s on the
+contact patch pressure fluctuation.
+
+
+A stiffer suspension isoften interpreted by the driver as a betterhandling vehicle which gives the best
+feedback. Softer springs result in a lower contact patch pressure fluctuation which again is advanta-
+geousforthe generated tyreforces. Hence, alower fluctuationoftheverticaltyreload results inmore
+’grip’. Thevertical tyreloadfluctuationhasadirectrelationtothecontactpatchpressurefluctuationby
+thecontactpatcharea. Bothtermsareusedinthischapter. Theinfluenceofthebumpspringstiffness
+of the vertical tyre load fluctuation is investigated with a simple quarter car vehicle model, see figure
+5.1. This model covers the basic dynamics of a tyre and chassis mass. This makes this model very
+suitable fortheunderstandingoftherelation between the spring stiffness and tyre load fluctuation.
+
+
+xs
+
+
+Sprung mass ms
+
+
+ks
+
+
+ds
+
+
+xu
+
+
+Unsprung mass m
+u
+
+
+kt
+
+
+zr
+
+
+Figure 5.1: Quarter car layout
+
+
+This simple model consists of 2 degrees of freedom, namely the vertical displacement of the sprung
+mass, the vehicle body m s, and the unsprung mass consisting of the tyre, rim, upright and brake
+system m u . The bump spring stiffness is represented with ks and the bump damping with ds. The
+tyre stiffness is represented with kt and is measured while fitting the tyre model in chapter 2 and is
+
+
+61
+
+
+5.3. Contact patch pressure fluctuationCHAPTER 5. Suspension design considerations and results
+
+
+equal to approximately 136000 N/m . The equations of motion are:
+
+
+m s x s + d s (x ̇s
+
+
+x ̇u ) + k s (x s
+
+
+xu ) = 0
+
+
+(5.1)
+
+
+m u xu
+
+
+d s (x ̇s
+
+
+x ̇u )
+
+
+ks (x s
+
+
+xu ) =
+
+
+k t(x u
+
+
+zr )
+
+
+(5.2)
+
+
+The relation between the road excitation and the tyre load fluctuation is interesting since this defines
+the road holding ability. The input of the system is the road excitation zr . The output is the dynamic
+tyre load F z = kt(x u zr ) which in analog to the contact patch pressure fluctuation. The differential
+equations can be denoted in a transfer function via a Laplace transformation. The derivation of the
+transfer function can be found in appendix D.
+
+
+
+H (s) = Y (s) =  m u m ss4 + ( m u + m s)dss3 + ( m u + m s)kss2 
+
+Z r (s) m u m s s 4 +( m u + m s k)dt s s 3 +( m u + m s )k s s 2 + m s s2 + d s s + k s
+
+
+(5.3)
+
+
+Figure 5.2a illustrates the influence of the bump stiffness on the transmissibility between the road
+excitationandthefluctuationofthevertical tyre force.
+
+
+4
+x 10
+18
+
+
+4
+x 10
+18
+
+
+ 
+
+
+ 
+
+
+16
+
+
+16
+
+
+14
+
+
+14
+
+
+12
+
+
+12
+
+
+10
+
+
+10
+
+
+8
+
+
+8
+
+
+6
+
+
+6
+
+
+4
+
+
+4
+
+
+k  = 30000 [N/m] [REF]
+s
+
+k  = 25000 [N/m]
+s
+
+k  = 35000 [N/m]
+s
+
+
+m  = 6 [kg] [REF]
+u
+
+m  = 4 [kg]
+u
+
+m  = 8 [kg]
+u
+
+
+2
+
+
+2
+
+
+0  
+0
+
+10
+
+
+0  
+0
+
+10
+
+
+1
+10
+
+excitation frequency [Hz]
+
+
+2
+10
+
+
+1
+10
+
+excitation frequency [Hz]
+
+
+2
+10
+
+
+(a) Bump stiffness effect on tyre load fluctuation
+
+
+(b) Unsprung mass effect on tyre load fluctuation
+
+
+Figure 5.2: Bode plot of a quarter car vehicle model
+
+
+Figure 5.2aclearly showsthat alower springstiffness resultsis lessfluctuation ofthe verticaltyre load
+which results in more ’grip’, especially in the region between 3 and 20 Hz. But a lower stiffness also
+compromisesthedriverfeeling. Section 5.9 discusses this in more detail.
+
+
+The quarter car vehicle model shows the importance of a low unsprung mass in figure 5.2b. A 2 kg
+lowerunsprungmass hasalreadya largeinfluenceonthe transmissibilitywhichalsoreaches toquite
+higher excitation frequencies of 100 Hz.
+
+
+62
+
+
+transmissibility ∆ F /z
+z r
+
+
+transmissibility ∆ F /z
+z r
+
+
+5.4. Pitch attitude
+
+
+CHAPTER 5. Suspension design considerations and results
+
+
+5.4 Pitch attitude
+The pitch attitude of the vehicle is defined as the pitch motion during accelerating or braking. The
+suspensiontravelhasto beatleast25.4mm bumpand25.4mmreboundaccordingto theregulations
+[9]. This does not mean that the suspension has to travel 25.4 mm in bump and rebound during
+driving. It only implies that the suspension can move that distance. The maximum bump travel is
+chosen 20 mm. The ground clearance is chosen 30 mm to keep 10 mm ground clearance left at all
+times.
+
+
+Themotion iscontrolledwiththe springstiffness, theanti-pitchfeatures andthebrake momentdistri-
+bution. Theeffectofthedamperforceisneglectedheresincethemaximumwheeltravelduringbrak-
+ing and accelerating is of importance. The suspension will not move anymore when the maximum
+achievable longitudinal acceleration or deceleration is reached. This means than the shaft velocity of
+the damper is zero and therefore are the dampers forces zero.
+
+
+The anti-dive percentage on the front is of importance when a brake maneuver is considered. The
+percentage relates the amount of longitudinal brake force which is transmitted trough the suspension
+links and the bump springs. The braking force is totally transmitted trough the suspension links
+and not trough the suspension springs when 100% anti-dive is applied. However, this will never be
+applied to racing vehicles since it will disturb the vertical tyre load because road irregularities cause
+an excitation of the vertical tyre dynamics trough the relative stiff and undamped suspension links.
+Lowering the stiffness felt at the contact patch results in a better vertical tyre load fluctuation and
+therefore more grip. Anti-dive percentages lower than 50% are common for racing applications to
+compromise’grip’andtheamountofdive at the front.
+
+
+The amount of dive at the front results also in a decrease of the centre of gravity height which is
+againbeneficial forthemaximum achievablelongitudinaldeceleration. Thiswasalready discussedin
+section3.10. Butthisamountalsoinfluencesthefeelingofthedriver. Alargeramountofdiveisoften
+interpreted by the driver as a vehicle which gives less feedback. This is another trade off which has to
+be taken intoaccount. Thelowspeedsetting of the damper is also partly responsible for this feeling.
+
+
+The anti-dive percentage is designed to accomplish a compromise between the trade-offs. It is set
+to a static value of 31% and is made progressively, see figure 5.3a. The figure is a result from the
+optimization proces and is plotted against the wheel travel. The progressiveness results in a better
+contact patchpressure fluctuationwhen road irregularities are attacking the suspension in its neutral
+position and also in a better driver feel during braking without losing the effect that the centre of
+gravity is loweredduringbraking.
+
+
+50
+
+
+14
+
+
+13.5
+
+
+45
+
+
+13
+
+
+40
+
+
+12.5
+
+
+12
+
+
+35
+
+
+11.5
+
+
+30
+
+
+11
+
+
+10.5
+
+
+25
+
+
+10
+
+
+20
+
+
+9.5
+
+
+15
+−0.03
+
+
+9
+−0.03
+
+
+−0.02
+
+
+−0.01
+
+
+0
+wheel travel [m]
+
+
+0.01
+
+
+0.02
+
+
+0.03
+
+
+−0.02
+
+
+−0.01
+
+
+0
+wheel travel [m]
+
+
+0.01
+
+
+0.02
+
+
+0.03
+
+
+(a) Anti-dive
+
+
+(b) Anti-lift
+
+
+Figure 5.3: Anti features while braking
+
+
+63
+
+
+Anti dive [%]
+
+
+Anti lift [%]
+
+
+5.5. Roll attitude
+
+
+CHAPTER 5. Suspension design considerations and results
+
+
+The anti-lift percentage on the rear is also of importance when braking. It defines the amount of
+longitudinalbrakingforcewhich istransmittedtroughthesuspensionlinkswhich suppressesthelift
+of therear ofthe vehicle. Figure5.3b depicts theanti-lift percentage. Thestatic valueis approximately
+12% and quite linear. A higher value is desirable but this is not possible since the anti-lift percentage
+is directly linked to the anti-squat value (except for the brake moment distribution).
+
+
+Thesuspensiondoesnothave ananti-riseeffectatthefrontwhenacceleratingsince thevehicleisrear-
+wheeldriven. Theanti-squatpercentageattherearisofimportancewhenaccelerating. Insection3.4it
+was alreadydiscussed that the centreof gravity height shouldbe as high aspossible when accelerating.
+A high anti-squat value is beneficial, but this will disturb the contact patch pressure fluctuation to
+much. The anti-squat percentage is designed to approximately 32%.
+
+
+5.5
+
+
+Roll attitude
+
+
+The roll attitude is defined as the roll behaviour during cornering. Preceding on the suspension
+design a maximum roll angle has to be defined. The roll angle results from the suspension geometry,
+the centre of gravity height and the roll stiffness’s at the front and rear suspension. The tyre is also of
+importancesincetheverticalstiffnesscontributes to the roll angle.
+
+
+A lower roll stiffness results in a larger roll angle which is beneficial for the maximum achievable
+lateralacceleration. Thisreasonforthisisthatalowrollstiffnessresultsinalowerverticalstiffnessfelt
+atthetyreduringcornering. Alowerverticalstiffnessisbeneficialfortheverticaltyreforcefluctuation
+as discussed in section 5.3. And a lower vertical tyre force fluctuation results in higher transmittable
+lateralforcesbythetyre, henceahigherlateralacceleration. Butalargerollangleresultsalsoisalarger
+lateral translation of the centre of gravity, meaning that the load transfer to the outside of the vehicle
+is larger during cornering. A larger roll angle gives also less driver feel during cornering. The last
+disadvantage of a large roll angle is that it results in larger positive camber change during cornering.
+The maximumrollangleissetto1degree given the above considerations.
+
+
+Asdiscussedearlier, theanti-rollfeatureofthesuspensionwillbeusedtoinvestigatetherollbehaviour
+insteadof a rollcentre height. The anti-rollpercentageisdefinedastheamountoflateralforcewhich
+is transmitted to the chassis via the suspension links. A larger anti-roll percentage will result in a low
+rollstiffness. Thisimprovesthecontactpatchpressurefluctuation. Butitalsogenerateslargerjacking
+forces, resulting is an increase of the centre of gravity height. The increase of centre of gravity height
+is not only disadvantageous for the load transfer to the outside of the vehicle during cornering but it
+affects also the region of operation of the suspension. This means that the vehicle will operate in a
+different than intended region of the suspension kinematics which results obviously in an unwanted
+vehicle behaviour. Therefore the design target is to develop a suspension which has no jacking effect
+at all.
+
+
+The migration of instant centers (IC) is of importance in the jacking behaviour. This was already
+discussed insection 4.5. The dynamicvehiclemodelshowedthattheanti-rollpercentageoftheoutside
+wheel should be a little negative during roll and the inside percentage a little positive. Both tyres will
+generate a negative jacking force in theory. Figure 5.4a and 5.4b depict the anti-roll behaviour of the
+front and rear suspension. The curve is plotted against the bump travel of the tyre which is related to
+the roll angleofthevehicle.
+
+
+64
+
+
+5.5. Roll attitude
+
+
+CHAPTER 5. Suspension design considerations and results
+
+
+8
+
+
+12
+
+
+10
+
+
+6
+
+
+8
+
+
+4
+
+
+6
+
+
+2
+
+
+4
+
+
+0
+
+
+2
+
+
+−2
+
+
+0
+
+
+−4
+
+
+−2
+
+
+−6
+
+
+−4
+
+
+−8
+
+
+−6
+
+
+−10
+−0.03
+
+
+−8
+−0.03
+
+
+−0.02
+
+
+−0.01
+
+
+0
+wheel travel [m]
+
+
+0.01
+
+
+0.02
+
+
+0.03
+
+
+−0.02
+
+
+−0.01
+
+
+0
+wheel travel [m]
+
+
+0.01
+
+
+0.02
+
+
+0.03
+
+
+(a) Anti-roll front
+
+
+(b) Anti-roll rear
+
+
+Figure 5.4: Anti-roll
+
+
+The vehicle will roll in reality around an unknown axis. The amount of bump travel of the outside
+wheel and the amount of rebound travel of the inside wheel will not be the same in magnitude. As
+alreadymentioned, itisverycomplextocalculatea zerojackingsuspension sincethegenerated forces
+at the tyres behave very non-linear. The roll behaviour is also very complex. The jacking behaviour
+is therefore validated with dynamical simulations. The depicted anti-roll values (calculated from the
+instant centre migrations) result in a zero-jacking suspension. Figure 5.5a depicts the axle height at
+the front and rear axle at the maximum lateral acceleration. Figure 5.5b depicts the centre of gravity
+height.
+
+
+0.02
+
+
+0.288
+
+
+0.015
+
+
+0.286
+
+
+0.01
+
+
+0.284
+
+
+0.005
+
+
+0.282
+
+
+0
+
+
+0.28
+
+
+−0.005
+
+
+0.278
+
+
+−0.01
+
+
+0.276
+
+
+−0.015
+
+
+0.274
+
+
+−0.02
+
+
+0.272
+
+
+−0.025
+0
+
+
+0.27
+0
+
+
+2
+
+
+4
+
+
+6 8
+
+time [sec]
+
+
+10
+
+
+12
+
+
+14
+
+
+2
+
+
+4
+
+
+6 8
+
+time [sec]
+
+
+10
+
+
+12
+
+
+14
+
+
+(a) Front and rear axle heights
+
+
+(b) Center of gravity height
+
+
+Figure 5.5: Jacking
+
+
+The axle height changes between 0 and 3 seconds are caused by the acceleration of the vehicle to reach
+a steady vehicle speed. The steer angle is slowly increased between 6 and 9 seconds to achieve the
+maximal lateral acceleration. It is clearly shown that the axle heights changes are very low. The rear
+axle height change is lower than 0.5 mm. The front axle has a small axle height change of approxi-
+mately 2.7 mm. This is caused because the motion ratio is slightly progressive which means that the
+
+
+65
+
+
+axle height [m]
+
+
+CG height [m]
+
+
+Anti roll [%]
+
+
+Anti roll [%]
+
+
+5.6. Tyre orientation target
+
+
+CHAPTER 5. Suspension design considerations and results
+
+
+vertical stiffness at the tyre is slightly progressive and causes the chassis to rise by the exerted lateral
+tyre force of the outside tyre. The source of the progressive motion ratio is the rocker geometry of the
+spring/dampers.
+
+
+The changes are that small that it results in a very predictable suspension behaviour where the sus-
+pension will operate in its intended region. The centre of gravity height change during acceleration
+is almost zero and during cornering smaller than 1.6 mm which ensures a constant ride height and a
+smallaspossible load transfercausedbytheheightofthecentreofgravity. Thedriveralsoexperiences
+a natural roll motion.
+
+
+5.6
+
+
+Tyre orientation target
+
+
+The tyre orientation angles (camber angle, γ and steer angle, δ) result from the suspension kinematics.
+The camber angle γ influences both the lateral and longitudinal tyre forces. The steering angle, and
+moreparticularthedifferencebetweentheleftandrightsteeringangle, influencesthebehaviourwhile
+cornering. Itinfluencesthemaximalachievable lateral accelerationbutalsothedriverfeelandvehicle
+balance.
+
+
+Section 3.12 discussed the optimal tyre inclinationangle. Itappearedthatacamberangleof0degrees
+is best at higher side slip angles. This is also true in the longitudinal direction of the tyre. Hence,
+the camber angles should be 0 at all times to achieve the best performance. There are three ways to
+accomplish a camber angle. The first way is to design a camber change rate with bump travel. The
+camber angle results from the location and migration of the instant centre (IC). The second way to
+generate a camber angle results from the combination of a castor and kingpin inclination angle. The
+suspension has to be steered, either by applying a steering angle via the steering wheel or with an
+amount of bump steer, to generate a camber angle. The third way is to apply a static camber angle
+at the suspensions neutral position. The static camber angle is a suspension setting which can be
+changed on the vehicle.
+
+
+Both suspension degrees of freedom (bump and steer) could be used to generate a camber angle.
+The bump degree of freedom is used during braking/driving and cornering. The pitch motion of
+the chassis does not contribute to a camber angle, but the roll motion (during cornering) does. The
+roll motion generally generates a positive camber angle at the outside wheels and a negative camber
+angle at the inside wheels. This could be compromised by designing an instant centre location and
+migrationwhichresultsinzerocamber duringroll. Theproblemwiththisisthatthiscamberchange
+alsoappliestothesuspensionduringbrakinganddriving. The solutionisawelldesignedcombination
+of the mentionedthreewaystoapplyacamber angle.
+
+
+This is especially usable at the front suspension, since the rear suspension is not steered. The bump
+steer amount at the rear it that small that it does not contribute to the camber change. The front
+suspension has a rather large steering deflection which could be used to compromise the camber
+change rate and static camber angle.
+
+
+The results from the calculations on the analytic vehicle model can be used to indicate the steering
+angle at the maximum lateral acceleration. The steering angle at maximum lateral acceleration is
+strongly dependenton thebalance of thevehicle andthe vehicle speed and thereforecornering radius.
+The steer angle is equal to approximately 3 degrees when the vehicle is neutral steered and drives on
+a corner radius of 100 m. A camber objective could be defined using this value and a maximum roll
+angle of 1 degree. The optimization proces tries to find a solution to achieve a 0 camber angle during
+braking/driving and cornering. This only applies to the front suspension since the rear suspension is
+not steered.
+
+
+66
+
+
+5.6. Tyre orientation target
+
+
+CHAPTER 5. Suspension design considerations and results
+
+
+The castor and kingpin inclination angles and migration could be chosen freely by the optimization
+proces. This also yields for the instant centre location and migration. The latter is also used in the
+roll attitude objective. Figures 5.6a and 5.6b depict the castor and kingpin inclination angles during
+steering.
+
+
+7.5
+
+
+6
+
+
+5
+
+
+7
+
+
+4
+
+
+3
+
+
+6.5
+
+
+2
+
+
+6
+
+
+1
+
+
+0
+
+
+5.5
+
+
+−1
+
+
+−2
+
+
+5
+
+
+−3
+
+
+4.5
+−30
+
+
+−4
+−30
+
+
+−20
+
+
+−10
+
+
+0 10
+steer angle [deg]
+
+
+20
+
+
+30
+
+
+40
+
+
+−20
+
+
+−10
+
+
+0 10
+steer angle [deg]
+
+
+20
+
+
+30
+
+
+40
+
+
+(a) Castor angle
+
+
+(b) Kingpin inclination angle
+
+
+Figure 5.6: Virtual steer axis geometry
+
+
+Both the castor and kingpin inclination result in a camber change during steering. A positive castor
+angle contributes to a negative camber change during steering. A positive kingpin inclination con-
+tributes to a positive camber change during steering. The combination of both results in the camber
+angle during steering. This is depicted in figure 5.7a. The rate of change during steering is depicted
+in figure 5.7b. The highest camber change rate during steering is applied to the neutral position of
+thevehicle. Thisisdonetopreventlargecamberanglesatsteeringlock. Suchresultisverydifficultto
+achieve whenmanualiterationswillbeusedinsteadofanoptimizationproces, sincethecombination
+of the castorandkingpinmigrationisresponsible for this.
+
+
+4
+
+
+0.13
+
+
+0.12
+
+
+3
+
+
+0.11
+
+
+2
+
+
+0.1
+
+
+0.09
+
+
+1
+
+
+0.08
+
+
+0
+
+
+0.07
+
+
+0.06
+
+
+−1
+
+
+0.05
+
+
+−2
+
+
+0.04
+
+
+−3
+−30
+
+
+0.03
+−30
+
+
+−20
+
+
+−10
+
+
+0 10
+steer angle [deg]
+
+
+20
+
+
+30
+
+
+40
+
+
+−20
+
+
+−10
+
+
+0 10
+steer angle [deg]
+
+
+20
+
+
+30
+
+
+40
+
+
+(a) Camber angle during steering
+
+
+(b) Camber change rate with steering angle
+
+
+Figure 5.7: Camber angle with steering
+
+
+67
+
+
+camber change with steering angle [−]
+
+
+camber [deg]
+
+
+kingpin inclination [deg]
+
+
+castor [deg]
+
+
+5.6. Tyre orientation target
+
+
+CHAPTER 5. Suspension design considerations and results
+
+
+The camber change with the bump travel is kept rather small to ensure small camber angles during
+brakingandcornering. Thiscanbeseeninfigure5.8. Resultsfromdynamicalsimulationsindicatethe
+remaining static camber angles. This is especially the case on the rear suspension since the steering
+geometry can not be used here to achieve a camber angle.
+
+
+0.6
+
+
+0.4
+
+
+0.2
+
+
+0
+
+
+−0.2
+
+
+−0.4
+
+
+−0.6
+
+
+−0.8
+−0.03
+
+
+−0.02
+
+
+−0.01
+
+
+0
+wheel travel [m]
+
+
+0.01
+
+
+0.02
+
+
+0.03
+
+
+Figure 5.8: Camber angle with wheel travel
+
+
+In section 3.11 a methodwas discussed to calculate the optimal steer anglesfor the front left and right
+steer angles to achieve the maximum lateral acceleration. It appears that the outside tyre needs to
+have a larger steer angle than the inner tyre. This could not be achieved with a mechanical steering
+linkage. It could be donefor small steer anglesrequired for cornering atmaximum lateral acceleration
+but this would interfere with the large steering angles needed for tight corners. For this reason the
+design target is set to a parallel steering linkage. The suspension design has the possibility to adjust
+the steering kinematics to positive or negative Ackerman. The adjustment would probably have no
+noticeable effect since the adjusting range is rather small. The adjustment could be used for test-
+ing purposes. Changing this steering geometry has a drawback since the suspension would operate
+in another region then intended. This would especially the case for the bump steer amount of the
+suspension.
+
+
+Theamountofbumpsteerisdefinedasthechangeinsteerangleofatyreatwheeltravel. Theamount
+of bump steer has influence on the cornering behaviour and the driver feel. The bump steer on the
+front and rear suspension interact with each other as will the bump steer on the inside and outside
+tyre.
+
+
+As basic rule to follow is to design as less as possible bump steer because the vehicle will steer (and
+therefore generate a lateral force) when it hits a bump. The chassis will also pitch under braking.
+This generates a bump movement and the tyres will generate counteracting lateral forces. These
+forces cause the tyres to operate in a smaller region of the friction ellipse of the tyre (see figure 2.12a)
+which results in a decrease of the maximum achievable braking force. The same principle is valid for
+accelerating.
+
+
+Bump steer at the front is especially of effect at corner entry since the front tyres are loaded more in
+that case. For the same reason is bump steer at the rear of most importance at corner exit. To much
+toe in at the outside wheel could be dangerous at high lateral acceleration since the chance exists that
+the lateral tyre limit is already saturated. A small toe in at the front during roll is preferable since
+
+
+68
+
+
+camber [deg]
+
+
+5.6. Tyre orientation target
+
+
+CHAPTER 5. Suspension design considerations and results
+
+
+it causes the vehicle to follow its path more when the tyre hits a bump. The tyre will operate in its,
+ratherflat, lateralsaturationrange. Atoeoutwouldcausethevehicletotendtoundersteerwhenthis
+happens.
+
+
+Figure 5.9a illustrates the bump steer behaviour at wheel travel on the front suspension. The max-
+imum wheel travel for the outside wheel is approximately 0.11 [m] when cornering. The toe angle
+for the outside wheel stays approximately zero and has the tendency to generate a small toe in angle
+when the wheel travel is increased beyond the maximum wheel travel of 0.11 [m] during cornering.
+Theinside wheelgeneratesasmall toeinangle. Itis preferabletohavethe toeangleeven smallerbut
+this is not possible due to the space constraints of the suspension rack location. In fact it is not that
+importantsincetheinside wheelhasaverylowwheel loadandcannotgeneratelarge lateral forcesat
+all. The generated lateral force will not cause an under steer behaviour and could only cause the tyre
+to operate more in the saturated lateral region.
+
+
+0.1
+
+
+0.1
+
+
+0.08
+
+
+0
+
+
+0.06
+
+
+−0.1
+
+
+0.04
+
+
+−0.2
+
+
+0.02
+
+
+0
+
+
+−0.3
+
+
+−0.02
+
+
+−0.4
+
+
+−0.04
+
+
+−0.5
+
+
+−0.06
+
+
+−0.6
+−0.03
+
+
+−0.08
+−0.03
+
+
+−0.02
+
+
+−0.01
+
+
+0
+wheel travel [m]
+
+
+0.01
+
+
+0.02
+
+
+0.03
+
+
+−0.02
+
+
+−0.01
+
+
+0
+wheel travel [m]
+
+
+0.01
+
+
+0.02
+
+
+0.03
+
+
+(a) Bump steer on the front suspension
+
+
+(b) Bump steer on the rear suspesnion
+
+
+Figure 5.9: Bump steer
+
+
+The steer rod location is restricted to the lower front quadrant of the tyre since the steer rack can not
+be located elsewhere. This is in fact beneficial for the camber compliance of the suspension. The
+suspension will always have some sort of compliance effect since the suspension can not be infinite
+stiff. The amount will be small and is neglected in the design. The lower front location causes the
+suspension to have very low steer compliance since both the lower connection rods and the steer rod
+will be loaded with the same order of magnitude of lateral force. The suspension compliance could
+generatea verysmalltoe inangleresulting inlessunder steertendencybecause thesteerrod inlocated
+in front ofthevirtualsteeraxis.
+
+
+Figure 5.9b illustrates the rear bump steer behaviour which is close to zero. The outside wheel will
+generate a very small toe out angle. This angle is applied to reduce the under steer tendency seen
+in earlier designs of the suspension on FSAE vehicles in Eindhoven. The braking force causes the
+suspension to deflect under play and compliance to generate a toe out angle. This causes the vehicle
+toturninmoreeasy. Atcornerexitwillthetoeoutangledecreasebecauseapositivelongitudinalforce
+causes the suspension to deflect to a toe in angle. These effects are probably not noticeable since they
+are very small.
+
+
+The static toe angles should be very close to zero. A small toe in angle could be applied to overcome
+play in the suspension under tyre drag. This should be tested since play is not taken into account in
+the kinematicdesign.
+
+
+69
+
+
+toe [deg]
+
+
+toe [deg]
+
+
+5.7. Driver feedback
+
+
+CHAPTER 5. Suspension design considerations and results
+
+
+Thedesignofbumpsteerisverydifficulttodo manually sincethespatialcharacteristicofamulti-link
+suspensioncausesthesuspensiontomoveinalldirections. Anumericaloptimizationprocesisavery
+suitable method to use here.
+
+
+In section 5.2 was already discussed that it is important to be careful with suspension adjustments.
+The bump steer curve on the front is a good example for this because the suspension will operate in
+another region when, for example, the ride height would be adjusted. This can be seen in figure 5.10
+wherethebump steercurveiscompared withtheoriginalcurvewhen therideheightis adjustedwith
+1 cm. The bump steer amount is very different and causes an unwanted vehicle behaviour.
+
+
+0.1
+
+
+ 
+
+
+0
+
+
+−0.1
+
+
+−0.2
+
+
+−0.3
+
+
+−0.4
+
+
+−0.5
+
+
+−0.6
+
+
+−0.7
+
+
+−0.8
+
+
+standard ride height
+adjusted ride height +0.01 [m]
+
+
+−0.9  
+−0.03
+
+
+−0.02
+
+
+−0.01
+
+
+0
+wheel travel [m]
+
+
+0.01
+
+
+0.02
+
+
+0.03
+
+
+Figure 5.10: Influence on bump steer when ride height is adjusted
+
+
+5.7
+
+
+Driver feedback
+
+
+The feedback to the driver consists of behaviour of the vehicle described in the foregoing subsections
+and especially the steering wheel torques during driving, braking and cornering. These torques are
+generated with the tyre forces acting on the steering rack. They are transmitted to the steering wheel
+via a steeringratio.
+
+
+The steeringwheeltorquesaregenerally caused by the following parameters:
+
+
+• castor offsetn
+
+• pneumatic trail nr
+
+• scrub radius rs
+
+• wheel load lever armw
+
+• self aligning moment M z
+
+
+In lateral direction the castor offset and pneumatic trail are of importance. Both generate a moment
+around the z-component of the virtual steering axis. The castor offset is calculated in such a way (see
+
+
+70
+
+
+toe [deg]
+
+
+5.7. Driver feedback
+
+
+CHAPTER 5. Suspension design considerations and results
+
+
+subsection 4.5) that it corresponds to the equivalent used in planar suspensions, such as a double
+wishbone suspension. The sum of the castor offset and the pneumatic trail of the tyre define a lever
+arm which has to be multiplied with the lateral tyre force to calculate the moment around the z-
+component of the virtual steering axis. The moment introduces a force on the steer rod which causes
+a torque on the steering wheel.
+
+
+The castor offset is dependent of the steer angle of the front suspension. This is depicted in figure
+5.11a. The pneumatic trail is dependent on the tyre load and the side slip angle, see figure 5.11b.
+
+
+0.04
+
+
+0.035
+
+
+0.03
+
+
+0.03
+
+
+0.02
+
+
+0.025
+
+
+0.01
+
+
+0.02
+
+
+0
+
+
+0.015
+
+
+−0.01
+
+
+0.01
+
+
+−0.02
+
+
+0.005
+
+
+−0.03
+
+
+0
+
+
+−0.04
+
+
+−0.005
+
+
+−0.05
+−30
+
+
+−0.01
+−20
+
+
+−20
+
+
+−10
+
+
+0 10
+steer angle [deg]
+
+
+20
+
+
+30
+
+
+40
+
+
+−18
+
+
+−16
+
+
+−14
+
+
+−12 −10 −8
+
+side slip angle [deg]
+
+
+−6
+
+
+−4
+
+
+−2
+
+
+0
+
+
+(a) Castor offset front suspesnion
+
+
+(b) Pneumatic trail
+
+
+Figure 5.11: Lateral lever arm
+
+
+Both curves imply a relation with the lateral acceleration of the vehicle. The lateral acceleration has to
+be coupled to the steer wheel torque to give a desired driving impression to the driver. However, the
+steering wheel torque should not increase progressively to the lateral acceleration because this would
+lead to highforces at the steering wheel and hence to cramped hands and arms and loss of sensitivity
+for steeringcorrections.
+
+
+The pneumatic trail is caused by the tyre and can obviously not be influenced. This means that the
+castor offset and steering ratio define the maximum steering torque. Experience in the past showed
+thatasteering wheelforcefeltandthe handsofthedrivershould notexceed110[N].The steeringratio
+is chosento accommodate alarge enough leverarm at theupright side anda small andlight steer rack
+and steering wheel while maintaining a maximum steering wheel angle of 120 [deg] to the left and
+right.
+
+
+The resulting steering wheel force is dependent on more factors than only the mentioned ones. It is
+alsodifficulttolinkthesteeringangle tothesideslipangle. Theharmonizationoflateralacceleration
+andsteeringwheeltorqueisthereforedoneusingthedynamicalvehiclemodel. Figure5.12illustrates
+the steering wheel force felt at the hands of the driver when the lateral acceleration is increased. This
+is done for a high speed and a low speed corner. It depicts an almost linear increase with the lateral
+acceleration which gives the driver a perfect indication of the lateral acceleration. The steering wheel
+force atthe vehiclelimit willsaturate andgive thedriver agood indicationwhen reachingthe vehicles
+limit. This degressive end is caused by the combination of castor offset and pneumatic trail. The
+maximum steering force is 122 [N] at the high speed corner which is approximately 10% higher than
+the target of 110 [N] but this is still acceptable. This steering force can only be reached by designing
+a high degressive castor offset curve. The problem here is that both the castor offset and pneumatic
+trail migrate to negative values at high side slip and steering angles. This implies a steering torque
+
+
+71
+
+
+pneumatic trail [m]
+
+
+castor offset [m]

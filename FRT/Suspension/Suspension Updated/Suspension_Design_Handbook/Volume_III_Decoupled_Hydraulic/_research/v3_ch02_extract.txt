@@ -1,0 +1,3063 @@
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 3.7-3.8 (Bellcrank & MR Framework) | PDF Pages: [87 88 89 90 91 92]
+====================================================================
+
+--- PDF p.87 ---
+3.7 Bellcrank Layout and Roll–Heave Decoupling Concept
+
+
+53
+
+
+Table 3.11: Final suspension hardpoint coor-
+dinates for the front-left quarter.
+
+
+Point
+
+A
+
+B
+
+C
+
+D
+
+E
+
+F
+
+G
+
+H
+
+
+X [mm]
+243.57
+243.57
+530.48
+168.64
+168.64
+547.43
+182.88
+503.30
+
+
+Y [mm]
+−120.00
+
+154.37
+
+18.54
+−170.00
+
+172.30
+
+1.23
+−68.00
+−68.00
+
+
+Z [mm]
+223.41
+217.75
+286.08
+118.13
+123.15
+121.37
+139.00
+155.00
+
+
+Figure 3.17: Wireframe representation of
+the final front suspension geometry.
+
+
+3.7
+
+
+Bellcrank Layout and Roll–Heave Decoupling Concept
+
+
+Once a feasible baseline geometry is defined, the suspension concept must be connected
+to the inboard elastic system. This integration is achieved through a bellcrank layout
+compatible with the roll–heave decoupled architecture introduced in Chapter 2, as the one
+shown in Figure 3.18.
+
+Each axle carries two bellcranks, one per corner, driven by the respective pushrod.
+The two bellcranks are connected to each other by two elastic paths instead of the single
+spring–damper unit per corner of a conventional layout. The first path is the heave element,
+mounted so that it is displaced only when both wheels move in the same direction; the
+second is the roll element, mounted so that it is displaced only when the wheels move in
+opposite directions. Symmetric wheel travel therefore loads the heave element alone, and
+antisymmetric travel loads the roll element alone, which is what makes the anti-roll bar
+of a conventional suspension unnecessary.
+
+The roll element requires an additional provision. The relative motion of the two
+bellcranks reverses sign between left-hand and right-hand roll, but a coil spring can only
+be loaded in compression. An anti-tension device is therefore used. The damper is held
+between two collars, and a pair of parallel rods connects the two ends of the unit along the
+outside of the dampers. This arrangement inverts the load path in the extension stroke:
+whichever way the unit moves, one collar advances towards the other and the spring is
+compressed. The spring is thus compressed in both the compression and the extension
+stroke.
+
+The reference state is the neutral position, in which both collars rest against their seats
+and the damper sits at its installed length, in the static position (Figure 3.19a). Wheel
+travel in either roll direction compresses the spring from this state, and the collar spacing
+is reduced by the same amount whether the unit shortens (Figure 3.19b) or lengthens
+
+
+54
+
+
+Suspension Geometry and Mode-Decoupling Architecture
+
+
+(Figure 3.19c). When the roll direction reverses, the spring first returns to the neutral
+position, where its force passes through zero, and is then compressed again by the opposite
+collar. The roll rate is therefore symmetric about the neutral position, and the spring never
+sees tension. The damper is used in the same way in both roll directions: its compression
+curve acts as the vehicle rolls away from the neutral position, and its rebound curve acts
+as it returns to it.
+
+Two consequences follow. No preload is required to keep the spring in compression, and
+the full compression stroke is available in each roll direction, which doubles the relative
+bellcrank travel that a given spring length can accommodate. This is what allows the high
+roll motion ratio adopted in Section 3.8.1.
+
+
+Figure 3.18: Concept layout of the roll–heave decoupled mechanism.
+
+
+The layout presented here is the functional concept, with the bellcranks represented
+as rigid bodies of arbitrary shape. Their detailed geometry follows from the load cases of
+Chapter 6, and the final assembly, once the elastic elements are selected and the mechanism
+is packaged against the monocoque, is presented in Chapter 7.
+
+
+3.8
+
+
+Motion-Ratio Framework of the Decoupled Architec-
+ture
+
+
+The bellcrank layout of Section 3.7 routes the wheel motion into two distinct elastic paths,
+each mounted between the two bellcranks of an axle. This has a direct consequence on
+the kinematic description of the suspension. In a conventional four-corner arrangement,
+a single Motion Ratio (MR) per corner, defined as the wheel displacement divided by the
+spring displacement, is sufficient to characterise the elastic behaviour. In the decoupled
+architecture the relationship between wheel motion and element displacement is mode-
+dependent and asymmetric, and six motion ratios are used to describe it, of which four
+are independent. The anti-tension device does not participate in this description: it only
+enforces that the roll element is loaded in compression for either roll direction.
+
+The four individual motion ratios relate each element to the jounce of a single wheel,
+the opposite wheel being held fixed. The bellcrank geometry does not guarantee that the
+
+
+3.8 Motion-Ratio Framework of the Decoupled Architecture
+
+
+55
+
+
+(a) Neutral position
+
+
+(b) Compression stroke
+
+
+(c) Extension stroke
+
+
+Figure 3.19: Anti-tension device: the spring is compressed from the neutral position in
+both directions of relative bellcrank motion.
+
+
+56
+
+
+Suspension Geometry and Mode-Decoupling Architecture
+
+
+two sides are equivalent, so these ratios may take distinct values on the left and right;
+whether they do on the present design is established in Section 5.5:
+
+
+• Individual heave motion ratios MRh,L and MRh,R: jounce of the left and right
+wheel, respectively, per unit displacement of the heave element.
+
+
+• Individual roll motion ratios MRr,L and MRr,R: jounce of the left and right
+wheel, respectively, per unit displacement of the roll element.
+
+
+The heave and roll motion ratios relate each element to the chassis motion it controls,
+and follow from the individual ones. Superposing the contributions of the two wheels gives
+the element displacement in each mode,
+
+
+δh = MRzLh,L + MRzRh,R , δr = MRzLr,L − MRzRr,R ,
+
+from which the heave motion ratio MR, defined for equal wheel displacements, and
+the roll motion ratio MRr, defined for equal and opposite wheel displacements, are the
+harmonic means of the corresponding pair:
+
+
+(3.1)
+
+
+2 2
+MR = 1 1 MRr = 1 1
++ +
+MRh,L MRh,R MRr,L MRr,R
+
+For a symmetric axle the two members of each pair are equal and the heave or roll
+ratio reduces to their common value.
+The heave and roll motion ratios govern the corresponding wheel rates and, through
+them, the natural frequencies of the sprung mass. The individual motion ratios capture
+the left–right asymmetry of the bellcrank geometry and are required whenever a single
+wheel is excited in isolation, as in the load cases of the bellcrank mechanism. The heave
+motion ratio MR is that of the shared heave element, on which both wheels act jointly, so
+that the element displacement under symmetric travel z is 2z/MR, and it is in this sense
+that it is carried through Chapter 4. The motion ratios are evaluated numerically, by
+imposing a finite vertical displacement ±∆z on the wheels in the heave or roll pattern and
+measuring the resulting element displacement. Because they vary along the suspension
+travel, any wheel rate derived from them is position-dependent rather than constant.
+
+
+,
+
+
+.
+
+
+(3.2)
+
+
+3.8.1
+
+
+Design Implications of the Motion Ratios
+
+
+Two consequences of this framework govern the bellcrank geometry.
+
+The first is that the individual roll motion ratio is independent of the heave motion
+ratio. In a conventional suspension the motion ratio is designed to rise with upward
+wheel travel, stiffening the corner towards the end of its stroke, but in roll this couples
+the two wheels unfavourably, since the progression cannot be applied to the loaded side
+alone without disturbing the heave response. The decoupled architecture removes this
+
+
+3.9 Chapter Conclusions
+
+
+57
+
+
+constraint, allowing the individual roll motion ratio to be shaped so that the loaded outer
+wheel becomes softer in roll, which reduces the jacking tendency discussed in Section 2.5.1
+and improves mechanical grip on the wheel carrying the larger share of the lateral load.
+
+The second is that the two elements impose opposite preferences on the pushrod po-
+sition. The roll element benefits from a high motion ratio, since the anti-tension device
+doubles the usable stroke and a high roll motion ratio keeps the roll damper within its
+favourable velocity and displacement window. The heave element benefits from a lower
+motion ratio, since it sees the combined displacement of both wheels, and a high motion
+ratio would demand a disproportionately stiff and long-stroke heave spring. The pushrod
+position is therefore one of the central packaging trade-offs of the bellcrank design, and it
+is resolved with the stiffness targets of Chapter 4.
+
+
+3.9
+
+
+Chapter Conclusions
+
+
+This chapter established the geometric and kinematic basis of the decoupled suspension.
+Starting from the design requirements and packaging constraints, the tyre data and the
+vehicle dynamic targets were defined, including the roll-centre heights justified through
+the load-transfer decomposition and the preliminary kinematic targets for camber, caster,
+and bump steer. From these, the outer hardpoints and the baseline suspension geometry
+were established.
+
+The core of the chapter is the mode-decoupling architecture: the bellcrank layout that
+routes the wheel motion into separate heave and roll elements, the anti-tension device
+that keeps the roll element in compression, and the motion-ratio framework that describes
+the mechanism. Because the bellcranks are not necessarily symmetric, four independent
+motion ratios are needed, from which the heave and roll ratios follow, and together they
+set the pushrod geometry through two opposing requirements. The virtual-work relations
+linking the motion ratios to the wheel rates are derived in Section 4.3, where they are first
+used.
+
+The baseline geometry and the motion-ratio framework provide the inputs for the elas-
+tic and damping definition of Chapter 4 and for the simulation environment of Chapter 5.
+
+
+58
+
+
+Suspension Geometry and Mode-Decoupling Architecture
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 4.3 (Heave Path Kinematics & MR Bounds) | PDF Pages: [96 97 98 99]
+====================================================================
+
+--- PDF p.96 ---
+62
+
+
+Elastic and Damping Definition
+
+
+F nom Fnom
+RRF = 2 δL,Faero = 26.8 N/mm, RRR = 2 δL,Raero = 31.1 N/mm.
+
+Both the magnitude and the distribution of the load come from a single CFD evalu-
+ation, so they correspond to the same operating condition. That evaluation was run at
+81.5 km/h, and the loads of Table 4.2 follow from scaling its coefficients to the reference
+velocity through Equation 4.2.
+
+The clearance verification uses a different condition. Its critical instant is the end
+of a straight, immediately before the brakes are applied: the vehicle is at its maximum
+speed, the platform has descended under the full aerodynamic load, and the braking weight
+transfer arrives before the speed has fallen appreciably. The coefficients are read from the
+straight-line aeromap at the lowest front and rear ride heights of the grid.
+
+Beyond that instant the attitude pitches, which loads the front axle further, while
+the speed falls, which unloads it; the two effects oppose one another and their net evolu-
+tion would require a coupled aerodynamic and vehicle simulation, so the end-of-straight
+condition is adopted as the representative instant.
+
+Because the tyre vertical stiffness is finite, the wheel rates must compensate for the
+elastic series effect of the tyre. From Equation 2.5, with Kt = 125.314 N/mm,
+
+
+(4.4)
+
+
+WR = RR Kt ,
+Kt − RR
+
+which gives WRF = 34.1 N/mm and WRR = 41.4 N/mm.
+
+
+(4.5)
+
+
+4.3
+
+
+Heave Path Kinematics and Motion-Ratio Bounds
+
+
+The bellcrank layout of Section 3.7 routes the symmetric component of the wheel motion
+through a single heave element mounted between the two bellcranks of each axle. Both
+wheels act on that element, so its displacement is proportional to the sum of the two
+wheel displacements, and the relation between wheel rate and spring rate differs from the
+conventional arrangement of one spring per corner.
+
+The relation follows from virtual work applied to the motion ratios of Section 3.8.
+Equating the work of the wheel forces to that stored in the heave spring, with both wheels
+loading it simultaneously,
+
+
+2 Fw δw = Fh δh,
+
+
+Fw = WR δw,
+
+
+Fh = K δh,
+
+
+(4.6)
+
+
+which together with the kinematic relation δh = 2δw/MR gives
+
+
+WR = MR2 K2 , δh = 2MRδw .
+
+The factor of two relative to the conventional WR = K/MR2 reflects the two wheels
+loading one element.
+
+
+(4.7)
+
+
+4.3 Heave Path Kinematics and Motion-Ratio Bounds
+
+
+63
+
+
+Therollpathfollowsfromthesameargumentappliedto anantisymmetricinput. With
+the two wheels displaced by +z and −z, the roll element carries the difference of the two
+contributions and is displaced by δr = 2z/MRr, while the wheel forces form a couple and
+do work 2 Fw z, so that
+
+
+2 Fw z = Fr δr,
+
+
+Fw = WRr z,
+
+
+Fr = Kr δr,
+
+
+(4.8)
+
+
+which gives the per-wheel roll-path wheel rate. The axle roll stiffness follows from it
+geometrically: the same pair of displacements corresponds to a body roll angle φ = 2z/t
+and the couple they produce is Fw t, so Kφ = Fwt/φ, and
+
+
+WRr = MR2 Kr2 ,
+r
+
+with Kr the roll spring stiffness, MRr the individual roll motion ratio and t the track
+
+width. These are the elastic input for the roll sizing of Section 4.5; the remainder of the
+
+present section concerns the heave path.
+
+
+Kφ = 21 WRr t2,
+
+
+(4.9)
+
+
+4.3.1
+
+
+Kinematic Lower Bound
+
+
+The total wheel travel w must be accommodated within the available spring stroke S =
+50 mm, which gives
+
+
+2w 2 × 55
+MR ≥ = = 2.2.
+
+S 50
+
+The travel adopted is w=55 mm: the regulations require 50 mm with at least 25 mm
+
+of jounce, and the additional 5 mm is carried as margin.
+
+
+(4.10)
+
+
+4.3.2
+
+
+Static Position and the Adopted Motion Ratio
+
+
+The travel available in each direction follows from where the element sits under the static
+load. At equilibrium the element carries Fh = MR Wc, with Wc the sprung corner weight,
+and with K = WR MR2/2 the static compression is
+
+
+δstatic = Fh = 2 Wc .
+h K MR WR
+
+The spring is installed at its free length with the damper fully extended, so this is
+also the extension travel available before it unseats. The design values give 13.7 mm at
+the front and 13.1 mm at the rear, leaving 36.3 mm and 36.9 mm of element travel in
+compression.
+
+Referred to the wheel through δw = δh MR/2, the same figures are 15.1 mm of rebound
+and 39.9 mm of jounce at the front. The total wheel travel is therefore S MR/2 = 55 mm,
+so selecting the motion ratio is equivalent to selecting the total travel, and the rebound
+
+
+(4.11)
+
+
+64
+
+
+Elastic and Damping Definition
+
+
+share is the static wheel deflection Wc/WR, which does not depend on the motion ratio.
+The jounce share exceeds the minimum 25 mm the regulations demand.
+
+There is no upper bound imposed, but raising the motion ratio is unfavourable on two
+counts: the spring rate required for a given wheel rate grows as MR2, and the element
+displacement, and with it the damper velocity, falls as 1/MR. The lower bound is therefore
+adopted,
+
+
+MR = 2.2,
+
+
+(4.12)
+
+
+this being the smallest motion ratio that accommodates the full wheel travel within the
+available stroke, and therefore the one that requires the lowest spring rate. The lower rate
+is favourable beyond the springs: it reduces the forces transmitted to the bellcrank pivots
+and to the chassis attachments, which eases the structural verification of Chapter 6.
+
+
+4.4
+
+
+Anti-Features
+
+
+4.4.1
+
+
+Anti-Dive from the Nose-Dive Constraint
+
+
+With the front ride rate fixed by the aerodynamic constraint, the anti-dive percentage is
+no longer a free parameter: it follows from requiring that the front chassis displacement,
+under maximum braking with the end-of-straight aerodynamic load, does not exceed δclr.
+
+The vertical force per front wheel is the irreducible aerodynamic contribution FL,F /2
+plus the residual mechanical contribution (1 − AD)∆W x,b/2, the anti-dive geometry car-
+rying a fraction AD of the longitudinal transfer through the links rather than through the
+springs. Imposing the constraint,
+
+
+FL,F + (1 −2AD) ∆W x,b = δclr RRF ,
+
+
+AD = 1 − 2 δclr RRF − F L,F ,
+∆Wx,b
+
+
+(4.13)
+
+
+which with the values of Tables 4.1 and 4.2 gives a requirement of 36.4 %.
+
+That figure carries more uncertainty than its two decimal places suggest, and the
+sensitivity is worth stating before the geometry is compared against it. Differentiating
+Equation 4.13 with respect to the clearance limit gives 2RRF /∆Wx,b, or 6.9 percentage
+points of anti-dive per millimetre, and with respect to the aerodynamic load gives 1/∆Wx,b,
+or 1.4 points per per cent of downforce. Table 4.3 evaluates both.
+
+
+Table 4.3: Anti-dive requirement as a function of the clearance limit and of the end-of-
+straight lift coefficient.
+
+
+δclr [mm]
+
+AD required [%]
+
+Cbr relative to nominal
+l
+
+AD required [%]
+
+
+28
+50.3
+
+−5 %
+29.3
+
+
+29 30
+43.4 36.4
+
+nominal
+
+36.4
+
+
+31 32
+29.5 22.6
+
++5 %
+
+43.6
+
+
+4.4 Anti-Features
+
+
+65
+
+
+The second row is the decisive one, because it is not a margin that was chosen. Five
+per cent is a modest allowance for the uncertainty of a single CFD evaluation, yet it moves
+the requirement by seven points in either direction. The requirement is therefore of the
+order of 36 %, known to something like ±7 points.
+The geometry implemented in Chapter 3 delivers
+
+
+AD = 32.8 % ,
+
+
+(4.14)
+
+
+which leaves 28.5 N of the longitudinal transfer to be carried by the springs beyond what
+the requirement assumes, and therefore 0.5 mm of additional front displacement. The
+front axle descends 30.5 mm rather than 30.0 mm at the critical instant, against a static
+ride height of 37.5 mm: the margin against contact falls from 7.5 mm to 7.0 mm. The
+shortfall is a fraction of the uncertainty in the requirement itself, and the geometry is
+retained.
+
+This value supersedes the preliminary 30 % adopted in Section 3.4 from literature
+benchmarks, and sits well within the geometric ceiling of 50 %, so the pitch-control au-
+thority is obtained without forcing the links towards the drawbacks of high anti-dive
+discussed in Section 2.5.1.
+
+At the rear, under maximum acceleration with the design-point aerodynamic load and
+with no anti-squat geometry, the chassis displacement is
+
+
+δR = FL,R2+RR∆WR x,a = 26.1 mm,
+
+leaving 3.9 mm of margin. The superposition is deliberately conservative, since maximum
+acceleration occurs at low speed where the aerodynamic load is a fraction of its design-
+point value, and the two do not in fact coincide. The bump-side constraint at the rear
+is therefore not binding, in contrast to the front nose-dive constraint. The rebound side
+requires a separate treatment.
+
+
+(4.15)
+
+
+4.4.2
+
+
+Anti-Lift and Anti-Squat from the Rebound Constraint
+
+
+The anti-dive percentage was driven by a ground-clearance limit. The rear requirements
+are of a different nature: they concern the integrity of the spring-damper assembly.
+
+The governing condition is that the heave spring remain in compression throughout
+the operating envelope. If dynamic extension reduces the compression to zero the spring
+leaves its seat and drops out of the load path, and an impulsive reaction is transmitted
+to the chassis when contact is recovered. A minimum residual compression of 5 mm is
+imposed at the worst rebound event of each axle, which is ten per cent of the spring stroke.
+
+The worst rebound event at the rear is the mechanical-only component of maximum
+braking at low speed, where the aerodynamic load no longer compensates the longitudinal
+transfer. The element extension without anti-lift is ∆Wx,b/(WRR MR) = 8.5 mm, which
+against the static compression of 13.1 mm leaves only 4.6 mm. Imposing the constraint,
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 4.5.4 & 4.9.1 (Roll MR & Combined Travel) | PDF Pages: [103 104 105 118 119 120]
+====================================================================
+
+--- PDF p.103 ---
+4.5 Spring Rates
+
+
+69
+
+
+Thefront-to-rear distributiongoverns thelateralloadtransfer distributionand, through
+it, the steady-state balance. As established in Section 2.2.11, the total lateral load transfer
+of each axle is the sum of an unsprung, a geometric and an elastic contribution; the first
+two are fixed by the masses and the roll-centre heights, and the elastic part is distributed
+between the axles in proportion to their roll stiffness.
+
+A balanced 50/50 distribution is adopted as the baseline. Splitting Equation 4.24
+equally gives 244.8 Nm/deg per axle at the ground, and removing the tyre roll stiffness
+of Equation 4.25 from the series combination yields the mechanical stiffness each pair of
+springs must provide,
+
+
+Kmec = Kmec = 289.9 Nm/deg.
+φ,F φ,R
+
+
+(4.26)
+
+
+Evaluating the load-transfer decomposition for this distribution gives LLTDF = 48 %,
+a marginally rear-biased balance, retained as the starting point with the deliberate possi-
+bility of biasing it forward through the front-to-rear ratio of the roll spring rates.
+
+
+4.5.4
+
+
+Roll Spring and Motion-Ratio Selection
+
+
+The mechanical axle roll stiffness is delivered by the roll spring rate acting through the
+roll motion ratio. Combining Equation 4.9 gives Kφ = Krt2/MRr2, which solved for the
+motion ratio maps each available spring to a roll motion ratio,
+
+
+
+MRr = t KKmecr .
+
+φ
+
+admissible roll motion ratio is bounded on two sides. Both stiffnesses enter in consistent
+units: Kr in N/mm and Kφmec converted to N mm/rad, so that the ratio is dimensionless
+and MRr follows from the track in millimetres. The upper side is set by the range of
+spring rates the supplier offers; the lower side by the ±25 mm the element has in each
+direction, since it sits at mid-stroke — the anti-tension device of Section 3.7 compresses
+the spring for either direction of roll — and the element travel is 2δw/MRr, so a lower
+motion ratio demands a longer stroke for the same roll angle. The resulting window is
+given in Table 4.6.
+
+
+(4.27)
+
+
+Table 4.6: Roll motion ratio and stroke limit for the available roll spring rates, 50/50
+distribution.
+
+
+Kr [N/mm]
+MRr [–]
+Element travel @ 1.5° [mm]
+Roll angle at ±25 mm [°]
+
+
+20
+1.32
+23.8
+1.6
+
+
+25
+1.47
+21.3
+1.8
+
+
+30
+1.61
+19.5
+1.9
+
+
+35
+1.74
+18.0
+2.1
+
+
+40
+1.86
+16.9
+2.2
+
+
+45
+1.97
+15.9
+2.4
+
+
+50
+2.08
+15.1
+2.5
+
+
+A roll spring rate of 50 N/mm is selected for both axles, placing the roll motion ratio
+at MRr = 2.08. This is the highest motion ratio attainable with the available spring range
+while meeting the roll gradient target, and it is preferred on packaging grounds: it eases
+
+
+70
+
+
+Elastic and Damping Definition
+
+
+the routing of the roll element within the bellcrank assembly, keeps the roll damper in a
+favourable velocity range, and brings the roll motion ratio closer to that of the heave path.
+The roll element then uses 15.1 mm of its travel at the aerodynamically limited roll angle.
+
+The balance can be biased forward within the same bellcrank geometry by softening
+the rear spring, since the front already uses the stiffest available. Table 4.7 gives the effect;
+the baseline 50/50 is retained, with the other two options available should testing call for
+a more understeer-biased balance. The selected roll stiffness configuration is presented in
+Table 4.8.
+
+Table 4.7: Effect of the front/rear roll spring choice on the front lateral load transfer
+distribution.
+
+
+Roll springs F/R [N/mm]
+50 / 50
+50 / 45
+50 / 40
+
+
+Front roll stiffness share [%]
+50.0
+52.6
+55.6
+
+
+LLTDF [%]
+48.0
+49.7
+51.7
+
+
+Table 4.8: Selected roll stiffness configuration.
+
+
+Parameter
+Roll spring rate, Kr [N/mm]
+Roll motion ratio, MRr [–]
+Mechanical axle roll stiffness, Kmec [Nm/deg]
+φ
+
+Roll stiffness distribution [%]
+Resulting roll gradient [deg/g]
+Front lateral load transfer distribution [%]
+
+
+Front Rear
+50 50
+2.08 2.08
+289.9 289.9
+
+50 50
+
+0.94
+
+48
+
+
+4.5.5
+
+
+Sensitivity to the Roll Gradient Target
+
+
+The roll gradient is the one elastic target in this chapter whose supporting criterion carries
+a discretionary margin, and the whole roll-side sizing rests on it. Table 4.9 re-evaluates
+the derivation chain for a range of gradients, every column recomputed from the same
+equations.
+
+The table reads from left to right and its columns are of two kinds. The gradient in
+the first column fixes the roll angle at the design acceleration in the second, and from
+that angle the table branches. One branch is aerodynamic and empirical: the downforce
+change in the third column is read from the skidpad aeromap of Table 4.5 at that angle,
+by linear interpolation between its tabulated points. The other branch is mechanical and
+analytical: the roll stiffness in the fourth column follows from the same angle through
+Equation 4.24, the mechanical stiffness of the springs from Equation 4.25 once the tyre
+is removed from the series combination, and the roll motion ratio from Equation 4.27;
+together they are what the target costs. The downforce and the stiffness are therefore two
+independent consequences of one roll angle and not of one another: no force in the third
+column acts on the stiffness in the fourth, and the table places them side by side only so
+that the exchange between them can be read on a single line.
+
+
+4.6 Vehicle Models
+
+
+71
+
+
+Table4.9: Roll-sidesizingre-evaluatedforarangeofrollgradienttargets. Thelastcolumn
+is the fraction of the mechanical roll stiffness that survives the series connection with the
+tyre.
+
+
+Kmec
+φ
+
+[Nm/deg]
+
+889.7
+641.1
+501.4
+349.8
+289.9
+269.0
+218.8
+
+
+dφ/dny
+
+[deg/g]
+
+0.4
+0.5
+0.6
+0.8
+0.938
+1.0
+1.2
+
+
+φ at
+
+1.6 g
+
+0.64°
+0.80°
+0.96°
+1.28°
+1.50°
+1.60°
+1.92°
+
+
+∆ down-
+
+force [%]
+
+−0.9
+−3.7
+−6.4
+−7.4
+−7.7
+−8.4
+−10.6
+
+
+Kφ
+[Nm/deg]
+
+1137.0
+911.2
+760.6
+572.4
+489.6
+459.5
+384.3
+
+
+MRr
+
+[–]
+
+1.19
+1.40
+1.58
+1.90
+2.08
+2.16
+2.40
+
+
+fφ
+[Hz]
+
+8.03
+7.33
+6.77
+5.94
+5.51
+5.35
+4.90
+
+
+Series
+
+yield
+
+64 %
+71 %
+76 %
+82 %
+84 %
+85 %
+88 %
+
+
+Moving from 0.938 to 0.6 deg/g recovers 1.3 percentage points of downforce for a 73 %
+increase in the mechanical stiffness the springs must deliver, and moving to 0.5 deg/g
+recovers 4.0 points for a 121 % increase. The tyre is the reason: because the mechanical
+roll stiffness acts in series with the tyre roll stiffness of 1575 Nm/deg per axle, the fraction
+that reaches the vehicle falls as the target is tightened, from 84 % at the adopted gradient
+to 71 % at 0.5 deg/g and 64 % at 0.4 deg/g. Beyond that point a growing share of
+any additional spring stiffness is absorbed by tyre compliance and never contributes to
+controlling the platform, and the attainable roll damping ratio falls with it.
+
+The tabulated downforce change of Table 4.5 is not monotonic across the sampled
+range: it rises at 0.5° before falling, and recovers slightly between 2.0° and 2.5°. Whether
+these features are physical or reflect the resolution of the map has not been established, and
+the choice of 1.5° rests on the flat interval between 1.0° and 1.5° being real. That interval
+is worth 0.6 percentage points of downforce and 73 % of the mechanical roll stiffness the
+springs must deliver, so if the plateau proved to be an artefact the target would have to be
+revisited at 1.0°. Refining the aeromap over that interval is therefore the single most useful
+addition to the data supporting this section. The target of Equation 4.21 is retained.
+
+
+4.6
+
+
+Vehicle Models
+
+
+The elastic definition is complete, but the damping cannot be established from it directly:
+the dynamics of the unsprung mass and the modal behaviour of the sprung mass have to
+be represented first. Two models are used, the simplest that supports each question.
+
+
+4.6.1
+
+
+Quarter-Car Model
+
+
+The quarter-car model of Figure 4.1 is the simplest that represents the heave behaviour
+of a single corner with the tyre as a separate degree of freedom, and is the standard two-
+degree-of-freedom idealisation of ride analysis [6, 29]. It comprises a corner sprung mass
+ms,c supported on the wheel-referred rate WR and damping cw, and a corner unsprung
+
+
+84
+
+
+Elastic and Damping Definition
+
+
+so that the baseline and its derivative come from one dataset. On that map the balance
+at the static attitude is 56.5 %, so at maximum braking the 9.4 percentage points this
+gives carry it forward to some 66 %. No pitch target was imposed by the sizing method,
+so this is reported as an outcome; it is accepted because the migration is transient and
+acts in the favourable direction, loading the front axle at the moment the front tyres carry
+the braking effort. Bounding transient balance migration independently would require lap
+simulation, and is identified as future work.
+
+
+1.5
+
+
+1.393° steady, 4.5 % overshoot
+
+
+1
+
+
+0.5
+
+
+ramp to 1.51 g in 0.2 s
+
+
+0
+
+
+2,000
+
+1,000
+
+
+struck wheel
+opposite wheel
+
+
+0
+
+−1,000
+
+−2,000
+
+
+warp mode, reached only
+through the roll damper
+
+
+15
+10
+5
+0
+−5
+−10
+−15
+0
+
+
+ramp to 1.8 g, elastic pitch only
+
+
+front
+rear
+
+
+0.2
+
+
+0.4
+
+
+0.6
+Time [s]
+
+
+0.8
+
+
+1
+
+
+1.2
+
+
+Figure 4.6: Transient responses at the nominal damping: lateral acceleration ramp, single-
+wheel kerb strike, and braking ramp.
+
+
+4.9
+
+
+Travel, Clearance and Requirement Verification
+
+
+4.9.1
+
+
+Combined Roll and Heave Travel
+
+
+The stroke figures established above concern the heave path alone. In a four-corner layout
+that would be sufficient, since a single damper per corner sees every component of the
+wheel motion and its stroke bounds the wheel travel directly. The decoupled architecture
+
+
+Ride height [mm]
+
+
+Dynamic tyre load [N]
+
+
+Roll angle [°]
+
+
+4.9 Travel, Clearance and Requirement Verification
+
+
+85
+
+
+removes that guarantee: the heave element responds only to the symmetric component
+and the roll element only to the antisymmetric one, so neither constrains the other and a
+wheel can continue to travel through roll after the heave element has reached its limit.
+Adding the two isolated maxima is unnecessarily severe, since maximum braking and
+maximum lateral acceleration cannot occur together. The tyres are limited to a combined
+envelope, taken here as the friction ellipse [6]
+
+ 2 
+
+nx + ny
+nx,max ny,max
+
+and the aerodynamic load must be scaled with the square of the speed as the envelope
+is traversed, since the two extremes occur at very different speeds: the skidpad lateral
+acceleration corresponds to approximately 42 km/h, where the front downforce is a sixth
+of its value at 100 km/h.
+
+
+2
+
+= 1,
+
+
+(4.40)
+
+
+Table 4.16: Front loaded-corner displacement around the friction ellipse, with the aero-
+dynamic load scaled by the square of the speed compatible with each lateral acceleration.
+Element travels include the static compression and are referred to the suspension deflec-
+tion, with the tyre deflection removed. The governing case is straight-line braking.
+
+
+nx [g]
+
+1.80
+1.56
+1.16
+0.90
+0.31
+0.00
+
+
+ny [g]
+
+0.00
+0.75
+1.16
+1.31
+1.49
+1.51
+
+
+Dive [mm]
+
+30.5
+9.8
+8.7
+7.8
+5.2
+3.6
+
+
+Roll [mm]
+
+0.0
+7.4
+11.4
+12.8
+14.6
+14.8
+
+
+Corner [mm]
+
+30.5
+17.2
+20.1
+20.6
+19.8
+18.5
+
+
+Heave / roll element [mm]
+
+35.5 / 0.0
+20.7 / 7.1
+19.8 / 10.9
+19.0 / 12.4
+16.9 / 14.0
+15.6 / 14.3
+
+
+Table 4.16 shows that the governing condition is straight-line braking and not any
+combined point, because the loss of aerodynamic load in the slower combined cases more
+than offsets the roll contribution. No element approaches its stroke limit: the heave
+element reaches 35.5 mm including static compression against the 50 mm of heave stroke,
+and the roll element 14.3 mm against the ±25 mm it has in each direction. The verification
+also confirms that superimposing roll on the braking case does not worsen the clearance,
+because the two contributions peak at opposite ends of the speed range.
+
+The result depends on the speed scaling and would differ if the vehicle were to sustain
+high lateral acceleration at high speed. On the Formula Student events considered here
+the highest sustained lateral accelerations occur in slow corners, so the assumption holds;
+on a circuit with fast corners it would have to be revisited. It also identifies straight-
+line braking, and not any combined manoeuvre, as the governing case for the kinematic
+clearance study of wishbone travel, driveshaft plunge and tyre clearance.
+
+
+4.9.2
+
+
+Verification of the Derived Requirements
+
+
+The requirements derived through this chapter are collected here against the values the
+design achieves (Table 4.17). Three of them are satisfied by construction, because a design
+
+
+86
+
+
+Elastic and Damping Definition
+
+
+parameter was solved from them, and the rest are verified, because the value follows from
+a calculation that could have failed.
+
+
+Table 4.17: Requirements from which a design parameter was solved.
+
+
+Requirement
+
+Platform excursion under steady aerody-
+namic load
+Residual spring compression in rebound
+Roll angle at design lateral acceleration
+
+
+Limit
+15 mm
+
+
+Achieved
+15.0 mm
+
+
+Parameter solved
+RRF , RRR
+
+
+≥5 mm
+
+1.5°
+
+
+5.0 mm
+
+1.5°
+
+
+AL ≥4.57 %
+Kφ
+
+
+As seen in Table 4.18, only the first line does not close exactly, by the 0.53 mm
+that Section 4.4.1 attributes to the difference between the anti-dive requirement and the
+geometry implemented, and it is accepted there.
+
+The roll gradient line carries most of the positive weight. The target was derived
+from the aeromap and used to size the roll springs; the achieved value was obtained
+by integrating a lateral acceleration ramp through the seven-DOF model, a route that
+shares no intermediate quantity with the sizing. The two agree to within 1.7 %, which
+is the strongest single piece of evidence that the elastic chain of this chapter is internally
+consistent.
+
+The last two lines have least margin. The damper requirement is met only with a
+deliberate valve selection, and the in-phase wheel-hop mode reaches ξ = 0.93, close enough
+to critical that any further increase in heave damping during testing would push it past.
+
+
+Table 4.18: Requirements verified against independently computed values.
+
+
+Requirement
+
+Chassis clearance in braking
+Roll gradient, transient response
+Front heave spring compression
+Rear heave spring compression
+Roll element travel at φmax
+Rear chassis displacement in accel-
+eration
+Loaded-corner clearance, combined
+event
+Total wheel travel
+Jounce travel
+Rear anti-features against practical
+ceiling
+Damper coefficients against adjust-
+ment range
+Wheel-hop damping below critical
+
+
+Limit / target
+
+30 mm
+0.938 deg/g
+≤50 mm
+≤50 mm
+≤25 mm
+≤30 mm
+
+
+Achieved
+
+30.5 mm
+0.922 deg/g
+35.5 mm
+31.0 mm
+15.1 mm
+26.1 mm
+
+
+Verdict
+
+see above
+satisfied
+satisfied
+satisfied
+satisfied
+satisfied
+
+
+<37.5 mm
+
+
+30.5 mm
+
+
+satisfied
+
+
+≥50 mm
+≥ 25 mm
+≤20 %
+
+
+55 mm
+39.9 mm
+4.6 %
+
+
+satisfied
+satisfied
+satisfied
+
+
+KW V5 range
+
+
+covered
+
+
+satisfied, with valve selection
+
+
+< 1
+
+
+0.93
+
+
+satisfied
+
+
+4.9.3
+
+
+Outputs for the Multibody Model
+
+
+Table 4.19 collects the quantities carried forward, at the values used in the multibody
+model.
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 5.3-5.5 (MR, Rate, Decoupling Efficiency, 1-Wheel) | PDF Pages: [131 132 133 134 135 136 137 138]
+====================================================================
+
+--- PDF p.131 ---
+5.3 Motion Ratio Verification
+
+
+97
+
+
+Table 5.2: Data used to build the multibody model.
+
+
+Input
+
+Front hardpoints
+Rear hardpoints
+Heave spring rate, front / rear
+Roll spring rate, both axles
+Heave element damping, front / rear
+Roll element damping, both axles
+Heave element installed length, front / rear
+Roll element installed length, front / rear
+Tyre free radius
+Tyre vertical rate
+Wheelbase / track
+Centre of gravity height
+Drive / brake distribution, front
+
+
+Value
+
+Tab. 3.11
+Tab. 3.10
+83 / 100 N/mm
+50 N/mm
+4.36 / 5.05 kNs/m
+1.50 kNs/m
+279.0 / 280.0 mm
+262.3 / 272.7 mm
+205.74
+125.314 N/mm
+1530 / 1200 mm
+280 mm
+50 / 55 %
+
+
+Source
+
+Sec. 3.6
+Sec. 3.6
+Tab. 4.19
+Tab. 4.19
+Tab. 4.11
+Tab. 4.11
+Sec. 4.3.2
+Sec. 4.3.2
+Data
+Tab. 4.1
+Tab. 3.1
+Tab. 3.1
+Vehicle configuration
+
+
+motion the travel is symmetric by nature, and ±27.5 mm corresponds to 2.6° of body roll
+on the 1200 mm track, which covers the design roll angle of 1.5° with margin.
+
+
+Table 5.3: Analyses performed on the multibody model.
+
+
+Analysis
+Parallel wheel travel
+
+
+Input
+
+−15.1 to +39.9 mm front,
+−14.4 to +40.6 mm rear
+
+
+Quantities extracted
+
+Heave motion ratio, ride and wheel rates,
+camber gain, bump steer, caster, kingpin
+inclination
+
+Roll motion ratio, coupling of the heave
+path to roll, roll-centre migration, camber
+in roll, roll steer
+
+Left–right symmetry of the individual mo-
+tion ratios
+
+Ackermann relation
+
+
+Opposite wheel travel
+
+
+±27.5 mm, equivalent to
+2.6° of roll
+
+
+Single-wheel travel
+
+
+±27.5 mm, one wheel at
+a time
+
+To ±11.5° at the road
+wheel
+
+
+Steering sweep
+
+
+Every analysis is run about the static position, which the installed element lengths of
+Table 5.2 establish.
+
+
+5.3
+
+
+Motion Ratio Verification
+
+
+Before any result is extracted, the model is checked against the quantities it should repro-
+duce by construction. The motion ratios are the natural choice, since every stiffness in
+Chapter 4 depends on them and the wheel rate scales with their square.
+
+
+Table 5.4: Motion ratios measured in the multibody model against the design values.
+
+
+Path
+
+Heave, front
+Heave, rear
+Roll, front
+Roll, rear
+
+
+Design
+
+2.20
+2.20
+2.08
+2.08
+
+
+Measured
+
+2.20
+
+2.20
+
+2.08
+
+2.08
+
+
+98
+
+
+Multibody Model and Kinematic Verification
+
+
+As seen in Table 5.4 ,all four paths agree within one per cent, which establishes that
+the hardpoints implemented in the model reproduce the geometry from which the elastic
+sizing was derived. The motion ratio is not exactly constant along the travel, as verified
+in Figure 5.3 for heave motion and Figure 5.4 for roll motion, which is the one assumption
+of Chapter 4 the model can test; its variation is quantified through its effect on the rate
+in Section 5.4, and it is also the physical origin of the residual coupling examined next.
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.3: Heave element displacement in parallel travel, from which the heave motion
+ratio is obtained.
+
+
+5.4
+
+
+Rate Verification
+
+
+The motion ratios establish that the kinematics are correct, but the quantity the elastic
+sizing actually delivers is the rate at the wheel, and it depends on the square of the motion
+ratio. It is therefore checked directly.
+
+The rear traces are shown to +33 mm (Figures 5.5 and 5.6), beyond which the differ-
+entiated rate becomes unreliable close to the end of the travel.
+
+As verified in Table 5.5, the front axle reproduces the derived values almost exactly,
+to within a few tenths of a per cent on both rates. The rear exceeds them by two to four
+per cent, in the same direction on both rates.
+
+
+5.5 Decoupling Efficiency
+
+
+99
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.4: Roll element displacement in opposite travel, from which the roll motion ratio
+is obtained.
+
+
+Table 5.5: Rates at the static position, measured in the multibody model against the
+values derived in Chapter 4.
+
+
+Quantity
+
+Front ride rate [N/mm]
+Rear ride rate [N/mm]
+Front wheel rate [N/mm]
+Rear wheel rate [N/mm]
+
+
+Derived
+
+26.8
+
+31.1
+
+34.1
+
+41.4
+
+
+Measured
+
+26.9
+
+31.8
+
+34.2
+
+42.9
+
+
+Deviation
+
++0.3 %
++2.1 %
++0.2 %
++3.7 %
+
+
+The rate is not constant along the travel, and the figures give the variation directly.
+At the front it spans 25.4 to 27.1 N/mm and at the rear 30.4 to 32.4 N/mm, in both cases
+rising to a maximum near the middle of the jounce travel and falling thereafter. Referred
+to the static value that is a variation of some three per cent, so the treatment of the rate
+as constant in Chapter 4 is supported over the whole travel and not only over the small
+excursions the aerodynamic platform requirement allows.
+
+
+5.5
+
+
+Decoupling Efficiency
+
+
+Two tests isolate the effect. In parallel travel the roll element should not move at all,
+and its displacement measures the coupling of the roll path to heave; in opposite travel
+
+
+100
+
+
+Multibody Model and Kinematic Verification
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.5: Ride rate against wheel travel in parallel travel.
+
+
+the heave element should not move, and its displacement measures the converse. Each
+parasitic displacement is normalised by the travel of the element that the same test drives.
+
+The architecture therefore achieves about 99% decoupling on the heave path and 98.5 %
+on the roll path, as represented in Figures 5.7 and ??, and quantified in Table 5.6 with
+the two axles agreeing closely enough to confirm that the geometry is consistent from one
+end of the vehicle to the other. Although, it is important to highlight that most of the
+coupling occurs near the end of the travel, so in the major of the events, the coupling is
+below 0.5 % in the both paths. Both parasitic displacements originate in the same second-
+order geometric effect identified below,corresponding to even functions of the wheel travel,
+symmetric parabolas with their extremum at the static position. A left-right asymmetry
+in the rocker geometry would produce odd functions, linear through the origin, and none
+is observed.
+
+The coupling is therefore a second-order geometric effect arising from the variation of the
+motion ratio measured in Section 5.3, and it decays quadratically as the travel is reduced:
+at the design roll angle of 1.5° the parasitic force in the heave element is 13.4 N at the front
+and 16.2 N at the rear, against the 1134 N and 1315 N those elements carry statically.
+
+The practical consequence is a small elastic jacking effect: rolling the vehicle shortens
+the heave element slightly and therefore raises the chassis. At the design roll angle the
+
+
+5.5 Decoupling Efficiency
+
+
+101
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.6: Wheel rate against wheel travel in parallel travel.
+
+
+Table 5.6: Residual coupling between the elastic paths
+
+
+Test
+
+Parallel travel, roll element
+Parallel travel, roll element
+Opposite travel, heave element
+Opposite travel, heave element
+
+
+Axle
+
+Front
+Rear
+Front
+Rear
+
+
+Parasitic travel
+
+0.383 mm
+
+0.400 mm
+
+0.282 mm
+
+0.446 mm
+
+
+Reference travel
+
+39.9 mm
+
+40.4 mm
+
+28.75 mm
+
+29.00 mm
+
+
+Coupling
+
+0.96 %
+0.99 %
+0.99 %
+1.54 %
+
+
+rise is 0.2 mm, against the 15 mm of platform excursion the aerodynamic sizing allows. It
+is negligible for platform control, but it is a real effect that the analytical model cannot
+see, and it is reported here for that reason.
+
+
+5.5.1
+
+
+Single-Wheel Input and Left–Right Symmetry
+
+
+Parallel and opposite travel are the symmetric and antisymmetric combinations of the
+wheel inputs, and a suspension that behaved differently on the two sides would still satisfy
+both tests if the asymmetry happened to cancel. Displacing one wheel at a time removes
+that possibility, since each side is then exercised in isolation.
+
+The result shown in Figures 5.9 and 5.10 is unambiguous. The heave element traces for
+a left-wheel and a right-wheel input coincide exactly, which is expected of a element that
+responds to the sum of the two wheel displacements irrespective of which wheel supplies
+
+
+102
+
+
+Multibody Model and Kinematic Verification
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.7: Roll element displacement in parallel travel
+
+
+(a) Front axle
+
+
+(b) Rear axle
+
+
+Figure 5.8: Heave element displacement in opposite travel
+
+
+5.6 Roll Centre Position and Migration
+
+
+103
+
+
+it. The roll element traces are exact mirror images about the static position, which is
+likewise expected of a differencing element. Both hold at each axle.
+
+
+(a) Heave element
+
+
+(b) Roll element
+
+
+Figure 5.9: Element displacement at the front axle for a single-wheel input, with the left
+and right wheels driven in turn.
+
+
+Section3.8admitsdistinctindividualmotionratiosontheleftandrightsides, sincethe
+bellcrank geometry does not guarantee that the two are equivalent; establishing whether
+they differ on the present design is one of the questions the model was built to answer.
+The measurements resolve it: the parasitic curves reported above are even functions,
+which excludes an asymmetric contribution, and the single-wheel traces coincide or mirror
+to within the resolution of the analysis. The individual motion ratios therefore take the
+same value on both sides of each axle, and the residual coupling is a second-order geometric
+effect rather than a left–right imbalance.
+
+
+5.6
+
+
+Roll Centre Position and Migration
+
+
+The roll-centre heights selected in Section 3.3.2 were obtained from a front-view construc-
+tion. The multibody model returns 88 and 94.3 mm, against the design values of 90
+and 96 mm, as shown in Figure 5.11. The residual difference of approximately 1.7 mm
+may corresponds to the tyre deflection under the static corner load, which the analytical
+construction does not include.
+
+
+104
+
+
+Multibody Model and Kinematic Verification
+
+
+(a) Heave element
+
+
+(b) Roll element
+
+
+Figure 5.10: Element displacement at the rear axle for a single-wheel input.
+
+
+The migration of the roll centre through roll is reported in both components, because
+the lateral component (Figure 5.12) is the larger of the two and is not visible in the
+vertical trace alone. Over ±27.5 mm of opposite travel, equivalent to 2.6° of roll, the rear
+roll centre descends 28 mm and displaces laterally by 320 mm. Scaled to the design roll
+angle this is a lateral migration of approximately 180 mm, or thirty per cent of the half
+track, against a vertical migration of some 16 mm.
+
+A lateral migration of that magnitude moves the roll axis out of the vehicle centre
+plane and introduces an asymmetric jacking component that the symmetric roll analysis
+of Chapter 4 does not represent. Both lateral traces are linear in wheel travel, which is
+the favourable aspect of the result: the migration is proportional to roll angle and does
+not change character through the travel, so its effect on the balance is at least predictable.
+
+The qualitative conclusion, that the lateral migration dominates the vertical one and
+is large enough to warrant attention, is common to both front and rear axles.
+
+
+5.7
+
+
+Camber Behaviour
+
+
+The camber characteristics are reported for both excitation modes, since the decoupled
+architecture separates them and they are governed by the same front-view geometry that
+sets the roll centre.
+
+====================================================================
+SOURCE: Ventura Lecha (2025) Ch. 5.1.3 & 5.2.4-5.2.5 (Travel & Clearance) | PDF Pages: [51 52 53 54]
+====================================================================
+
+--- PDF p.51 ---
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 49
+
+
+ 
+
+1
+·
+
+
+!
+
+= 0 .16 mm/G
+
+
+zBrk = m ·a2x ··Lh CoG
+
+
+AntiLif t
+k wH |R
+
+
+1
+
+
+AntiDive
+k wH |F
+
+
+(30)
+
+
+ 
+
+1
+·
+
+
+!
+
+= 1 .08 mm/G
+
+
+zAcc = m ·a2x ··Lh CoG
+
+
+AntiRise
+k wH |F
+
+
+1
+
+
+AntiSquat
+k wH |R
+
+
+(31)
+
+
+5.1.3 Heave Wheel Travel
+
+Calculating the required wheel travel is needed, as it will serve as a constraint when designing the
+bellcrank kinematics in Section 6.2. Additionally, the distribution of heave wheel travelhow
+the total travel is allocated between bump and rebound displacementmust also be considered.
+
+
+To determine the necessary heave wheel travel, the jounce of each wheel (zu ) is calculated for
+the longitudinal load cases of 1.5G Acceleration and 1.8G Braking using Equation 32:
+
+
+m ·ax ·h CoG ·(1 AntiRise ) =
+
+kwH |R ·L
+m ·ax ·h CoG ·(1 AntiDive ) = 10 .5 mm
+
+kwH |R ·L
+= m ·ax ·hCoG ·(1 AntiLift ) = 7 .5 mm
+
+kwH |R ·L
+= m ·ax ·h CoG ·(1 AntiSquat ) =
+
+kwH |R ·L
+
+
+zu |F LAcc
+
+
+= zu |F RAcc
+
+
+=
+
+
+10.7 mm
+
+
+zu |F LBrk
+
+
+= zu |F RBrk
+
+
+=
+
+
+(32)
+
+
+zu |RLAcc
+
+
+= zu |RRAcc
+
+
+zu |RLBrk
+
+
+= zu |RRBrk
+
+
+11.1 mm
+
+
+In order to comply with the FSG rules, the car must have a usable wheel travel of at least 50
+mm and a minimum jounce of 25 mm with the driver seated. It can be appreciated in the results
+of Equation 32 that the car requires considerably less than the 50 mm of wheel travel. Since
+the dampers perform better the more displacement they have, the wheel travel allowed by the
+damper will be as close as possible to the regulatory limit. For CAT17x, the desired total wheel
+travel is set to 54 mm, providing a small margin to satisfy the regulations.
+
+
+To calculate the rebound wheel travel, a safety factor is applied to the maximum rebound dis-
+placement for each axle. This safety factor ensures that, in the event of encountering a pothole
+or other track irregularities, the wheels maintain contact with the ground. For CAT17x, a safety
+factor of 1.5 is used, resulting in rebound wheel travels of 16 mm at the front and 17 mm at the
+rear.
+
+
+The jounce wheel travel is then determined to ensure the total suspension travel meets the 54 mm
+target. For CAT17x, the calculated jounce travels are 38 mm at the front and 37 mm at the rear.
+The jounce wheel travel is signicantly higher than the rebound wheel travel to avoid running
+out of wheel travel when traveling over heavy bumps, since this could cause severe damage to
+the dampers or even the entire suspension system.
+
+
+The wheel travel caused by the aerodynamic forces must also be calculated using Equation 33.
+The speed evaluated will be 20 m/s, which is the top speed typically reached by the car on most
+
+
+page 50
+
+
+Report
+
+
+AutoX circuits. The SCL and AD values are -4.03 and 0.49 respectively, respectively, derived
+from CFD simulations conducted by the aerodynamics department. These results are necessary
+for determining the required wheel clearance, as discussed in the next section.
+
+
+1/2 ·ˆ ·SCL ·v2 ·AD
+=
+
+k wH |F
+
+1/2 ·ˆ ·SCL ·v2 ·(1
+=
+
+k wH |R
+
+
+zu |F LAero
+
+
+= zu |F RAero
+
+
+= 8 .4 mm
+
+
+(33)
+
+
+AD )
+= 7 .2 mm
+
+
+zu |RLAero
+
+
+= zu |RRAero
+
+
+5.2 Lateral Dynamics
+
+For the lateral dynamics, the roll axis position, total roll stiness and roll stiness distribution
+must be determined.
+
+
+5.2.1 Roll Axis Position
+
+The position of the roll axis is determined by connecting the front and rear Roll Centers. To
+reduce jacking eects and allow for a more gradual buildup of lateral load transfer, as was
+illustrated in Figure 11, the Roll Center heights were reduced to 15 mm at the front and 40 mm
+at the rear. This is a signicant reduction from the 45 mm front and 63 mm rear Roll Center
+heights of CAT16x.
+
+
+Additional benets of this change is that it increases the load passing through the roll dampers,
+thereby enhancing their eectiveness in tuning the vehicle's understeer-oversteer behavior, and
+the reduction of tire scrub.
+
+
+The trade-o for this change is the need to increase roll stiness by approximately 10% to
+maintain the same roll gradient. Similar to the anti-geometry features, the Roll Center heights
+specied at this stage of the design are preliminary and subject to renement based on further
+kinematic design constraints. The denitive values for CAT17x are 12.13 mm front and 42.00
+mm rear, which will be the ones used in the following calculations of the chapter.
+
+
+5.2.2 Roll Stiness
+
+Once the roll axis position is known, a target roll gradient must be selected in order to dene
+the required roll stiness. Ideally, this value would be derived from the car's aeromaps; however,
+since aeromaps were unavailable at the time of the design, the roll gradient selected is the one
+CAT16x used during its last competition, which is K θ = 0 .65 ◦ /G .
+
+
+Using this target roll gradient, the required roll wheel rate k wR
+34, with ay = 1 G .
+
+
+can be calculated with Equation
+
+
+ms
+
+
+k wR
+
+
+= = 73690 .04 Nm/rad
+
+K θ  k tLT·T 2
+
+ms = ay · m s|F ·(h CoG
+
+LT = m ·ay ·hCoG
+
+
+
+RC z |R )
+
+
+(34)
+
+
+RC z|F ) + m s|R ·(h CoG
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 51
+
+
+5.2.3 Roll Stiness Distribution
+
+Once the total required roll stiness is determined, its distribution between the front and rear
+axles must be selected. Since roll stiness distribution signicantly inuences the vehicle's steady-
+state understeer-oversteer characteristics, adjustability in the stiness of both axles is highly
+benecial. At this stage of the design process, however, a single baseline distribution is sucient.
+
+
+To select the baseline stiness distribution, both the theoretical LLTD value that maximizes
+lateral acceleration shown in Figure 17, and the LLTD value used by CAT16x in its last compe-
+tition were analyzed. During the FSG skidpad event, the CAT16x had a 44% front LLTD using
+its anti-roll bar conguration, however, analysis using the YMD model indicates that CAT17x
+could benet from slightly reducing the load transfer at the rear springs. Consequently, the
+target LLTD for CAT17x is set to 45% front.
+
+
+The required roll stiness at each axle to achieve this LLTD can be calculated using Equation 6
+while ensuring the total roll stiness remains consistent with the value determined in the previous
+section.
+
+
+Given the available roll springs, achieving the exact target roll stiness values is not feasible.
+Instead, the closest practical option provides a front roll wheel rate k wR |F of 36929.44 Nm/rad
+and rear roll wheel rate k wR |R of 40833.71 Nm/rad, resulting in a nal LLTD of 45.6% front.
+The roll gradient should also be recalculated since the total stiness value may dier slightly
+from the one determined with equation 34. In this case, the roll gradient is 0.66 ◦/G
+
+
+5.2.4 Roll Wheel Travel
+
+The wheel travel when the car undergoes a roll movement also serves as a critical constraint when
+designing the bellcrank kinematics. Once the roll stiness is dened, the roll wheel displacement
+can be calculated using Equations 35 and 36 for a lateral loadcase of 2.2G for both axles.
+
+
+ 
+
+zu |FRoll = sin m s ·a y · m s|F ·(h CoG
+
+
+!
+
+RC z|R ) ·T F /2 = 9 .6 mm
+
+
+RC z|F ) + m s|R ·(h CoG
+
+k wR |F + k wR |R
+
+
+(35)
+
+
+ 
+
+= sin m s ·ay · m s|F ·(h CoG
+
+
+!
+
+RC z|R ) ·T R /2 = 9 .2 mm
+
+
+RC z|F ) + m s|R ·(h CoG
+
+k wR |F + k wR |R
+
+
+zu |RRoll
+
+
+(36)
+
+
+5.2.5 Required Clearance
+
+Once the wheel displacements for both independent heave and roll movements are determined,
+their combination is used to calculate the maximum travel a single wheel might experience. This
+combined travel will be required for verifying the clearance of all moving suspension components.
+Table 11 summarizes the calculated displacements for dierent load cases:
+
+
+To determine the maximum theoretical jounce, the most restrictive displacements for braking,
+roll, and aero loadszu |F Brk , zu |F Roll , and zu |F Aero are summed, yielding 28.5 mm. For re-
+
+
+page 52
+
+
+Report
+
+
+zu |F Acc
+10.7 mm
+
+
+zu |RAcc
+7.5 mm
+
+
+zu |F Brk
+10.5 mm
+
+
+zu |RBrk
+11.1 mm
+
+
+zu |F Roll
+± 9.6 mm
+
+
+zu |RRoll
+± 9.2 mm
+
+
+zu |F Aero
+8.4 mm
+
+
+zu |RAero
+7.2 mm
+
+
+Table 11: Wheel displacements for CAT17x
+
+
+bound, the most restrictive displacementszu |RBrk
+mm.
+
+
+and zu |F Roll are summed, resulting in -20.7
+
+
+Although the worst-case combination of all these scenarios is highly unlikely, factoring them
+conservatively adds safety to the design. Furthermore, since road irregularities such as bumps
+are not accounted for in this analysis, additional travel is included to ensure robustness. The
+nal wheel travel for clearance verication is set to 35 mm jounce and 25 mm rebound, providing
+a robust safety margin without overly restricting the mechanical design.
+
+====================================================================
+SOURCE: Ventura Lecha (2025) Ch. 6.2 (Bellcrank Kinematics & 6-MR) | PDF Pages: [64 65 66 67 68 69 70 71 72]
+====================================================================
+
+--- PDF p.64 ---
+page 62
+
+
+Report
+
+
+Figure 49: Toe vs Heave for dierent bumpsteer
+congurations
+
+
+Figure 50: Toe-link Attachment with three
+bumpsteer congurations
+
+
+chosen for this study because it is easier to modify and analyze compared to the front axle,
+where steering introduces additional complexity.
+
+
+6.2 Bellcrank Kinematics
+
+Bellcrank kinematics analyze damper displacements and motion ratios resulting from various
+chassis and wheel movements. As no existing method was available to model the bellcrank
+kinematics for a decoupled suspension system, a new approach had to be developed. This
+section outlines the denition of the design space, as well as the simulation and optimization of
+the kinematics.
+
+
+The suspension conguration chosen for both the front and rear axles is a pushrod system. While
+a pullrod conguration could potentially lower the car's center of gravity, packaging constraints
+render it impractical for the current design. Furthermore, pullrod suspensions are more dicult
+to adjust, as accessing the dampers or springs typically requires lifting the car.
+
+
+6.2.1 Design Space and Variable Denitions
+
+The design space for the bellcranks is illustrated in Figure 51, focusing on a quarter of the car.
+
+
+Similar to the kinematic optimization of the wishbones, the process for the bellcranks is divided
+into front and rear subsystems due to their independent kinematic behavior. However, because
+both subsystems share the same objectives and constraints, their optimization is addressed in
+the same sections.
+
+
+To improve the optimization process, several simplications are applied to reduce the number
+of variables. One of them comes from the alignment of the bellcrank axes. Since they must be
+parallel to the X-axis to avoid introducing axial forces at the bellcrank attachment points, the
+axis position can be fully dened using just two variables, Y and Z.
+
+
+For the pushrod and damper pickup points, their positions along the X-axis also do not inuence
+the suspension kinematics, which means only their Y and Z coordinates need to be dened.
+An exception to this is the pushrod pickup points, where the pushrod must remain parallel to
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 63
+
+
+Figure 51: Quarter Car bellcrank design space
+
+
+the Y-Z plane to avoid axial forces. This constraint is translated to the fact that P J and P JR
+must share the same X-coordinate. The position of the P J is determined based on a preliminary
+mechanical design of the upper wishbone.
+
+
+Another important consideration is the coordinate system used to dene the pushrod and damper
+pickup points. Instead of Cartesian coordinates, polar coordinates are employed relative to the
+bellcrank axis, as can be seen in Figure 52. This approach simplies dening the permissible
+range of each variable. Angles are measured following the right-hand rule about the X+ axis,
+with 0° dened as parallel to the Y-axis. To facilitate setting the constraints on the range of the
+variables, the right pickup points are dened as if it were the left bellcrank and then mirrored
+by inverting their Y coordinate.
+
+
+Figure 52: Parameters used to dene a bellcrank
+
+
+Due to the inherent asymmetry of the decoupled suspension system, the left and right bellcranks
+have independent variable sets. Tables 16 and 17 summarize the variables optimized during
+the kinematic design phase for the front and rear axles, respectively, along with their allowable
+ranges. Subscripts indicate whether a variable corresponds to the left or right bellcrank.
+
+
+page 64
+
+
+Report
+
+
+Variable
+
+α L (deg)
+
+θL (deg)
+
+φ L (deg)
+L H L (mm)
+L PL (mm)
+L R L (mm)
+YAxis L (mm)
+Z Axis L (mm)
+
+
+Max Value
+
+120
+100
+-70
+50
+50
+35
+140
+640
+
+
+Min Value
+
+25
+40
+-150
+20
+20
+20
+80
+620
+
+
+Variable
+
+α R (deg)
+
+θR (deg)
+
+φ R (deg)
+L H R (mm)
+L PR (mm)
+L R R (mm)
+YAxis R (mm)
+Z Axis R (mm)
+
+
+Max Value
+
+120
+100
+150
+50
+50
+50
+140
+620
+
+
+Min Value
+
+25
+40
+70
+20
+20
+20
+80
+600
+
+
+Table 16: Variables used for the front bellcranks optimization
+
+
+Variable
+
+α L (deg)
+
+θL (deg)
+
+φ L (deg)
+L H L (mm)
+L PL (mm)
+L R L (mm)
+YAxis L (mm)
+
+Z Axis L (mm)
+
+
+Max Value
+
+120
+100
+150
+50
+50
+50
+140
+480
+
+
+Min Value
+
+25
+40
+70
+20
+20
+20
+80
+460
+
+
+Variable
+
+α R (deg)
+
+θR (deg)
+
+φ R (deg)
+L H R (mm)
+L PR (mm)
+L R R (mm)
+YAxis R (mm)
+
+Z Axis R (mm)
+
+
+Max Value
+
+120
+100
+-70
+50
+50
+35
+140
+490
+
+
+Min Value
+
+25
+40
+-150
+20
+20
+20
+80
+480
+
+
+Table 17: Variables used for the rear bellcranks optimization
+
+
+As with the wishbones, the ranges are constrained to prevent collisions during suspension travel.
+
+
+6.2.2 Simulating the Kinematic behavior of the bellcranks
+
+Custom scripts were developed to model the kinematics of the bellcrank. To avoid the con-
+siderable computational overhead of solving the wishbone kinematics each time the bellcrank
+kinematics needed to be evaluated, a lookup table was created to relate jounce inputs to the
+P UA position based on the wishbone geometry dened in the previous sections.
+
+
+The kinematic calculations are performed independently for each side of the axle and are divided
+into two main steps:
+
+
+1. P J Position Calculation:
+
+
+(a) Calculate the upper wishbone's rotation about its axis that achieves the specied P UA
+position calculated from the lookup table. A rotation matrix is used to dene the P UA
+as a function of the rotated angle, then the Newton-Raphson method is applied on
+this function to solve for the required angle.
+
+
+(b) Use the rotation matrix with the solved angle from the previous step to compute the
+P J position.
+
+
+2. Bellcrank Points Calculation:
+
+
+(a) Calculate the pushrod length (distance between P J and P JR ) in the conguration
+with no jounce.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 65
+
+
+(b) Determine the required bellcrank rotation along its axis to maintain this length when
+the updated P J position is applied. Again, a rotation matrix and the Newton-Raphson
+method is used to solve for the angle.
+
+
+(c) Use the rotation matrix with the solved angle from the previous step to calculate the
+positions of all bellcrank points.
+
+
+This methodology enables the ecient computation of the bellcrank points' positions for a given
+jounce input. Using the updated geometry, the spring lengths can be easily determined.
+
+
+Motion ratios are calculated by applying a small jounce displacement to the wheel (0.1 mm),
+measuring the resulting change in spring length, and dividing it by the jounce displacement. For
+the roll motion ratio, the left wheel is given a jounce displacement of 0.1 mm, while the right
+wheel is displaced by -0.1 mm. The spring displacement is also divided by 0.1 mm.
+
+
+The motion ratio displayed in the graphs within this section corresponds to this calculation
+method. However, to compute a roll motion ratio suitable for spring rate calculations via Equa-
+tion 23, a correction factor of 0.1 must be applied. This adjustment modies the cal-
+arctan(0 .2/T )
+culation so that the roll spring displacement is divided by the car's roll angle at ± 0 .1 mm of
+jounce, rather than directly dividing it by 0 .1 mm.
+
+
+6.2.3 Physical Damper Selection
+
+At this stage of the design, selecting the exact damper model is required, as their specications
+inuence the constraints for the kinematics optimization. After extensive research, it was decided
+against fabricating an anti-tension device in-house, as the additional manufacturing complexity
+and reduced system reliability conicted with the primary goals of the suspension design. In-
+stead, Multimatic [18] dampers, illustrated in Figure 53 were selected, as they provided several
+advantages over other brands that aligned with the design objectives:
+
+
+ Multimatic oered mode-decoupled dampers, eliminating the need for an anti-tension de-
+vice since the roll damper already incorporated it.
+
+
+ The heave damper featured a very large travel range, which, as discussed in Section 3.1.2,
+increases exibility during the kinematics design.
+
+
+ The use of a spool valve system improves damper predictability, accuracy, and repeatability.
+
+
+ The damper's conguration could be easily veried via visual inspection, as opposed to
+manually tracking the number of clicks on CAT16x dampers.
+
+
+ The roll damper's springs could be easily swapped, simplifying adjustments to the roll
+stiness.
+
+
+ Multimatic provided detailed damping curves and software for damper behavior simulation.
+
+
+ Extensive documentation of the dampers was avaiable and Multimatic provided a strong
+customer support.
+
+
+The Multimatic dampers were not without drawbacks. The primary issues were their high
+costpriced at ¿6570 for the setand the constraint to maintain a decoupled suspension sys-
+
+
+page 66
+
+
+Report
+
+
+Figure 53: Multimatic Roll and Heave Dampers
+
+
+tem in the future cars, as these dampers were unsuitable for a four-corner system. Despite
+these concerns, the team determined that the benets outweighed the drawbacks, making the
+Multimatic dampers the nal choice.
+
+
+The damper parameters required for kinematic design are summarized in Table 18.
+
+
+Roll Damper
+Length (mm)
+
+211
+
+
+Roll Damper
+Stroke (mm)
+
+± 37
+
+
+Heave Damper
+Length (mm)
+
+229 .3
+
+
+Heave Damper
+Stroke (mm)
+
+75
+
+
+Table 18: Multimatic damper parameters
+
+
+Although the heave damper has a nominal stroke of 75 mm, a portion of this travel must be
+allocated for the bump stop. Therefore, an eective stroke of 65 mm is considered in the design
+to account for this limitation.
+
+
+6.2.4 Objectives
+
+The objective function for optimizing the bellcranks is designed to maximize system decoupling
+by minimizing the roll spring displacement under heave and vice versa. Specically, the metric
+is calculated as follows:
+
+
+ The displacement of the heave spring is measured under a roll of ± 1.5◦.
+
+
+ The length change of the roll spring is calculated under two conditions: a positive heave
+of 15 mm and a negative heave of -20 mm.
+
+
+The objective value is the sum of these two results. If necessary, a weighting factor could be
+applied to prioritize one displacement over the other. However, it was found unnecessary for
+this case. The chosen displacements reect the most common operating conditions the car is
+expected to encounter.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 67
+
+
+6.2.5 Restrictions
+
+The constraints applied for the optimization of the front and rear bellcrank points can be grouped
+into four categories, based on their intent:
+
+
+ Constraining the Maximum Travel of the Damper: These constraints ensure the
+damper operates within its optimal range while complying to the wheel travel rules:
+
+
+ The roll damper displacement for 1 degree of roll must be between 15 mm and 20
+mm.
+
+
+ The heave damper displacement for a heave ranging from -38 mm to +16 mm must
+be between 55 mm and 65 mm.
+
+
+ Constraining the Motion Ratio Variation with Suspension Travel: These con-
+straints regulate the increment of the wheel rates with the suspension displacement.
+
+
+ The roll damper MR increment for 1 degree of roll must be between a 0% and an 8%
+
+
+ The roll damper MR decrease must remain below 8% for -20 mm of heave.
+
+
+ The heave damper MR increment for -20 mm of heave must be between a 8% and an
+10%
+
+
+ Ensuring Symmetric Behavior: Although the bellcrank design and attachment points
+are asymmetric, their functional behavior must remain symmetric to ensure predictable
+vehicle handling.
+
+
+ The dierence in roll damper MR between positive and negative 1-degree rolls must
+be below 1%.
+
+
+ The dierence in heave damper MR between positive and negative 1-degree rolls must
+also be below 1%.
+
+
+ The dierence between the left and right individual motion ratios must dier by less
+than 0.5% for a jounce of 20 mm.
+
+
+ Constraining the Length of the Roll Damper: The roll damper length must align
+with the selected design, as extending it is impractical compared to the heave damper,
+which can use a longer rod-eye:
+
+
+ The roll damper length at rest must be 211 mm.
+
+
+Determining the constraint limits involved an iterative ne-tuning process through trial and
+error. Over-constraining any of the parameters could prevent the optimization algorithm from
+nding viable solutions, highlighting the need for a balanced approach.
+
+
+6.2.6 Results
+
+With the objectives and constraints established, the optimal bellcrank points can be calculated.
+Unlike the wishbones, the results were consistent across multiple iterations with the same parame-
+ters. If, due to monocoque requirements, the pickup points needed to be adjusted, modications
+
+
+page 68
+
+
+Report
+
+
+to the parameter rangesparticularly the Y and Z ranges for the axial positions of the bell-
+crankswere necessary. The nal results for the front suspension are summarized in Table 19,
+and those for the rear suspension in Table 20.
+
+
+Variable
+
+α L (deg)
+
+θL (deg)
+
+φ L (deg)
+L H L (mm)
+L PL (mm)
+L R L (mm)
+YAxis L (mm)
+Z Axis L (mm)
+
+
+Value
+
+81.67
+34.77
+-107.43
+24.37
+32.28
+34.34
+103.08
+625.00
+
+
+Variable
+
+α R (deg)
+
+θR (deg)
+
+φ R (deg)
+L H R (mm)
+L PR (mm)
+L R R (mm)
+YAxis R (mm)
+Z Axis R (mm)
+
+
+Value
+
+78.10
+38.53
+104.52
+29.92
+39.86
+42.70
+122.46
+602.00
+
+
+Table 19: Denitive iteration of the front bellcrank parameters for CAT17x
+
+
+Variable
+
+α L (deg)
+
+θL (deg)
+
+φ L (deg)
+L H L (mm)
+
+L PL (mm)
+L R L (mm)
+YAxis L (mm)
+Z Axis L (mm)
+
+
+Value
+
+77.09
+41.15
+-111.23
+26.59
+29.31
+35.00
+122.46
+460.163
+
+
+Variable
+
+α R (deg)
+
+θR (deg)
+
+φ R (deg)
+L H R (mm)
+
+L PR (mm)
+L R R (mm)
+YAxis R (mm)
+Z Axis R (mm)
+
+
+Value
+
+72.12
+42.61
+101.92
+34.87
+38.31
+46.22
+103.986
+483.163
+
+
+Table 20: Denitive iteration of the rear bellcrank parameters for CAT17x
+
+
+The positions along the X-axis were determined based on the monocoque geometry constraints
+and the physical dimensions of the dampers. Taking these factors into account, the nal positions
+for the front bellcrank points are shown in Figure 54, and the rear bellcrank points in Figure 55.
+
+
+Figure 54: Denitive pickup points for the CAT17x front bellcranks (Left) and their 3D representation
+(Right)
+
+
+Although all constraints were satised, it is good practice to conrm that the bellcrank kine-
+matics behave as expected. A comprehensive analysis was conducted for both the front and rear
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 69
+
+
+Figure 55: Denitive pickup points for the CAT17x rear bellcranks (Left) and their 3D representation
+(Right)
+
+
+suspensions. For brevity, the results for the rear suspension are detailed in Section D of the
+appendix.
+
+
+Starting with damper displacements, Figure 56 illustrates the lengths of the heave and roll
+dampers during roll motion, while Figure 57 shows the corresponding lengths during heave
+motion. The nal displacement of the heave spring for a wheel travel between -38 mm and +16
+mm is 57.4 mm, which ensures compliance with the rules.
+
+
+Figure 56: Front bellcrank spring displacements vs Figure 57: Front bellcrank spring displacements vs
+roll heave
+
+
+Regarding motion ratios, Figure 58 illustrates the heave and roll dampers' MRs as functions of
+roll angle. The MRs remain largely constant throughout the roll range. Analyzing the individual
+roll MRs with respect to roll in Figure 59 indicates that the MR on the loaded wheel side is lower
+than on the unloaded side, as expected.
+
+
+For heave motion, Figure 60 presents the motion ratios of the heave and roll dampers as functions
+of heave displacement. As expected, the roll MR exhibits a positive slope, while the heave MR
+has a negative slope.
+
+
+page 70
+
+
+Report
+
+
+Figure 58: Front bellcrank Spring Motion Ratios vs Figure 59: Front bellcrank Individual Roll Spring
+roll Motion Ratios vs roll
+
+
+Finally, Figure 61 depicts the individual MRs as a function of the wheel jounce. This graph is
+particularly useful for verifying whether the suspension exhibits symmetric behavior. In an ideal
+design, the left and right MR curves would coincide. While the MR curves for this design do not
+perfectly overlap, the dierence is minimal enough that it should not impact the car's dynamic
+behavior. Further evidence of this will be provided in Section 7.2.3.
+
+
+Figure 60: Front Bellcrank Spring Motion Ratios vs Figure 61: Front Bellcrank Individual Motion Ra-
+heave tios vs jounce

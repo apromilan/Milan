@@ -1,0 +1,2136 @@
+
+====================================================================
+SOURCE: Peixoto (2026) Ch. 4.10 (The Case for the Decoupled Architecture - Reachable Spaces) | PDF Pages: [120 121 122 123 124 125 126]
+====================================================================
+
+--- PDF p.120 ---
+86
+
+
+Elastic and Damping Definition
+
+
+parameter was solved from them, and the rest are verified, because the value follows from
+a calculation that could have failed.
+
+
+Table 4.17: Requirements from which a design parameter was solved.
+
+
+Requirement
+
+Platform excursion under steady aerody-
+namic load
+Residual spring compression in rebound
+Roll angle at design lateral acceleration
+
+
+Limit
+15 mm
+
+
+Achieved
+15.0 mm
+
+
+Parameter solved
+RRF , RRR
+
+
+≥5 mm
+
+1.5°
+
+
+5.0 mm
+
+1.5°
+
+
+AL ≥4.57 %
+Kφ
+
+
+As seen in Table 4.18, only the first line does not close exactly, by the 0.53 mm
+that Section 4.4.1 attributes to the difference between the anti-dive requirement and the
+geometry implemented, and it is accepted there.
+
+The roll gradient line carries most of the positive weight. The target was derived
+from the aeromap and used to size the roll springs; the achieved value was obtained
+by integrating a lateral acceleration ramp through the seven-DOF model, a route that
+shares no intermediate quantity with the sizing. The two agree to within 1.7 %, which
+is the strongest single piece of evidence that the elastic chain of this chapter is internally
+consistent.
+
+The last two lines have least margin. The damper requirement is met only with a
+deliberate valve selection, and the in-phase wheel-hop mode reaches ξ = 0.93, close enough
+to critical that any further increase in heave damping during testing would push it past.
+
+
+Table 4.18: Requirements verified against independently computed values.
+
+
+Requirement
+
+Chassis clearance in braking
+Roll gradient, transient response
+Front heave spring compression
+Rear heave spring compression
+Roll element travel at φmax
+Rear chassis displacement in accel-
+eration
+Loaded-corner clearance, combined
+event
+Total wheel travel
+Jounce travel
+Rear anti-features against practical
+ceiling
+Damper coefficients against adjust-
+ment range
+Wheel-hop damping below critical
+
+
+Limit / target
+
+30 mm
+0.938 deg/g
+≤50 mm
+≤50 mm
+≤25 mm
+≤30 mm
+
+
+Achieved
+
+30.5 mm
+0.922 deg/g
+35.5 mm
+31.0 mm
+15.1 mm
+26.1 mm
+
+
+Verdict
+
+see above
+satisfied
+satisfied
+satisfied
+satisfied
+satisfied
+
+
+<37.5 mm
+
+
+30.5 mm
+
+
+satisfied
+
+
+≥50 mm
+≥ 25 mm
+≤20 %
+
+
+55 mm
+39.9 mm
+4.6 %
+
+
+satisfied
+satisfied
+satisfied
+
+
+KW V5 range
+
+
+covered
+
+
+satisfied, with valve selection
+
+
+< 1
+
+
+0.93
+
+
+satisfied
+
+
+4.9.3
+
+
+Outputs for the Multibody Model
+
+
+Table 4.19 collects the quantities carried forward, at the values used in the multibody
+model.
+
+
+4.10 The Case for the Decoupled Architecture
+
+
+87
+
+
+Table 4.19: Elastic and damping definition outputs for the multibody model of Chapter 5.
+
+
+Parameter
+
+Front ride rate (target)
+Rear ride rate (target)
+Front wheel rate
+Rear wheel rate
+Heave motion ratio
+Roll motion ratio
+Front heave spring stiffness
+Rear heave spring stiffness
+Roll spring stiffness, both axles
+Front anti-dive (implemented)
+Rear anti-lift (derived, lower bound)
+Rear anti-squat (geometric by-product)
+Heave natural frequency
+Pitch natural frequency
+Roll natural frequency
+Front heave damping (per wheel)
+Rear heave damping (per wheel)
+Front axle roll damping
+Rear axle roll damping
+Heave damping ratio
+Pitch damping ratio
+Roll damping ratio
+
+
+Symbol
+
+RRF
+RRR
+WRF
+WRR
+
+MR
+
+MRr
+
+KF
+
+KR
+
+Kr
+
+AD
+
+AL
+
+AS
+
+fn,h
+
+fn,p
+
+fn,φ
+
+ch,F
+
+ch,R
+
+cφ,F
+
+cφ,R
+
+ξh
+
+ξp
+
+ξφ
+
+
+Value
+
+26.83 N/mm
+31.11 N/mm
+34.14 N/mm
+41.38 N/mm
+
+2.2
+
+2.08
+83 N/mm
+100 N/mm
+50 N/mm
+
+32.78 %
+
+4.57 %
+
+−0.64 %
+
+3.57 Hz
+
+3.40 Hz
+
+5.51 Hz
+1.80 kNs/m
+2.09 kNs/m
+499 Nms/rad
+499 Nms/rad
+
+0.46
+
+0.43
+
+0.46
+
+
+4.10
+
+
+The Case for the Decoupled Architecture
+
+
+The stiffness and damping values above were each obtained from independent require-
+ments, and nothing so far establishes that a conventional four-corner layout could not
+have satisfied all of them. This section examines that question and separates the parts of
+the answer that depend on the particular targets adopted here from the parts that do not.
+
+
+4.10.1
+
+
+The Two Architectures Share One Set of Equations
+
+
+Writing the corner deflections of a four-corner layout in the coordinates of Equation 4.32
+gives dF L = zw,F + 2t φw,F and dF R = zw,F − 2t φw,F , so the strain energy of the two corner
+springs is
+
+
+ 
+
+V = 1 2k z2 + 1 k t2 φ2 .
+2 w,F 2 w,F
+
+
+(4.41)
+
+
+This is the same quadratic form the decoupled architecture produces, with WR → k
+and Kφ → 12 kt2. The two layouts are therefore not different models but the same model
+under different constraints, and the question reduces to which combinations of stiffness
+and damping each one can reach.
+
+
+88
+
+
+Elastic and Damping Definition
+
+
+4.10.2
+
+
+Stiffness: a Constraint that Depends on the Targets
+
+
+Eliminating the corner rate between the heave and roll expressions,
+
+
+Kφ = 14 Kh t2 + KARB,
+
+
+KARB ≥ 0,
+
+
+(4.42)
+
+
+with Kh = 2k the axle heave rate. Once the corner springs are sized for the heave require-
+ment the roll stiffness they produce is already determined, and an anti-roll bar can only
+add to it. The four-corner architecture is thus confined to the region above a straight line
+through the origin whose slope, t2/4 = 0.36 m2, depends only on the track, whereas the
+decoupled architecture reaches the whole quadrant.
+
+
+700
+
+
+reachableFour-cornerwith aboundary,four-cornerKlayoutφ = 41 Kht2
+(anti-rollDecoupledbar addsdesignstiffnesspoint,only)front and rear
+
+
+600
+
+
+500
+
+
+−230 Nm/deg
+
+
+400
+
+
+−139
+
+
+300
+
+
+200
+
+
+reachable only by
+decoupling the two paths
+
+
+100
+
+
+0
+
+0
+
+
+20
+
+
+40 60
+Axle heave rate, Kh [N/mm]
+
+
+80
+
+
+100
+
+
+Figure 4.7: Combinations of axle heave rate and mechanical axle roll stiffness reachable
+by each architecture. The four-corner layout is confined to the shaded region.
+
+
+For the present vehicle the requirements lie outside that region, as Table 4.20 shows:
+the corner springs demanded by the heave sizing over-deliver roll stiffness by 48 % at the
+front and 79 % at the rear, and the anti-roll bar stiffness needed to reach the target is
+negative on both axles. No passive anti-roll element can remove stiffness that the main
+springs have already introduced, so within a four-corner layout the only remedies would
+be to soften the springs, abandoning the ride-height tolerance the aeromap imposes, or to
+accept a roll gradient below the target. Dual-rate corner springs are a partial exception,
+and they escape the bound of Equation 4.42 only because that bound assumes a linear
+corner rate; the two rates still act on both paths at once, so the coupling itself remains.
+
+This outcome is specific to the targets adopted and should be read as a verification, not
+as a property of the architecture. Solving the same relations of Section 4.5.5 for the roll
+gradient at which therequired mechanical axlestiffness equals the 429.0and 520.0 Nm/deg
+
+
+Axle roll stiffness, Kmec [Nm/deg]
+φ
+
+
+4.10 The Case for the Decoupled Architecture
+
+
+89
+
+
+Table 4.20: Roll stiffness delivered by the corner springs alone, against the target of
+Section 4.5.3.
+
+
+Axle
+
+Front
+Rear
+
+
+Kh [N/mm]
+
+68.3
+
+82.8
+
+
+Corner springs alone [Nm/deg]
+
+429.0
+520.0
+
+
+Anti-roll bar required [Nm/deg]
+
+−139.1
+−230.1
+
+
+the corner springs deliver, the boundary is crossed at approximately 0.67 deg/g at the front
+and 0.58 deg/g at the rear: had the roll target been tightened past those values the corner
+springs would fall short instead, and an anti-roll bar would close the difference. The
+reference decoupled designs surveyed in Chapter 2 sit on that side of the boundary, so the
+stiffness result reported here is a feature of this vehicle’s combination of a stiff aerodynamic
+platform requirement with a moderate roll gradient, not a general demonstration.
+
+
+4.10.3
+
+
+Damping: a Constraint with no Corrective Device
+
+
+The damping side admits no such escape. Applying the same coordinate transformation
+to the corner dampers gives
+
+
+cφ = 21 ch t2,
+
+
+(4.43)
+
+
+an equality and not an inequality, with ch the per-wheel coefficient. The anti-roll bar has
+no counterpart in damping: no passive element in common use adds roll damping without
+adding heave damping. A four-corner layout therefore has a single free parameter per
+axle and traces a curve in the plane of the two damping ratios, whereas the decoupled
+architecture reaches an area. No choice of target, no aerodynamic package and no tyre
+can relax this, because it follows from the kinematics of the layout alone.
+
+The consequence for this vehicle is severe. Rebuilding the seven-DOF model with the
+corner-spring roll stiffness of Table 4.20 and the corner-damper roll damping of Equa-
+tion 4.43, at the same heave coefficients, gives a roll mode at 6.64 Hz with a damping ratio
+of 0.17, against the 0.46 the decoupled layout provides at identical heave and pitch ratios.
+In the same configuration one wheel-hop mode reaches ξ = 1.74 and is overdamped, the
+condition the selection criterion of Section 4.7.2 exists to avoid. The conventional layout
+therefore fails on both counts at once: the roll mode is substantially underdamped while
+a wheel mode is overdamped, and neither can be corrected without disturbing the heave
+damping the platform control depends on.
+
+To place the comparison on a response metric instead of on the coefficients, in Figure
+4.8 the two damping ratios were swept independently and two figures of merit evaluated
+at each point: the root-mean-square front ride-height variation, which is the quantity the
+aerodynamic platform requirement acts on, and the root-mean-square dynamic tyre load,
+which stands for grip. Both follow from integrating the squared transfer function against
+a road displacement spectrum falling as the inverse square of frequency, with the left and
+right tracks taken as statistically independent. That last assumption matters: a road
+
+
+90
+
+
+Elastic and Damping Definition
+
+
+Decoupled: reachable area
+Four-corner: reachable locus
+Four-corner: a wheel mode overdamped
+Adopted operating point
+
+
+1.2
+
+
+critically damped
+
+
+1
+
+
+four-corner layout would
+deliver ξφ = 0.17 here,
+with ξhop = 1.74
+
+
+0.8
+
+
+0.6
+
+
+first wheel mode
+critically damped
+
+
+0.4
+
+
+0.2
+
+
+0
+
+0
+
+
+0.1
+
+
+0.2 0.3 0.4
+
+Heave damping ratio, ξh [–]
+
+
+0.5
+
+
+0.6
+
+
+Figure 4.8: Combinations of heave and roll damping ratio reachable by each architecture.
+The four-corner layout is confined to a curve; the decoupled layout reaches the whole area.
+
+
+input applied equally to all four wheels excites only the symmetric modes, and a sweep
+built on it would be insensitive to the roll damping altogether.
+
+The two metrics prefer different points. The lowest ride-height variation occurs at
+ξh = 0.41 with ξφ = 0.92, and the lowest tyre-load variation at ξh = 0.24 with ξφ = 0.37;
+relative to the adopted operating point the improvements are 0.6 % and 9.2 %. Neither is
+reachable with a four-corner layout: at the heave damping the ride-height metric prefers,
+Equation 4.43 fixes ξφ = 0.16 against the 0.92 the metric calls for, and it cannot be made
+up, because raising it would require stiffening the corner dampers and with them the heave
+damping the platform control depends on. The improvements in the response metrics are
+modest, at around one and nine per cent, but they are unreachable, and the roll damping
+of the conventional layout would be deficient whether or not those points were sought.
+
+
+4.10.4
+
+
+Independence of Adjustment
+
+
+A third consequence follows from the block structure of K and C, and is independent of
+whether either set of targets happens to be reachable. In the decoupled architecture the
+heave coefficients populate the z and θ coordinates and the roll coefficients populate φ,
+with no overlap, so a change to one path leaves the other untouched.
+
+In a four-corner layout every coefficient enters every coordinate. Changing a corner
+spring moves the heave and the roll stiffness together, and the anti-roll bar recovers only
+the roll component afterwards; changing a corner damper moves all three damping ratios
+at once. Two of the design freedoms exploited in this chapter have no equivalent there:
+the roll damping level of Section 4.7.2, and its front-to-rear distribution of Section 4.7.5,
+
+
+Roll damping ratio, ξφ [–]
+
+
+4.11 Chapter Conclusions
+
+
+91
+
+
+which governs the balance during corner entry without disturbing the steady balance or
+any damping ratio.
+
+The case for the architecture therefore rests on the independence of the two paths and
+not on the numerical values of any one target: the stiffness requirements of this vehicle
+could have been met conventionally, the damping requirements could not, and the freedom
+to tune either path in isolation exists only in the decoupled layout.
+
+
+4.11
+
+
+Chapter Conclusions
+
+
+This chapter defined the elastic and damping characteristics of the decoupled suspension
+from an aerodynamic-driven sizing approach. The ride rates follow directly from the
+chassis displacement the aerodynamic package tolerates, and every other elastic quantity
+follows from them or from another physical limit: the wheel rates through the tyre series
+relation, the motion-ratio lower bound from the wheel travel that must fit within the
+spring stroke, the heave spring rates from the summing relation, and the roll springs from
+a roll gradient target read off the skidpad aeromap. The anti-features were derived from
+binding displacement constraints instead of assumed, the front from the clearance limit in
+braking and the rear from the requirement that the heave spring stay in compression in
+rebound.
+
+One result of the elastic sizing is worth isolating. The anti-dive requirement is sensitive
+to the aerodynamic load at the sizing instant to the extent of seven percentage points
+for five per cent of downforce, so the implemented 32.8 % sits comfortably inside the
+uncertainty of the requirement it is checked against, at a cost of half a millimetre of
+clearance.
+
+On the damping side the conventional target of ξ = 0.70 was shown to be unattainable
+for any choice of damper. With the tyre carried as a separate degree of freedom the
+sprung ratios reach a ceiling of 0.52 in heave and 0.49 in pitch, a consequence of the
+limited separation between the sprung and wheel-hop frequencies that the aerodynamic-
+driven ride rates impose. An explicit criterion was therefore adopted, the highest sprung
+damping for which no wheel mode reaches the critically damped condition; the wheel
+modes supply the bound at 1.89 kNs/m referred to the wheel, and the operating point
+was placed one adjuster position inside it.
+
+Three results follow from the architecture itself and not from the numerical values.
+The roll path is the sole source of damping for the roll mode and for both antisymmet-
+ric wheel modes, so the warp-like mode is governed by cφ alone and must be rechecked
+whenever the roll coefficients change. The concentration of two wheels’ damping duty into
+a single central element doubles the force demand on the hardware and moves the heave
+requirement into the hard valve setting of the selected damper. And the front-to-rear
+distribution of the roll damping, which leaves every damping ratio unchanged, governs
+
+
+92
+
+
+Elastic and Damping Definition
+
+
+the balance during the build-up of lateral acceleration, the 50/50 split being the unique
+setting for which the transient distribution equals the steady one.
+
+The comparison against a four-corner layout closes the case for the architecture. On
+the stiffness side the conventional layout fails on this vehicle but would not on a vehicle
+with a tighter roll target, so that result is a verification and not a demonstration. On the
+damping side the relation between roll and heave damping is an equality with no corrective
+device available, and at the heave damping adopted here a conventional layout leaves the
+roll mode at a damping ratio of 0.17 while overdamping a wheel mode. No aerodynamic
+package, target or tyre can relax that constraint, and it is the substance of the case for
+the decoupled architecture on this vehicle.
+
+The values collected in Table 4.19 are the elastic and damping inputs for the multibody
+model of Chapter 5.
+
+====================================================================
+SOURCE: Ventura Lecha (2025) Ch. 3.2 (Advantages & 7-DOF Modal Damping Comparison) | PDF Pages: [36 37 38 39 40]
+====================================================================
+
+--- PDF p.36 ---
+page 34
+
+
+Report
+
+
+for the left and right wheels.
+
+
+The roll motion is measured relative to the chassis, where the chassis points remain xed while the
+wheels move in opposite directions. The motion ratios are numerically calculated by measuring
+damper displacement as the wheels undergo a nite vertical movement of ± ∆ z.
+
+
+The heave and roll motion ratios can be utilized to calculate the heave and roll wheel rates,
+which will simplify the modelization of the system's dynamics.
+
+
+To derive the heave wheel rate, k wH = δF wH /δz wH , from the heave spring rate, k sH = δF sH /δz sH ,
+the principle of virtual work can be applied, yielding Equation 20
+
+
+·δz ∗
+wH
+
+
+= δF sH ·δz sH∗
+
+
+δF wH
+
+
+(20)
+
+
+Where z∗ and z∗ are the virtual displacements of the axle and the springs, respectively. By
+wH wH
+
+substituting δF wH and δF sH for their heave and spring rate expressions, and incorporating the
+
+denition of the Heave Motion Ratio, k wH can be derived from Equation 21.
+
+
+2
+H
+
+
+k wH
+
+
+= ksH ·MR
+
+
+(21)
+
+
+A similar approach can be used to calculate the equivalent roll wheel rate. In this case, however,
+a moment is applied to the axle rather than a force, and the virtual displacement is rotational:
+
+
+δ wR · δθ w∗R
+
+
+= δF sR · δz sR∗
+
+
+(22)
+
+
+Yielding the roll wheel rate as Equation 23, which quanties the couple required at one axle to
+produce a unit radian of roll.
+
+
+2
+R
+
+
+k wR
+
+
+= ksR ·MR
+
+
+(23)
+
+
+Because the values of these Motion Ratios vary throughout the suspension's travel, the resulting
+wheel rates also change dynamically with displacement.
+
+
+3.2 Benets
+
+The heave-roll decoupled suspension system provides several advantages over traditional four-
+corner suspension setups, which will be explored in this section.
+
+
+3.2.1 Individual Motion Ratios
+
+As introduced in Section 3.1.3, the heave-roll decoupled suspension system includes up to six
+motion ratios. While this complexity adds challenges to the design process, it also oers greater
+exibility in optimizing vehicle dynamics. One of the most signicant improvements comes from
+the individual roll MR.
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 35
+
+
+In a conventional four-corner suspension system, it is common practice to design the MR to
+increase as the wheel travels upward, eectively stiening the suspension toward the end of its
+travel, which allows the use of softer springs without compromising chassis displacements.
+
+
+During roll, one wheel rises while the other lowers, causing the MR of one wheel to increase and
+the other to decrease. To mitigate the jacking eect discussed in Section 2.2.7, it would be ideal
+for the MR of the outer wheel to decrease while the MR of the inner wheel increases. However,
+in conventional suspension systems, this is not achievable, as it would compromise the heave
+behavior.
+
+
+The limitation is overcome in the heave-roll decoupled suspension, where the individual roll
+MR is completely independent of the heave MR. This solution not only reduces jacking, but by
+making the loaded wheel have a softer wheel rate, it also improves mechanical grip.
+
+
+This approach causes the roll MR to decrease as the vehicle lowers toward the ground, lowering
+its roll stiness. While it could not be ideal in motorsport disciplines with high aerodynamic
+loads, it is not as relevant in Formula Student cars. Furthermore, the reduction in roll stiness
+contributes to shifting the LLTD rearward during braking and forward during acceleration due to
+the natural pitching of the car. As discussed in Section 2.3.1, this shift is benecial for Formula
+Student circuits.
+
+
+3.2.2 Tuning
+
+In a conventional four-corner suspension system, during corner entry, the outer wheel's damper
+compresses as the inner wheel's damper extends. The reverse occurs at the corner exit. With
+this type of suspension, it is challenging to tune the vehicle's behavior at the dierent stages
+of the corner independently, as any adjustments to the damper's bump or rebound settings will
+impact both segments equally.
+
+
+If the same maneuver is analyzed with a decoupled suspension design, the roll damper compresses
+during the corner entry and extends during the corner exit. This allows for an eective way to
+tune independently the vehicle's balance at both segments.
+
+
+It is worth noting that most corners are not taken at a constant speed, and pitching occurs due
+to braking at the corner entry and acceleration at the corner exit. In a conventional four-corner
+suspension system, this pitching tendency compresses the front dampers at the corner entry and
+extends them at the corner exit, providing some capacity for independent tuning of entry and exit
+behavior. However, since the same happens to the heave damper on the decoupled suspension,
+the latter is still superior at tuning independely each corner stage.
+
+
+3.2.3 Independent Roll and Pitch Damping Ratios
+
+Section 2.3.5 discussed the impact of the damping ratio on a 2-DOF system, which provides a
+reasonable approximation of a car's heave characteristics. However, this model omits pitch and
+roll dynamics, suggesting that a single parameter might be sucient to tune the damping of the
+car.
+
+
+In contrast, analyzing the complete vehicle with a 7-DOF model reveals the advantages of a
+decoupled suspension design, which adds an extra degree of freedom to tune the damping char-
+acteristics for heave and roll separately.
+
+
+page 36
+
+
+Report
+
+
+The 7-DOF model is represented by a sprung mass with three degrees of freedom (heave, roll,
+and pitch) along with four unsprung masses, each with a single degree of freedom for vertical
+movement. Figure 29 depicts the sprung mass model, where m s represents its mass value, while
+Ixx and Iyy are its roll and pitch inertias, respectively. Parameters a and b denote the distances
+from the car's CoG to the axles. Forces F F ront and F Rear and moments F ront a3nd Rear
+summarize all the loads transmitted to the chassis through the suspension. Roll and Pitch are
+represented by θ and φ respectively, and heave is denoted by z.
+
+
+A generic representation of the unpsrung mass is shown in Figure 30, where i can be replaced
+by F L , F R , RL , RR , depending on the wheel. The force F us |i is exerted by the suspension on
+the unsprung mass, and forces F kt |i and F ct|i represent the spring and damping forces from the
+tire. Displacements zu |i represent the unpsrung mass vertical movement, while zt|i represent the
+displacements of each tire contact patch due to road irregularities.
+
+
+Figure 29: Sprung mass model
+
+
+Figure 30: Unsprung mass model
+
+
+The derivation of the equations of motion and the K , M and C matrixes required for the
+modal analysis is covered in section A of the appendix. The generalized coordinates are given in
+Equation 24. The values for the car inertias and stifnesses have been derived from CAT16x and
+are summarized in Table 2 and Table 3 respectively.
+
+
+x = [ z, θ, φ, zu |F L , zu |F R , zu |RL , zu |RR ]T
+
+
+(24)
+
+
+Ixx (kg · m2 )
+
+14 .5
+
+
+Iyy (kg ·m2 )
+
+75 .8
+
+
+m s (kg)
+
+224
+
+
+m us (kg)
+4 ·14 .1
+
+
+Table 2: Inertia values for CAT16x including a 68kg driver
+
+
+k wH |F (N/m)
+52000
+
+
+k wH |R (N/m)
+
+88000
+
+
+k wR |F (Nm/rad)
+
+26220
+
+
+k wR |R (Nm/rad)
+
+40555
+
+
+kt (N/m)
+125000
+
+
+Table 3: Stiness values for CAT16x
+
+
+The modal shape matrix and natural frequencies can be calculated as in Section 2.3.4. The
+results are as follows:
+
+
+Design and Optimization of a Mode-Decoupled Suspension
+
+
+page 37
+
+
+
+0
+
+0 .1119 
+
+0 
+
+0 .6713 
+
+0.6713 
+
+0.2077 
+
+0 .2077
+
+
+
+
+0 .8245
+
+ 0
+
+
+ 0.4474
+
+
+
+U =  0.2080
+
+
+
+ 0.2080
+
+
+
+ 0.1295
+
+0 .1295
+
+
+0 .1618
+0
+0 .9162
+
+0 .0997
+
+0 .0997
+0 .2393
+0 .2393
+
+
+0 .0137
+0
+0.0299
+0.7063
+0.7063
+0.0242
+0.0242
+
+
+0 .0198
+0
+0 .0490
+0 .0213
+0 .0213
+
+0 .7058
+
+0 .7058
+
+
+0
+0.9267
+0
+0.1606
+
+0 .1606
+0.2117
+
+0 .2117
+
+
+0
+0.3101
+0
+
+0 .1782
+0.1782
+
+0 .6482
+0.6482
+
+
+(25)
+
+
+Mode
+Frequency (Hz)
+
+
+1
+3.28
+
+
+2
+4 .66
+
+
+3
+17 .9
+
+
+4
+19 .0
+
+
+5
+8 .74
+
+
+6
+20 .3
+
+
+7
+18 .5
+
+
+Table 4: Natural frequencies of a 7-DOF model of CAT16x
+
+
+From the frequencies in Table 4 it can be appreciated how three frequencies are relatively low,
+while the rest of them that have higher values. Analysis of the mode shape matrix in 25 shows that
+the low natural frequencies are linked to the chassis displacements, while the higher frequencies
+are linked with unpsrung mass movements.
+
+
+Focusing on the lower frequencies, the rst column of the U matrix corresponds mainly to a heave
+displacement of the chassis coupled with a component of pitch, which can be attributed to the
+dierence in heave stinesses between the front and rear axles. The second column represents a
+pitch movement of the sprung mass, while the fth one corresponds to the roll movement, which
+has a higher frequency than both pitch and heave since it has a much lower intertia compared
+to them.
+
+
+Using the damping values in table 5, the damping ratio  ̆is calculated using Equation 16. The
+damping of the tire has been neglected.
+
+
+cwH |F (Ns/m)
+2016
+
+
+cwH |R (Ns/m)
+1933
+
+
+cwR |F (Nms/rad)
+5600
+
+
+cwR |R (Nms/rad)
+
+5600
+
+
+Table 5: Damping values for CAT16x
+
+
+Mode
+
+ ̆
+
+
+1
+0 .82
+
+
+2
+0 .78
+
+
+3
+1.13
+
+
+4
+1 .11
+
+
+5
+1 .00
+
+
+6
+1.47
+
+
+7
+1 .08
+
+
+Table 6: Damping Ratios of a 7-DOF model of CAT16x
+
+
+The damping ratios for heave and pitch fall within the recommended range of 0.70.8. However,
+the roll movement shows signs of becoming overdamped. In a traditional four-corner suspension
+system, it is not feasible to solve it by adjusting only the roll damping, as it is linked to heave
+damping through the relationship cwR = cwH ∗ T 2 / 4
+
+
+Figure 31 illustrates this limitation by plotting the heave, pitch, and roll damping ratios against
+the individual wheel damping for the CAT16x suspension. The dierence between the damping
+ratios also depends on the system's stiness and inertia matrix, meaning that the dierence in
+damping characteristics will vary across dierent vehicle designs.
+
+
+To observe how these damping ratios aect the car behavior, step responses to external force
+or moment perturbations in heave, pitch, and roll were simulated in Simulink for two distinct
+
+
+page 38
+
+
+Report
+
+
+Figure 31: Comparison of Heave, Roll and Pitch damping ratios for dierent cw
+
+
+CAT16x damping congurations, as shown in Figure 32. The rst conguration is optimized to
+minimize overshoot in heave, while the second is adjusted to control roll. Table 7 provides the
+damping ratios for each conguration.
+
+
+Figure 32: Step response of a heave-optimized four corner suspension (Conguration 1) compared to a
+roll-optimized four corner suspension (Conguration 2)
+
+
+Mode
+
+ ̆1
+ ̆2
+
+
+1
+0 .87
+0 .49
+
+
+2
+0 .84
+0 .47
+
+
+3
+1.21
+0.68
+
+
+4
+1 .19
+0 .67
+
+
+5
+1 .08
+0 .61
+
+
+6
+1.53
+0.87
+
+
+7
+1 .20
+0 .68
+
+
+Table 7: Damping Ratios for two dierernt four corner congurations
+
+
+When the pitch and heave movements are optimized to reduce overshoot, the roll response
+oscillates much more compared to the conguration where damping is optimized around the roll
+movement. Notably, roll requires a signicantly lower damping ratio than the other modes and
+increasing the roll damping ratio can actually lead to greater oscillations.
+
+
+A decoupled suspension conguration introduces an additional degree of freedom per axle, en-
+abling optimized responses for both heave and roll. Figure 33 illustrates the improvement com-
+paring it to the previously introduced conguration 1. In this setup, the damping ratios are
+0.87, 0.84, and 0.61 for heave, pitch, and roll, respectively. Chapter 8 provides a more detailed
+
+====================================================================
+SOURCE: Xu et al. (2025) Sec. 4-5 (Handling Stability Scoring & Track Verification) | PDF Pages: [6 7 8 9 10 11 12]
+====================================================================
+
+--- PDF p.6 ---
+H. Xu, J. Xu, X. Cui, Y.Zhou, X. Sun, and Z.Wang
+
+
+ordinates are adjusted, and the steering subsystem based on the
+template in the standard mode is generated.
+
+
+taining the racing vehicle parameters is necessary. The vehicle
+parameters measured are shown in Table5.
+
+
+3.2. Tire subsystem
+
+The tires used by the Shandong University of Technology every
+year are Hoosier hot-melt tires, which have an excellent grip.
+The tire system template of ADAMS/CAR software is used to
+modify the tire geometry and relevant parameters and generate
+the tire subsystem based on the template.
+
+
+4. SIMULATION AND EVALUATION OF VEHICLE
+
+HANDLING STABILITY TEST
+
+By GB/T6326-2014 Automobile Handling Stability Test
+Method (2014) and QC/T 480-1999 Limits and Evaluation
+Methods of Automobile Handling Stability Index (1999) and
+in combination with the University Formula Racing Project, the
+vehicle is subjected to thesteady-state slewing test, snaking test
+and scoring evaluation. The workflow is shown on Fig. 9.
+
+
+3.3. Body subsystem
+
+In the actual body system, there are many mechanical parts, the
+establishment of the model is more complex, and the complex
+vehicle body system is simplified into a spherical object. This
+paper mainly studies the influence of suspension systems on
+vehicle handling stability,so the influence of airon the kinematic
+model is ignored. The spherical automobile body subsystem of
+ADAMS/CARsoftware is adopted. It adds vehicle bodylocation
+information, quality information, communicator information,
+etc., and generates the vehicle body subsystem based on the
+template.
+
+
+3.4. Power assembly and brake subsystem
+
+In ADAMS/CAR software, the power system is different from
+othermodelsbecause thereisnoneedtoestablish arealmodel.
+Instead, external characteristic curve of an engine of the racing
+andtransmissionratios atalllevelsofthe transmissionareedited
+into the property file of the power module in the setting, data,
+and mathematical functions simulate the powertrain to drive
+the vehicle movement. The brake system is also set by setting
+parameters such as braking force and friction area.
+
+
+Fig. 9. Simulation and evaluation of vehicle handling stability test
+Workflow diagram 2
+
+
+3.5. Full vehicle model
+
+In standard mode, each subsystem is assembled into a full vehi-
+cle simulation model through assemblyand test stand, as shown
+inFig. 8,toproperly matchthesuspension withthe vehicle,ob-
+
+
+4.1. Steady-state slewing test
+
+The steady-state slewing test assesses the stability and control
+performance of the vehicle and analyzes whether the car is stable
+under the steering input.
+
+The figure of the eight-shaped ring project in the FSAE com-
+petition is similar to the steady-state slewing test, but its turning
+radiusisfarlowerthan15 minthenationalstandardsteady-state
+slewing test. In this paper, according tothe national standard and
+the actual situation of the FSAE race, the steady-state slewing
+test of the car is conducted, so that the car runs along a cir-
+cle with a radius of 9.125 m. Therefore, the final score of the
+
+
+Fig. 8. Full vehicle model
+
+
+Table 5
+Basic parameters of full vehicle
+
+
+Parameter name
+
+
+Parameter value
+
+
+Parameter name
+
+
+Parameter value
+
+
+Total length (mm)
+Total width (mm)
+Total height (mm)
+Wheelbase (mm)
+Front wheel track (mm)
+Rear wheel track (mm)
+
+
+3001
+1417
+1190
+1580
+1190
+1170
+
+
+Curb weight (kg)
+Quality of driver (kg)
+Height of center of mass (mm)
+Axle load ratio
+Distance between center of mass and front axle (mm)
+Distance between center of mass and rear axle (mm)
+
+
+240
+70
+300
+47:53
+826.8
+733.2
+
+
+6
+
+
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+
+
+Handling stability analysis of decoupling suspension for formula racing
+
+
+steady-state slewing test is lower than that of the test with a
+radius of 15 m.
+
+
+(1) Steady-state slewing test method
+
+The racing runs at 10 km/h (minimum stable speed) along the
+circumference with a radius of 9.125 m. The vehicle is driven
+along the circumference by continuously adjusting the steer-
+ing wheel angle, and the speed is gradually increased until the
+maximum lateral acceleration is reached (the maximum lateral
+acceleration of thevehicle is 1.03 gthrough multiple tests). The
+whole test process is recorded.
+
+
+(a) Lateral acceleration variation curve
+
+
+(2) Steady-state slewing test setup and simulation results
+
+In thevehicle simulation of theADAMS/CAR software module,
+select the turning test with the radius unchanged, set relevant
+parameters accordingto the testmethod, and allow thevehicle to
+shift gears. The simulation duration is 15 s, and the simulation
+path is shown in Fig. 10.
+
+
+(b) Steering wheel angle change curve
+
+
+(c) Change curve of body roll angle
+
+
+Fig. 10. Roadmap of steady-state slewing test track
+
+
+(d) Relation curve between steering wheel angle and lateral
+acceleration
+
+
+Figure 11a–11c shows the steady-state slewing test simulation
+results. Based on the test data, the relation curve between the
+steering wheel angle, the difference between the front and rear
+axle lateral deflectionangles, and the lateralacceleration of the
+bodycan beobtained,asshown inFig.11d–11f,it providesthe
+basis for the corresponding scoring evaluation formula.
+
+Figure 11d showsthat the lateral accelerationincreases from
+–0.9 m/s2 to –9.7 m/s2. To maintain a pre-determined path, the
+steering angle is increased by 7Ł4◦ , and the racing shows a
+slight understeer. At present, most cars pass through various
+curves quickly to improve the vehicle handling flexibility, and
+the steering characteristics are designed to be slightly understeer.
+
+
+(e) Relation curve between front and rear lateral deflection angle
+difference and lateral acceleration
+
+
+(3) Scoring evaluation of steady-state slewing test
+
+Due to the small turning radius and track width of the eight-
+shaped ring project in FSAE racing events, the vehicles par-
+ticipating in the event must have a large lateral acceleration
+to improve the sensitivity of the racing when turning, to pass
+through the curve at a higher stable speed. In the evaluation
+method of automobile industry standards, the lateral accelera-
+tion of the neutral steering point is one of the evaluation indica-
+tors of the steady-state slewing test [12]. However, the car has
+
+
+(f) Relation curve between body roll angle and lateral acceleration
+
+
+Fig. 11. Simulation curve of steady-state rotation test
+
+
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+
+
+7
+
+
+H. Xu, J. Xu, X. Cui, Y.Zhou, X. Sun, and Z.Wang
+
+
+When the evaluation score exceeds 100, the comprehensive
+score is calculated as 100, so # q = 100.
+
+
+a slightly understeer characteristic with no neutral point. Based
+on the evaluation method of automobile industry standard, in
+this case, the least square method shall be adopted, and the cal-
+culation shall be conducted according to the cubic polynomial
+fitting curve of the variable term. The calculated side accelera-
+tion score for neutral steering is full, but cars need a greater side
+acceleration to improve the race.
+
+Therefore, the maximum lateral acceleration is taken as one
+of the evaluation indicators of the test. The understeer degree
+and the body roll degree are scored according to the automo-
+bile industry standard, and the comprehensive score is finally
+calculated.
+
+
+4. Comprehensive scoring of steady-state slewing test
+
+The formula for calculating the comprehensive score of the
+steady-state slewing test is
+
+# , = # 0 = + #3* + # q Ł
+
+By substituting each parameter into (4) we obtain the compre-
+hensive score # , = 84Ł1 for the steady-state slewing test.
+
+The steady-state slewing simulation curve and test scores
+show that the body roll score is high, and the understeer degree
+also meets the requirements. The final score of the steady-state
+slewing test is 84.1.
+
+
+(4)
+
+
+1.Maximum lateral acceleration score
+
+Calculation formula of maximum lateral acceleration score
+
+40
+# 0 = = 60 + 0 100 0 60 (0
+
+where # 0= is the evaluation score of maximum lateral acceler-
+ation, 0 is the test value of maximum lateral acceleration; 0 60,
+0100 are the lower limit and upper limit of maximum lateral
+acceleration, respectively.
+
+0 60 and 0 100 are determined according to previous FSAE
+racing results, 060 is 0.9 g, 0100 is 1.4 g. From Fig. 11a, it can
+be seen that the maximum lateral acceleration 0 is 1.03 g. By
+substituting each parameter into (1) we obtain the evaluation
+score # 0 = = 70Ł4 of the maximum lateral acceleration of the
+steady-state slewing test.
+
+
+0 60)Œ
+
+
+(1)
+
+
+4.2. Snake-shaped test
+
+The snake-shaped test, also known as the S-shaped pile wind-
+ing test, makes the vehicle continuously simulate the serpentine
+passing through the piles with specified spacing. The test can
+accuratelyreflect thehandling stabilityof theracing undercon-
+tinuous sharp turns and near-side slip conditions.
+
+In the high-speed obstacle avoidance project in the FSAE
+competition, the minimum pile distance is 10 m, which is far less
+than 30 m in the snake-shaped test pile distance in the national
+standard. To meet the standard and achieve higher scores in
+the dynamic project, the pile distance is modified to 10 m, and
+the speed is the average speed of our formula racing in the
+high-speed obstacle avoidance project of 45 km/h. Because the
+distance between the snake-shaped test piles is far lower than the
+30 m specified in the national standard, the final comprehensive
+score of the snake-shaped test is lower than that when the pile
+distance is 30 m.
+
+
+2. Scoring of understeer
+
+The formula for calculating the understeer score is
+
+# * = 60 + * 100*(*(*6060 * *100) )(_(_ * *)100) × 40Œ
+
+where # * is the evaluation score of the understeer degree, * is
+the test value of insufficient steering degree, _ is the coefficient
+
+calculated by the ratio of * 60 to * 100, _ = *2 ×60*š*60100š* 1002 , * 60 and
+
+* 100 are the lower and upper limits of understeer respectively.
+* 100 = 0Ł4(◦ )š(mšs2), * 60 = 1Ł0(◦ )š(mšs2).
+
+As shown in Fig. 11e, the insufficient steering angle * =
+0Ł15(◦ )š(mšs2). Substituting each parameter into (2) yields an
+evaluation score of # * = 81Ł8 for insufficient steering degree.
+
+
+(2)
+
+
+(1) Serpentine test method
+
+The snake-shaped test consists of 10 stakes to form an obstacle,
+thestakedistance! is10 m,andthespeedis45 km/honaverage
+in the high-speed obstacle avoidance project of the Shandong
+University of Technology formula racing, which includes fol-
+lowing the route shown in Fig. 12 to pass through the marking
+area in a snake-like manner and recording the entire test process.
+
+
+3. Body roll rating
+
+The calculation formula for car body roll degree score is
+
+40 
+# q = 60+  q60  q100 ×  q60  q Œ
+
+
+(3)
+
+
+Fig. 12. Layout of serpentine test road piles
+
+
+where # q istheevaluationscoreofcarbodyroll,  q isthetest
+valueofcarbodyinclination,  q60 and  q100 arethelowerand
+upper limits of the body roll.  q 100 = 0Ł7(◦ )š(mšs2),  q 60 =
+1Ł2(◦ )š(mšs2).
+
+It can be seen from Fig. 11f that the body roll  q is
+0Ł11(◦ )š(mšs2). Substitute each parameter into (3) to obtain
+the evaluation score # q = 147Ł2.
+
+
+(2) Snake-shaped setup and simulation results
+
+In the vehicle simulation of ADAMS/CAR, Event Builder is
+used to set the track route and the driving events, such as steering,
+accelerator,braking, etc.according tothe testmethod. Thetrack
+route is set as shown in Fig. 13a, and the simulation results of
+the snake-shaped test are shown in Fig. 13b and 13c.
+
+
+8
+
+
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+
+
+Handling stability analysis of decoupling suspension for formula racing
+
+
+lower and upper limits of the mean yaw rate peak, respectively.
+A100 = 10(◦ )šs, A60 = 25(◦ )šs.
+
+From Fig. 13b, the average yaw rate peak value A is
+19Ł01(◦ )šs. Each parameter is substituted into (5) to obtain the
+evaluation score # A = 75Ł97 of the average yaw rate peak value
+of the snake-shaped test.
+
+
+2. Average steering wheel angle peak score
+
+Calculation formula of average steering wheel angle peak score
+
+
+40
+# \ = 60 + \60 \100 (\60
+
+
+\)Œ
+
+
+(6)
+
+
+where # \ is the evaluation score of the average steering wheel
+angle peak value, \ is the test value of the average steering
+wheel angle peak value, \60 and \100 are the lower and upper
+limits of the average peak steering wheel angle, respectively.
+\100 = 60◦ , \60 = 180◦ . In Fig. 13c, it can be seen that the average
+peak value of the steering wheel angle \ is 11Ł6◦ . When each
+parameter is substituted into (6), the evaluation score of the
+average peak value of the steering wheel angle of the snaking
+test is # \ = 116Ł11.
+
+If theevaluation scoreexceeds 100, thecomprehensive score
+is calculated as 100, so # \ = 100.
+
+
+(a) Setup of snake-shaped test track route
+
+
+(b) Yaw rate versus time curve
+
+
+3. Comprehensive scoring of the serpentine test
+
+The formula for calculating the comprehensive evaluation score
+of the snake-shaped test is
+
+
+# ( = 2# A 3+ # \ Ł
+
+
+(7)
+
+
+(c) Change curve of steering wheel angle with time
+
+
+Each parameter is substituted into (7) and the comprehensive
+score of the shaped test is # ( = 83Ł98.
+
+It can be seen from the simulation curve and test score of
+the snake-shaped test that the change range of the yaw rate is
+relatively small, and the stability and safety of driving can be
+maintained in case of sharp steering. The average peak value of
+the steering wheel angle is relatively small, the maneuverability
+of racing is good, and the steering is flexible in continuous
+steering. All scores meet the requirements.
+
+
+Fig. 13. Simulation diagram of serpentine test
+
+
+Figure 13c shows that the average steering wheel angle peak
+\ ratio is small at 11Ł67◦ . This is because the steering ratio of
+the steering system is small in racing design, and the maximum
+single-side steering angle of the steering wheel is only 134Ł6◦ .
+This is designed to give the racing a more flexible turn and allow
+it to pass faster through the short track.
+
+
+4.3. Comprehensive evaluation of vehicle handling
+
+stability
+
+The calculation formula for the objective evaluation score of
+manipulation stability is
+
+
+(3) Scoring evaluation of serpentine test
+
+The average yaw rate peak A and the average steering wheel peak
+\ atthereferencespeed are scored and finally, the comprehensive
+score is calculated.
+
+
+# = # , + # ( Ł
+
+2
+
+
+(8)
+
+
+1. Average yaw rate peak score
+
+Calculation formula of average yaw rate peak score
+
+
+Substitute the evaluation score of each handling stability test
+into (8) to obtain the comprehensive evaluation score of the ve-
+hicle handling stability equal to 84.04, complying withnational
+standards. While the test difficulty is higher than the national
+standard, the final score is still more than 80 points, whichindi-
+cates that the vehicle handling stability is good.
+
+
+40
+# A = 60 + A60 A100 (A60
+
+
+A)Œ
+
+
+(5)
+
+
+where # A is the average yaw rate peak evaluation score, A is
+the test value of the average yaw rate peak, A60 and A100 are the
+
+
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+
+
+9
+
+
+H. Xu, J. Xu, X. Cui, Y.Zhou, X. Sun, and Z.Wang
+
+
+5. VERIFICATION OF REAL VEHICLE TEST
+
+The decoupling suspension studied in this paper is used in the
+design and manufacture of the Shandong University of Tech-
+nology. A real vehicle test was conducted after the racing was
+manufactured to verify the relevant evaluation indicators of the
+snake-shapedtest andthemaximumlateral accelerationreflect-
+ing the ultimate lateral performance of the racing. The decou-
+pling suspension race is shown in Fig.14.
+
+
+(a) Original data of serpentine test
+
+
+(a)Decoupling suspension system
+
+
+(b) Real vehicle
+
+
+Fig. 14. Decoupling suspension racing
+
+
+Thistime,thetestsystemis toreadtheyawratedatathrough
+the MPU-6050 gyroscope, store it in the SD card, and obtain
+the test process data through the computer. The test system is
+installed, as shown in Fig.15.
+
+
+(b) Yaw rate comparison
+
+
+Fig. 17. Contrast curve of yaw rate between the original data
+
+of snake-shaped test and virtual simulation
+
+
+Due to the influence of sensor error, environment, and other
+factors during the actual vehicle test, the signal noise will be gen-
+erated, and some “burrs” will appear on the curve. To improve
+effective data analysis, the yaw rate comparison curve between
+the real vehicle test and the virtual simulation is obtained after
+filtering the original data, as shown in Fig. 17b.
+
+From Fig. 17b it can be concluded that the yaw rate curve of
+the virtual simulation in the snake-shaped test agrees with the
+curve obtained by the real car running of the real racer. However,
+there are some errors between the test and simulation caused
+by factors such as the long service time of the tire, assembly
+error, and site pavement, and the error is within the acceptable
+range.
+
+The test further verifies that the stability of the racing is
+good, and the racing can have good directional stability under
+continuous turning conditions.
+
+
+Fig. 15. Installation drawing of test system
+
+
+5.1. Snake-shaped test
+
+Based on the snake-shaped test method and the use of a pile
+barrel to form an obstacle, an experienced racer conducted a
+real vehicle test, and the running of the real vehicle is shown in
+Fig. 16.
+
+
+5.2. Maximum lateral acceleration test
+
+Because the racing needs a large lateral acceleration to turn
+quickly, keep the racing running continuously around a 9.125 m
+radius and observe whether it can maintain a large lateral accel-
+eration during driving. Experienced racers conduct the real car
+test, and the real car running is shown on Fig. 18.
+
+
+Fig. 16. Running of snake-shaped test
+
+
+At the end of the test, the computer is used to obtain the
+original data and fit it to get the curve of yaw rate changing with
+time, as shown in Fig.17a.
+
+
+10
+
+
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+
+
+Handling stability analysis of decoupling suspension for formula racing
+
+
+6. CONCLUSIONS
+
+To ensure the decoupling of suspension, a new decoupling ar-
+
+rangement scheme for spring damper assembly is designed in
+
+this paper. The rocker arm is transformed into a stepped shaft,
+
+and a decoupledsuspension model is established. Through kine-
+
+matic simulation analysis, the decoupled suspension attains the
+
+decoupling of pitch stiffness and roll stiffness.
+
+1. In this paper, the maximum lateral acceleration, understeer
+degree and body roll degree are taken as the evaluation
+indicators of the test, and the test standard and difficulty
+are improvedto evaluatethe vehicle handlingstability more
+comprehensively.
+
+2. The decoupling suspension was applied to the Shandong
+University of Technology. The test was conducted in a field
+meeting the competition requirements. The data was read
+by the MPU-6050 gyro test system and stored in an SD
+card. The test process data was obtained by a computer
+and fitted. To improve the effective analysis of data, the
+original data is filtered. The results show that the yaw angle
+velocity curve of the virtual simulation in the snake-shaped
+test is in good agreement with the curve obtained by the real
+car. The maximum lateral acceleration of the car can reach
+0.91 g in continuous circular driving, slightly lower than
+the simulation value, and the error is within the acceptable
+range. It is further verified that the decoupling suspension
+system can make the vehicle have a large ultimate lateral
+acceleration, and the driving stability of the car is good.
+
+In this paper, there is no in-depth lightweight research on the
+
+design ofdecouplingsuspension. Therefore, topology optimiza-
+
+tion and new materials can be used in the lightweight design of
+
+uncoupled suspension to further reduce the suspension mass and
+
+improve the vehicle performance.
+
+
+Fig. 18. Running of real vehicle
+
+
+At the end of the test, the original data is acquired by the
+computer, and the data after the stable driving of the racing is
+selected to fit and obtain the curve of lateral acceleration with
+time. The original fitting curve is shown in Fig. 19a, and the
+filtered curve is shown in Fig. 19b.
+
+
+(a) Original data of lateral acceleration
+
+
+REFERENCES
+
+[1] S.Song,“JointStudyonAerodynamicsandHandlingStabilityof
+FSAERacingCarunderUnsteadyWind,”M.A.thesis,JilinUni-
+versity, China, 2021, doi: 10.27162/d.cnki.gjlin.2021.003384.
+
+[2] T.J. Yuen and S.M. Foong, “Ramli R. Optimized suspension
+kinematic profiles for handling performance using 10-degree-of-
+freedom vehiclemodel,” J. Multi-BodyDyn., vol.228, no.1, pp.
+82–99, 2014, doi: 10.1177/1464419313516436.
+
+[3] J.GaoandP.Han,“Analysis andoptimizationofvehiclehandling
+stability with considering front and rear suspension hard point
+coordinates,” J. Mech. Eng.Sci., vol. 236,no. 10, pp. 5318–5341,
+2022, doi: 10.1177/09544062211060732.
+
+[4] S. Ramakrisna et al., “A Review on Anti-Roll Bar used in Loco-
+motives and Vehicles,” Int. J. Curr. Eng. Technol., vol. 7, no. 3,
+pp. 838–841, 2017.
+
+[5] J. Zhou and S. He, “Design of third spring decoupling suspension
+system,” Third International Conference on Control and Intelli-
+gent Robotics (ICCIR 2023), vol. 12940, pp. 244–251,2023,doi:
+10.1117/12.3011143.
+
+[6] R.Sindhwani,A.Bhatnagar,andA.Soni,“Designandoptimiza-
+tion of suspension for formula Society of Automotive Engineers
+(FSAE) vehicle,” Mater. Today, vol. 38, pp. 229–233,2021,doi:
+10.1016/j.matpr.2020.07.077.
+
+
+(b) Processed lateral acceleration
+
+
+Fig. 19. Curve of lateral acceleration with time
+
+
+Figure 19b shows that the maximum lateral acceleration of a
+race can reach 0.91 g during continuous circular driving. This
+value is slightly lower than the simulation value. Still, the error
+iswithin theacceptablerange,which iscausedby acombination
+of factors such as long tire use time, assembly error, and ground
+surface. The ability of the race to last for a long time, around
+0.65 g,suggeststhatthereal carcan maintain alarge continuous
+lateral acceleration.
+
+The test further verifies that the decoupling suspension system
+can give thevehicle a large ultimate lateralacceleration, and the
+riding stability is good.
+
+
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
+
+
+11
+
+
+H. Xu, J. Xu, X. Cui, Y.Zhou, X. Sun, and Z.Wang
+
+
+[19] B.M. Kim, J.W. Kim, I.D. Moon, and Ch.Y. Oh, “Optimal com-
+binationofdesignparametersforimprovingthekinematicschar-
+acteristics of a midsize truck through design of experiment,”
+J. Mech. Sci. Technol, vol. 28, no. 3, pp. 963–969, 2014, doi:
+10.1007/s12206-013-1167-7.
+
+[20] T. Vlad and C. Alexandru, “Multi-Criteria optimization of an
+innovative suspension system for race cars,” Appl. Sci., vol. 11,
+no. 9, pp. 4167, 2021, doi: 10.3390/app11094167.
+
+[21] Z. Zhang et al, “Joint Research on Aerodynamic Characteris-
+tics and Handling Stability of Racing Car under Different Body
+Attitudes,” Energies, vol. 15, no. 1, p. 393, 2022, doi: 10.3390/
+en15010393.
+
+[22] M. Balena, G. Mantriota, and G. Reina, “Dynamic handling char-
+acterization and Set-Up optimization for a Formula SAE race car
+via Multi-Body simulation,”Machines, vol. 9, no. 6, p. 126, 2021,
+doi: 10.3390/machines9060126.
+
+[23] Standards of the People’s Republic of China. 2014. GB/T6326-
+2014 Automobile Handling Stability Test Method.
+
+[24] Standards of the People’s Republic of China. 1999. QC/T 480-
+1999 Limits and Evaluation Methods of Automobile Handling
+Stability Index.
+
+[25] Y. Chai, “Simulation Optimization and Evaluation of FSAE
+Racing Suspension Based on Adams,” M.A. thesis, North Uni-
+versity of China, China, 2020, doi: 10.27470/d.cnki.ghbgc.
+2020.000790.
+
+[26] H. Zhang, “Handling Stability Optimization of FSEC Racing
+Suspension Based on Virtual Prototype Technology,” M.A. the-
+sis, Yangzhou University, China, 2022, doi: 10.27441/d.cnki.
+gyzdu.2022.000541.
+
+[27] D. Zhou, “FSAE Racing Car Layout, Suspension Design and
+Handling Stability Analysis,” M.A. thesis, Chang’an University,
+China, 2013.
+
+[28] J. Qiao et al, “Simulation of FSAE Racing Car Control Sta-
+bility,” Beijing Automot. Eng., vol. 4, pp. 7–9+20, 2023, doi:
+10.14175/j.issn.1002-4581.2023.04.002.
+
+[29] C. Yang, “Research on Modeling and Optimal Design of Dou-
+ble Wishbone Front Suspension System for Baja Racing Car,”
+M.A. thesis, Chongqing Jiaotong University, China, 2021, doi:
+10.27671/d.cnki.gcjtc.2021.000981.
+
+[30] C. Hong, “Tire Model Parameter Identification and Vehicle Han-
+dling Stability Simulation Analysis of Formula Student Racing
+Car,” M.A. thesis, Chang’an University, China, 2019.
+
+[31] H. Cheng, B. Wu, and D. He, “Optimization Design of Sus-
+pension and Steering System for FSAE Racing Car,” J. Eng.
+Mech. Mach., vol. 8, pp. 67–81, 2023, doi: 10.23977/jemm.2023.
+080108.
+
+
+[7] Y. Kumar, R.A. Siddiqui, Y. Upadhyay, and S. Prajapati, “Kine-
+matic and Structural Analysis of Independent type suspension
+system with Anti-Roll bar for Formula Student Vehicle,” Mater.
+Today, vol. 56, pp. 2672–2679, 2022, doi: 10.1016/j.matpr.
+2021.09.247.
+
+[8] I. Javanshir et al., “Optimization of suspension system of heavy
+off-road vehicle for stability enhancement using integrated anti-
+roll bar and coiling spring mechanism,” J. Cent. South Univ., vol.
+25, no. 9,pp. 2289–2298, 2018, doi: 10.1007/s11771-018-3913-
+6.
+
+[9] S.S. Kelkar, P. Gautam, S. Sahai, P.S. Agrawal, and R. Manoha-
+ran, “A detailed study on design, fabrication, analysis, and testing
+of the anti-roll bar system for formula student cars,” SN Appl. Sci.,
+vol. 3, pp. 1–14, 2021, doi: 10.1007/s42452-021-04279-z.
+
+[10] Ke Ma, “Design and optimization of electric vehicle Air sus-
+pension Structure based on handling stability,” M.A. thesis, Xi-
+hua University, China, 2023, doi: 10.27671/d.cnki.gcjtc.2021.
+000981.
+
+[11] Z. Liu et al. “Suspension Design of Formula Racing Vehicle with
+Roll Independent Control Function,”Proc. China SAE Congress
+2020: Selected Papers. Lecture Notes in Electrical Engineering,
+2022, vol. 769, pp. 35–56, doi:10.1007/978-981-16-2090-4_3.
+
+[12] X. Shi, Y. Ye, and Y. Peng, “Pitch Motion Analysis of Front
+Suspension Based on The Third Spring Structure,” Auto Time,
+vol. 08, pp. 79–82, 2020.
+
+[13] S. Yang et al. “Optimization Analysis of a Decoupling Suspen-
+sion Based on Adams,” Automob. Appl. Technol., vol. 03, pp.
+49–54, 2021, doi: 10.16638/j.cnki.1671-7988.2022.003.011.
+
+[14] D. Wu, Ning Gao, and Sheng Hong, “Design and Simulation
+ResearchonDecouplingSuspensionofFSAERacing Car Based
+on ADAMS/CAR,” J. Wuhan Univ. Technol., vol. 06, pp. 77–84,
+2020.
+
+[15] S. Quan, S. Wei, and F. Fei, “Decoupled Suspension De-
+sign and Motion Simulation Analysis of Chines Formula
+SAE,” Automob. Appl. Technol., vol. 15, pp. 59–62, 2024, doi:
+10.16638/j.cnki.1671-7988.2024.015.012.
+
+[16] Y. Li et al., “The Application of ADAMS Software to Vehicle
+Handling Stability: A Review,” Perform. Eng. Mainten. Eng., vol.
+117, pp. 785–795, 2021, doi:10.1007/978-3-030-99075-6_63.
+
+[17] A. Pridie and C. Antonya, “The theoretical study of an intercon-
+nected suspension system for a formula student car,” Appl. Sci.,
+vol. 11, no. 12, pp. 5507, 2021, doi:10.3390/app11125507.
+
+[18] L. Zhang et al., “Multi-objective optimization study of vehicle
+suspension based onminimum time handling and stability,” Proc.
+Inst. Mech. Eng. Part D-J. Automob. Eng., vol. 234, no. 9, pp.
+2355–2363, 2020, doi:10.1177/0954407020909663.
+
+
+12
+
+
+Bull. Pol. Acad. Sci. Tech. Sci., vol. 73, no. 3, p. e153829, 2025
